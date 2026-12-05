@@ -13,7 +13,7 @@ export function createOvaHandler(makeClient=createClient,request=fetch){return a
  try{const c=publicConfig();if(!c.url||!c.key)return res.status(503).end('Repositorio pendiente de configuración');
  const client=makeClient(c.url,c.key,{auth:{persistSession:false,autoRefreshToken:false}});
  const {data:row,error}=await client.from('biosig_resources').select('storage_prefix,entry_path,files').eq('id',material).eq('published',true).maybeSingle();if(error)throw error;
- if(!row?.storage_prefix)return res.status(404).end('OVA no publicado o no disponible');
+ if(!row?.storage_prefix)return res.status(404).end('Recurso no publicado o no disponible');
  if(asset===undefined){if(!validPath(row.entry_path)||!mime(row.entry_path))return res.status(404).end('Entrada no disponible');res.setHeader('Location','/ova/'+material+'/'+row.entry_path.split('/').map(encodeURIComponent).join('/'));return res.status(302).end();}
  const name=row.storage_prefix+'/'+asset;if(!row.files.includes(name))return res.status(404).end('Archivo no disponible');
  const {data:signed,error:downloadError}=await client.storage.from('biosig-ovas').createSignedUrl(name,60);if(downloadError)throw downloadError;
@@ -21,6 +21,6 @@ export function createOvaHandler(makeClient=createClient,request=fetch){return a
  res.setHeader('Content-Type',mime(asset));if(/\.(docx?|pptx|xlsx|csv|txt)$/i.test(asset))res.setHeader('Content-Disposition',`attachment; filename*=UTF-8''${encodeURIComponent(asset.split('/').pop())}`);
  if(req.method==='HEAD'){await upstream.body.cancel();return res.status(200).end();}
  res.status(200);await pipeline(Readable.fromWeb(upstream.body),res);
- }catch{if(res.headersSent)res.destroy();else res.status(502).end('No se pudo obtener el OVA. Vuelve a intentarlo.');}
+ }catch{if(res.headersSent)res.destroy();else res.status(502).end('No se pudo obtener el recurso. Vuelve a intentarlo.');}
 };}
 export default createOvaHandler();

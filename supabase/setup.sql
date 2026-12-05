@@ -1,7 +1,21 @@
--- BioSIG: esquema aislado del catálogo Víncula. Aplicar una sola vez.
--- Requiere public.administrators y public.is_admin() existentes.
--- No modifica ni concede administradores; reutiliza la autorización del proyecto.
+-- BioSIG: instalación independiente para un proyecto NUEVO y vacío.
+-- Aplicar una sola vez. No ejecutar en el proyecto anterior.
 begin;
+create table public.administrators (
+ user_id uuid primary key references auth.users(id) on delete cascade,
+ created_at timestamptz not null default now()
+);
+alter table public.administrators enable row level security;
+create policy "BioSIG own admin membership" on public.administrators for select to authenticated using(user_id=(select auth.uid()));
+revoke all on public.administrators from public,anon,authenticated;
+grant select on public.administrators to anon,authenticated;
+-- Los permisos se conceden desde SQL Editor, nunca desde el navegador.
+create function public.is_admin() returns boolean language sql stable security invoker set search_path='' as $$
+ select exists(select 1 from public.administrators where user_id=(select auth.uid()))
+$$;
+revoke all on function public.is_admin() from public,anon,authenticated;
+grant execute on function public.is_admin() to anon,authenticated;
+
 create table public.biosig_resources (
  id uuid primary key default gen_random_uuid(),
  course_id text not null check(course_id in ('unidad-1','unidad-2')),

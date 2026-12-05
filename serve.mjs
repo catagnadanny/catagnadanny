@@ -7,7 +7,6 @@ import config from './api/config.js';
 import ova from './api/ova.js';
 const base=fileURLToPath(new URL('.',import.meta.url));
 if(fs.existsSync(path.join(base,'.env.local')))process.loadEnvFile(path.join(base,'.env.local'));
-if(!process.env.SUPABASE_URL)process.loadEnvFile(path.join(base,'.env.example'));
 const root=path.resolve(base,'dist');
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.docx':'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
 http.createServer(async(req,res)=>{

@@ -1,62 +1,65 @@
-# BioSIG · Repositorio educativo
+# BioSIG · Áreas protegidas y conservación de la biodiversidad del Ecuador
 
-Versión del 1 de diciembre de 2026. Autor: Danny Israel Catagña Rios. Universidad Nacional de Chimborazo; Facultad de Ciencias de la Educación, Humanas y Tecnologías; carrera de Pedagogía de las Ciencias Experimentales Química y Biología.
+Versión del 4 de diciembre de 2026. Autor: Danny Israel Catagña Rios. Universidad Nacional de Chimborazo; Facultad de Ciencias de la Educación, Humanas y Tecnologías; carrera de Pedagogía de las Ciencias Experimentales Química y Biología.
 
-## Qué incluye
+## Estado de esta versión
 
-- Inicio dedicado a la tesis: tema completo, autor, introducción, objetivo general, objetivos específicos y justificación.
-- Dos colecciones, identificadas únicamente por su nombre: **Ecuador, país megadiverso** y **Conservación de la biodiversidad en el Ecuador**.
-- Espacios para subir OVA mediante el administrador. El catálogo comienza vacío, sin recursos de demostración publicados.
-- Mapa con las delimitaciones y fotografías del explorador anterior; búsqueda, filtros, comparación, descarga de observaciones y exportación GeoJSON.
-- Bibliografía científica e institucional, créditos académicos y fotográficos.
-- Administración con autenticación Supabase, borradores, publicación, retirada, reemplazo de archivos y eliminación confirmada.
+**La web publicada en [catagnadanny.vercel.app](https://catagnadanny.vercel.app/) está conectada al proyecto nuevo `xqfzzbqwhfgwycvsthxe`.** Se actualizaron las dos variables de entorno en Vercel y se volvió a desplegar. El endpoint público `/api/config` devuelve la URL y la clave pública correctas del proyecto nuevo.
 
-Los dos contenidos mantienen su correspondencia con las unidades 2 y 3 del sílabo original, según la aclaración del autor. Esa numeración no se presenta en las tarjetas ni en los nombres de las colecciones.
+La instalación de la base está completada: existen `biosig_resources`, `biosig_storage_cleanup` y `administrators`, con RLS activo en las tres tablas, y el almacenamiento privado `biosig-ovas`. El usuario **`catagna.danny23@gmail.com`** está creado, tiene el correo confirmado y está autorizado como administrador. El catálogo ya muestra **«Un pequeño país. Un mundo de vida.»**; se verificó su apertura, el apartado Guía SIG y las cuatro imágenes iniciales. La comprobación de permisos sin iniciar sesión devuelve `false`, como corresponde a un visitante.
 
-## Publicar desde GitHub en Vercel
+**Producción y esta entrega no contienen todavía la misma versión del código.** La web publicada y el repositorio de GitHub conservan el código anterior: se cambió su conexión mediante variables y un nuevo despliegue. Esta copia local incluye las mejoras del panel administrativo —comprobar el catálogo antes de anunciar una conexión correcta— y elimina la conexión alternativa al proyecto antiguo. Para publicar también estas mejoras, actualiza GitHub con esta entrega y vuelve a desplegar, conservando las variables del nuevo proyecto.
 
-**Esta versión requiere servidor. GitHub Pages por sí solo no ejecuta el visor de OVA.** GitHub almacena el código; Vercel ejecuta la web y el visor; Supabase almacena catálogo, cuentas y archivos. No se ha publicado un nuevo sitio ni sustituido la web anterior.
+El inicio, el mapa, la bibliografía y los créditos conservan su contenido. No se han borrado datos ni archivos del proyecto anterior. **Se verificó la lectura y visualización del recurso publicado. No se inició sesión con la contraseña del usuario ni se realizó su carga durante esta comprobación.**
 
-1. Descomprime el ZIP y abre la carpeta `BioSIG-repositorio`.
-2. Crea un repositorio nuevo en GitHub para conservar la versión anterior. Sube el contenido de la carpeta: `package.json`, `pnpm-lock.yaml`, `vercel.json`, `api`, `src`, `map`, `assets`, `vendor`, HTML y demás archivos. No subas `node_modules` ni archivos `.env.local`.
-3. En Vercel selecciona **Add New → Project** e importa ese repositorio.
-4. Usa **Other** como framework. Mantén la raíz del repositorio como directorio del proyecto. La configuración incluida ejecuta `npm run build` y sirve `dist`; también configura las funciones de `api` y las rutas de los OVA.
-5. Usa Node.js 22 o una versión compatible posterior. Conserva el archivo de bloqueo para instalar las versiones fijadas.
-6. Publica y abre el enlace que entregue Vercel. Comprueba Inicio, las dos colecciones, Mapa SIG y Administración.
-7. En Administración entra con la cuenta que ya tiene permiso en el proyecto **BIOSIG-OVA**. No se creó ni cambió ninguna contraseña.
+## Contenido
 
-La URL y clave pública del proyecto verificado ya están incluidas en `src/server-config.js`. Son configuración pública, no claves de administrador. Puedes sustituirlas mediante `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`; nunca uses `service_role` ni `sb_secret_` en esta configuración. Las reglas de la base de datos controlan quién puede editar.
+- Inicio con el título completo de la tesis, autor, introducción, objetivo general, objetivos específicos y justificación.
+- Apartado **Recursos de aprendizaje**, con el encabezado **Áreas protegidas y conservación de la biodiversidad del Ecuador**.
+- Dos temas: **Ecuador, país megadiverso** y **Conservación de la biodiversidad en el Ecuador**. Se mantiene su correspondencia con las unidades 2 y 3 del sílabo; la numeración no se muestra en las tarjetas.
+- Mapa con delimitaciones, fotografías, búsqueda, filtros, comparación y descarga de cartografía.
+- Bibliografía y créditos académicos y fotográficos.
+- Panel para subir recursos interactivos, guardar borradores, publicar, editar y retirar contenidos con el nuevo Supabase.
 
-Referencias oficiales: [integración Git de Vercel](https://vercel.com/docs/git/vercel-for-github), [configuración del proyecto](https://vercel.com/docs/project-configuration), [acceso a Storage](https://supabase.com/docs/guides/storage/security/access-control).
+## Configuración activa
 
-## Subir un OVA
+El despliegue de producción está en estado **READY**: `3WU5VmY464ZpEXPv8cmY8734LozP`, commit `3b3c6aa7e118688d73396998f77c664e01a7081b`. La dirección estable es [catagnadanny.vercel.app](https://catagnadanny.vercel.app/).
 
-1. Abre Administración e inicia sesión.
-2. Pulsa **Añadir OVA** y selecciona el nombre de la colección.
-3. Escribe título y propósito de aprendizaje.
-4. Selecciona un **HTML autónomo** si contiene todos sus recursos, o una **carpeta completa** si utiliza imágenes, CSS o JavaScript separados.
-5. Si recibiste un ZIP, descomprímelo primero. La carga directa de ZIP no está implementada.
-6. Selecciona la página inicial, normalmente `index.html`.
-7. Guarda como borrador. El contenido debe revisarse localmente antes de publicarlo; los borradores no se abren en el visor público.
-8. Pulsa **Publicar** cuando esté listo. Abre el OVA desde el catálogo y comprueba sus actividades e imágenes.
+Las variables de **Production** en Vercel ya apuntan al proyecto nuevo:
 
-Límites: 200 archivos, 20 MB por archivo y 100 MB en total. Los nombres de carpetas deben usar caracteres compatibles con Storage; si se rechazan tildes u otros caracteres, renombra los archivos y sus referencias dentro del OVA. En una carpeta se preservan las rutas relativas. Un archivo individual puede recibir un nombre normalizado.
+| Variable | Valor |
+| --- | --- |
+| `SUPABASE_URL` | `https://xqfzzbqwhfgwycvsthxe.supabase.co` |
+| `SUPABASE_PUBLISHABLE_KEY` | El valor completo de `.env.example` que comienza por `sb_publishable_` |
 
-Al reemplazar un OVA se conserva su identificador y se suben archivos a una carpeta nueva. La versión anterior se limpia después de actualizar correctamente el catálogo. Si falla esa limpieza, el panel ofrece reintentar. Retirar de publicación conserva el recurso como borrador. Eliminar pide confirmación y borra el registro; el panel procesa los archivos pendientes.
+Conserva ambas al actualizar el código o volver a desplegar. No uses claves privadas. La copia local lee las dos variables y, si faltan, no conecta a ningún proyecto; además separa las sesiones del navegador por proyecto. El código anterior que todavía está en GitHub conserva una alternativa al proyecto antiguo si faltan variables: esta entrega elimina ese comportamiento.
 
-## Supabase ya configurado
+La base utiliza `public.biosig_resources`, `public.biosig_storage_cleanup`, `public.administrators` y el bucket privado `biosig-ovas`. Los nombres internos conservan compatibilidad con el código; las etiquetas visibles utilizan «temas» y «recursos». Los visitantes solo consultan contenido publicado; únicamente los administradores pueden modificarlo. Los usuarios, contraseñas y archivos del proyecto anterior no se copiaron.
 
-Proyecto: `BIOSIG-OVA` (`uyfissxhducptkltydsn`). Migración aplicada: `biosig_repository_resources`.
+## Reinstalar en otro proyecto vacío
 
-- Catálogo: `public.biosig_resources`.
-- Cola de limpieza: `public.biosig_storage_cleanup`.
-- Archivos: bucket **privado** `biosig-ovas`.
-- Permisos: administradores existentes en `public.administrators` mediante `public.is_admin()`.
-- Visitantes: solo registros publicados y archivos incluidos en el manifiesto de un recurso publicado.
+**Esta sección es únicamente para una instalación futura en otro proyecto nuevo y vacío. No vuelvas a ejecutar `supabase/setup.sql` en el proyecto activo `xqfzzbqwhfgwycvsthxe`: ya está instalado.**
 
-No vuelvas a ejecutar `supabase/setup.sql` en este proyecto: ya se aplicó. Se entrega como registro de la estructura. No modifica las tablas ni los 26 materiales del otro repositorio. Para replicarlo en otro proyecto se deben configurar antes Authentication, la tabla de administradores y su función de permisos; no basta cambiar la URL.
+1. Abre SQL Editor del otro proyecto y comprueba que no contiene una instalación de BioSIG.
+2. Copia el contenido completo de `supabase/setup.sql` en una consulta nueva y pulsa **Run** una sola vez. El archivo crea el catálogo, los permisos, la tabla de administradores y el almacenamiento privado. El resultado esperado es **Success** sin errores.
+3. En **Authentication → Users → Add user → Create new user**, crea el usuario administrador con su contraseña y confirma el correo. Tener una cuenta en el panel de Supabase no crea automáticamente un usuario dentro de cada proyecto. Gestiona la contraseña directamente en Supabase.
+4. Ejecuta `supabase/activate-admin.sql` en ese mismo proyecto. Está preparado para `catagna.danny23@gmail.com`; si corresponde a otra persona, cambia el correo tanto en la activación como en la consulta de comprobación. El usuario debe existir antes de ejecutar el archivo.
+5. Configura la URL y clave pública de ese otro proyecto en `.env.local` para uso local, o en las variables del alojamiento para publicarlo. Actualiza ambos valores juntos.
+6. Reinicia el servidor o vuelve a desplegar. Comprueba el catálogo, el acceso administrativo y una carga/publicación real.
 
-El código no incluye contraseñas ni claves privadas. No hay registro público de administradores. La recuperación de una cuenta se realiza desde Supabase Authentication o mediante el procedimiento del propietario del proyecto.
+Referencia: [claves públicas de Supabase](https://supabase.com/docs/guides/getting-started/api-keys), [permisos de Storage](https://supabase.com/docs/guides/storage/security/access-control).
+
+## Actualizar GitHub y la web publicada en Vercel
+
+**Esta versión requiere servidor: GitHub Pages por sí solo no ejecuta el visor de recursos.**
+
+1. Descomprime el ZIP y sube el contenido de `BioSIG-repositorio` a tu repositorio de GitHub, incluyendo `api`, `src`, `supabase`, `assets`, `map`, `vendor`, HTML, `package.json`, `pnpm-lock.yaml` y `vercel.json`. No subas `node_modules`, `dist` ni `.env.local`.
+2. Para la web actual, usa su proyecto existente en Vercel. Solo si publicas una copia independiente, importa el repositorio y selecciona **Other** como framework. Usa Node.js 22 o posterior compatible.
+3. Conserva `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` del nuevo proyecto, ya configuradas en **Production**. Para una copia independiente o un entorno Preview, configura también ambas variables en ese destino. Subir `.env.example` a GitHub no configura las variables de Vercel.
+4. La configuración incluida ejecuta `npm run build`, sirve `dist` y configura las funciones de `api`.
+5. Vuelve a desplegar y verifica Inicio, Recursos de aprendizaje, Mapa SIG, Bibliografía, Créditos y Administración. Comprueba que `/api/config` sigue indicando `xqfzzbqwhfgwycvsthxe`.
+
+Actualizar el código no requiere reinstalar la base ni volver a crear el administrador. Mantén las dos variables para conservar la conexión activa.
 
 ## Ejecutar localmente
 
@@ -68,20 +71,33 @@ pnpm run build
 pnpm start
 ```
 
-Abre `http://127.0.0.1:4173`. No abras `index.html` mediante doble clic: las funciones y consultas necesitan el servidor. Puedes usar `.env.local` para sustituir configuración; no lo publiques.
+Abre `http://127.0.0.1:4173`. No abras `index.html` mediante doble clic: las consultas y el visor necesitan el servidor.
 
-## Comprobaciones realizadas
+Antes de ejecutar la copia descargada, copia `.env.example` como `.env.local`: los dos valores ya están completos. Después inicia o reinicia `pnpm start`. `.env.local` está excluido de Git y del paquete de entrega. La copia de trabajo en este equipo ya incluye ese archivo. No es necesario cambiar el código ni añadir claves privadas.
 
-`pnpm run check` ejecuta pruebas de rutas, contenido, imágenes, validación de archivos, visor y permisos con PostgreSQL local (PGlite). Pasaron 16 pruebas. Se verificaron además la consulta real pública a Supabase (200), el rechazo de escritura anónima (401), el rechazo de identificadores inválidos (400) y de OVA no publicados (404). Se revisó en navegador la consulta vacía real, el acceso administrativo, el mapa, su búsqueda y la presentación a 390 y 1366 píxeles.
+## Subir un recurso
 
-La primera carga real con una cuenta de administrador y el OVA definitivo sigue pendiente: no se utilizó ni solicitó tu contraseña durante la preparación. Los casos de permisos/publicación y entrega de HTML se probaron con datos controlados. No se han cargado OVA ficticios en tu catálogo.
+1. Abre [Administración](https://catagnadanny.vercel.app/admin) e inicia sesión con `catagna.danny23@gmail.com` y la contraseña que elegiste al crear el usuario.
+2. Pulsa **Añadir recurso**, selecciona el tema y escribe el título y propósito de aprendizaje.
+3. Selecciona un **HTML autónomo**, o una **carpeta completa del recurso** cuando incluya imágenes, CSS o JavaScript separados.
+4. Si recibiste un ZIP, descomprímelo primero. La carga directa de ZIP no está implementada.
+5. Elige la página inicial, normalmente `index.html`, y guarda como borrador. Revisa el contenido localmente; el visor público no abre borradores.
+6. Publica cuando esté listo. Abre el recurso desde el catálogo y verifica actividades, enlaces e imágenes.
 
-## Alcance del mapa y de los OVA
+Límites: 200 archivos, 20 MB por archivo y 100 MB en total. Las carpetas conservan sus rutas relativas; los nombres deben ser compatibles con Storage. Si renombras un archivo, actualiza también sus referencias en HTML, CSS o JavaScript.
 
-El mapa mantiene **58 áreas de una capa histórica**, con geometrías simplificadas, fuente gubernamental y fecha de actualización no informada. Excluye Galápagos e incluye litoral e islas costeras. No se afirma que incluya todas las áreas vigentes: falta una capa oficial actualizada, fechada y verificable para completar ese alcance. [Atlas oficial del SNAP](https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/).
+Reemplazar un recurso conserva su identificador, carga una versión nueva y limpia la anterior después de actualizar el catálogo. Retirar de publicación lo conserva como borrador. Eliminar solicita confirmación. Si falla la limpieza, el panel permite reintentarla.
 
-Los OVA se entregan con un aislamiento del navegador que permite scripts, formularios y descargas pero impide acceder al origen del administrador. Algunos paquetes que dependen de localStorage, IndexedDB, workers o ventanas emergentes pueden necesitar adaptación. El visor no implementa un LMS ni una API SCORM de calificaciones. Las rutas relativas dentro del paquete son compatibles; las rutas absolutas deben adaptarse al OVA.
+## Verificación y límites
 
-La propuesta permite organizar la enseñanza; no constituye validación de eficacia ni evidencia de socialización presencial. Los OVA futuros deben incluir objetivos, actividades, evaluación y bibliografía coherentes con la tesis.
+`pnpm run check` comprueba rutas, contenidos, imágenes, archivos, aislamiento del visor y permisos con PostgreSQL local (PGlite). También comprueba que no se cree una conexión remota sin configuración y que cada proyecto tenga su propia sesión de navegador. El esquema de instalación se prueba desde cero, sin depender de la tabla de administradores anterior.
 
-El asesor de seguridad de Supabase no reportó advertencias sobre las nuevas tablas/políticas. Sí informó una configuración preexistente: protección contra contraseñas filtradas desactivada. Puede revisarse en [seguridad de contraseñas](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection); no se modificó la configuración de autenticación existente.
+Se verificó la conexión de producción: `/api/config` respondió HTTP 200 con los datos del proyecto nuevo. La consulta inicial del catálogo devolvió `[]`; una comprobación posterior ya encontró el recurso **«Un pequeño país. Un mundo de vida.»**, con identificador `04904c95-aac9-4ace-b94e-2a5396ea1adc`. Se verificó [su apertura pública](https://catagnadanny.vercel.app/ova/04904c95-aac9-4ace-b94e-2a5396ea1adc/index.html), el funcionamiento del apartado Guía SIG y la carga completa de las cuatro imágenes iniciales. La función `is_admin()` devolvió `false` para un visitante.
+
+La consulta de la base confirmó RLS activo en las tres tablas, el bucket `biosig-ovas` privado y el administrador con correo confirmado. **Esta comprobación fue de lectura y visualización: no se inició sesión con la contraseña del usuario ni se cargó, publicó o retiró el recurso durante la revisión.** No se han cargado recursos ficticios. La verificación completa de las operaciones del panel administrativo queda pendiente.
+
+El mapa mantiene **58 áreas de una capa histórica** con geometrías simplificadas y fecha de actualización no informada. Excluye Galápagos e incluye litoral e islas costeras. No representa todas las áreas vigentes: hace falta una capa oficial actualizada para ampliar esa cobertura. [Atlas oficial del SNAP](https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/).
+
+Los recursos se abren con aislamiento del navegador: permiten scripts, formularios y descargas, pero no acceso al origen del administrador. Contenidos que dependen de localStorage, IndexedDB, workers o ventanas emergentes pueden necesitar adaptación. El visor no implementa una API SCORM ni registra calificaciones. Las rutas absolutas de los materiales deben adaptarse al visor.
+
+La plataforma apoya la propuesta de enseñanza; no acredita por sí sola su eficacia pedagógica. Cada recurso debe incorporar objetivos, actividades, evaluación y bibliografía coherentes con la tesis.

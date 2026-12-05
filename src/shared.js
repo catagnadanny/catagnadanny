@@ -19,7 +19,7 @@ export function prepareFiles(files,folder=false){
    if(e.file.size>20*1024*1024)throw Error(`El archivo ${e.path} supera 20 MB.`);
    e.originalPath=e.path;
    if(folder){
-     if(!e.path.split('/').every(segment=>/^[A-Za-z0-9_ .,'!*&$@=;:+()-]+$/.test(segment)))throw Error(`El nombre «${e.path}» contiene caracteres que Supabase no admite. Renómbralo usando letras sin tildes, números, guiones o guiones bajos y actualiza las referencias dentro del OVA antes de seleccionar la carpeta otra vez.`);
+     if(!e.path.split('/').every(segment=>/^[A-Za-z0-9_ .,'!*&$@=;:+()-]+$/.test(segment)))throw Error(`El nombre «${e.path}» contiene caracteres que Supabase no admite. Renómbralo usando letras sin tildes, números, guiones o guiones bajos y actualiza las referencias dentro del recurso antes de seleccionar la carpeta otra vez.`);
    }else e.path=uploadFilename(e.path);
    if(seen.has(e.path.toLowerCase()))throw Error('Hay nombres duplicados después de preparar los archivos. Renombra uno de ellos.');
    seen.add(e.path.toLowerCase());
