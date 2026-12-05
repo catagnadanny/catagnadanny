@@ -1,1 +1,0 @@
-{"name":"biosig-repositorio","version":"3.0.0","private":true,"type":"module","scripts":{"build":"node build.mjs","start":"node serve.mjs","check":"node --test tests/*.test.mjs"},"engines":{"node":">=22"},"dependencies":{"@supabase/supabase-js":"2.86.0"},"devDependencies":{"@electric-sql/pglite":"0.3.14","esbuild":"0.27.0"}}

@@ -1,7 +1,0 @@
-import {build} from 'esbuild';
-import {cp,mkdir,rm,stat} from 'node:fs/promises';
-await mkdir('vendor',{recursive:true});
-await build({entryPoints:{'supabase-client':'src/client.js','admin':'src/admin.js'},outdir:'vendor',bundle:true,format:'esm',target:'es2022',minify:true});
-await rm('dist',{recursive:true,force:true});await mkdir('dist');
-for(const name of ['index.html','app.js','styles.css','admin.html','admin.css','assets','map','vendor','data.js','config.js']){try{await stat(name);await cp(name,'dist/'+name,{recursive:true});}catch(e){if(e.code!=='ENOENT')throw e;}}
-console.log('BioSIG compilado en dist; administrador y cliente listos.');
