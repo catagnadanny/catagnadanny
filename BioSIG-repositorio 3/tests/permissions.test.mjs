@@ -1,0 +1,25 @@
+import {PGlite} from '@electric-sql/pglite';
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';
+test('RLS real PostgreSQL: visitantes, no administradores, borradores, publicación, retirada y limpieza',async()=>{const db=new PGlite();try{
+await db.exec(`create role anon; create role authenticated; create schema auth; create schema storage;
+create table auth.users(id uuid primary key);
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+grant usage on schema public,auth,storage to anon,authenticated;
+create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint);
+create table storage.objects(id uuid primary key default gen_random_uuid(),bucket_id text,name text);alter table storage.objects enable row level security;grant select,insert,update,delete on storage.objects to anon,authenticated;
+insert into auth.users values('11111111-1111-4111-8111-111111111111'),('22222222-2222-4222-8222-222222222222');`);
+await db.exec(await fs.readFile(new URL('../supabase/setup.sql',import.meta.url),'utf8'));
+assert.equal((await db.query('select * from administrators')).rows.length,0);
+await db.exec("insert into administrators(user_id) values('11111111-1111-4111-8111-111111111111')");
+const as=async(role,id='')=>db.exec(`reset role;select set_config('request.jwt.claim.sub','${id}',false);set role ${role}`);
+const admin='11111111-1111-4111-8111-111111111111',visitor='22222222-2222-4222-8222-222222222222',id='33333333-3333-4333-8333-333333333333',prefix=id+'/44444444-4444-4444-8444-444444444444';
+await as('anon');assert.equal((await db.query('select * from biosig_resources')).rows.length,0);await assert.rejects(db.exec("insert into biosig_resources(course_id,title) values('unidad-1','Intruso')"));
+await as('authenticated',visitor);assert.equal((await db.query('select is_admin() as ok')).rows[0].ok,false);await assert.rejects(db.exec("insert into storage.objects(bucket_id,name) values('biosig-ovas','intruso.html')"));await assert.rejects(db.exec(`insert into administrators(user_id) values('${visitor}')`));assert.equal((await db.query('select * from administrators')).rows.length,0);
+await as('authenticated',admin);await db.exec(`insert into storage.objects(bucket_id,name) values('biosig-ovas','${prefix}/index.html');insert into biosig_resources(id,course_id,title,storage_prefix,entry_path,files) values('${id}','unidad-1','Prueba','${prefix}','index.html',array['${prefix}/index.html'])`);
+await as('anon');assert.equal((await db.query('select * from biosig_resources')).rows.length,0);assert.equal((await db.query('select * from storage.objects')).rows.length,0);
+await as('authenticated',admin);await db.exec(`update biosig_resources set published=true where id='${id}'`);assert.equal((await db.query('delete from storage.objects returning id')).rows.length,0);
+await as('anon');assert.equal((await db.query('select * from biosig_resources')).rows.length,1);assert.equal((await db.query('select * from storage.objects')).rows.length,1);
+await as('authenticated',visitor);assert.equal((await db.query('update biosig_resources set published=false returning id')).rows.length,0);
+await as('authenticated',admin);await db.exec('update biosig_resources set published=false');await as('anon');assert.equal((await db.query('select * from storage.objects')).rows.length,0);
+await as('authenticated',admin);await db.exec('delete from biosig_resources');assert.equal((await db.query('select * from biosig_storage_cleanup')).rows.length,1);assert.equal((await db.query('delete from storage.objects returning id')).rows.length,1);
+}finally{await db.close();}});
