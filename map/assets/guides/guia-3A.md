@@ -100,6 +100,28 @@ Compara Cotopaxi (HB01002) y Machalilla (HB01005), o dos áreas continentales co
 
 **Comprobación:** Respuesta a una objeción y versión revisada.
 
+## Actividad integrada · Antes y después: Podocarpus y Yacuri
+
+**Tiempo:** 25 minutos, dentro de la etapa 4. **Objetivo:** interpretar los cambios territoriales y distinguir la ampliación administrativa de una mejora biológica.
+
+1. En BioSIG selecciona Podocarpus y Yacuri y pulsa «Agregar a comparación». Registra categoría, ecosistemas, superficies, flora y fauna con fecha y fuente.
+2. Contrasta las 138.492,58 ha de Podocarpus en la capa IDE con las 153.600,856 ha publicadas por el MAE tras el acuerdo del 30/10/2026. Calcula la diferencia y el porcentaje respecto de la superficie anterior. Explica por qué el polígono del visor aún no representa los límites nuevos.
+3. Contrasta la declaratoria de Yacuri de 2009, el reporte del 28/12/2024 y el corredor establecido en 2025. Identifica presiones y medidas de conservación. No deduzcas una tendencia poblacional a partir de inventarios de distinta fecha o metodología.
+4. Formula una hipótesis sobre conectividad y fauna y describe un indicador y un muestreo repetible para comprobarla.
+
+| Variable | Podocarpus | Yacuri |
+|---|---|---|
+| Ecosistemas y flora (año y fuente) | | |
+| Fauna (año, fuente y alcance) | | |
+| Superficie de la capa (ha) | | |
+| Antecedente histórico fechado | | |
+| Evidencia reciente fechada | | |
+| Limitación y dato por verificar | | |
+
+**Entrega:** captura de la comparación, matriz y explicación de 120–180 palabras con fuentes. Criterios: exactitud y unidades, trazabilidad, distinción entre cambios de límites y estado biológico, y justificación de la hipótesis.
+
+**Fuentes:** [MAE, ampliación de Podocarpus, 11/11/2026](https://www.ambienteyenergia.gob.ec/el-gobierno-de-daniel-noboa-fortalece-la-conservacion-del-patrimonio-natural-con-la-ampliacion-del-parque-nacional-podocarpus/); [Diario Crónica, entrevista al administrador de Yacuri, 28/12/2024](https://cronica.com.ec/2024/12/28/15-anos-del-parque-nacional-yacuri-area-con-diversidad-unica-de-flora-y-fauna/); [Naturaleza y Cultura Internacional, 13/11/2026](https://www.natureandculture.org/es/directorio/parque-nacional-que-protege-al-majestuoso-podocarpus-se-amplio/).
+
 ## Preguntas de análisis espacial
 
 1. ¿Qué cambia al filtrar por categoría y por qué el número visible no equivale al total vigente del SNAP?

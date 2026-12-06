@@ -101,3 +101,7 @@ El mapa incluye **78 áreas continentales y marino-costeras**, seleccionadas de 
 Los recursos se abren con aislamiento del navegador: permiten scripts, formularios y descargas, pero no acceso al origen del administrador. Contenidos que dependen de localStorage, IndexedDB, workers o ventanas emergentes pueden necesitar adaptación. El visor no implementa una API SCORM ni registra calificaciones. Las rutas absolutas de los materiales deben adaptarse al visor.
 
 La plataforma apoya la propuesta de enseñanza; no acredita por sí sola su eficacia pedagógica. Cada recurso debe incorporar objetivos, actividades, evaluación y bibliografía coherentes con la tesis.
+
+### Comparación ecológica y temporal
+
+Las 78 áreas mantienen sus atributos SNAP. Las fichas de Podocarpus, Yacuri, Yasuní y Cajas incorporan referencias fechadas en `map/assets/area-ecology.js`; las restantes indican que falta evidencia específica. La ampliación de Podocarpus del 30/10/2026 se informa por separado, sin alterar el polígono. La guía 3A en Markdown contiene una actividad de contraste temporal, enlazada desde el visor y la colección de conservación. El cuaderno DOCX anterior no se ha modificado.
