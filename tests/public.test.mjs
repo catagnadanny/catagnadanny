@@ -88,10 +88,10 @@ test('La biblioteca de guías no hereda el encabezado fijo y no superpone tarjet
 
 test('Unidad Ecuador megadiverso ofrece un recurso autónomo con cuatro estaciones y autoevaluación',()=>{
  const u=render('unit(1)');
- assert.ok(render('catalog()').includes('href="#unidad/1"'));
- assert.ok(u.includes('href="recursos/ecuador-megadiverso/index.html"'));
- assert.ok(u.includes('Iniciar recurso interactivo'));
- assert.ok(!render('unit(2)').includes('Iniciar recurso interactivo'));
+ assert.ok(render('catalog()').includes('href="/recursos/ecuador-megadiverso/index.html"'));
+ assert.ok(u.includes('href="/recursos/ecuador-megadiverso/index.html"'));
+ assert.ok(u.includes('Empezar'));
+ assert.ok(!render('unit(2)').includes('Empezar'));
  const folder=path.join(root,'recursos/ecuador-megadiverso');
  const html=fs.readFileSync(path.join(folder,'index.html'),'utf8');
  const css=fs.readFileSync(path.join(folder,'styles.css'),'utf8');
@@ -124,15 +124,15 @@ test('Unidad Ecuador megadiverso ofrece un recurso autónomo con cuatro estacion
  new vm.Script(mapApp);
 });
 
-test('La tarjeta Ecuador país megadiverso abre directamente el contenido educativo',()=>{
+test('La tarjeta Ecuador país megadiverso permite empezar directamente el contenido educativo',()=>{
  const catalogHtml=render('catalog()');
  const homeHtml=render('home()');
- const direct='href="recursos/ecuador-megadiverso/index.html"';
- const heading='Abrir la lección interactiva Ecuador, país megadiverso';
+ const direct='href="/recursos/ecuador-megadiverso/index.html"';
+ const heading='Empezar: Ecuador, país megadiverso';
  for(const html of [catalogHtml,homeHtml]){
   assert.ok(html.includes(direct),'El botón principal debe abrir el recurso sin paso intermedio');
   assert.ok(html.includes(heading),'El enlace tiene descripción accesible');
-  assert.ok(html.includes('Comenzar la lección'),'El botón muestra su nueva finalidad');
+  assert.ok(html.includes('Empezar'),'El botón muestra su nueva finalidad');
   assert.ok(html.includes('href="#unidad/2"'),'La segunda unidad mantiene su acceso habitual');
  }
  assert.ok(!catalogHtml.includes('href="#unidad/1"'),'La primera tarjeta no debe pasar por la colección');
@@ -142,4 +142,27 @@ test('La tarjeta Ecuador país megadiverso abre directamente el contenido educat
  assert.ok(page.includes('Ecuador, país'));
  assert.ok(page.includes('data-panel="0"'));
  assert.ok(page.includes('id="quiz-form"'));
+});
+
+test('El build de Vercel entrega la carpeta de recursos y la unidad completa',()=>{
+ const build=fs.readFileSync(path.join(root,'build.mjs'),'utf8');
+ assert.ok(build.includes("'assets','map','recursos','vendor'"),'La carpeta recursos debe copiarse a dist');
+ const html=fs.readFileSync(path.join(root,'recursos/ecuador-megadiverso/index.html'),'utf8');
+ const js=fs.readFileSync(path.join(root,'recursos/ecuador-megadiverso/app.js'),'utf8');
+ const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
+ const paths=['recursos/ecuador-megadiverso/index.html','recursos/ecuador-megadiverso/app.js','recursos/ecuador-megadiverso/styles.css','recursos/ecuador-megadiverso/ficha-de-trabajo.md'];
+ for(const p of paths)assert.ok(fs.existsSync(path.join(root,p)),p);
+ for(const section of ['tema-21','tema-22','tema-23','tema-24','plan-docente'])assert.ok(html.includes('id="'+section+'"'),section);
+ for(const concept of ['Características ambientales','Fauna','Flora','endemismo','cuencas','EXTINCIÓN'])assert.ok(html.toLowerCase().includes(concept.toLowerCase()),concept);
+ assert.equal(js.split("{q:'").length-1,10,'La autoevaluación debe incluir diez preguntas');
+ assert.ok(js.includes("'/10</h3>"),'El resultado debe usar denominador diez');
+ assert.ok(html.includes('Contesta diez preguntas'));
+ assert.ok(html.includes('href="ficha-de-trabajo.md"'));
+ assert.ok(app.includes('isMegadiverse?"Empezar"'));
+ assert.ok(app.includes('"/recursos/ecuador-megadiverso/index.html"'));
+ assert.ok(!app.includes('"Comenzar la lección"'));
+ const source=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
+ assert.equal(source.features.length,78);
+ for(const id of ['HB01003','HB01011','HB01068'])assert.ok(!source.features.some(f=>f.properties.id===id));
+ new vm.Script(js);
 });

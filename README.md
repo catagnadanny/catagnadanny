@@ -129,3 +129,13 @@ La colección `#unidad/1` dispone de un recurso didáctico HTML independiente de
 **Cuatro estaciones:** (1) exploración de ambientes de Cotopaxi, Yasuní, Machalilla y Cajas con fotografías acreditadas, descripciones del Atlas SNAP 2026 y superficies de la capa IDE; (2) relaciones entre ecosistemas, flora, fauna, endemismo y regulación del agua, con ejercicio y retroalimentación; (3) interpretación crítica de imágenes, hipótesis y cambios ambientales; (4) autoevaluación formativa de cinco ítems con explicaciones y enlaces a las guías 2A/2B.
 
 El recurso **no recopila datos personales ni registra calificaciones**. Los accesos `map/index.html?area=ID` y `map/index.html?compare=ID1,ID2` abren el mapa con los espacios correspondientes seleccionados, tras comprobar los identificadores contra las 78 áreas de la capa continental. Se conservan Galápagos y Hermandad fuera de la cobertura. Las descripciones y superficies no constituyen series temporales de biodiversidad; las inferencias deben justificarse con muestreos comparables.
+
+### Corrección del recurso «Ecuador, país megadiverso» (Unidad 2)
+
+**Causa de la página no encontrada:** la versión anterior contenía `recursos/ecuador-megadiverso/` en GitHub, pero `build.mjs` no copiaba `recursos` al directorio `dist` utilizado por Vercel. El proceso de compilación ahora incluye esa carpeta, con su HTML, JavaScript, estilos y ficha de trabajo.
+
+En las tarjetas de `#unidades` e Inicio, el botón de la primera colección dice **«Empezar»** y abre directamente la ruta absoluta `/recursos/ecuador-megadiverso/index.html`. La segunda colección conserva su navegación original.
+
+La lección ahora desarrolla explícitamente los cuatro apartados del sílabo de la Unidad 2: **2.1 Características ambientales** del Ecuador continental; **2.2 Fauna y áreas protegidas**; **2.3 Flora, endemismo y manejo de cuencas**; y **2.4 Extinción y amenazas**. Incluye ejemplos procedentes de las fichas del Atlas SNAP 2026, cuatro estaciones, diez preguntas de autoevaluación con explicaciones, propuesta de clase de 80–90 minutos, criterios de valoración y `ficha-de-trabajo.md` descargable. Conserva el enfoque continental y marino-costero, sin Galápagos.
+
+**Validación de publicación:** después de desplegar, comprobar que `/recursos/ecuador-megadiverso/index.html`, `/recursos/ecuador-megadiverso/app.js`, `/recursos/ecuador-megadiverso/styles.css` y `/recursos/ecuador-megadiverso/ficha-de-trabajo.md` responden correctamente. El test automatizado comprueba la inclusión de la carpeta en el build y los contenidos del recurso.

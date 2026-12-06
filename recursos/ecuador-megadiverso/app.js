@@ -12,6 +12,13 @@ const QUIZ=[
   {q:'¿Qué evidencia permite evaluar un cambio poblacional entre 2005 y 2025?',a:['Dos censos o campañas con territorio, indicador y metodología comparables.','Una foto satelital de un solo año.','La superficie del polígono de un área protegida.'],c:0,why:'La comparación biológica exige registros fechados y métodos consistentes. La presencia de verde o el tamaño del área no cuantifican poblaciones.'},
   {q:'¿Qué función destaca en los páramos y humedales del Parque Nacional Cajas?',a:['Regular el agua que alimenta cuencas cercanas.','Producir corrientes oceánicas.','Garantizar que desaparezcan todas las amenazas ambientales.'],c:0,why:'Los humedales y suelos altoandinos ayudan a almacenar y regular agua; Atlas SNAP 2026, p. 22.'},
   {q:'¿Cuál es la interpretación correcta del endemismo?',a:['Una especie endémica siempre tiene muchos individuos.','Toda especie endémica vive únicamente en reservas marinas.','Su distribución natural está restringida a un área geográfica determinada.'],c:2,why:'Endemismo es una característica de distribución; para determinar estado de amenaza y tamaño poblacional se requieren otros datos.'}
+,
+  {q:'¿Qué factor contribuye a crear ambientes tan distintos en distancias cortas del Ecuador continental?',a:['La combinación de altitud, lluvia, temperatura, suelo y agua.','Que todas las regiones tienen la misma temperatura.','La extensión de los polígonos SNAP, sin considerar el clima.'],c:0,why:'Los Andes, el clima y las condiciones locales modifican los hábitats de la Costa, Sierra, Amazonía y litoral.'},
+  {q:'¿Cuál relación entre flora y agua está correctamente planteada?',a:['Todos los bosques garantizan un caudal constante sin importar el clima.','Los suelos, humedales y plantas pueden influir en infiltración, retención y escorrentía.','Una planta endémica demuestra automáticamente que un río es potable.'],c:1,why:'La regulación hídrica depende de vegetación, suelos, lluvia, relieve y usos del territorio; no puede inferirse calidad del agua solo por una fotografía.'},
+  {q:'¿Qué diferencia hay entre una especie nativa y una endémica?',a:['Son exactamente lo mismo.','Toda especie nativa está amenazada.','Una especie endémica está restringida naturalmente a una región, mientras una nativa puede vivir naturalmente en varias.'],c:2,why:'Endemismo se refiere a la distribución geográfica natural; amenaza y abundancia requieren evaluaciones independientes.'},
+  {q:'¿Para qué sirve un manglar continental?',a:['Puede retener sedimentos y ofrecer zonas de refugio a fauna acuática.','Solo funciona como un borde turístico sin interacciones ecológicas.','Demuestra que todas las especies marinas están dentro de la reserva.'],c:0,why:'Los manglares conectan mar y tierra mediante retención de sedimentos, protección costera y hábitats para peces y crustáceos.'},
+  {q:'Si WCS no detecta una especie en un recorrido, ¿qué es lo científicamente correcto?',a:['Se confirma su extinción global.','Debe analizarse el esfuerzo de muestreo y repetir registros antes de atribuir una desaparición.','Se deduce que todas las poblaciones de Yasuní se redujeron por igual.'],c:1,why:'No detectar individuos en una campaña no demuestra extinción; el estudio WCS se refiere a un sector y a un esfuerzo de observación determinados.'}
+
 ];
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=selector=>document.querySelector(selector);
@@ -86,7 +93,7 @@ $('#quiz-form').addEventListener('submit',event=>{
  event.preventDefault();
  const values=new FormData(event.currentTarget);
  if(QUIZ.some((_,i)=>values.get('q'+i)===null)){
-   $('#quiz-result').innerHTML='<h3>Faltan respuestas</h3><p>Completa las cinco preguntas para obtener tu retroalimentación.</p>';
+   $('#quiz-result').innerHTML='<h3>Faltan respuestas</h3><p>Completa las diez preguntas para obtener tu retroalimentación.</p>';
    return;
  }
  let total=0;
@@ -95,8 +102,8 @@ $('#quiz-form').addEventListener('submit',event=>{
    if(ok)total++;
    return '<li><strong>Pregunta '+(i+1)+': '+(ok?'correcta':'por revisar')+'.</strong> '+safe(q.why)+'</li>';
  });
- const badge=total===5?'Excelente razonamiento territorial.':total>=4?'Buen dominio de los conceptos.':'Revisa las explicaciones y vuelve a intentarlo.';
- $('#quiz-result').innerHTML='<h3>Resultado: '+total+'/5</h3><p><strong>'+safe(badge)+'</strong> La autoevaluación es formativa y no registra datos personales ni notas.</p>'
+ const badge=total===10?'Excelente razonamiento territorial.':total>=7?'Buen dominio de los conceptos.':'Revisa las explicaciones y vuelve a intentarlo.';
+ $('#quiz-result').innerHTML='<h3>Resultado: '+total+'/10</h3><p><strong>'+safe(badge)+'</strong> La autoevaluación es formativa y no registra datos personales ni notas.</p>'
    +'<ol>'+explanations.join('')+'</ol><p>Para profundizar, compara dos áreas en el mapa y consulta las Guías 2A y 2B.</p>';
  $('#quiz-result').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});
 });
