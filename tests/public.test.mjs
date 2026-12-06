@@ -71,3 +71,17 @@ test('El explorador integra 4 guías, elimina observaciones y muestra historial 
  assert.ok(render('unit(2)').includes('guia-3B.md'));
  new vm.Script(explorer);new vm.Script(mapApp);
 });
+
+test('La biblioteca de guías no hereda el encabezado fijo y no superpone tarjetas en móvil',()=>{
+ const css=fs.readFileSync(path.join(root,'map/styles.css'),'utf8');
+ const explorer=fs.readFileSync(path.join(root,'map/explorer.js'),'utf8');
+ assert.ok(css.includes('body>header{height:92px;display:flex;'),'La navegación debe estar limitada al encabezado de la página');
+ assert.ok(css.includes('@media(max-width:780px){body>header{height:74px;'),'La altura móvil solo debe afectar la navegación');
+ assert.ok(css.includes('@media print{body>header,footer,'));
+ assert.ok(css.includes('.continental-explorer .guide-hub-header{'));
+ assert.ok(css.includes('display:block;position:static;top:auto;z-index:auto;'));
+ assert.ok(css.includes('height:auto;min-height:0;'));
+ assert.ok(css.includes('grid-template-columns:minmax(0,1fr)'));
+ assert.ok(explorer.includes('<header class="guide-hub-header">'));
+ assert.ok(explorer.includes('data-guide-start'));
+});
