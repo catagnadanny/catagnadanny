@@ -1,10 +1,18 @@
 'use strict';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let map=null,selectedArea='HB01002',compareIds=[];
+const linkedParams=new URLSearchParams(window.location.search);
+const validAreaIds=new Set(PROTECTED_AREAS.features.map(f=>f.properties.id));
+const initialCompare=(linkedParams.get('compare')||'').split(',').filter((id,i,list)=>validAreaIds.has(id)&&list.indexOf(id)===i).slice(0,2);
+const requestedArea=linkedParams.get('area');
+let map=null,selectedArea=validAreaIds.has(requestedArea)?requestedArea:(initialCompare[0]||'HB01002'),compareIds=initialCompare;
 function title(){return ''}
 function download(name,text,type='text/plain;charset=utf-8'){const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),3000)}
 $('#main').innerHTML=explorer();initMap();
+if(validAreaIds.has(requestedArea)||initialCompare.length){
+ const layer=protectedLayers.get(selectedArea);
+ if(layer&&map)map.fitBounds(layer.getBounds(),{padding:[35,35],maxZoom:12});
+}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-compare]');if(b){if(compareIds.includes(b.dataset.compare))return toast('Esta área ya está seleccionada.');if(compareIds.length===2)return toast('Limpia la comparación para cambiar las áreas.');compareIds.push(b.dataset.compare);renderCompare()}if(e.target.closest('#clear-compare')){compareIds=[];renderCompare()}});
 
 // Preparar el caso de la guía en el propio visor, sin descartar ni alterar datos SIG.

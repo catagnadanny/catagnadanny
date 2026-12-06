@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#143f34">
+<meta name="description" content="Recurso didáctico interactivo de BioSIG: ecosistemas, flora, fauna, endemismo y conservación del Ecuador continental.">
+<title>Ecuador, país megadiverso · Recurso interactivo BioSIG</title>
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<script defer src="../../map/assets/protected-areas.js"></script>
+<script defer src="../../map/assets/atlas-profiles.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="site-nav">
+ <a class="identity" href="../../#unidad/1"><img src="../../assets/favicon.svg" alt="" width="37" height="37"><span>Bio<strong>SIG</strong></span></a>
+ <nav aria-label="Navegación de recursos">
+  <a href="../../#unidad/1">Volver a la unidad</a>
+  <a href="../../#mapa">Mapa SIG</a>
+ </nav>
+</header>
+<main id="contenido">
+ <section class="hero" aria-labelledby="resource-title">
+  <div class="hero-copy">
+    <span class="overline">RECURSO EDUCATIVO INTERACTIVO · UNIDAD 2 DEL SÍLABO</span>
+    <h1 id="resource-title">Ecuador, país <em>megadiverso</em></h1>
+    <p>Descubre por qué el Ecuador continental concentra ambientes tan diferentes, relaciona flora, fauna y agua, y aprende a distinguir evidencias de hipótesis con BioSIG.</p>
+    <div class="hero-meta"><span>4 estaciones</span><span>35–45 min sugeridos</span><span>Ecuador continental y litoral</span></div>
+    <button type="button" class="action action-primary" data-step="0">Comenzar el recorrido <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="shape orbit-one"></div><div class="shape orbit-two"></div><div class="shape island"></div><span class="hero-icon peak">⛰</span><span class="hero-icon forest">🌿</span><span class="hero-icon coast">🌊</span><div class="hero-tag">Territorios que enseñan</div></div>
+ </section>
+ <section class="mission" aria-label="Resultados de aprendizaje">
+  <h2>Al finalizar podrás</h2>
+  <ul>
+   <li>Diferenciar páramo, bosque amazónico, bosque seco y ambientes marino-costeros.</li>
+   <li>Relacionar especies y servicios ecosistémicos con áreas protegidas concretas.</li>
+   <li>Explicar qué es el endemismo y por qué no equivale a abundancia.</li>
+   <li>Interpretar mapas y evidencias sin atribuir tendencias biológicas no documentadas.</li>
+  </ul>
+ </section>
+ <section class="learning" aria-labelledby="route-title">
+  <div class="route-head">
+   <div><span class="overline">TU RECORRIDO</span><h2 id="route-title">Aprende con cuatro estaciones</h2></div>
+   <p id="progress-label" aria-live="polite">Estación 1 de 4</p>
+  </div>
+  <div class="progress-track" role="progressbar" aria-label="Avance de estaciones" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><div class="progress-fill" id="progress-fill"></div></div>
+  <nav class="step-navigation" aria-label="Estaciones del recurso">
+   <button type="button" data-step="0" class="step-button active" aria-current="step"><span>01</span><strong>Ambientes</strong></button>
+   <button type="button" data-step="1" class="step-button"><span>02</span><strong>Flora y agua</strong></button>
+   <button type="button" data-step="2" class="step-button"><span>03</span><strong>Amenazas</strong></button>
+   <button type="button" data-step="3" class="step-button"><span>04</span><strong>Reto final</strong></button>
+  </nav>
+  <section class="station" data-panel="0" aria-labelledby="station-1-title">
+   <div class="station-intro"><span class="eyebrow">ESTACIÓN 01 · OBSERVA</span><h2 id="station-1-title" tabindex="-1">Cuatro territorios, distintas formas de vida</h2><p>La biodiversidad no depende únicamente de cuántas especies hay. El relieve, la humedad, la altitud y la cercanía al mar generan ecosistemas con funciones diferentes. Elige un caso para consultar su ficha del Atlas y los atributos de la capa SNAP.</p></div>
+   <div class="area-cards">
+    <article class="area-card"><img src="../../assets/photos/HB01002.jpg" alt="Volcán Cotopaxi y paisaje altoandino" loading="lazy"><div class="area-card-content"><span class="area-kind">SIERRA · PÁRAMO</span><h3>Cotopaxi</h3><p>Altura, pajonales y regulación hídrica.</p><button type="button" class="action action-outline" data-area="HB01002" aria-pressed="false">Explorar esta área</button><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Cotopaxi_01.jpg" target="_blank" rel="noopener">Bernard Gagnon</a>, CC BY-SA 3.0.</small></div></article>
+    <article class="area-card"><img src="../../assets/photos/HB01009.jpg" alt="Paisaje de bosque amazónico y agua en Yasuní" loading="lazy"><div class="area-card-content"><span class="area-kind">AMAZONÍA · BOSQUE HÚMEDO</span><h3>Yasuní</h3><p>Bosques tropicales y fauna diversa.</p><button type="button" class="action action-outline" data-area="HB01009" aria-pressed="false">Explorar esta área</button><small>Foto: <a href="https://imaggeo.egu.eu/view/15251/" target="_blank" rel="noopener">Jose Schreckinger / Imaggeo</a>, CC BY 3.0.</small></div></article>
+    <article class="area-card"><img src="../../assets/photos/HB01005.jpg" alt="Playa Los Frailes del Parque Nacional Machalilla" loading="lazy"><div class="area-card-content"><span class="area-kind">COSTA · BOSQUE SECO Y MAR</span><h3>Machalilla</h3><p>Ambientes secos y ecosistemas marinos.</p><button type="button" class="action action-outline" data-area="HB01005" aria-pressed="false">Explorar esta área</button><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Playa_Los_Frailes.jpg" target="_blank" rel="noopener">AnitaAD</a>, CC BY-SA 4.0.</small></div></article>
+    <article class="area-card"><img src="../../assets/photos/HB01001.jpg" alt="Laguna y páramo del Parque Nacional Cajas" loading="lazy"><div class="area-card-content"><span class="area-kind">SIERRA AUSTRAL · HUMEDALES</span><h3>Cajas</h3><p>Lagunas glaciares y bosques altoandinos.</p><button type="button" class="action action-outline" data-area="HB01001" aria-pressed="false">Explorar esta área</button><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Ecuador_cajas_national_park.jpg" target="_blank" rel="noopener">Delphine Ménard</a>, CC BY-SA 2.0 fr.</small></div></article>
+   </div>
+   <div class="area-explainer" id="area-explainer" aria-live="polite"><div class="explain-placeholder"><strong>Selecciona un territorio</strong><p>Verás qué protege, su superficie según la capa IDE y cómo encontrarlo en el SIG.</p></div></div>
+   <div class="learning-point"><strong>Para pensar:</strong> dos áreas pueden tener superficies muy distintas y una elevada importancia ecológica. La extensión de un polígono no mide directamente la riqueza de especies.</div>
+   <div class="station-actions"><span></span><button type="button" class="action action-primary" data-step="1">Continuar: flora y agua <span aria-hidden="true">→</span></button></div>
+  </section>
+  <section class="station" data-panel="1" aria-labelledby="station-2-title" hidden>
+   <div class="station-intro"><span class="eyebrow">ESTACIÓN 02 · RELACIONA</span><h2 id="station-2-title" tabindex="-1">Flora, fauna, endemismo y agua</h2><p>Los ecosistemas prestan servicios esenciales: retienen humedad, sostienen hábitats y mantienen relaciones entre organismos. Un registro de una especie debe citar su lugar, fecha y fuente.</p></div>
+   <div class="concepts">
+    <article><span>01</span><h3>Biodiversidad</h3><p>Variabilidad de organismos, ecosistemas y diversidad genética. No se resume en una sola cifra de especies.</p></article>
+    <article><span>02</span><h3>Endemismo</h3><p>Una especie es endémica cuando su distribución natural está restringida a una región. Ser endémica no significa ser abundante ni necesariamente amenazada.</p></article>
+    <article><span>03</span><h3>Servicio ecosistémico</h3><p>Contribución de la naturaleza al bienestar humano, por ejemplo, la regulación del agua por los páramos y sus humedales.</p></article>
+   </div>
+   <form id="matching-form" class="exercise" novalidate>
+    <div class="exercise-heading"><span class="eyebrow">ACTIVIDAD INTERACTIVA</span><h3>Relaciona el territorio con su función ecológica</h3><p>Elige una de las cuatro áreas para cada descripción. Después comprueba las respuestas y revisa la explicación.</p></div>
+    <div class="match-grid">
+     <label>1. Bosques amazónicos de tierras bajas con elevada diversidad de plantas, anfibios y aves.<select name="m1" aria-label="Área de bosques amazónicos"><option value="">Seleccionar área</option><option value="HB01002">Cotopaxi</option><option value="HB01009">Yasuní</option><option value="HB01005">Machalilla</option><option value="HB01001">Cajas</option></select></label>
+     <label>2. Lagunas de origen glaciar, pajonales y bosques de Polylepis importantes para Cuenca.<select name="m2" aria-label="Área de lagunas glaciares"><option value="">Seleccionar área</option><option value="HB01002">Cotopaxi</option><option value="HB01009">Yasuní</option><option value="HB01005">Machalilla</option><option value="HB01001">Cajas</option></select></label>
+     <label>3. Bosques secos costeros, ecosistemas marinos y rutas de la ballena jorobada.<select name="m3" aria-label="Área de bosque seco y mar"><option value="">Seleccionar área</option><option value="HB01002">Cotopaxi</option><option value="HB01009">Yasuní</option><option value="HB01005">Machalilla</option><option value="HB01001">Cajas</option></select></label>
+     <label>4. Volcán, páramo de altura, laguna de Limpiopungo y hábitat del cóndor.<select name="m4" aria-label="Área del volcán y páramo"><option value="">Seleccionar área</option><option value="HB01002">Cotopaxi</option><option value="HB01009">Yasuní</option><option value="HB01005">Machalilla</option><option value="HB01001">Cajas</option></select></label>
+    </div>
+    <button class="action action-primary" type="submit">Comprobar relaciones</button>
+    <div class="feedback" id="matching-feedback" aria-live="polite" role="status"></div>
+   </form>
+   <div class="station-actions"><button type="button" class="action action-muted" data-step="0">← Volver</button><button type="button" class="action action-primary" data-step="2">Continuar: amenazas →</button></div>
+  </section>
+  <section class="station" data-panel="2" aria-labelledby="station-3-title" hidden>
+   <div class="station-intro"><span class="eyebrow">ESTACIÓN 03 · INTERPRETA</span><h2 id="station-3-title" tabindex="-1">¿Qué podemos concluir de un mapa?</h2><p>El SIG permite localizar áreas y comparar paisajes, pero las imágenes no identifican por sí solas todas las especies ni demuestran que una población haya cambiado.</p></div>
+   <div class="evidence-steps">
+    <article><span class="evidence-number">1</span><h3>Observa</h3><p>Registra lo que muestra el mapa: polígonos, relieve visible y patrones de vegetación.</p></article>
+    <article><span class="evidence-number">2</span><h3>Formula una hipótesis</h3><p>Plantea una explicación posible, sin confundirla con un resultado demostrado.</p></article>
+    <article><span class="evidence-number">3</span><h3>Verifica</h3><p>Busca fechas, inventarios, sensores, protocolos y registros comparables para comprobarla.</p></article>
+   </div>
+   <form id="scenario-form" class="exercise">
+    <div class="exercise-heading"><span class="eyebrow">CASO DE ANÁLISIS</span><h3>Un sector del bosque parece diferente</h3><p>Observas dos imágenes de un bosque continental tomadas en años distintos. En una se aprecia menos cobertura verde. ¿Cuál es la conclusión más rigurosa?</p></div>
+    <fieldset class="radio-answers">
+     <legend class="sr-only">Selecciona la interpretación mejor respaldada</legend>
+     <label><input type="radio" name="scenario" value="a">Se perdió exactamente la mitad de las especies de fauna del área.</label>
+     <label><input type="radio" name="scenario" value="b">Hay una diferencia visual que exige comprobar fechas, resolución, estación y datos biológicos antes de atribuirla a una pérdida de biodiversidad.</label>
+     <label><input type="radio" name="scenario" value="c">La imagen más verde demuestra que todas las especies se recuperaron.</label>
+    </fieldset>
+    <button type="submit" class="action action-primary">Analizar evidencia</button>
+    <div class="feedback" id="scenario-feedback" aria-live="polite" role="status"></div>
+   </form>
+   <aside class="source-note"><strong>Caso real de interpretación:</strong> el monitoreo WCS de 2005–2025 encontró cambios en mamíferos en un sector de la vía Maxus, dentro del Yasuní. No representa un censo del parque completo ni una serie de flora para todos los quinquenios. <a href="https://ecuador.wcs.org/Recursos/Noticias/articleType/ArticleView/articleId/26800/categoryId/558/Veinte-anos-de-monitoreo-revelan-cambios-en-la-fauna-silvestre-de-la-via-Maxus-en-el-Parque-Nacional-Yasuni.aspx" target="_blank" rel="noopener">Consultar WCS Ecuador</a>.</aside>
+   <div class="station-actions"><button type="button" class="action action-muted" data-step="1">← Volver</button><button type="button" class="action action-primary" data-step="3">Continuar: reto final →</button></div>
+  </section>
+  <section class="station" data-panel="3" aria-labelledby="station-4-title" hidden>
+   <div class="station-intro"><span class="eyebrow">ESTACIÓN 04 · PON A PRUEBA TU APRENDIZAJE</span><h2 id="station-4-title" tabindex="-1">Reto de pensamiento geográfico</h2><p>Contesta cinco preguntas. Al terminar recibirás retroalimentación con las razones de cada respuesta. Es una autoevaluación formativa, no una calificación académica.</p></div>
+   <form id="quiz-form" class="quiz-form">
+    <div id="quiz-questions"><p>Activa JavaScript para realizar la autoevaluación.</p></div>
+    <div class="quiz-actions"><button class="action action-primary" type="submit">Revisar respuestas</button><button class="action action-muted" type="button" id="quiz-restart">Reiniciar</button></div>
+   </form>
+   <div class="result-panel" id="quiz-result" aria-live="polite" role="status"></div>
+   <div class="finish-panel">
+    <span class="eyebrow">LLEVA LO APRENDIDO AL SIG</span><h3>Del recurso a las guías de BioSIG</h3><p>La Guía 2A profundiza en la comparación de ambientes y fauna; la Guía 2B trabaja flora, agua y posibles presiones. En ambas debes citar la página del Atlas y explicar los límites de la evidencia.</p>
+    <div class="finish-links"><a class="action action-primary" href="../../map/index.html?compare=HB01002,HB01009" target="_blank" rel="noopener">Comparar Cotopaxi y Yasuní ↗</a><a class="action action-muted" href="../../map/assets/guides/guia-2A.md" download>Guía 2A ↓</a><a class="action action-muted" href="../../map/assets/guides/guia-2B.md" download>Guía 2B ↓</a></div>
+   </div>
+   <div class="station-actions"><button type="button" class="action action-muted" data-step="2">← Volver</button><a class="action action-outline" href="../../#unidad/1">Volver a la colección</a></div>
+  </section>
+ </section>
+ <footer class="resource-footer"><p><strong>Fuentes y alcance.</strong> Síntesis educativa de las fichas del <a href="https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/" target="_blank" rel="noopener">Atlas SNAP 2026</a>, págs. 21, 22, 23 y 25; atributos geográficos de <a href="http://ide.ambiente.gob.ec/mapainteractivo/" target="_blank" rel="noopener">IDE Ambiente</a>. Las superficies son atributos de la capa descargada, no mediciones actuales de biodiversidad. No se representan Galápagos ni Hermandad.</p><p>BioSIG · Universidad Nacional de Chimborazo · Pedagogía de las Ciencias Experimentales Química y Biología.</p></footer>
+</main>
+</body>
+</html>

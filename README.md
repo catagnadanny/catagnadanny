@@ -121,3 +121,11 @@ El comparador cuenta ahora con un centro de cuatro guías: **2A y 2B de la Unida
 La sección **Antecedentes de flora y fauna · 2000–2025** ofrece cortes 2000, 2005, 2010, 2015, 2020 y 2025, siempre con alcance y fecha de fuente. `map/assets/bio-history.js` contiene únicamente eventos o información biológica documentada (p. ej., WCS 2005–2025 en un sector de Yasuní), sin inventar series para las otras áreas. Los años sin evidencia muestran una advertencia explícita. El estudio de Yasuní permite analizar tendencias locales de fauna, pero no informa todos los valores individuales por quinquenio ni equivale a una serie de flora de todo el parque. Los reconocimientos de corredores y ampliaciones son eventos de gestión, **no datos de abundancia biológica**.
 
 Las cuatro guías Markdown se adaptaron al inventario continental de 78 áreas y al uso de estas herramientas. No se modificaron los documentos DOCX antiguos, las geometrías ni las referencias de origen de IDE Ambiente.
+
+### Recurso interactivo permanente: Ecuador, país megadiverso
+
+La colección `#unidad/1` dispone de un recurso didáctico HTML independiente de Supabase, en `recursos/ecuador-megadiverso/index.html`, accesible mediante «Iniciar recurso interactivo». Funciona sin iniciar sesión ni disponer de materiales adicionales en Administración y está diseñado para estudiantes de formación docente (35–45 minutos sugeridos).
+
+**Cuatro estaciones:** (1) exploración de ambientes de Cotopaxi, Yasuní, Machalilla y Cajas con fotografías acreditadas, descripciones del Atlas SNAP 2026 y superficies de la capa IDE; (2) relaciones entre ecosistemas, flora, fauna, endemismo y regulación del agua, con ejercicio y retroalimentación; (3) interpretación crítica de imágenes, hipótesis y cambios ambientales; (4) autoevaluación formativa de cinco ítems con explicaciones y enlaces a las guías 2A/2B.
+
+El recurso **no recopila datos personales ni registra calificaciones**. Los accesos `map/index.html?area=ID` y `map/index.html?compare=ID1,ID2` abren el mapa con los espacios correspondientes seleccionados, tras comprobar los identificadores contra las 78 áreas de la capa continental. Se conservan Galápagos y Hermandad fuera de la cobertura. Las descripciones y superficies no constituyen series temporales de biodiversidad; las inferencias deben justificarse con muestreos comparables.

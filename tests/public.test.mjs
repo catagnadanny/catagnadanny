@@ -85,3 +85,41 @@ test('La biblioteca de guías no hereda el encabezado fijo y no superpone tarjet
  assert.ok(explorer.includes('<header class="guide-hub-header">'));
  assert.ok(explorer.includes('data-guide-start'));
 });
+
+test('Unidad Ecuador megadiverso ofrece un recurso autónomo con cuatro estaciones y autoevaluación',()=>{
+ const u=render('unit(1)');
+ assert.ok(render('catalog()').includes('href="#unidad/1"'));
+ assert.ok(u.includes('href="recursos/ecuador-megadiverso/index.html"'));
+ assert.ok(u.includes('Iniciar recurso interactivo'));
+ assert.ok(!render('unit(2)').includes('Iniciar recurso interactivo'));
+ const folder=path.join(root,'recursos/ecuador-megadiverso');
+ const html=fs.readFileSync(path.join(folder,'index.html'),'utf8');
+ const css=fs.readFileSync(path.join(folder,'styles.css'),'utf8');
+ const js=fs.readFileSync(path.join(folder,'app.js'),'utf8');
+ assert.equal((html.match(/class="station"/g)||[]).length,4);
+ assert.equal((html.match(/data-area="HB0100(?:1|2|5|9)"/g)||[]).length,4);
+ assert.ok(html.includes('id="quiz-form"'));
+ assert.ok(html.includes('id="matching-form"'));
+ assert.ok(html.includes('id="scenario-form"'));
+ assert.ok(!html.includes('HB01003')&&!html.includes('HB01011')&&!html.includes('HB01068'));
+ assert.ok(css.includes('@media(max-width:520px)'));
+ for(const [,url] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
+  if(/^https?:/.test(url)||url.startsWith('#'))continue;
+  const base=url.split(/[?#]/)[0];if(!base)continue;
+  assert.ok(fs.existsSync(path.resolve(folder,base)), 'Falta recurso local: '+url);
+ }
+ for(const id of ['HB01002','HB01009','HB01005','HB01001']){
+  assert.ok(js.includes(id));
+  const profiles=JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets/atlas-profiles.js'),'utf8')+'\nJSON.stringify(ATLAS_PROFILES)'));
+  assert.ok(profiles[id]);
+ }
+ assert.ok(js.includes('const QUIZ=['));
+ assert.ok(js.includes("toLocaleString('es-EC'"));
+ assert.ok(js.includes('rel="noopener"')); // Las fichas enlazan fuentes con apertura segura.
+ new vm.Script(js);
+ const mapApp=fs.readFileSync(path.join(root,'map/map-app.js'),'utf8');
+ assert.ok(mapApp.includes("linkedParams.get('area')"));
+ assert.ok(mapApp.includes("linkedParams.get('compare')"));
+ assert.ok(mapApp.includes('validAreaIds.has(id)'));
+ new vm.Script(mapApp);
+});
