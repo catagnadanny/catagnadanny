@@ -123,3 +123,23 @@ test('Unidad Ecuador megadiverso ofrece un recurso autónomo con cuatro estacion
  assert.ok(mapApp.includes('validAreaIds.has(id)'));
  new vm.Script(mapApp);
 });
+
+test('La tarjeta Ecuador país megadiverso abre directamente el contenido educativo',()=>{
+ const catalogHtml=render('catalog()');
+ const homeHtml=render('home()');
+ const direct='href="recursos/ecuador-megadiverso/index.html"';
+ const heading='Abrir la lección interactiva Ecuador, país megadiverso';
+ for(const html of [catalogHtml,homeHtml]){
+  assert.ok(html.includes(direct),'El botón principal debe abrir el recurso sin paso intermedio');
+  assert.ok(html.includes(heading),'El enlace tiene descripción accesible');
+  assert.ok(html.includes('Comenzar la lección'),'El botón muestra su nueva finalidad');
+  assert.ok(html.includes('href="#unidad/2"'),'La segunda unidad mantiene su acceso habitual');
+ }
+ assert.ok(!catalogHtml.includes('href="#unidad/1"'),'La primera tarjeta no debe pasar por la colección');
+ const resource=path.join(root,'recursos/ecuador-megadiverso/index.html');
+ assert.ok(fs.existsSync(resource));
+ const page=fs.readFileSync(resource,'utf8');
+ assert.ok(page.includes('Ecuador, país'));
+ assert.ok(page.includes('data-panel="0"'));
+ assert.ok(page.includes('id="quiz-form"'));
+});
