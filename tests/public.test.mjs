@@ -22,3 +22,22 @@ test('Documentos públicos apuntan a hojas de estilo y datos disponibles',()=>{f
 test('La URL raíz abre la tesis sin exigir hash',()=>{context.location.hash='';render('render()');assert.ok(el('main').innerHTML.includes('Danny Israel Catagña Rios'));assert.ok(!el('main').innerHTML.includes('Sección no encontrada'));});
 
 test('Fichas ecológicas corresponden a los nombres e identificadores SNAP',()=>{const js=fs.readFileSync(path.join(root,'map/assets/area-ecology.js'),'utf8');const profiles=JSON.parse(vm.runInNewContext(js+'\nJSON.stringify(AREA_ECOLOGY)'));const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));for(const [id,p] of Object.entries(profiles)){assert.equal(geo.features.find(f=>f.properties.id===id)?.properties.name,p.name);for(const k of ['ecosystem','flora','fauna','past','recent','official'])assert.ok(p[k]);for(const [,url] of p.sources)assert.equal(new URL(url).protocol,'https:')}assert.equal(profiles.HB01006.name,'Podocarpus');assert.ok(profiles.HB01006.official.includes('153.600,856'));const explorer=fs.readFileSync(path.join(root,'map/explorer.js'),'utf8');new vm.Script(explorer);assert.ok(explorer.includes('Sin evidencia específica verificada'));const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.ok(html.includes('<span>Bio<strong>SIG</strong></span>'));});
+
+test('Atlas SNAP en las 78 fichas continentales y marino-costeras',()=>{
+ const atlasFile=fs.readFileSync(path.join(root,'map/assets/atlas-profiles.js'),'utf8');
+ const profiles=JSON.parse(vm.runInNewContext(atlasFile+'\nJSON.stringify(ATLAS_PROFILES)'));
+ const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
+ assert.equal(Object.keys(profiles).length,78);
+ const atlasPages=new Set();
+ for(const f of geo.features){const id=f.properties.id,p=profiles[id];assert.ok(p,'Sin ficha: '+id);assert.equal(typeof p.description,'string');assert.ok(p.description.length>=220,id);assert.ok(Number.isInteger(p.page));atlasPages.add(p.page)}
+ assert.equal(atlasPages.size,78);
+ for(const excludedPage of [18,63,70])assert.ok(!atlasPages.has(excludedPage));
+ assert.equal(profiles.HB01033.page,79);
+ assert.ok(profiles.HB01033.warning.includes('laguna de Cube'));
+ const html=fs.readFileSync(path.join(root,'map/index.html'),'utf8');
+ assert.ok(html.includes('src="assets/atlas-profiles.js"'));
+ assert.ok(html.indexOf('atlas-profiles.js')<html.indexOf('explorer.js'));
+ const explorer=fs.readFileSync(path.join(root,'map/explorer.js'),'utf8');
+ assert.ok(explorer.includes('atlasProfileMarkup(a)'));
+ new vm.Script(explorer);
+});

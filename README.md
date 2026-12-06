@@ -105,3 +105,11 @@ La plataforma apoya la propuesta de enseñanza; no acredita por sí sola su efic
 ### Comparación ecológica y temporal
 
 Las 78 áreas mantienen sus atributos SNAP. Las fichas de Podocarpus, Yacuri, Yasuní y Cajas incorporan referencias fechadas en `map/assets/area-ecology.js`; las restantes indican que falta evidencia específica. La ampliación de Podocarpus del 30/10/2026 se informa por separado, sin alterar el polígono. La guía 3A en Markdown contiene una actividad de contraste temporal, enlazada desde el visor y la colección de conservación. El cuaderno DOCX anterior no se ha modificado.
+
+### Atlas SNAP 2026: 78 fichas documentales
+
+Las fichas del visor incorporan descripciones basadas en el **Atlas del Sistema Nacional de Áreas Protegidas del Ecuador: información geográfica y estadística**, Ministerio de Ambiente y Energía (2026), proporcionado como PDF de 100 páginas. El archivo `map/assets/atlas-profiles.js` enlaza **78 perfiles** por código SNAP a las páginas 19–98 y cita la página correspondiente en cada ficha. Se excluyen **Parque Nacional Galápagos (p. 18)**, **Reserva Marina Galápagos (p. 63)** y **Reserva Marina Hermandad (p. 70)**.
+
+Se añadieron únicamente datos descriptivos, sin reemplazar polígonos, categorías, superficies ni fichas científicas anteriores. **Diferencias de fecha:** la geometría del visor procede de IDE Ambiente; no debe asumirse que refleja todas las ampliaciones descritas en fuentes posteriores (por ejemplo, Podocarpus 2026). **Control editorial:** la introducción de El Cóndor en la p. 79 parece referirse por error al Chocó y a la laguna de Cube, por lo que no se reproduce ese párrafo.
+
+Fuente: https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/
