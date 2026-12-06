@@ -44,6 +44,18 @@ Machalilla (HB01005), Yasuní (HB01009) o el área investigada en 3A. Elige una 
 
 - Documentación institucional o comunitaria para identificar actores; no inventar acuerdos ni usar ubicaciones sensibles de especies.
 
+## Ruta de trabajo en BioSIG · Unidad 3
+
+1. Desde la tarjeta **Guía 3B**, pulsa **Preparar en el SIG**. El visor seleccionará Machalilla (HB01005) y Yasuní (HB01009), descritos en el Atlas SNAP 2026, pp. 23 y 25.
+2. Elige una especie con presencia documentada en el área o en su entorno inmediato y guarda el nombre científico y la fuente exacta. Diferencia ese registro del número de especies reportado para una región entera.
+3. Contrasta los hábitats y los riesgos del área; explica qué conservación **in situ** sería pertinente y cuándo una medida **ex situ** requeriría una evaluación técnica adicional.
+4. Abre el historial 2000–2025. WCS documenta una reducción de biomasa de primates entre 2005 y 2025 en un sector de Yasuní, pero no hay una curva de flora de todo el parque ni registros comparables para cada corte.
+5. Propón un plan de monitoreo con indicador, actores comunitarios y autoridades competentes; añade límites éticos, territoriales y de incertidumbre.
+
+**Producto:** ficha de especie, contraste de estrategias de conservación y plan participativo de seguimiento con evidencias fechadas.
+
+**Fuentes:** Atlas SNAP 2026, pp. 23 y 25; [WCS Ecuador, monitoreo de fauna 2005–2025](https://ecuador.wcs.org/Recursos/Noticias/articleType/ArticleView/articleId/26800/categoryId/558/Veinte-anos-de-monitoreo-revelan-cambios-en-la-fauna-silvestre-de-la-via-Maxus-en-el-Parque-Nacional-Yasuni.aspx).
+
 ## Itinerario
 
 ### 1. Delimita el caso biológico · 15 min
@@ -224,7 +236,7 @@ Entrada WGS84 EPSG:4326. No se calculan superficies ni distancias en estas prác
 
 ## Condiciones de uso
 
-La capa cartográfica es histórica y educativa; no tiene fecha de actualización informada. Las imágenes en línea y fuentes externas requieren internet. Los registros regionales no prueban presencia local. Las capturas y proyectos se entregan por separado; BIOSIG guarda textos en el navegador.
+La capa SNAP de IDE Ambiente se descargó el 6/12/2026, pero su fecha exacta de edición no está confirmada. Sus geometrías están simplificadas para uso educativo. Las imágenes en línea y fuentes externas requieren internet. Los registros regionales no prueban presencia local. Las capturas, matrices y proyectos se entregan por separado. BioSIG no guarda automáticamente las respuestas de las guías.
 
 ## Ampliación pedagógica integrada · noviembre de 2026
 
@@ -282,7 +294,7 @@ Revisión orientativa: 0, confunde el concepto; 1, reconoce el límite; 2, recon
 
 ### Ampliación opcional en QGIS: acciones y comprobaciones
 
-1. **Descargar desde BIOSIG.** En el explorador borra el buscador y selecciona Todas las categorías. Abre Fuente, cobertura y límites de uso y descarga la capa completa con metadatos. Guarda protected-areas.geojson en una carpeta llamada Guía_SIG. Comprobación: Comprueba el archivo GeoJSON y conserva su fuente. La capa completa revisada contiene 58 entidades.
+1. **Descargar desde BIOSIG.** En el explorador borra el buscador y selecciona Todas las categorías. Abre Fuente, cobertura y límites de uso y descarga la capa completa con metadatos. Guarda protected-areas.geojson en una carpeta llamada Guía_SIG. Comprobación: Comprueba el archivo GeoJSON y conserva su fuente. La capa continental y marino-costera revisada contiene 78 entidades.
 
 2. **Abrir los datos.** Inicia un proyecto de QGIS. Arrastra el archivo al lienzo. Si prefieres, utiliza Capa > Añadir capa > Añadir capa vectorial, elige el archivo y pulsa Añadir. Comprobación: La capa aparece en el panel y el mapa muestra polígonos. Si no los ves, clic derecho en la capa > Zoom a la capa.
 

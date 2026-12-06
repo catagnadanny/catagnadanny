@@ -6,7 +6,72 @@ const areaColors={'Parque Nacional':'#257348','Reserva Ecológica':'#b17a22','Re
 function areaColor(a){return areaColors[a.category]||'#687e3e';}
 function areaOptions(list){return list.map(f=>`<option value="${f.properties.id}">${esc(f.properties.name)}</option>`).join('');}
 function satelliteURL(a){const b=a.bbox,dx=Math.max(b[2]-b[0],.008),dy=Math.max(b[3]-b[1],.008);return 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?'+new URLSearchParams({bbox:[b[0]-dx*.1,b[1]-dy*.1,b[2]+dx*.1,b[3]+dy*.1].join(','),bboxSR:4326,imageSR:3857,size:'800,450',format:'jpg',f:'image'});}
-function explorer(){if(!AREA_INDEX.has(selectedArea))selectedArea='HB01002';const categories=[...new Set(PROTECTED_AREAS.features.map(f=>f.properties.category))].sort();const subsystems=[...new Set(PROTECTED_AREAS.features.map(f=>f.properties.subsystem))].sort();return `<section class="wrap continental-explorer">${title('Explorador SIG · Ecuador continental','Conoce lo que protegemos','Recorre los límites de las áreas protegidas, observa imágenes reales y relaciona su territorio con la conservación. Selecciona un polígono o busca un área.')}<div class="explorer-overview"><span><b>${PROTECTED_AREAS.features.length}</b> áreas en la capa consultada</span><span>Continente y litoral · Sin Galápagos</span><span>Biodiversidad y conservación</span></div><div class="toolbar map-filters"><label for="area-search">Buscar área<input type="search" id="area-search" placeholder="Cotopaxi, Yasuní, Cajas…" autocomplete="off"></label><label for="category-filter">Categoría en la fuente<select id="category-filter"><option value="">Todas las categorías</option>${categories.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label><label for="subsystem-filter">Subsistema<select id="subsystem-filter"><option value="">Todos los subsistemas</option>${subsystems.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label><label for="map-basemap">Mapa de fondo<select id="map-basemap"><option value="vector">Cartografía local</option><option value="satellite">Satélite · en línea</option><option value="osm">OpenStreetMap · en línea</option></select></label><button class="btn secondary small" id="continental">Ver continente</button><label class="layer-toggle"><input type="checkbox" id="study-layer" checked> Mostrar delimitaciones</label></div><div class="map-layout"><div><div class="map-panel"><div id="map" aria-label="Mapa de Ecuador continental con polígonos de áreas protegidas"></div><div class="map-note"><span class="legend-swatch"></span> Límite de área protegida <span class="legend-swatch selected"></span> Área seleccionada<br><span id="map-status" role="status">Geometrías de la capa SNAP de IDE Ambiente, adaptadas para consulta educativa.</span></div></div><div class="area-picker"><label for="area-select">Áreas disponibles <span id="area-count">(${PROTECTED_AREAS.features.length})</span></label><select id="area-select" size="6" aria-label="Seleccionar área protegida">${areaOptions(PROTECTED_AREAS.features)}</select><p id="no-areas" hidden>No hay áreas que coincidan. Cambia la búsqueda, la categoría o el subsistema.</p></div></div><aside class="map-info" id="area-info" aria-live="polite"></aside></div><details class="details map-source"><summary>Fuente, cobertura y límites de uso de esta cartografía</summary><p>${esc(AREA_SOURCE.source)}. Descarga: ${esc(AREA_SOURCE.accessed)}. ${esc(AREA_SOURCE.edition)}</p><p>Se muestran ${PROTECTED_AREAS.features.length} áreas continentales y marino-costeras de la capa SNAP descargada de IDE Ambiente, incluidas pequeñas islas del litoral. Se excluyen el Parque Nacional Galápagos, la Reserva Marina Galápagos y la Reserva Marina Hermandad. Las fichas reproducen los atributos de la capa descargada; su vigencia jurídica debe verificarse en la fuente oficial.</p><p>${esc(AREA_SOURCE.processing)} Las superficies corresponden al atributo de la fuente, no a mediciones de los polígonos simplificados. No usar para deslindes, autorizaciones o análisis prediales.</p><a href="${AREA_SOURCE.url}" target="_blank" rel="noopener">Consultar geoportal oficial ↗</a> · <a href="assets/protected-areas.geojson" download>Descargar capa con metadatos</a></details><div class="compare"><div class="section-top"><div><h3>Compara biodiversidad y cambios en el territorio</h3><p>Contrasta flora, fauna, ecosistemas, superficie y evidencias de dos momentos. ¿Qué cambió y qué falta comprobar?</p></div><button class="btn secondary small" id="clear-compare">Limpiar comparación</button></div><div id="comparison" aria-live="polite"></div></div><div class="grid two" style="margin-top:25px"><form id="map-note-form" class="panel"><h3>Mi observación geográfica</h3><p class="small-text">Descarga una observación vinculada al área seleccionada. Distingue lo que ves en la imagen de lo que necesitas confirmar en otras fuentes.</p><label class="field">Observación<textarea name="observation" required minlength="15" placeholder="Observo… Mi explicación es… Para comprobarla necesito…"></textarea></label><button class="btn small" type="submit">Descargar observación</button></form><div class="panel"><h3>Lleva los polígonos a QGIS</h3><p>Descarga la selección visible en GeoJSON, con su fuente y notas de escala. Sistema de referencia WGS84 (EPSG:4326).</p><button class="btn secondary small" id="export-polygons">Descargar áreas visibles ↓</button><p><a href="../#unidad/2" target="_parent">Aplicar en un estudio de caso →</a></p><p class="small-text">Las fotografías de campo tienen autor y licencia. Las vistas satelitales son mosaicos reales de Esri World Imagery y proveedores; requieren internet, incluyen el entorno del área y no son imágenes en tiempo real.</p></div></div></section>`;}
+const GUIDE_CASES=[
+  {
+    "id": "2A",
+    "unit": 2,
+    "title": "Tres territorios, distintas formas de vida",
+    "duration": "120 min",
+    "subtitle": "Ambientes y fauna del Ecuador continental",
+    "focus": "Contrasta Cotopaxi y Yasuní y después revisa Machalilla. Justifica diferencias de ecosistemas y registros de fauna.",
+    "areas": [
+      "HB01002",
+      "HB01009"
+    ],
+    "extra": "Machalilla es el tercer caso; cámbialo manualmente después de la primera comparación.",
+    "product": "Matriz de tres territorios, evidencias y elección didáctica."
+  },
+  {
+    "id": "2B",
+    "unit": 2,
+    "title": "Flora, agua y presión territorial",
+    "duration": "120 min",
+    "subtitle": "Ambientes, vegetación y agua",
+    "focus": "Explora Cajas o Cotopaxi, identifica tres sectores y distingue observación satelital, flora documentada y posibles presiones.",
+    "areas": [
+      "HB01001"
+    ],
+    "extra": "Para estudiar la alternativa, busca Cotopaxi en el mapa.",
+    "product": "Croquis de sectores A–C, dos fichas botánicas y plan de verificación."
+  },
+  {
+    "id": "3A",
+    "unit": 3,
+    "title": "Ordenar el territorio con evidencia y normas",
+    "duration": "140 min",
+    "subtitle": "Historia, gobernanza y cambios territoriales",
+    "focus": "Compara Podocarpus y Yacuri; contrasta las superficies de la capa con cambios jurídicos y revisa la línea 2000–2025 sin inventar censos.",
+    "areas": [
+      "HB01006",
+      "HB01041"
+    ],
+    "extra": "También puedes trabajar la comparación normativa Cotopaxi–Machalilla prevista en la guía.",
+    "product": "Matriz temporal, análisis de norma y decisión argumentada."
+  },
+  {
+    "id": "3B",
+    "unit": 3,
+    "title": "Conservar con el territorio y sus comunidades",
+    "duration": "140 min",
+    "subtitle": "Conservación in situ y ex situ",
+    "focus": "Compara Machalilla y Yasuní para seleccionar una especie documentada, examinar su hábitat y diseñar seguimiento y participación.",
+    "areas": [
+      "HB01005",
+      "HB01009"
+    ],
+    "extra": "La guía permite trabajar con otra área cuyo registro biológico tenga fuente suficiente.",
+    "product": "Ficha de especie, alternativas de conservación y propuesta participativa."
+  }
+];
+
+function guideHubMarkup(){
+ return '<section class="guide-hub" id="guias-sig" aria-labelledby="guide-hub-title">'
+ +'<header class="guide-hub-header"><span class="atlas-eyebrow">Secuencias didácticas de BioSIG</span><h4 id="guide-hub-title">Cuatro guías para explorar, investigar y conservar</h4><p>Dos guías de la Unidad 2 y dos de la Unidad 3. Usa «Preparar en el SIG» para cargar las áreas de cada actividad; descarga el documento completo para consultar pasos, matrices y rúbricas.</p></header>'
+ +'<div class="guide-hub-grid">'+GUIDE_CASES.map(g=>'<article class="guide-course-card"><div class="guide-card-meta"><span>Unidad '+g.unit+' · Guía '+esc(g.id)+'</span><span>'+esc(g.duration)+'</span></div><h5>'+esc(g.title)+'</h5><p class="guide-card-subtitle">'+esc(g.subtitle)+'</p><p>'+esc(g.focus)+'</p><p class="guide-card-product"><strong>Producto:</strong> '+esc(g.product)+'</p><p class="guide-card-extra">'+esc(g.extra)+'</p><div class="guide-card-actions"><button type="button" class="btn small" data-guide-start="'+esc(g.id)+'">Preparar en el SIG</button><a href="assets/guides/guia-'+esc(g.id)+'.md" download>Descargar guía completa (.md)</a></div></article>').join('')+'</div>'
+ +'<p class="small-text">El mapa permite consultar polígonos SNAP y fichas del Atlas 2026, comparar dos áreas y descargar GeoJSON. Las guías distinguen hechos respaldados por las fuentes de hipótesis estudiantiles.</p>'
+ +'</section>';
+}
+function explorer(){if(!AREA_INDEX.has(selectedArea))selectedArea='HB01002';const categories=[...new Set(PROTECTED_AREAS.features.map(f=>f.properties.category))].sort();const subsystems=[...new Set(PROTECTED_AREAS.features.map(f=>f.properties.subsystem))].sort();return `<section class="wrap continental-explorer">${title('Explorador SIG · Ecuador continental','Conoce lo que protegemos','Recorre los límites de las áreas protegidas, observa imágenes reales y relaciona su territorio con la conservación. Selecciona un polígono o busca un área.')}<div class="explorer-overview"><span><b>${PROTECTED_AREAS.features.length}</b> áreas en la capa consultada</span><span>Continente y litoral · Sin Galápagos</span><span>Biodiversidad y conservación</span></div><div class="toolbar map-filters"><label for="area-search">Buscar área<input type="search" id="area-search" placeholder="Cotopaxi, Yasuní, Cajas…" autocomplete="off"></label><label for="category-filter">Categoría en la fuente<select id="category-filter"><option value="">Todas las categorías</option>${categories.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label><label for="subsystem-filter">Subsistema<select id="subsystem-filter"><option value="">Todos los subsistemas</option>${subsystems.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label><label for="map-basemap">Mapa de fondo<select id="map-basemap"><option value="vector">Cartografía local</option><option value="satellite">Satélite · en línea</option><option value="osm">OpenStreetMap · en línea</option></select></label><button class="btn secondary small" id="continental">Ver continente</button><label class="layer-toggle"><input type="checkbox" id="study-layer" checked> Mostrar delimitaciones</label></div><div class="map-layout"><div><div class="map-panel"><div id="map" aria-label="Mapa de Ecuador continental con polígonos de áreas protegidas"></div><div class="map-note"><span class="legend-swatch"></span> Límite de área protegida <span class="legend-swatch selected"></span> Área seleccionada<br><span id="map-status" role="status">Geometrías de la capa SNAP de IDE Ambiente, adaptadas para consulta educativa.</span></div></div><div class="area-picker"><label for="area-select">Áreas disponibles <span id="area-count">(${PROTECTED_AREAS.features.length})</span></label><select id="area-select" size="6" aria-label="Seleccionar área protegida">${areaOptions(PROTECTED_AREAS.features)}</select><p id="no-areas" hidden>No hay áreas que coincidan. Cambia la búsqueda, la categoría o el subsistema.</p></div></div><aside class="map-info" id="area-info" aria-live="polite"></aside></div><details class="details map-source"><summary>Fuente, cobertura y límites de uso de esta cartografía</summary><p>${esc(AREA_SOURCE.source)}. Descarga: ${esc(AREA_SOURCE.accessed)}. ${esc(AREA_SOURCE.edition)}</p><p>Se muestran ${PROTECTED_AREAS.features.length} áreas continentales y marino-costeras de la capa SNAP descargada de IDE Ambiente, incluidas pequeñas islas del litoral. Se excluyen el Parque Nacional Galápagos, la Reserva Marina Galápagos y la Reserva Marina Hermandad. Las fichas reproducen los atributos de la capa descargada; su vigencia jurídica debe verificarse en la fuente oficial.</p><p>${esc(AREA_SOURCE.processing)} Las superficies corresponden al atributo de la fuente, no a mediciones de los polígonos simplificados. No usar para deslindes, autorizaciones o análisis prediales.</p><a href="${AREA_SOURCE.url}" target="_blank" rel="noopener">Consultar geoportal oficial ↗</a> · <a href="assets/protected-areas.geojson" download>Descargar capa con metadatos</a></details><div class="compare"><div class="section-top"><div><h3>Compara biodiversidad y cambios en el territorio</h3><p>Contrasta flora, fauna, ecosistemas, superficie y evidencias de dos momentos. ¿Qué cambió y qué falta comprobar?</p></div><button class="btn secondary small" id="clear-compare">Limpiar comparación</button></div><div id="comparison" aria-live="polite"></div>${guideHubMarkup()}</div><div class="qgis-section" style="margin-top:25px"><div class="panel"><h3>Lleva los polígonos a QGIS</h3><p>Descarga la selección visible en GeoJSON, con su fuente y notas de escala. Sistema de referencia WGS84 (EPSG:4326).</p><button class="btn secondary small" id="export-polygons">Descargar áreas visibles ↓</button><p><a href="../#unidad/2" target="_parent">Aplicar en un estudio de caso →</a></p><p class="small-text">Las fotografías de campo tienen autor y licencia. Las vistas satelitales son mosaicos reales de Esri World Imagery y proveedores; requieren internet, incluyen el entorno del área y no son imágenes en tiempo real.</p></div></div></section>`;}
 
 /* Ficha informativa del Atlas SNAP. No modifica atributos ni geometría IDE. */
 function atlasProfileMarkup(a){
@@ -31,6 +96,20 @@ $('#area-select').onchange=e=>select(e.target.value);$('#area-search').oninput=f
 function compareProfile(a){const p=AREA_ECOLOGY[a.id];return p&&p.name===a.name?p:null;}
 function compareText(a,key){return esc(compareProfile(a)?.[key]||'Sin evidencia específica verificada para esta área.');}
 function compareSources(a){const p=compareProfile(a);return p?p.sources.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>').join('<br>'):'<a href="'+esc(AREA_SOURCE.url)+'" target="_blank" rel="noopener">IDE Ambiente · atributos cartográficos</a><br>Consulta el plan de manejo o inventarios biológicos para completar la ficha.';}
+
+function historyMarkup(arr){
+ if(!arr.length)return '';
+ const areas=arr.map(a=>{
+ const years=BIO_HISTORY_CUTS.map(y=>{
+ const r=BIO_HISTORY[a.id]?.[y];
+ return '<li class="history-item '+(r?'history-supported':'history-missing')+'"><time datetime="'+y+'">'+y+'</time>'
+ +(r?'<span class="history-kind">'+esc(r.kind)+'</span><p>'+esc(r.detail)+'</p><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.citation)+'</a>':'<p>Sin evidencia biológica fechada para este corte incorporada en BioSIG. No significa ausencia de flora o fauna.</p>')
+ +'</li>';
+ }).join('');
+ return '<section class="history-area"><h5>'+esc(a.name)+'</h5><ol class="history-timeline">'+years+'</ol></section>';
+ }).join('');
+ return '<section class="history-panel" aria-labelledby="history-title"><div class="history-head"><h4 id="history-title">Antecedentes de flora y fauna · 2000–2025</h4><p>Seis cortes separados por cinco años. Cada dato conserva su fuente, fecha de observación o publicación y alcance. Los vacíos indican que aún no se dispone de evidencia anual verificada; no se interpolan abundancias.</p></div><div class="history-areas">'+areas+'</div><p class="history-limit"><strong>¿Puede determinarse un cambio?</strong> Únicamente cuando existen muestreos con indicadores, territorio y método comparables. WCS documenta un seguimiento de fauna de 2005 a 2025 en un sector de Yasuní; no publica en su síntesis los valores individuales de todos los cortes, ni una serie equivalente de flora. Las publicaciones aisladas y las declaratorias de conservación no demuestran aumentos o disminuciones de especies.</p></section>';
+}
 function renderCompare(){
  compareIds=compareIds.filter(id=>AREA_INDEX.has(id));const arr=compareIds.map(id=>AREA_INDEX.get(id).properties);
  const rows=[
@@ -42,6 +121,5 @@ function renderCompare(){
  ['Estado del límite (no estado ecológico)',a=>esc(a.boundaryStatus)],['Fuentes y fechas',compareSources]];
  const coverage=arr.filter(a=>compareProfile(a)).length;
  const note='<p class="small-text comparison-note">El Atlas SNAP 2026 aporta descripciones territoriales a '+Object.keys(ATLAS_PROFILES).length+' áreas. La investigación biológica adicional con fuentes externas está documentada para '+Object.keys(AREA_ECOLOGY).length+' áreas. Los inventarios de distintos años y métodos no son directamente comparables. Un cambio de límites no demuestra recuperación ecológica.</p>';
- const guide='<aside class="comparison-guide"><h4>Actividad de la Guía 3A · Antes y después</h4><p>Compara Podocarpus y Yacuri, contrasta superficies y fuentes fechadas, y explica qué información permitiría evaluar los cambios en flora y fauna.</p><a href="assets/guides/guia-3A.md" download>Descargar guía 3A actualizada (.md)</a> · <a href="../#unidad/2" target="_parent">Recursos de aprendizaje</a></aside>';
- $('#comparison').innerHTML=arr.length?'<p class="small-text">Fichas documentales disponibles: '+coverage+' de '+arr.length+' áreas seleccionadas. En pantallas pequeñas, desliza la tabla lateralmente.</p><div class="table-scroll ecological-comparison" tabindex="0" role="region" aria-label="Tabla comparativa de áreas protegidas"><table><thead><tr><th scope="col">Variable</th>'+arr.map(a=>'<th scope="col">'+esc(a.name)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([label,value])=>'<tr><th scope="row">'+label+'</th>'+arr.map(a=>'<td>'+value(a)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+note+(arr.length===1?'<p>Selecciona una segunda área para comparar.</p>':'')+guide:'<p class="empty">Selecciona un área y pulsa «Agregar a comparación» en su ficha. Para el caso guiado, elige Podocarpus y Yacuri.</p>'+note+guide;
+ $('#comparison').innerHTML=arr.length?'<p class="small-text">Fichas documentales disponibles: '+coverage+' de '+arr.length+' áreas seleccionadas. En pantallas pequeñas, desliza la tabla lateralmente.</p><div class="table-scroll ecological-comparison" tabindex="0" role="region" aria-label="Tabla comparativa de áreas protegidas"><table><thead><tr><th scope="col">Variable</th>'+arr.map(a=>'<th scope="col">'+esc(a.name)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([label,value])=>'<tr><th scope="row">'+label+'</th>'+arr.map(a=>'<td>'+value(a)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+historyMarkup(arr)+note+(arr.length===1?'<p>Selecciona una segunda área para comparar.</p>':''):'<p class="empty">Selecciona un área y pulsa «Agregar a comparación» en su ficha. Para el caso guiado, elige Podocarpus y Yacuri.</p>'+note;
 }

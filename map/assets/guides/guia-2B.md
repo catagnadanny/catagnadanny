@@ -42,6 +42,18 @@ Elige Cotopaxi (HB01002) o Cajas (HB01001). Trabaja solo con esa área y su ento
 
 - Tres sectores de observación A, B y C definidos por el estudiante sobre una copia del mapa, sin alterar límites oficiales.
 
+## Ruta de trabajo en BioSIG · Unidad 2
+
+1. En la tarjeta **Guía 2B**, pulsa **Preparar en el SIG**. Se seleccionará Cajas (HB01001); Cotopaxi (HB01002) sigue disponible como alternativa.
+2. Revisa su ficha Atlas (p. 22), los ecosistemas de páramo, la flora de Polylepis y la función de las lagunas en el abastecimiento de agua. Contrasta con fuentes de ETAPA EP.
+3. Activa el mapa satelital y delimita en una captura tres sectores A, B y C: interior, borde y exterior. Registra la escala; distingue vegetación observada de una especie verificada científicamente.
+4. Consulta el historial quinquenal. Cuando el corte carezca de estudios comparables, anota **«sin evidencia biológica fechada incorporada»**. Una imagen reciente no permite concluir cómo estaba la vegetación en el año 2000.
+5. Completa la tabla de sectores, dos fichas botánicas y un plan de verificación que indique qué datos de cobertura vegetal fechada, precipitación y campo necesitarías.
+
+**Producto:** mapa A–C, matriz de flora y agua, hipótesis diferenciadas de hechos y propuesta de muestreo repetible. No atribuyas variación de especies a años sin inventario.
+
+**Fuentes:** Atlas SNAP 2026, pp. 21–22; [ETAPA EP, flora y zonas de vida del Parque Nacional Cajas](https://www.etapa.net.ec/gestion-ambiental/parque-nacional-cajas/biofisico-cultural/flora-zonas-de-vida-vivero/).
+
 ## Itinerario
 
 ### 1. Formula el problema · 10 min
@@ -211,7 +223,7 @@ Entrada WGS84 EPSG:4326. No se calculan superficies ni distancias en estas prác
 
 ## Condiciones de uso
 
-La capa cartográfica es histórica y educativa; no tiene fecha de actualización informada. Las imágenes en línea y fuentes externas requieren internet. Los registros regionales no prueban presencia local. Las capturas y proyectos se entregan por separado; BIOSIG guarda textos en el navegador.
+La capa SNAP de IDE Ambiente se descargó el 6/12/2026, pero su fecha exacta de edición no está confirmada. Sus geometrías están simplificadas para uso educativo. Las imágenes en línea y fuentes externas requieren internet. Los registros regionales no prueban presencia local. Las capturas, matrices y proyectos se entregan por separado. BioSIG no guarda automáticamente las respuestas de las guías.
 
 ## Ampliación pedagógica integrada · noviembre de 2026
 
@@ -269,7 +281,7 @@ Revisión orientativa: 0, confunde el concepto; 1, reconoce el límite; 2, recon
 
 ### Ampliación opcional en QGIS: acciones y comprobaciones
 
-1. **Descargar desde BIOSIG.** En el explorador borra el buscador y selecciona Todas las categorías. Abre Fuente, cobertura y límites de uso y descarga la capa completa con metadatos. Guarda protected-areas.geojson en una carpeta llamada Guía_SIG. Comprobación: Comprueba el archivo GeoJSON y conserva su fuente. La capa completa revisada contiene 58 entidades.
+1. **Descargar desde BIOSIG.** En el explorador borra el buscador y selecciona Todas las categorías. Abre Fuente, cobertura y límites de uso y descarga la capa completa con metadatos. Guarda protected-areas.geojson en una carpeta llamada Guía_SIG. Comprobación: Comprueba el archivo GeoJSON y conserva su fuente. La capa continental y marino-costera revisada contiene 78 entidades.
 
 2. **Abrir los datos.** Inicia un proyecto de QGIS. Arrastra el archivo al lienzo. Si prefieres, utiliza Capa > Añadir capa > Añadir capa vectorial, elige el archivo y pulsa Añadir. Comprobación: La capa aparece en el panel y el mapa muestra polígonos. Si no los ves, clic derecho en la capa > Zoom a la capa.
 

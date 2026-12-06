@@ -20,7 +20,7 @@ Revisa 3.1 y 3.2. Recupera las matrices de 2A o 2B. Distingue categoría de mane
 
 ## Territorio
 
-Compara Cotopaxi (HB01002) y Machalilla (HB01005), o dos áreas continentales con documentación suficiente aprobadas por el docente.
+Para el caso normativo inicial compara Cotopaxi (HB01002) y Machalilla (HB01005). Para la actividad «Antes y después» compara Podocarpus (HB01006) y Yacuri (HB01041); el docente puede aprobar otro par con fuentes suficientes.
 
 ## Contenidos del sílabo
 
@@ -41,6 +41,18 @@ Compara Cotopaxi (HB01002) y Machalilla (HB01005), o dos áreas continentales co
 - Referencia de creación en la ficha, servicio cartográfico original y documentación institucional para comprobar vigencia.
 
 - Constitución, Convenio sobre la Diversidad Biológica y lecturas de estructura del SNAP; un plan de manejo o instrumento territorial pertinente si se localiza.
+
+## Ruta de trabajo en BioSIG · Unidad 3
+
+1. En la tarjeta **Guía 3A**, pulsa **Preparar en el SIG**. Compara Podocarpus (HB01006) y Yacuri (HB01041), Atlas SNAP 2026 pp. 26 y 30.
+2. Examina categorías y superficies de la capa IDE. Contrasta el atributo de Podocarpus (138.492,58 ha) con la nueva superficie oficial publicada tras la ampliación de 2026 (153.600,856 ha). Explica por qué un nuevo límite no prueba por sí solo recuperación de biodiversidad.
+3. En la línea **2000, 2005, 2010, 2015, 2020 y 2025**, separa «sin registros anuales incorporados», «inventario divulgado en 2020» y «reconocimiento del corredor Podocarpus–Yacuri en 2025». Ninguno de los dos últimos equivale a una serie de poblaciones.
+4. Comprueba las fuentes jurídicas, plantea un indicador de fauna o flora para monitorear cada cinco años con un método consistente y explica qué datos de base harían falta.
+5. Completa la matriz histórica, calcula los cambios de superficie y redacta una decisión de manejo con fuente, fecha, limitaciones y condición para revisar la propuesta.
+
+**Producto:** matriz temporal, contraste de superficies y propuesta de seguimiento; evita inferir tendencias biológicas a partir de cambios administrativos.
+
+**Fuentes:** Atlas SNAP 2026, pp. 26 y 30; [corredor de conectividad Podocarpus–Yacuri, 2025](https://www.natureandculture.org/es/directorio/reconocimiento-corredor-de-conectividad-podocarpus-yacuri/).
 
 ## Itinerario
 
@@ -235,7 +247,7 @@ Entrada WGS84 EPSG:4326. No se calculan superficies ni distancias en estas prác
 
 ## Condiciones de uso
 
-La capa cartográfica es histórica y educativa; no tiene fecha de actualización informada. Las imágenes en línea y fuentes externas requieren internet. Los registros regionales no prueban presencia local. Las capturas y proyectos se entregan por separado; BIOSIG guarda textos en el navegador.
+La capa SNAP de IDE Ambiente se descargó el 6/12/2026, pero su fecha exacta de edición no está confirmada. Sus geometrías están simplificadas para uso educativo. Las imágenes en línea y fuentes externas requieren internet. Los registros regionales no prueban presencia local. Las capturas, matrices y proyectos se entregan por separado. BioSIG no guarda automáticamente las respuestas de las guías.
 
 ## Ampliación pedagógica integrada · noviembre de 2026
 
@@ -293,7 +305,7 @@ Revisión orientativa: 0, confunde el concepto; 1, reconoce el límite; 2, recon
 
 ### Ampliación opcional en QGIS: acciones y comprobaciones
 
-1. **Descargar desde BIOSIG.** En el explorador borra el buscador y selecciona Todas las categorías. Abre Fuente, cobertura y límites de uso y descarga la capa completa con metadatos. Guarda protected-areas.geojson en una carpeta llamada Guía_SIG. Comprobación: Comprueba el archivo GeoJSON y conserva su fuente. La capa completa revisada contiene 58 entidades.
+1. **Descargar desde BIOSIG.** En el explorador borra el buscador y selecciona Todas las categorías. Abre Fuente, cobertura y límites de uso y descarga la capa completa con metadatos. Guarda protected-areas.geojson en una carpeta llamada Guía_SIG. Comprobación: Comprueba el archivo GeoJSON y conserva su fuente. La capa continental y marino-costera revisada contiene 78 entidades.
 
 2. **Abrir los datos.** Inicia un proyecto de QGIS. Arrastra el archivo al lienzo. Si prefieres, utiliza Capa > Añadir capa > Añadir capa vectorial, elige el archivo y pulsa Añadir. Comprobación: La capa aparece en el panel y el mapa muestra polígonos. Si no los ves, clic derecho en la capa > Zoom a la capa.
 

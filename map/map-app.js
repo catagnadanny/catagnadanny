@@ -6,4 +6,24 @@ function download(name,text,type='text/plain;charset=utf-8'){const u=URL.createO
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),3000)}
 $('#main').innerHTML=explorer();initMap();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-compare]');if(b){if(compareIds.includes(b.dataset.compare))return toast('Esta área ya está seleccionada.');if(compareIds.length===2)return toast('Limpia la comparación para cambiar las áreas.');compareIds.push(b.dataset.compare);renderCompare()}if(e.target.closest('#clear-compare')){compareIds=[];renderCompare()}});
-document.addEventListener('submit',e=>{if(e.target.id!=='map-note-form')return;e.preventDefault();const a=AREA_INDEX.get(selectedArea).properties;download('observacion-biosig.txt',`${a.name} (${a.id})\nFuente: ${AREA_SOURCE.url}\nConsulta: ${new Date().toLocaleDateString('es-EC')}\n\n${new FormData(e.target).get('observation')}`);toast('Observación descargada.')});
+
+// Preparar el caso de la guía en el propio visor, sin descartar ni alterar datos SIG.
+function startGuideCase(code){
+ const guide=GUIDE_CASES.find(g=>g.id===code);if(!guide)return;
+ const ids=guide.areas.filter(id=>AREA_INDEX.has(id));if(!ids.length)return;
+ $('#area-search').value='';$('#category-filter').value='';$('#subsystem-filter').value='';
+ $('#area-search').dispatchEvent(new Event('input',{bubbles:true}));
+ compareIds=ids.slice(0,2);
+ info(ids[0]);renderCompare();
+ if(map&&window.L){
+  let bounds=null;
+  for(const id of ids){const l=protectedLayers.get(id);if(l&&l.getBounds){bounds=bounds?bounds.extend(l.getBounds()):l.getBounds()}}
+  if(bounds)map.fitBounds(bounds,{padding:[35,35],maxZoom:11});
+ }
+ $('#map').scrollIntoView({behavior:'smooth',block:'start'});
+ toast('Guía '+guide.id+': áreas preparadas en el SIG.');
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-guide-start]');
+ if(button)startGuideCase(button.dataset.guideStart);
+});

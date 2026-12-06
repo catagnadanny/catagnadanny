@@ -41,3 +41,33 @@ test('Atlas SNAP en las 78 fichas continentales y marino-costeras',()=>{
  assert.ok(explorer.includes('atlasProfileMarkup(a)'));
  new vm.Script(explorer);
 });
+
+test('El explorador integra 4 guías, elimina observaciones y muestra historial quinquenal verificado',()=>{
+ const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
+ const explorer=fs.readFileSync(path.join(root,'map/explorer.js'),'utf8');
+ const mapApp=fs.readFileSync(path.join(root,'map/map-app.js'),'utf8');
+ const html=fs.readFileSync(path.join(root,'map/index.html'),'utf8');
+ const history=fs.readFileSync(path.join(root,'map/assets/bio-history.js'),'utf8');
+ const timeline=JSON.parse(vm.runInNewContext(history+'\nJSON.stringify({cuts:BIO_HISTORY_CUTS,records:BIO_HISTORY})'));
+ assert.deepEqual(Array.from(timeline.cuts),[2000,2005,2010,2015,2020,2025]);
+ for(const [id,years] of Object.entries(timeline.records)){assert.ok(geo.features.some(f=>f.properties.id===id));for(const [year,record] of Object.entries(years)){assert.ok(timeline.cuts.includes(Number(year)));assert.ok(record.kind&&record.detail&&record.citation&&new URL(record.url).protocol==='https:')}}
+ assert.ok(timeline.records.HB01009[2005]);
+ assert.ok(timeline.records.HB01009[2025].detail.includes('68 %'));
+ const cases=JSON.parse(vm.runInNewContext(explorer+'\nJSON.stringify(GUIDE_CASES)',{PROTECTED_AREAS:geo,URLSearchParams,window:{}}));
+ assert.deepEqual(cases.map(c=>c.id),['2A','2B','3A','3B']);
+ assert.equal(cases.filter(c=>c.unit===2).length,2);
+ assert.equal(cases.filter(c=>c.unit===3).length,2);
+ for(const g of cases){for(const id of g.areas)assert.ok(geo.features.some(f=>f.properties.id===id));const markdown=fs.readFileSync(path.join(root,'map/assets/guides/guia-'+g.id+'.md'),'utf8');assert.ok(markdown.includes('## Ruta de trabajo en BioSIG'));assert.ok(markdown.includes('78 entidades'));assert.ok(!markdown.includes('La capa completa revisada contiene 58'))}
+ assert.ok(explorer.includes('historyMarkup(arr)'));
+ assert.ok(explorer.includes('guideHubMarkup()'));
+ assert.ok(!explorer.includes('id="map-note-form"'));
+ assert.ok(!mapApp.includes("document.addEventListener('submit'"));
+ assert.ok(mapApp.includes('data-guide-start'));
+ assert.ok(html.includes('assets/bio-history.js'));
+ assert.ok(html.indexOf('bio-history.js')<html.indexOf('explorer.js'));
+ assert.ok(render('unit(1)').includes('guia-2A.md'));
+ assert.ok(render('unit(1)').includes('guia-2B.md'));
+ assert.ok(render('unit(2)').includes('guia-3A.md'));
+ assert.ok(render('unit(2)').includes('guia-3B.md'));
+ new vm.Script(explorer);new vm.Script(mapApp);
+});

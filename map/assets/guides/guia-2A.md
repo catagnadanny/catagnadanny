@@ -42,6 +42,18 @@ Cotopaxi (HB01002), Yasuní (HB01009) y Machalilla (HB01005).
 
 - BIOWEB y artículo de Bass et al. sobre Yasuní para contrastar información biológica. No atribuir a otras áreas datos publicados solo para Yasuní.
 
+## Ruta de trabajo en BioSIG · Unidad 2
+
+1. Abre la tarjeta **Guía 2A** en el visor y pulsa **Preparar en el SIG**. Se cargarán Cotopaxi (HB01002) y Yasuní (HB01009). Busca Machalilla (HB01005) para la tercera observación.
+2. Contrasta los polígonos, el tipo de ambiente y las fichas del Atlas SNAP 2026: Cotopaxi (p. 21), Yasuní (p. 25) y Machalilla (p. 23). Distingue la superficie de la capa IDE de los registros biológicos publicados.
+3. En el historial **2000–2025**, verifica qué cortes están documentados para la fauna del sector de la vía Maxus del Yasuní, cuál corresponde a la síntesis científica de 2010 y cuáles carecen de cifras anuales. La reducción de biomasa de primates publicada en 2026 corresponde solo al sector de muestreo.
+4. Anota en la matriz los nombres de las especies, el año y la fuente; explica si existe evidencia suficiente para comparar su presencia, abundancia o hábitat entre áreas. Usa fotografías y vistas satelitales sin atribuirles censos de especies.
+5. Descarga la selección en GeoJSON si vas a trabajar en QGIS y entrega una matriz de los tres territorios con dos comparaciones y una secuencia de enseñanza.
+
+**Criterio fundamental:** las descripciones del Atlas y las publicaciones aisladas no representan una serie de biodiversidad por quinquenios. No inventes cambios para completar celdas vacías.
+
+**Fuentes:** Atlas SNAP 2026, pp. 21, 23 y 25; [WCS Ecuador, monitoreo 2005–2025](https://ecuador.wcs.org/Recursos/Noticias/articleType/ArticleView/articleId/26800/categoryId/558/Veinte-anos-de-monitoreo-revelan-cambios-en-la-fauna-silvestre-de-la-via-Maxus-en-el-Parque-Nacional-Yasuni.aspx).
+
 ## Itinerario
 
 ### 1. Plantea una hipótesis · 10 min
@@ -58,7 +70,7 @@ Cotopaxi (HB01002), Yasuní (HB01009) y Machalilla (HB01005).
 
 - Activa Mostrar delimitaciones. Lee en cada ficha nombre, código, categoría, subsistema, superficie, escala y estado del límite. Consulta Fuente, cobertura y límites de uso.
 
-- Registra fuente, fecha de consulta y fecha de actualización si existe; escribe “no informada” cuando corresponda. La categoría de la capa puede ser histórica.
+- Registra fuente, fecha de consulta y fecha de actualización si existe; escribe “no informada” cuando corresponda. La categoría de la capa debe contrastarse con las fuentes normativas si su vigencia es relevante.
 
 **Comprobación:** Tres filas de atributos con procedencia y limitaciones, no solo nombres.
 
@@ -68,7 +80,7 @@ Cotopaxi (HB01002), Yasuní (HB01009) y Machalilla (HB01005).
 
 - Pulsa Acercar al área y alterna delimitaciones e imagen satelital. Describe dos rasgos visibles por área y la localización relativa respecto al litoral y a las otras áreas. Usa la barra de escala como referencia, sin calcular riqueza a partir de superficie.
 
-- Distingue fotografía de campo y vista satelital: anota qué evidencia aporta cada una y qué no permite afirmar. Guarda una observación geográfica.
+- Distingue fotografía de campo y vista satelital: anota qué evidencia aporta cada una y qué no permite afirmar. Registra tu observación en la matriz de la guía; se ha retirado el formulario redundante del visor.
 
 **Comprobación:** Matriz de tres áreas y dos comparaciones identificadas con fecha.
 
@@ -211,7 +223,7 @@ Entrada WGS84 EPSG:4326. No se calculan superficies ni distancias en estas prác
 
 ## Condiciones de uso
 
-La capa cartográfica es histórica y educativa; no tiene fecha de actualización informada. Las imágenes en línea y fuentes externas requieren internet. Los registros regionales no prueban presencia local. Las capturas y proyectos se entregan por separado; BIOSIG guarda textos en el navegador.
+La capa SNAP de IDE Ambiente se descargó el 6/12/2026, pero su fecha exacta de edición no está confirmada. Sus geometrías están simplificadas para uso educativo. Las imágenes en línea y fuentes externas requieren internet. Los registros regionales no prueban presencia local. Las capturas, matrices y proyectos se entregan por separado. BioSIG no guarda automáticamente las respuestas de las guías.
 
 ## Ampliación pedagógica integrada · noviembre de 2026
 
@@ -269,7 +281,7 @@ No basta decir “elijo Yasuní porque se ve más verde”. Una respuesta mejor 
 
 ### Ampliación opcional en QGIS: acciones y comprobaciones
 
-1. **Descargar desde BIOSIG.** En el explorador borra el buscador y selecciona Todas las categorías. Abre Fuente, cobertura y límites de uso y descarga la capa completa con metadatos. Guarda protected-areas.geojson en una carpeta llamada Guía_SIG. Comprobación: Comprueba el archivo GeoJSON y conserva su fuente. La capa completa revisada contiene 58 entidades.
+1. **Descargar desde BIOSIG.** En el explorador borra el buscador y selecciona Todas las categorías. Abre Fuente, cobertura y límites de uso y descarga la capa completa con metadatos. Guarda protected-areas.geojson en una carpeta llamada Guía_SIG. Comprobación: Comprueba el archivo GeoJSON y conserva su fuente. La capa continental y marino-costera revisada contiene 78 entidades.
 
 2. **Abrir los datos.** Inicia un proyecto de QGIS. Arrastra el archivo al lienzo. Si prefieres, utiliza Capa > Añadir capa > Añadir capa vectorial, elige el archivo y pulsa Añadir. Comprobación: La capa aparece en el panel y el mapa muestra polígonos. Si no los ves, clic derecho en la capa > Zoom a la capa.
 

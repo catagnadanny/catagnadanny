@@ -113,3 +113,11 @@ Las fichas del visor incorporan descripciones basadas en el **Atlas del Sistema 
 Se añadieron únicamente datos descriptivos, sin reemplazar polígonos, categorías, superficies ni fichas científicas anteriores. **Diferencias de fecha:** la geometría del visor procede de IDE Ambiente; no debe asumirse que refleja todas las ampliaciones descritas en fuentes posteriores (por ejemplo, Podocarpus 2026). **Control editorial:** la introducción de El Cóndor en la p. 79 parece referirse por error al Chocó y a la laguna de Cube, por lo que no se reproduce ese párrafo.
 
 Fuente: https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/
+
+### Cuatro guías y antecedentes quinquenales 2000–2025
+
+El comparador cuenta ahora con un centro de cuatro guías: **2A y 2B de la Unidad 2; 3A y 3B de la Unidad 3**. Cada tarjeta prepara el caso directamente en el SIG y permite descargar el documento completo en Markdown. Las páginas de recursos de ambas unidades también enlazan las guías. Se ha eliminado el formulario «Mi observación geográfica» por redundante; se conserva la exportación de polígonos a QGIS.
+
+La sección **Antecedentes de flora y fauna · 2000–2025** ofrece cortes 2000, 2005, 2010, 2015, 2020 y 2025, siempre con alcance y fecha de fuente. `map/assets/bio-history.js` contiene únicamente eventos o información biológica documentada (p. ej., WCS 2005–2025 en un sector de Yasuní), sin inventar series para las otras áreas. Los años sin evidencia muestran una advertencia explícita. El estudio de Yasuní permite analizar tendencias locales de fauna, pero no informa todos los valores individuales por quinquenio ni equivale a una serie de flora de todo el parque. Los reconocimientos de corredores y ampliaciones son eventos de gestión, **no datos de abundancia biológica**.
+
+Las cuatro guías Markdown se adaptaron al inventario continental de 78 áreas y al uso de estas herramientas. No se modificaron los documentos DOCX antiguos, las geometrías ni las referencias de origen de IDE Ambiente.
