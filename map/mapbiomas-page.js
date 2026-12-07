@@ -9,13 +9,44 @@ function colorize(codes, palette, enabled){
  for(let i=0,j=0;i<codes.length;i++,j+=4){const k=codes[i]*4;pixels[j]=lut[k];pixels[j+1]=lut[k+1];pixels[j+2]=lut[k+2];pixels[j+3]=lut[k+3];}
  return pixels;
 }
+// Los valores de clase son datos categóricos, no colores de pantalla. El PNG
+// original tiene un byte por píxel (gris o índice de paleta). Los IDAT de ambos
+// formatos son compatibles: cambiar PLTE/tRNS permite filtrar sin leer un canvas.
+const PNG_SIGNATURE=Uint8Array.of(137,80,78,71,13,10,26,10);
+const CRC_TABLE=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=(c&1)?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
+function crc32(bytes){let c=0xffffffff;for(const b of bytes)c=CRC_TABLE[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
+function pngChunk(type,data){const chunk=new Uint8Array(data.length+12),view=new DataView(chunk.buffer);view.setUint32(0,data.length);for(let i=0;i<4;i++)chunk[4+i]=type.charCodeAt(i);chunk.set(data,8);view.setUint32(data.length+8,crc32(chunk.subarray(4,data.length+8)));return chunk;}
+function joinBytes(parts){const out=new Uint8Array(parts.reduce((n,b)=>n+b.length,0));let offset=0;for(const part of parts){out.set(part,offset);offset+=part.length;}return out;}
+function readCoveragePNG(bytes,legacy,expected){
+ const fail=()=>{throw Error('Archivo PNG de cobertura inválido o incompatible');};
+ if(bytes.length<33||!PNG_SIGNATURE.every((b,i)=>b===bytes[i]))fail();
+ const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);let header=null,colors=null,alpha=null,ended=false,compressed=[];
+ for(let p=8;p+12<=bytes.length;){const n=view.getUint32(p),end=p+n+12;if(end>bytes.length)fail();const type=String.fromCharCode(...bytes.subarray(p+4,p+8)),data=bytes.subarray(p+8,p+8+n);if(crc32(bytes.subarray(p+4,p+8+n))!==view.getUint32(p+8+n))fail();
+  if(type==='IHDR'){if(header||p!==8||n!==13)fail();header=Uint8Array.from(data);}
+  else if(type==='PLTE'){if(colors||!n||n>768||n%3)fail();colors=data;}
+  else if(type==='tRNS'){if(alpha)fail();alpha=data;}
+  else if(type==='IDAT')compressed.push(bytes.subarray(p,end));
+  else if(type==='IEND'){if(n||end!==bytes.length)fail();ended=true;break;}
+  p=end;
+ }
+ if(!header||!ended||!compressed.length||header[8]!==8||header[9]!== (legacy?3:0)||header[10]||header[11]||header[12])fail();
+ const h=new DataView(header.buffer),width=h.getUint32(0),height=h.getUint32(4);if(!width||!height||(expected&&(width!==expected.width||height!==expected.height)))fail();
+ if(legacy?(!colors||(alpha&&alpha.length>colors.length/3)):Boolean(colors||alpha))fail();
+ return {header,colors,alpha,compressed,legacy,width,height};
+}
+function makeFilteredPNG(source,palette,enabled){
+ const header=source.header.slice();header[9]=3;
+ const colors=source.legacy?source.colors:new Uint8Array(768),alpha=new Uint8Array(colors.length/3);
+ if(source.legacy){const reverse=new Map([...palette].map(([code,rgb])=>[rgb.join(','),code]));for(let i=0;i<alpha.length;i++){const code=reverse.get(Array.from(colors.subarray(i*3,i*3+3)).join(','));if(code&&enabled.has(code))alpha[i]=source.alpha&&i<source.alpha.length?source.alpha[i]:255;}}
+ else for(const [code,rgb] of palette){if(code>0&&code<256){colors.set(rgb,code*3);if(enabled.has(code))alpha[code]=255;}}
+ return joinBytes([PNG_SIGNATURE,pngChunk('IHDR',header),pngChunk('PLTE',colors),pngChunk('tRNS',alpha),...source.compressed,pngChunk('IEND',new Uint8Array(0))]);
+}
 function start(){
  const container=$('mb-map'),status=$('mb-status');
  if(!container||!status)return;
  if(!S||!window.L||!window.GEOGRAPHY||typeof PROTECTED_AREAS==='undefined'){status.textContent='No se pudo cargar la cartografía. Actualiza la página.';return;}
  const years=S.years.map(String), available=[...years,...S.legacyYears.map(String)];
  const items=S.groups.flatMap(g=>g.items), palette=new Map(items.map(i=>[i.code,hexRGB(i.color)]));
- const colorCodes=new Map([...palette].map(([code,rgb])=>[rgb.join(','),code]));
  const enabled=new Set(palette.keys());
  const params=new URLSearchParams(location.search), requested=params.get('mapbiomas');
  const bounds=S.bounds, attribution='<a href="'+S.source+'" target="_blank" rel="noopener">MapBiomas Ecuador</a> · CC BY 4.0';
@@ -54,12 +85,14 @@ function start(){
  $('mb-all').addEventListener('click',()=>{for(const code of palette.keys())enabled.add(code);filtersChanged();});$('mb-none').addEventListener('click',()=>{enabled.clear();filtersChanged();});refreshFilters();
  for(const y of years){const b=document.createElement('button');b.type='button';b.textContent=y;b.dataset.year=y;b.addEventListener('click',()=>{stop();from.value=y;mode.value='single';render();});$('mb-timeline').append(b);}
  function syncControls(){const compare=mode.value==='compare';$('mb-to-label').hidden=!compare;to.disabled=!compare;from.disabled=mode.value==='none';swipe.hidden=!compare;line.hidden=!compare;$('mb-left-year').textContent=from.value+' a la izquierda';$('mb-right-year').textContent=to.value+' a la derecha';split.setAttribute('aria-label','Porcentaje del mapa de '+from.value+' a la izquierda');$('mb-switch').textContent=compare?'Ver solo el año inicial':'Comparar dos años';$('mb-switch').disabled=mode.value==='none';for(const b of $('mb-timeline').children)b.setAttribute('aria-pressed',String(mode.value!=='none'&&(b.dataset.year===from.value||compare&&b.dataset.year===to.value)));}
- function loadCodes(year){
+ function loadCoverage(year){
   if(cache.has(year))return cache.get(year);
-  const promise=new Promise((resolve,reject)=>{const img=new Image();const entry=S.yearsData[year]||S.legacyData[year];if(!entry){reject(new Error('Año no disponible'));return;}img.onload=()=>{try{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);const rgba=ctx.getImageData(0,0,c.width,c.height).data;const codes=new Uint8Array(c.width*c.height);const legacy=Boolean(S.legacyData[year]);let unexpected=0;for(let i=0,j=0;i<codes.length;i++,j+=4){if(!rgba[j+3])continue;let code=legacy?colorCodes.get([rgba[j],rgba[j+1],rgba[j+2]].join(',')):rgba[j];if(!legacy&&(rgba[j]!==rgba[j+1]||rgba[j]!==rgba[j+2]))throw Error('PNG de clases inválido');if(code===undefined||code!==0&&!palette.has(code)){unexpected++;continue;}codes[i]=code;}if(unexpected)throw Error('La paleta contiene códigos no reconocidos ('+unexpected+')');resolve({codes,width:c.width,height:c.height});}catch(e){reject(e);}};img.onerror=()=>reject(new Error('No se pudo cargar el mapa de '+year));img.src=entry.file;});
+  const entry=S.yearsData[year]||S.legacyData[year],legacy=Boolean(S.legacyData[year]);
+  if(!entry)return Promise.reject(Error('Año no disponible'));
+  const promise=fetch(entry.file).then(r=>{if(!r.ok)throw Error('No se pudo cargar el mapa de '+year);return r.arrayBuffer();}).then(bytes=>readCoveragePNG(new Uint8Array(bytes),legacy,legacy?null:S));
   cache.set(year,promise);promise.catch(()=>cache.delete(year));return promise;
  }
- async function makeURL(year,selection){const r=await loadCodes(year);const c=document.createElement('canvas');c.width=r.width;c.height=r.height;const ctx=c.getContext('2d');ctx.putImageData(new ImageData(colorize(r.codes,palette,selection),r.width,r.height),0,0);const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error('No se pudo generar la capa de '+year);return URL.createObjectURL(blob);}
+ async function makeURL(year,selection){const source=await loadCoverage(year);return URL.createObjectURL(new Blob([makeFilteredPNG(source,palette,selection)],{type:'image/png'}));}
  function clear(){for(const item of current){map.removeLayer(item.layer);URL.revokeObjectURL(item.url);}current=[];}
  function updateClip(){if(mode.value!=='compare'||current.length!==2)return;const rect=container.getBoundingClientRect();const at=rect.left+rect.width*Number(split.value)/100;for(const item of current){const img=item.layer.getElement();if(!img)continue;const r=img.getBoundingClientRect();if(!r.width)continue;const n=Math.max(0,Math.min(100,(at-r.left)/r.width*100));img.style.clipPath=item.side==='left'?'inset(0 '+(100-n)+'% 0 0)':'inset(0 0 0 '+n+'%)';}line.style.left=split.value+'%';$('mb-split-value').value=split.value+' %';}
  function prefix(){return focused?'Área seleccionada: '+displayName(areaById.get(focused))+'. ':'';}
@@ -119,6 +152,6 @@ function start(){
  fetch('assets/mapbiomas/area-stats.json').then(r=>{if(!r.ok)throw Error('No disponible');return r.json();}).then(d=>{stats=d;}).catch(()=>{}).finally(()=>{statsLoaded=true;renderStats();});
  if(areaById.has(params.get('area')))focusArea(params.get('area'));render();requestAnimationFrame(()=>{map.invalidateSize();updateClip();});
 }
-if(typeof module==='object'&&module.exports)module.exports={colorize};
+if(typeof module==='object'&&module.exports)module.exports={colorize,readCoveragePNG,makeFilteredPNG,pngChunk,joinBytes};
 if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();}
 })();
