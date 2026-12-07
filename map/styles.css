@@ -113,3 +113,53 @@
  .continental-explorer .map-extra-tools .compare{padding:14px}.continental-explorer .map-guides-link{padding:0 14px 15px}
  .compare-research-grid{grid-template-columns:minmax(0,1fr);padding:12px}.compare-research-grid article{padding:14px}
 }
+
+
+/* Atlas 2026: fichas documentadas sin tablas de ancho fijo. */
+.atlas-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;max-width:100%;min-width:0}
+.atlas-compare-grid.atlas-single{grid-template-columns:minmax(0,1fr)}
+.atlas-comparison-card{background:#fff;border:1px solid #d2e0d4;border-radius:15px;min-width:0;overflow:hidden;color:#244437}
+.atlas-compare-heading{background:#e9f2e5;padding:18px 20px;border-bottom:1px solid #d2e0d4}
+.atlas-compare-heading h3{font-family:Manrope,system-ui,sans-serif;font-size:clamp(19px,2.1vw,25px);line-height:1.3;margin:5px 0 0;overflow-wrap:anywhere}
+.atlas-compare-body{padding:20px;min-width:0}
+.atlas-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 17px}
+.atlas-facts>div{background:#f4f8f1;border:1px solid #e1e9df;padding:11px;border-radius:9px;min-width:0}
+.atlas-facts dt{font-size:11px;font-weight:700;line-height:1.45;color:#567461;margin:0 0 5px}
+.atlas-facts dd{margin:0;font-size:14px;font-weight:750;line-height:1.42;color:#204e3b;overflow-wrap:anywhere}
+.atlas-facts dd span{font-size:11px;font-weight:600}
+.atlas-data-section{margin:17px 0;min-width:0}
+.atlas-data-section h4,.continental-explorer .atlas-card .atlas-data-section h4{font-size:17px;color:#1b513b;margin:0 0 9px;line-height:1.35;letter-spacing:-.01em}
+.atlas-data-section .atlas-scope{margin:0 0 10px}
+.atlas-species-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.atlas-species{padding:12px 14px;background:#f5f8f1;border:1px solid #dce7d8;border-radius:10px;min-width:0}
+.atlas-species.fauna{background:#f1f6f3;border-color:#dce7e1}
+.atlas-species h5{font-size:14px;margin:0 0 9px;font-weight:800;color:#245b3c}
+.atlas-species ul{display:grid;grid-template-columns:minmax(0,1fr);gap:0;list-style:none;padding:0;margin:0}
+.atlas-species li{min-width:0;padding:8px 0;border-bottom:1px solid #dde8df;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.atlas-species li:last-child{border-bottom:0;padding-bottom:0}
+.atlas-species li:first-child{padding-top:0}
+.atlas-species li strong{display:block;font-weight:700}
+.atlas-species li i{display:block;font-size:12px;color:#567061;margin-top:3px}
+.atlas-metric-list{margin:0;border:1px solid #dce6da;border-radius:10px;padding:0 12px;background:#fafcf8}
+.atlas-metric-list>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:start;gap:10px;padding:10px 0;border-bottom:1px solid #e0e9de}
+.atlas-metric-list>div:last-child{border-bottom:0}
+.atlas-metric-list dt{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.atlas-metric-list dt small{display:block;font-size:10px;color:#68816e;margin-top:3px}
+.atlas-metric-list dd{font-size:13px;font-weight:750;color:#245d44;text-align:right;margin:0;line-height:1.45;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.atlas-metric-list dd span{font-size:10px;font-weight:600}
+.atlas-territory>.atlas-scope{margin:12px 0}
+.atlas-legal,.atlas-full-details{margin:15px 0;border:1px solid #d3e1d3;border-radius:10px;padding:11px 12px;background:#f8fbf6;min-width:0}
+.atlas-legal>summary,.atlas-full-details>summary{cursor:pointer;font-size:13px;font-weight:750;color:#285f42;line-height:1.55;overflow-wrap:anywhere}
+.atlas-legal dl{margin:12px 0}
+.atlas-legal dl>div{padding:8px 0;border-top:1px solid #e1e9de}
+.atlas-legal dt{font-size:11px;font-weight:750;color:#53735d;margin-bottom:4px}
+.atlas-legal dd{margin:0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.atlas-warning p{margin:6px 0 0;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.atlas-rich-profile .atlas-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.atlas-rich-profile .atlas-data-section{margin:15px 0}
+.atlas-rich-profile .atlas-full-details .atlas-species{padding:11px}
+.atlas-rich-profile .atlas-full-details .atlas-metric-list{padding:0 8px}
+.atlas-comparison-card .atlas-credit{margin-top:15px}
+@media(min-width:1000px){.atlas-single .atlas-species-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-single .atlas-territory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.atlas-single .atlas-territory>.atlas-scope{grid-column:1/-1}}
+@media(max-width:800px){.atlas-compare-grid{grid-template-columns:minmax(0,1fr)}.atlas-compare-body{padding:14px}.atlas-compare-heading{padding:15px}.atlas-compare-grid .atlas-facts{gap:7px}.atlas-compare-grid .atlas-facts>div{padding:9px}.atlas-compare-grid .atlas-facts dd{font-size:13px}.continental-explorer .map-extra-tools .compare{padding:12px;min-width:0}.atlas-metric-list{padding:0 9px}.atlas-metric-list>div{gap:7px}.atlas-metric-list dt,.atlas-metric-list dd{font-size:12px}}
+@media(max-width:340px){.atlas-facts,.atlas-rich-profile .atlas-facts{grid-template-columns:minmax(0,1fr)}.atlas-metric-list>div{grid-template-columns:minmax(0,1fr)}.atlas-metric-list dd{text-align:left}}

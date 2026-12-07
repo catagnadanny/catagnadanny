@@ -41,9 +41,13 @@ document.addEventListener('click',e=>{
  if(window.parent===window||typeof ResizeObserver!=='function')return;
  const main=document.getElementById('main');
  if(!main)return;
- const emit=()=>window.parent.postMessage({
-  type:'biosig-map-height',height:Math.ceil(document.documentElement.scrollHeight)
- },window.location.origin);
+ let previousHeight=0;
+ const emit=()=>{
+  const height=Math.ceil(main.getBoundingClientRect().bottom+window.scrollY+12);
+  if(height===previousHeight)return;
+  previousHeight=height;
+  window.parent.postMessage({type:'biosig-map-height',height},window.location.origin);
+ };
  new ResizeObserver(emit).observe(main);
  document.addEventListener('toggle',emit,true);
  window.addEventListener('load',emit);

@@ -74,18 +74,67 @@ function guideHubMarkup(){
 function explorer(){if(!AREA_INDEX.has(selectedArea))selectedArea='HB01002';const categories=[...new Set(PROTECTED_AREAS.features.map(f=>f.properties.category))].sort();const subsystems=[...new Set(PROTECTED_AREAS.features.map(f=>f.properties.subsystem))].sort();return `<section class="wrap continental-explorer">${title('Explorador SIG · Ecuador continental','Conoce lo que protegemos','Recorre los límites de las áreas protegidas, observa imágenes reales y relaciona su territorio con la conservación. Selecciona un polígono o busca un área.')}<div class="explorer-overview"><span><b>${PROTECTED_AREAS.features.length}</b> áreas en la capa consultada</span><span>Continente y litoral · Sin Galápagos</span><span>Biodiversidad y conservación</span></div><div class="toolbar map-filters"><label for="area-search">Buscar área<input type="search" id="area-search" placeholder="Cotopaxi, Yasuní, Cajas…" autocomplete="off"></label><label for="category-filter">Categoría en la fuente<select id="category-filter"><option value="">Todas las categorías</option>${categories.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label><label for="subsystem-filter">Subsistema<select id="subsystem-filter"><option value="">Todos los subsistemas</option>${subsystems.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label><label for="map-basemap">Mapa de fondo<select id="map-basemap"><option value="vector">Cartografía local</option><option value="satellite">Satélite · en línea</option><option value="osm">OpenStreetMap · en línea</option></select></label><button class="btn secondary small" id="continental">Ver continente</button><label class="layer-toggle"><input type="checkbox" id="study-layer" checked> Mostrar delimitaciones</label></div><div class="map-layout"><div><div class="map-panel"><div id="map" aria-label="Mapa de Ecuador continental con polígonos de áreas protegidas"></div><div class="map-note"><span class="legend-swatch"></span> Límite de área protegida <span class="legend-swatch selected"></span> Área seleccionada<br><span id="map-status" role="status">Geometrías de la capa SNAP de IDE Ambiente, adaptadas para consulta educativa.</span></div></div><div class="area-picker"><label for="area-select">Áreas disponibles <span id="area-count">(${PROTECTED_AREAS.features.length})</span></label><select id="area-select" size="6" aria-label="Seleccionar área protegida">${areaOptions(PROTECTED_AREAS.features)}</select><p id="no-areas" hidden>No hay áreas que coincidan. Cambia la búsqueda, la categoría o el subsistema.</p></div></div><aside class="map-info" id="area-info" aria-live="polite"></aside></div><details class="details map-source"><summary>Fuente, cobertura y límites de uso de esta cartografía</summary><p>${esc(AREA_SOURCE.source)}. Descarga: ${esc(AREA_SOURCE.accessed)}. ${esc(AREA_SOURCE.edition)}</p><p>Se muestran ${PROTECTED_AREAS.features.length} áreas continentales y marino-costeras de la capa SNAP descargada de IDE Ambiente, incluidas pequeñas islas del litoral. Se excluyen el Parque Nacional Galápagos, la Reserva Marina Galápagos y la Reserva Marina Hermandad. Las fichas reproducen los atributos de la capa descargada; su vigencia jurídica debe verificarse en la fuente oficial.</p><p>${esc(AREA_SOURCE.processing)} Las superficies corresponden al atributo de la fuente, no a mediciones de los polígonos simplificados. No usar para deslindes, autorizaciones o análisis prediales.</p><a href="${AREA_SOURCE.url}" target="_blank" rel="noopener">Consultar geoportal oficial ↗</a> · <a href="assets/protected-areas.geojson" download>Descargar capa con metadatos</a></details><details class="map-extra-tools" id="comparacion-sig"><summary><span>Comparar áreas protegidas</span><small>Abrir la tabla y las fuentes de cada área</small></summary><div class="compare"><div class="section-top"><div><h3>Compara biodiversidad y cambios en el territorio</h3><p>Contrasta flora, fauna, ecosistemas, superficie y evidencias de dos momentos. ¿Qué cambió y qué falta comprobar?</p></div><button class="btn secondary small" id="clear-compare">Limpiar comparación</button></div><div id="comparison" aria-live="polite"></div><p class="map-guides-link"><a href="../#guias" target="_parent">Ver las cuatro guías didácticas →</a></p></div></details><details class="map-extra-tools" id="descargas-sig"><summary><span>Datos y descargas para QGIS</span><small>Exportar polígonos y consultar recursos técnicos</small></summary><div class="qgis-section" style="margin-top:25px"><div class="panel"><h3>Lleva los polígonos a QGIS</h3><p>Descarga la selección visible en GeoJSON, con su fuente y notas de escala. Sistema de referencia WGS84 (EPSG:4326).</p><button class="btn secondary small" id="export-polygons">Descargar áreas visibles ↓</button><p><a href="../#unidad/2" target="_parent">Aplicar en un estudio de caso →</a></p><p class="small-text">Las fotografías de campo tienen autor y licencia. Las vistas satelitales son mosaicos reales de Esri World Imagery y proveedores; requieren internet, incluyen el entorno del área y no son imágenes en tiempo real.</p></div></div></details></section>`;}
 
 /* Ficha informativa del Atlas SNAP. No modifica atributos ni geometría IDE. */
+const ATLAS_PUBLICATION='https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/';
+function atlasRecord(a){
+ const p=atlasCompareProfile(a);
+ if(!p)return null;
+ return {p,g:ATLAS_GENERAL[p.page],c:ATLAS_CONSERVATION[p.page],m:ATLAS_METRICS[p.page]};
+}
+function atlasSourceMarkup(p){
+ return '<p class="atlas-credit">Fuente: <a href="'+ATLAS_PUBLICATION+'" target="_blank" rel="noopener">Atlas SNAP 2026, página '+Number(p.page)+' ↗</a> · Ministerio de Ambiente y Energía.</p>';
+}
+function atlasGeneralMarkup(g){
+ if(!g)return '';
+ return '<dl class="atlas-facts"><div><dt>Superficie publicada · Atlas</dt><dd>'+esc(g.areaLabel)+' <span>ha</span></dd></div><div><dt>Creación</dt><dd>'+esc(g.creation)+'</dd></div><div><dt>Categoría</dt><dd>'+esc(g.category)+'</dd></div><div><dt>Subsistema</dt><dd>'+esc(g.subsystem)+'</dd></div></dl>';
+}
+function atlasSpeciesList(title,items,emptyText,kind){
+ return '<section class="atlas-species '+kind+'"><h5>'+title+'</h5>'+(items.length
+ ?'<ul>'+items.map(v=>'<li><strong>'+esc(v.common)+'</strong>'+(v.scientific?'<i>'+esc(v.scientific)+'</i>':'')+'</li>').join('')+'</ul>'
+ :'<p class="atlas-scope">'+emptyText+'</p>')+'</section>';
+}
+function atlasBiologyMarkup(c){
+ if(!c)return '';
+ return '<section class="atlas-data-section"><h4>Valores de conservación</h4><p class="atlas-scope">Flora y fauna destacadas en los recuadros de la ficha original; no constituyen un inventario completo.</p><div class="atlas-species-grid">'
+ +atlasSpeciesList('Flora',c.flora,'El recuadro destaca fauna y no enumera plantas. Esto no implica ausencia de flora.','flora')
+ +atlasSpeciesList('Fauna',c.fauna,'El recuadro no enumera animales. Esto no implica ausencia de fauna.','fauna')
+ +'</div></section>';
+}
+function atlasMetricMarkup(title,rows){
+ if(!rows||!rows.length)return '';
+ return '<section class="atlas-data-section atlas-metric"><h4>'+title+'</h4><dl class="atlas-metric-list">'+rows.map(r=>'<div><dt>'+esc(r.label)+(r.code?'<small>'+esc(r.code)+'</small>':'')+'</dt><dd>'+esc(r.ha)+' <span>ha</span></dd></div>').join('')+'</dl></section>';
+}
+function atlasTerritoryMarkup(m){
+ if(!m)return '';
+ return '<div class="atlas-territory">'+atlasMetricMarkup('Ecosistemas',m.ecosystems)+atlasMetricMarkup('Cobertura de la tierra',m.coverage)+atlasMetricMarkup('Zonas de importancia hídrica',m.water)+atlasMetricMarkup('Sistemas submareales',m.marine)
+ +'<p class="atlas-scope">Selección de categorías y superficies publicadas en las tablas del Atlas. No es una medición nueva ni un desglose exhaustivo; pueden existir otras categorías y diferencias de escala o superficie.</p></div>';
+}
+function atlasNotesMarkup(record){
+ const {p,g,c,m}=record;
+ const notes=[p.warning,g?.note,g?.categoryNote,c?.note,m?.note].filter(Boolean);
+ return notes.length?'<aside class="atlas-warning"><strong>Notas de la fuente y verificación</strong>'+notes.map(n=>'<p>'+esc(n)+'</p>').join('')+'</aside>':'';
+}
 function atlasProfileMarkup(a){
- const p=typeof ATLAS_PROFILES==='undefined'?null:ATLAS_PROFILES[a.id];
- if(!p)return '<section class="atlas-card" aria-label="Información del Atlas"><h4>Información del Atlas SNAP</h4><p>Ficha pendiente de vincular a su página de origen.</p></section>';
- const source='https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/';
- return '<section class="atlas-card" aria-label="Descripción de '+esc(a.name)+' según el Atlas">'
- +'<span class="atlas-eyebrow">Atlas SNAP 2026 · Ficha '+Number(p.page)+'</span>'
- +'<h4>¿Qué protege esta área?</h4>'
- +'<p class="atlas-description">'+esc(p.description)+'</p>'
- +(p.warning?'<p class="atlas-warning"><strong>Nota de verificación:</strong> '+esc(p.warning)+'</p>':'')
- +'<p class="atlas-credit">Fuente: Ministerio de Ambiente y Energía, <em>Sistema Nacional de Áreas Protegidas: información geográfica y estadística</em> (2026), página '+Number(p.page)+'. <a href="'+source+'" target="_blank" rel="noopener">Consultar Atlas oficial</a>.</p>'
- +'<p class="atlas-scope">Descripción de la edición del Atlas; los polígonos y la superficie mostrados más abajo provienen de la capa IDE Ambiente y pueden corresponder a otra fecha.</p>'
- +'</section>';
+ const r=atlasRecord(a);
+ if(!r)return '<section class="atlas-card" aria-label="Información del Atlas"><h4>Información del Atlas SNAP</h4><p>Ficha pendiente de vincular a su página de origen.</p></section>';
+ return '<section class="atlas-card atlas-rich-profile" aria-label="Descripción de '+esc(a.name)+' según el Atlas">'
+ +'<span class="atlas-eyebrow">Atlas SNAP 2026 · Ficha '+Number(r.p.page)+'</span>'
+ +'<h4>¿Qué protege esta área?</h4><p class="atlas-description">'+esc(r.p.description)+'</p>'
+ +atlasGeneralMarkup(r.g)
+ +'<details class="atlas-full-details"><summary>Explorar flora, fauna, ecosistemas y superficies</summary>'+atlasBiologyMarkup(r.c)+atlasTerritoryMarkup(r.m)+'</details>'
+ +atlasNotesMarkup(r)+atlasSourceMarkup(r.p)
+ +'<p class="atlas-scope">La ficha del Atlas y la capa IDE Ambiente pueden usar delimitaciones o fechas distintas.</p></section>';
+}
+function atlasLegalMarkup(a){
+ const ha=a.hectares!=null&&Number.isFinite(Number(a.hectares))?Number(a.hectares).toLocaleString('es-EC',{minimumFractionDigits:2,maximumFractionDigits:2})+' ha':'Atributo sin dato';
+ const fields=[['Categoría IDE',a.category],['Subsistema IDE',a.subsystem],['Ambiente general',a.environment],['Superficie de la capa IDE',ha],['Referencia de creación',a.designation],['Última modificación registrada',a.modification],['Estado del límite (no estado ecológico)',a.boundaryStatus]];
+ return '<details class="atlas-legal"><summary>Datos cartográficos y referencia legal</summary><dl>'+fields.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v||'Sin dato en la capa')+'</dd></div>').join('')+'</dl><p class="atlas-credit">Fuente: <a href="'+esc(AREA_SOURCE.url)+'" target="_blank" rel="noopener">IDE Ambiente · capa SNAP</a>. Los atributos pueden diferir del Atlas.</p></details>';
+}
+function atlasCompareCard(a){
+ const r=atlasRecord(a);
+ if(!r)return '<article class="atlas-comparison-card"><h3>'+esc(a.name)+'</h3><p>Ficha del Atlas pendiente de vincular.</p></article>';
+ return '<article class="atlas-comparison-card"><div class="atlas-compare-heading"><span class="atlas-eyebrow">Atlas SNAP 2026 · Página '+Number(r.p.page)+'</span><h3>'+esc(a.name)+'</h3></div><div class="atlas-compare-body">'
+ +atlasGeneralMarkup(r.g)+'<section class="atlas-data-section"><h4>Descripción del área</h4><p class="atlas-description">'+esc(r.p.description)+'</p></section>'
+ +atlasBiologyMarkup(r.c)+atlasTerritoryMarkup(r.m)+atlasNotesMarkup(r)+atlasSourceMarkup(r.p)+atlasLegalMarkup(a)+'</div></article>';
 }
 function info(id){const f=AREA_INDEX.get(id);if(!f)return;const a=f.properties;selectedArea=id;$('#area-select').value=id;protectedLayers.forEach((l,k)=>l.setStyle({weight:k===id?3:1.5,color:k===id?'#ecb24b':areaColor(l.feature.properties),fillOpacity:k===id?.38:.2}));const selected=protectedLayers.get(id);if(selected)selected.bringToFront();const photo=window.AREA_PHOTOS?.[id];const displayName=a.name.replace('Yasuni','Yasuní').replace('Rio ','Río ');$('#area-info').innerHTML=`<div class="card-body"><span class="badge">${esc(a.category)} · según la capa</span><h3>${esc(displayName)}</h3><p class="small-text">${esc(a.environment)} · Subsistema ${esc(a.subsystem.toLowerCase())}</p></div>${atlasProfileMarkup(a)}${photo?`<figure class="area-photo"><img src="${esc(photo.src)}" alt="Fotografía real de ${esc(displayName)}: ${esc(photo.caption)}"><figcaption>Fotografía de campo · <a href="${esc(photo.source)}" target="_blank" rel="noopener">${esc(photo.author)}</a> · <a href="${esc(photo.licenseUrl||photo.source)}" target="_blank" rel="noopener">${esc(photo.license)}</a><details><summary>Descripción y fecha</summary><p>${esc(photo.caption)}</p><p>${esc(photo.date)}</p></details></figcaption></figure>`:''}<figure class="area-photo satellite-photo"><img src="${satelliteURL(a)}" alt="Vista satelital real del ámbito de ${esc(displayName)} y su entorno" referrerpolicy="no-referrer"><figcaption>Vista satelital del área y su entorno · No es una captura en tiempo real.<br>Fuente: <a href="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer" target="_blank" rel="noopener">Esri, Vantor, Earthstar Geographics y GIS User Community</a>.</figcaption><p class="image-error" hidden>No fue posible cargar la vista satelital. Revisa tu conexión o consulta la fuente enlazada.</p></figure><div class="card-body"><dl>${[['Superficie en la capa',Number(a.hectares).toLocaleString('es-EC',{maximumFractionDigits:2})+' ha'],['Escala de origen','1:'+Number(a.scale).toLocaleString('es-EC')],['Estado de delimitación en la fuente',a.boundaryStatus],['Referencia de creación',a.designation]].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><details><summary>Modificaciones registradas en la capa</summary><p class="small-text">${esc(a.modification)}</p></details><div class="callout"><strong>Observa y explica</strong><p>${a.environment.toLowerCase().includes('marin')?'¿Qué conexiones entre tierra y mar puedes reconocer? ¿Qué procesos no son visibles en una imagen?':'¿Qué diferencias observas dentro y fuera del límite? La apariencia de la vegetación no demuestra por sí sola su estado de conservación.'}</p></div><div class="guide-actions"><button class="btn small" data-compare="${id}">+ Agregar a comparación</button><button class="btn secondary small" id="zoom-area">Acercar al área</button></div><div class="refs"><a href="${AREA_SOURCE.url}" target="_blank" rel="noopener">Consultar geoportal oficial (código ${esc(id)}) ↗</a><a href="../#unidad/2" target="_parent">Investigar manejo y participación →</a></div></div>`;const img=$('#area-info .satellite-photo img');img.addEventListener('error',()=>{img.hidden=true;$('#area-info .image-error').hidden=false;});$('#zoom-area').onclick=()=>{if(map&&selected)map.fitBounds(selected.getBounds(),{padding:[35,35],maxZoom:13});};}
 function initMap(){visibleAreas=[...PROTECTED_AREAS.features];protectedLayers=new Map();currentBase=null;const resetBounds=[[-5.2,-81.5],[1.7,-75.1]];let polygonGroup=null,basemapOutline=null;
@@ -96,23 +145,6 @@ $('#area-select').onchange=e=>select(e.target.value);$('#area-search').oninput=f
 
 function compareProfile(a){const p=AREA_ECOLOGY[a.id];return p&&p.name===a.name?p:null;}
 function atlasCompareProfile(a){return ATLAS_PROFILES[a.id]||null;}
-function compareAtlasCell(a){
- const p=atlasCompareProfile(a);
- if(!p)return '<span>Ficha del Atlas pendiente de asociar; verifica el código SNAP.</span>';
- const link='https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/';
- return '<p class="atlas-compare-description">'+esc(p.description)+'</p>'
-  +(p.warning?'<p class="atlas-compare-warning"><strong>Advertencia de la ficha:</strong> '+esc(p.warning)+'</p>':'')
-  +'<small>Fuente: Atlas SNAP 2026, página '+Number(p.page)+' · <a href="'+link+'" target="_blank" rel="noopener">Consultar publicación original ↗</a></small>';
-}
-function compareSources(a){
- const ap=atlasCompareProfile(a);
- const parts=[];
- if(ap)parts.push('<a href="https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/" target="_blank" rel="noopener">Atlas SNAP 2026, p. '+Number(ap.page)+'</a>');
- parts.push('<a href="'+esc(AREA_SOURCE.url)+'" target="_blank" rel="noopener">IDE Ambiente · capa SNAP</a>');
- const research=compareProfile(a);
- if(research)parts.push(...research.sources.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>'));
- return parts.join('<br>');
-}
 function supplementalResearchMarkup(arr){
  const additional=arr.filter(compareProfile);
  if(!additional.length)return '';
@@ -139,22 +171,11 @@ function historyMarkup(arr){
 function renderCompare(){
  compareIds=compareIds.filter(id=>AREA_INDEX.has(id));
  const arr=compareIds.map(id=>AREA_INDEX.get(id).properties);
- const atlasCoverage=arr.filter(a=>atlasCompareProfile(a)).length;
- const rows=[
-  ['Categoría de la capa',a=>esc(a.category)],
-  ['Subsistema de administración',a=>esc(a.subsystem)],
-  ['Ambiente general (capa SNAP)',a=>esc(a.environment)],
-  ['Biodiversidad, ecosistemas y territorio · Atlas 2026',compareAtlasCell],
-  ['Superficie de la capa IDE (ha)',a=>a.hectares!=null&&Number.isFinite(Number(a.hectares))?esc(Number(a.hectares).toLocaleString('es-EC',{minimumFractionDigits:2,maximumFractionDigits:2})):'Atributo sin dato'],
-  ['Referencia de creación',a=>esc(a.designation||'Sin referencia en la capa')],
-  ['Última modificación registrada en la capa',a=>esc(a.modification||'Sin dato en la capa')],
-  ['Estado del límite (no estado ecológico)',a=>esc(a.boundaryStatus)],
-  ['Fuentes y páginas',compareSources]
- ];
- const note='<p class="small-text comparison-note"><strong>Información principal:</strong> Atlas SNAP 2026, fichas de '+Object.keys(ATLAS_PROFILES).length+' áreas vinculadas por código, más atributos de la capa IDE Ambiente. La síntesis del Atlas describe ecosistemas, especies, servicios y presiones según cada ficha, pero no siempre constituye un inventario biológico exhaustivo. Los estudios externos detallados están disponibles para '+Object.keys(AREA_ECOLOGY).length+' áreas y aparecen aparte. No inferir tendencias de flora o fauna a partir de superficies o cambios de límites.</p>';
+ const atlasCoverage=arr.filter(a=>atlasRecord(a)).length;
+ const note='<p class="small-text comparison-note"><strong>Información principal:</strong> las fichas de las 78 áreas proceden del Atlas SNAP 2026. Los valores de conservación y las superficies reproducen datos de su edición; no representan censos, abundancias ni una serie temporal. Los estudios externos se conservan como complemento. Consulta las páginas originales para las categorías y apartados no transcritos.</p>';
  const history=arr.length?'<details class="compare-history"><summary>Ver antecedentes de flora y fauna · 2000–2025</summary>'+historyMarkup(arr)+'</details>':'';
- const subtitle=arr.length?'<p class="small-text atlas-coverage-message">Fichas del Atlas disponibles: <strong>'+atlasCoverage+' de '+arr.length+'</strong> áreas seleccionadas. En móviles, desplaza la tabla horizontalmente para leerla.</p>':'';
+ const subtitle=arr.length?'<p class="small-text atlas-coverage-message">Fichas del Atlas disponibles: <strong>'+atlasCoverage+' de '+arr.length+'</strong> áreas seleccionadas.'+(arr.length===1?' Agrega una segunda área para compararlas.':' Explora ambas fichas por sus apartados de conservación.')+'</p>':'';
  $('#comparison').innerHTML=arr.length
-  ?subtitle+'<div class="table-scroll ecological-comparison" tabindex="0" role="region" aria-label="Tabla comparativa de áreas protegidas con fichas del Atlas SNAP 2026"><table><thead><tr><th scope="col">Variable</th>'+arr.map(a=>'<th scope="col">'+esc(a.name)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([label,value])=>'<tr><th scope="row">'+label+'</th>'+arr.map(a=>'<td>'+value(a)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+supplementalResearchMarkup(arr)+history+note+(arr.length===1?'<p>Selecciona otra área para comparar.</p>':'')
-  :'<p class="empty">Selecciona un área desde su ficha y pulsa «Agregar a comparación». Puedes contrastar dos de las 78 fichas del Atlas.</p>'+note;
+  ?subtitle+'<div class="atlas-compare-grid'+(arr.length===1?' atlas-single':'')+'" aria-label="Fichas comparativas del Atlas SNAP 2026">'+arr.map(atlasCompareCard).join('')+'</div>'+supplementalResearchMarkup(arr)+history+note
+  :'<p class="empty">Selecciona un área desde su ficha y pulsa «Agregar a comparación». Puedes contrastar dos de las 78 fichas del Atlas, con su flora, fauna, ecosistemas y superficies.</p>'+note;
 }

@@ -285,29 +285,62 @@ test('Visor principal plegado: mapa prioritario y comparaciones bajo demanda',()
  assert.ok(app.includes("type:'biosig-map-height'"));
  assert.ok(css.includes('.map-extra-tools'));
 });
-test('Las 78 áreas muestran sus fichas del Atlas en el comparador, no faltantes artificiales',()=>{
+test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conservación y datos territoriales',()=>{
  const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
- const atlas=JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets/atlas-profiles.js'),'utf8')+'\nJSON.stringify(ATLAS_PROFILES)'));
- const research=JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets/area-ecology.js'),'utf8')+'\nJSON.stringify(AREA_ECOLOGY)'));
+ const load=(file,name)=>JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets',file),'utf8')+'\nJSON.stringify('+name+')'));
+ const atlas=load('atlas-profiles.js','ATLAS_PROFILES');
+ const general=load('atlas-general.js','ATLAS_GENERAL');
+ const conservation=load('atlas-conservation.js','ATLAS_CONSERVATION');
+ const metrics=load('atlas-metrics.js','ATLAS_METRICS');
+ const research=load('area-ecology.js','AREA_ECOLOGY');
  const history=JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets/bio-history.js'),'utf8')+'\nJSON.stringify({cuts:BIO_HISTORY_CUTS,records:BIO_HISTORY})'));
  let output={innerHTML:''};
  const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const context=vm.createContext({PROTECTED_AREAS:geo,ATLAS_PROFILES:atlas,AREA_ECOLOGY:research,BIO_HISTORY_CUTS:history.cuts,BIO_HISTORY:history.records,selectedArea:'HB01002',compareIds:[],esc:escapeHtml,$:()=>output,window:{}});
+ const context=vm.createContext({PROTECTED_AREAS:geo,ATLAS_PROFILES:atlas,ATLAS_GENERAL:general,ATLAS_CONSERVATION:conservation,ATLAS_METRICS:metrics,AREA_ECOLOGY:research,BIO_HISTORY_CUTS:history.cuts,BIO_HISTORY:history.records,selectedArea:'HB01002',compareIds:[],esc:escapeHtml,$:()=>output,window:{}});
  vm.runInContext(fs.readFileSync(path.join(root,'map/explorer.js'),'utf8'),context);
- assert.equal(Object.keys(atlas).length,78);
+ for(const data of [atlas,general,conservation,metrics])assert.equal(Object.keys(data).length,78);
+ let values=0,numbers=0;
  for(const feature of geo.features){
   const id=feature.properties.id,p=atlas[id];
   assert.ok(p,'Falta ficha Atlas: '+id);
+  const g=general[p.page],c=conservation[p.page],m=metrics[p.page];
+  assert.ok(g?.areaLabel&&g.creation&&g.category&&g.subsystem,'Datos generales: '+id);
+  assert.equal(c.flora.length+c.fauna.length,6,'Valores de conservación: '+id);
+  values+=c.flora.length+c.fauna.length;
+  assert.ok(m.coverage.length||m.marine.length,'Coberturas o sistemas marinos: '+id);
+  const rows=[...m.coverage,...m.ecosystems,...m.water,...m.marine];
+  numbers+=rows.length;
   context.compareIds=[id];
   vm.runInContext('renderCompare()',context);
-  assert.ok(output.innerHTML.includes(p.description.slice(0,22)),'No aparece la ficha del área: '+id);
-  assert.ok(output.innerHTML.includes('Atlas SNAP 2026, página '+p.page),'Falta página original: '+id);
-  assert.ok(output.innerHTML.includes('Fichas del Atlas disponibles: <strong>1 de 1</strong>'),'Contador equivocado: '+id);
-  assert.ok(!output.innerHTML.includes('Sin evidencia específica verificada'),'No confundir ausencia de inventario externo con falta del Atlas: '+id);
+  const html=output.innerHTML;
+  assert.ok(html.includes(escapeHtml(p.description.slice(0,22))),'No aparece descripción: '+id);
+  assert.ok(html.includes('Atlas SNAP 2026, página '+p.page),'Falta página original: '+id);
+  assert.ok(html.includes('Fichas del Atlas disponibles: <strong>1 de 1</strong>'),'Contador: '+id);
+  assert.ok(html.includes('atlas-comparison-card')&&!html.includes('<table'),'Ficha adaptable: '+id);
+  assert.ok(html.includes(escapeHtml(g.areaLabel))&&html.includes(escapeHtml(g.creation)),'Datos generales visibles: '+id);
+  for(const entry of [...c.flora,...c.fauna]){
+   assert.ok(html.includes(escapeHtml(entry.common)),'Valor de conservación: '+id+' '+entry.common);
+   if(entry.scientific)assert.ok(html.includes(escapeHtml(entry.scientific)));
+  }
+  for(const row of rows)assert.ok(html.includes(escapeHtml(row.label))&&html.includes(escapeHtml(row.ha)),'Dato Atlas: '+id+' '+row.label);
+  if(!c.flora.length)assert.ok(html.includes('no enumera plantas'));
+  if(m.marine.length)assert.ok(html.includes('Sistemas submareales'));
+  assert.ok(!html.includes('Sin evidencia específica verificada'),'No confundir falta de investigación externa con falta del Atlas: '+id);
+  context.currentFeature=feature.properties;
+  const profile=vm.runInContext('atlasProfileMarkup(currentFeature)',context);
+  assert.ok(profile.includes('atlas-full-details')&&profile.includes(escapeHtml(c.fauna[0]?.common||c.flora[0]?.common)),'Ficha principal: '+id);
  }
+ assert.equal(values,468);
+ assert.equal(numbers,639);
  context.compareIds=['HB01006','HB01041'];
  vm.runInContext('renderCompare()',context);
  assert.ok(output.innerHTML.includes('Fichas del Atlas disponibles: <strong>2 de 2</strong>'));
+ assert.equal((output.innerHTML.match(/class="atlas-comparison-card"/g)||[]).length,2);
  assert.ok(output.innerHTML.includes('Ver investigaciones específicas adicionales'));
  assert.ok(output.innerHTML.includes('class="compare-history"'));
+ context.compareIds=['HB01002'];
+ vm.runInContext('renderCompare()',context);
+ for(const word of ['Chuquiragua','Chuquiraga jussieui','24.018,56','13.844,35','31.072,21','32.819,47'])assert.ok(output.innerHTML.includes(word),'Cotopaxi: '+word);
+ const html=fs.readFileSync(path.join(root,'map/index.html'),'utf8');
+ for(const file of ['atlas-general.js','atlas-conservation.js','atlas-metrics.js'])assert.ok(html.includes('src="assets/'+file+'"')&&html.indexOf(file)<html.indexOf('explorer.js'));
 });
