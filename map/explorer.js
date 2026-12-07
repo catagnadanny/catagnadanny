@@ -113,16 +113,19 @@ function atlasPhotoCreditMarkup(photo){
 }
 function atlasSpeciesList(title,items,emptyText,kind,images){
  return '<section class="atlas-species '+kind+'"><div class="atlas-species-heading"><h5>'+title+'</h5>'+(items.length?'<span>'+items.length+' '+(items.length===1?'destacada':'destacadas')+'</span>':'')+'</div>'+(items.length
- ?'<ul>'+items.map(v=>{
+ ?'<ul>'+items.map((v,index)=>{
   const photo=atlasSpeciesImage(v,kind,images);
   const withheld=photo?.status==='withheld',nameInReview=photo?.nameStatus==='review';
   const label=v.common+(v.scientific?' ('+v.scientific+')':'');
+  const detailHref=images?.page?'especie.html?page='+encodeURIComponent(images.page)+'&amp;kind='+encodeURIComponent(kind)+'&amp;index='+index:'';
+  const detailLabel='Ampliar información de '+label;
+  const link=(markup,cls)=>detailHref?'<a class="'+cls+'" href="'+detailHref+'" target="_top" aria-label="'+esc(detailLabel)+'">'+markup+'</a>':markup;
   const thumbnail=withheld?'<span class="atlas-species-thumb atlas-species-placeholder atlas-species-review">Fotografía en revisión</span>':photo?.src?'<span class="atlas-species-thumb"><img class="atlas-species-image" src="'+esc(photo.src)+'" width="'+Number(photo.width||64)+'" height="'+Number(photo.height||64)+'" alt="'+esc(photo.alt||(photo.source?'Fotografía de referencia de '+label:label+' · Atlas SNAP 2026'))+'" loading="lazy" decoding="async"><span class="atlas-image-fallback" hidden>Sin imagen</span></span>':'<span class="atlas-species-thumb atlas-species-placeholder" aria-label="Sin fotografía verificada">Sin imagen</span>';
   const scientific=v.scientific?(nameInReview?'<small class="atlas-name-review">Nombre del Atlas en revisión: <i>'+esc(v.scientific)+'</i></small>':'<i>'+esc(v.scientific)+'</i>'):'';
   const reviewNote=withheld&&photo.reviewNote?'<small class="atlas-review-note">'+esc(photo.reviewNote)+'</small>':'';
   const credit=atlasPhotoCreditMarkup(photo);
   const sourceInfo=photo?.sourceNote||credit?'<details class="atlas-species-credit"><summary>'+(withheld?'Fuente de la ficha':photo?.sourceNote?'Imagen de referencia · fuente':'Créditos de la imagen')+'</summary>'+(photo?.sourceNote?'<small class="atlas-image-note">'+esc(photo.sourceNote)+'</small>':'')+credit+'</details>':'';
-  return '<li class="atlas-species-card'+(withheld?' atlas-species-under-review':'')+'">'+thumbnail+'<div><strong>'+esc(v.common)+'</strong>'+scientific+reviewNote+sourceInfo+'</div></li>';
+  return '<li class="atlas-species-card'+(withheld?' atlas-species-under-review':'')+'">'+link(thumbnail,'atlas-species-photo-link')+'<div>'+link('<strong>'+esc(v.common)+'</strong>','atlas-species-name-link')+scientific+reviewNote+link('Ver ficha de especie ↗','atlas-species-detail-link')+sourceInfo+'</div></li>';
  }).join('')+'</ul>'
  :'<p class="atlas-scope">'+emptyText+'</p>')+'</section>';
 }

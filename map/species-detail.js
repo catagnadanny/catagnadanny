@@ -1,0 +1,170 @@
+(function(){
+'use strict';
+const ATLAS='https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/';
+const UNAVAILABLE='Información específica no disponible.';
+const $=id=>document.getElementById(id);
+const norm=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase();
+const isBinomial=s=>/^[A-Z][a-z][A-Za-z-]* [a-z][a-z-]+(?: [a-z][a-z-]+)?$/.test(String(s||'').trim());
+function recordFor(params,conservation,images,profiles){
+ const page=params.get('page'),kind=params.get('kind'),index=params.get('index');
+ if(!/^\d+$/.test(page||'')||!['flora','fauna'].includes(kind)||!(/^(0|[1-9]\d*)$/.test(index||'')))return null;
+ const catalog=images[page],v=conservation[page]?.[kind]?.[Number(index)];
+ if(!v||!catalog?.areaId||!profiles[catalog.areaId]||profiles[catalog.areaId].page!==Number(page))return null;
+ const candidates=(catalog.species||[]).filter(x=>x.kind===kind&&x.common===v.common);
+ const photo=candidates.find(x=>norm(x.scientific)===norm(v.scientific))||candidates[0]||null;
+ return {page,kind,index:Number(index),species:v,photo,catalog,profile:profiles[catalog.areaId],nameReview:photo?.nameStatus==='review'};
+}
+function exactTaxon(results,name){
+ if(!isBinomial(name)||!Array.isArray(results))return null;
+ const matches=results.filter(t=>t?.is_active===true&&['species','subspecies','variety','form'].includes(t.rank)&&norm(t.name)===norm(name)&&Number.isSafeInteger(t.id)&&t.id>0);
+ return matches.length===1?matches[0]:null;
+}
+function gbifMatch(t,name){
+ if(!isBinomial(name)||!t||t.matchType!=='EXACT'||!['SPECIES','SUBSPECIES','VARIETY','FORM'].includes(t.rank)||!Number.isSafeInteger(t.usageKey)||t.usageKey<1)return null;
+ const canonical=norm(t.canonicalName||t.species||'');
+ if(canonical!==norm(name))return null;
+ return t;
+}
+function openPhoto(t){
+ const p=t?.default_photo,code=norm(p?.license_code);
+ const licenses={'cc0':['CC0 1.0','https://creativecommons.org/publicdomain/zero/1.0/'],'cc-by':['CC BY (según iNaturalist)','https://www.inaturalist.org/pages/licenses'],'cc-by-sa':['CC BY-SA (según iNaturalist)','https://www.inaturalist.org/pages/licenses']};
+ if(!p||!licenses[code]||typeof p.attribution!=='string'||!p.attribution.trim()||!Number.isSafeInteger(p.id)||p.id<1)return null;
+ try{const u=new URL(p.large_url||p.medium_url||p.url);if(u.protocol!=='https:'||u.hostname!=='inaturalist-open-data.s3.amazonaws.com'||!new RegExp('^/photos/'+p.id+'/').test(u.pathname))return null;
+ u.pathname=u.pathname.replace(/\/(?:square|thumb|small|medium|large)\.(jpg|jpeg|png|webp)$/i,'/large.$1');
+ return {url:u.href,source:'https://www.inaturalist.org/photos/'+p.id,credit:p.attribution,license:licenses[code][0],licenseURL:licenses[code][1]};
+ }catch{return null;}
+}
+function wikiPage(data,name){
+ const pages=data?.query?.pages;
+ if(!Array.isArray(pages)||pages.length!==1)return null;
+ const p=pages[0];
+ if(p.missing||p.pageprops?.disambiguation!==undefined||p.ns!==0||!Number.isSafeInteger(p.pageid)||typeof p.extract!=='string'||!p.extract.trim())return null;
+ if(norm(p.title)!==norm(name)&&!norm(p.extract.slice(0,260)).includes(norm(name)))return null;
+ return {text:p.extract.trim(),url:'https://es.wikipedia.org/?curid='+p.pageid,title:p.title};
+}
+function el(tag,text,cls){
+ const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;
+}
+function link(label,url,external=true){
+ const a=el('a',label);try{const u=new URL(url,location.href);if(u.protocol!=='https:'&&u.origin!==location.origin)return el('span',label);a.href=u.href;}catch{return el('span',label);}
+ if(external){a.target='_blank';a.rel='noopener noreferrer';}return a;
+}
+function box(title,cls=''){const s=el('section',null,'sp-box '+cls);s.append(el('h2',title));return s;}
+function addField(dl,label,value){const row=el('div');row.append(el('dt',label),el('dd',value||UNAVAILABLE));dl.append(row);return row.lastChild;}
+function appendSources(host,sources){const ul=el('ul',null,'sp-refs');for(const [name,url] of sources){const li=el('li');li.append(link(name,url));ul.append(li);}host.append(ul);}
+function figure(src,alt,caption,links,original=false){
+ const f=el('figure',null,'sp-figure'),stage=el('div',null,'sp-photo-stage'+(original?' sp-original':''));
+ const a=link('',src),img=el('img');img.alt=alt;img.decoding='async';img.referrerPolicy='no-referrer';img.src=src;
+ img.addEventListener('error',()=>{stage.replaceChildren(el('p','Fotografía no disponible. Consulta su fuente.','sp-unavailable'));},{once:true});
+ a.append(img);stage.append(a);const cap=el('figcaption',caption,'sp-caption');
+ for(const [label,url] of links){cap.append(document.createTextNode(' · '),link(label,url));}
+ f.append(stage,cap);return f;
+}
+const requestCache=new Map();
+function json(url){
+ if(requestCache.has(url))return requestCache.get(url);
+ const p=(async()=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);try{const r=await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('Fuente no disponible');return await r.json();}finally{clearTimeout(timer);}})();
+ requestCache.set(url,p);p.catch(()=>requestCache.delete(url));return p;
+}
+function endpoint(base,params){const u=new URL(base);for(const [k,v] of Object.entries(params))u.searchParams.set(k,String(v));return u.href;}
+async function enrich(rec,ui,curated){
+ const name=rec.species.scientific;
+ if(rec.nameReview||!isBinomial(name)){
+  ui.status.textContent=rec.nameReview?'Nombre del Atlas en revisión. No se realizan coincidencias automáticas.':'El Atlas no aporta un nombre científico específico verificable. No se deduce una especie a partir del nombre común.';
+  return;
+ }
+ ui.status.textContent='Consultando información externa del nombre científico…';
+ const q={q:name,locale:'es',is_active:true,per_page:15};
+ const [gb,inat,wiki]=await Promise.allSettled([
+  json(endpoint('https://api.gbif.org/v1/species/match',{name,strict:true})),
+  json(endpoint('https://api.inaturalist.org/v1/taxa',q)),
+  json(endpoint('https://es.wikipedia.org/w/api.php',{action:'query',prop:'extracts|pageprops',exintro:1,explaintext:1,exchars:1000,redirects:1,format:'json',formatversion:2,origin:'*',titles:name}))
+ ]);
+ const g=gb.status==='fulfilled'?gbifMatch(gb.value,name):null;
+ const taxon=inat.status==='fulfilled'?exactTaxon(inat.value.results,name):null;
+ const w=wiki.status==='fulfilled'?wikiPage(wiki.value,name):null;
+ let count=0;
+ if(g){
+  count++;const key=g.acceptedUsageKey||g.usageKey;
+  const dl=el('dl',null,'sp-info-list');
+  for(const [label,field] of [['Reino','kingdom'],['Filo o división','phylum'],['Clase','class'],['Orden','order'],['Familia','family'],['Género','genus']])if(g[field])addField(dl,label,g[field]);
+  addField(dl,'Nombre consultado en GBIF',g.scientificName||name);
+  if(g.status)addField(dl,'Estado del nombre en la taxonomía de GBIF',g.status==='ACCEPTED'?'Aceptado':g.status==='SYNONYM'?'Sinónimo':g.status);
+  ui.taxonomy.replaceChildren(dl);ui.refs.append(link('Ficha taxonómica GBIF','https://www.gbif.org/species/'+key),document.createElement(' · '),link('Registros en Ecuador (GBIF)','https://www.gbif.org/occurrence/search?taxon_key='+key+'&country=EC'),el('p','Los registros de ocurrencia no constituyen un inventario exhaustivo ni demuestran presencia actual dentro de un área protegida.','sp-note'));
+  if(!curated?.family&&g.family)ui.family.textContent=g.family;
+  const [pr,dist,red]=await Promise.allSettled([
+   json('https://api.gbif.org/v1/species/'+key+'/speciesProfiles?limit=20'),
+   json('https://api.gbif.org/v1/species/'+key+'/distributions?limit=30'),
+   json('https://api.gbif.org/v1/species/'+key+'/iucnRedListCategory')
+  ]);
+  const rows=x=>Array.isArray(x)?x:Array.isArray(x?.results)?x.results:[];
+  if(!curated?.habitat&&pr.status==='fulfilled'){
+   const habitats=new Set();
+   for(const v of rows(pr.value)){if(v.terrestrial===true)habitats.add('Terrestre');if(v.freshwater===true)habitats.add('Agua dulce');if(v.marine===true)habitats.add('Marino');}
+   if(habitats.size){ui.habitat.textContent=[...habitats].join(', ')+' (clasificación general de GBIF).';}
+  }
+  if(!curated?.distribution&&dist.status==='fulfilled'){
+   const places=[...new Set(rows(dist.value).map(v=>v.country||v.locality).filter(v=>typeof v==='string'&&v.length<100))].slice(0,8);
+   if(places.length){ui.distribution.textContent='Localidades o países incluidos en registros de distribución de GBIF: '+places.join('; ')+'. Lista parcial; no representa toda la distribución natural.';}
+  }
+  if(red.status==='fulfilled'){
+   const labels={LC:'Preocupación menor',NT:'Casi amenazada',VU:'Vulnerable',EN:'En peligro',CR:'En peligro crítico',EW:'Extinta en estado silvestre',EX:'Extinta',DD:'Datos insuficientes',NE:'No evaluada'};
+   const code=typeof red.value==='string'?red.value:red.value?.category||red.value?.iucnRedListCategory;
+   if(Object.hasOwn(labels,code)){const p=el('p','Categoría global referida por GBIF: '+labels[code]+' ('+code+'). Verifica la fecha y el ámbito de la evaluación.','sp-note');ui.conservation.append(p,link('Consultar Lista Roja de la UICN','https://www.iucnredlist.org/search?query='+encodeURIComponent(name)));}
+  }
+ }
+ if(taxon){
+  count++;ui.refs.append(link('Ficha de iNaturalist','https://www.inaturalist.org/taxa/'+taxon.id),document.createElement(' · '),link('Fotografías y observaciones','https://www.inaturalist.org/taxa/'+taxon.id+'/browse_photos'),el('p','Las fotografías de referencia no prueban un registro dentro de esta área.','sp-note'));
+  if(!rec.photo||rec.photo.status!=='withheld'){
+   const photo=openPhoto(taxon);
+   if(photo){ui.extra.hidden=false;ui.extra.append(figure(photo.url,name+' — fotografía de referencia',photo.credit+' · Imagen de referencia del taxón, no de esta área.',[['Fuente original',photo.source],[photo.license,photo.licenseURL]]));}
+  }
+ }
+ if(w){
+  count++;ui.wiki.hidden=false;ui.wiki.append(el('p',w.text),el('p','Extracto introductorio de Wikipedia en español, consultado en línea. No es evidencia local.','sp-note'),link('Artículo: '+w.title,w.url),document.createTextNode(' · '),link('CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'));
+  if(!curated?.description)ui.description.textContent='Consulta el resumen general de la especie en la sección inferior, atribuido a Wikipedia.';
+ }
+ ui.status.textContent=count?'Fuentes externas disponibles: '+count+' de 3. Los campos no documentados permanecen sin información específica.':'No se obtuvo información externa con una coincidencia exacta. Se conserva la ficha original del Atlas y sus fuentes.';
+}
+function start(){
+ const main=$('contenido');const params=new URLSearchParams(location.search),rec=recordFor(params,ATLAS_CONSERVATION,window.ATLAS_IMAGES,ATLAS_PROFILES);
+ if(!rec){main.replaceChildren(el('h1','Ficha de especie no disponible'),el('p','El enlace no identifica un registro válido del catálogo.'),link('Volver al mapa SIG','index.html',false));return;}
+ const {species:v,photo,catalog,profile}=rec;const name=v.scientific||'',area=catalog.areaName||catalog.areaId;
+ const areaLink='index.html?area='+encodeURIComponent(catalog.areaId)+'&view=ficha';
+ $('sp-back').href=areaLink;
+ $('sp-back').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch{}});
+ document.title=v.common+' · BioSIG';
+ const intro=el('section',null,'sp-intro');
+ intro.append(el('p','BIOSIG · '+(rec.kind==='flora'?'FLORA':'FAUNA')+' DEL ECUADOR','sp-kicker'),el('h1',v.common),el('p',name?(rec.nameReview?'Nombre del Atlas en revisión: ':'')+name:'Nombre científico no documentado en el Atlas','sp-scientific'));
+ const loc=el('p','Especie o grupo destacado en: ');loc.append(link(area,areaLink,false),document.createTextNode(' · '),link('Atlas SNAP 2026, página '+rec.page,ATLAS));intro.append(loc);
+ const layout=el('div',null,'sp-grid'),left=el('div'),right=el('div');layout.append(left,right);
+ const photos=box('Fotografía del registro');
+ if(photo?.status==='withheld'){photos.append(el('p','Fotografía en revisión. No se muestra una imagen con identificación no confirmada.','sp-unavailable'));if(photo.reviewNote)photos.append(el('p',photo.reviewNote));}
+ else if(photo?.src){
+  const attribution=photo.author||photo.credit||'Atlas SNAP 2026';
+  const sourceLinks=[['Procedencia',photo.source||ATLAS]];
+  if(photo.originalSource)sourceLinks.push(['Imagen original',photo.originalSource]);
+  if(photo.license&&photo.licenseUrl)sourceLinks.push([photo.license,photo.licenseUrl]);
+  photos.append(figure(photo.src,photo.alt||v.common,attribution+(photo.license&&!photo.licenseUrl?' · '+photo.license:''),sourceLinks,true));
+  if(photo.sourceNote)photos.append(el('p',photo.sourceNote,'sp-note'));
+  if(Number(photo.width)>0&&Number(photo.height)>0)photos.append(el('p','Resolución del archivo en BioSIG: '+photo.width+' × '+photo.height+' px. La ampliación no agrega detalle nuevo.','sp-note'));
+ }else photos.append(el('p','Fotografía no disponible.','sp-unavailable'));
+ left.append(photos);
+ const extra=box('Fotografía de referencia ampliada');extra.hidden=true;left.append(extra);
+ const areaBox=box('Relación con el área protegida');areaBox.append(el('p',profile.description),el('p','Descripción del territorio según el Atlas; no equivale al hábitat completo de la especie ni demuestra su abundancia actual.','sp-note'),link('Consultar el Atlas · página '+rec.page,ATLAS));left.append(areaBox);
+ const curated=!rec.nameReview?window.BIOSIG_SPECIES_STUDY?.[name]:null;
+ const learning=box('Información biológica');const dl=el('dl',null,'sp-info-list');
+ const family=addField(dl,'Familia',curated?.family),description=addField(dl,'Descripción e identificación',curated?.description),habitat=addField(dl,'Hábitat',curated?.habitat),distribution=addField(dl,'Distribución',curated?.distribution),role=addField(dl,'Función ecológica',curated?.role),conservation=addField(dl,'Conservación y amenazas',curated?.conservation);
+ learning.append(dl);if(curated?.sources){learning.append(el('h3','Fuentes de esta síntesis'));appendSources(learning,curated.sources);}
+ right.append(learning);
+ const taxonomyBox=box('Clasificación taxonómica y fuentes externas'),status=el('p','Consultando…','sp-status'),taxonomy=el('div',UNAVAILABLE,'sp-note'),refs=el('div');
+ status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ taxonomyBox.append(status,taxonomy,refs);right.append(taxonomyBox);
+ const wiki=box('Descripción general complementaria');wiki.hidden=true;right.append(wiki);
+ const activity=box('Aprende con esta ficha','sp-activity');activity.append(el('p',rec.kind==='flora'?'Observa las características de la planta. ¿Qué relación puedes proponer entre su forma y el ambiente? Contrasta tu explicación con una fuente.':'Observa los rasgos del animal. ¿Qué relación puede existir entre ellos, su alimentación y el ambiente? Contrasta tu explicación con una fuente.'),el('p','Registra nombre, área, fuente y fecha. Distingue la observación de la imagen, el dato documentado y tu hipótesis.'));right.append(activity);
+ main.replaceChildren(intro,layout);
+ enrich(rec,{status,taxonomy,refs,extra,wiki,family,description,habitat,distribution,role,conservation},curated).catch(()=>{status.textContent='No fue posible consultar información externa. La ficha original y sus fuentes permanecen disponibles.';});
+}
+if(typeof module==='object'&&module.exports)module.exports={recordFor,isBinomial,exactTaxon,gbifMatch,openPhoto,wikiPage};
+if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();}
+})();

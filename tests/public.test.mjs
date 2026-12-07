@@ -189,8 +189,8 @@ test('MapBiomas multitemporal conserva el piloto y seis capas filtrables',()=>{
  const meta=JSON.parse(fs.readFileSync(path.join(root,'map/assets/mapbiomas/metadata.json'),'utf8'));
  assert.ok(viewer.includes('href="mapbiomas-history.css"'));
  assert.ok(viewer.includes('src="mapbiomas-history.js"'));
- assert.ok(bridge.includes('href="mapbiomas.html"'),'El SIG debe enlazar al apartado independiente');
- assert.ok(bridge.includes("anchor.insertAdjacentElement('afterend',section)"),'La tarjeta se ubica después del mapa SNAP');
+ assert.ok(bridge.includes("new URL('mapbiomas.html'"),'El SIG conserva los enlaces históricos al apartado independiente');
+ assert.ok(!bridge.includes('mapbiomas-entry')&&!bridge.includes('insertAdjacentElement'),'La tarjeta no debe aparecer dentro del mapa SNAP');
  assert.ok(bridge.includes('window.location.replace'),'Los enlaces históricos redirigen al comparador');
  assert.ok(!bridge.includes('L.imageOverlay'),'El mapa SNAP no debe cargar capas temporales');
  assert.ok(home.includes('href="map/mapbiomas.html"'),'Se agrega acceso en la navegación principal');
@@ -351,6 +351,10 @@ test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conserva
    assert.ok(markup.includes('Atlas SNAP 2026, página '+p.page),'La procedencia sigue visible en cada vista: '+id);
    const cards=[...markup.matchAll(/<li\b[^>]*class="[^"]*\batlas-species-card\b[^"]*"[^>]*>([\s\S]*?)<\/li>/g)].map(match=>match[1]);
    assert.equal(cards.length,6,'Se muestran los seis valores de conservación: '+id);
+   for(const kind of ['flora','fauna'])for(let i=0;i<c[kind].length;i++){
+    const href='especie.html?page='+p.page+'&amp;kind='+kind+'&amp;index='+i;
+    assert.equal(markup.split('href="'+href+'"').length-1,3,'Foto, nombre y ficha individual accesibles: '+id+' '+kind+' '+i);
+   }
    for(const photo of images[p.page].species){
     const card=cards.find(card=>card.includes('<strong>'+escapeHtml(photo.common)+'</strong>'));
     assert.ok(card,'Tarjeta de '+photo.common+' en '+id);
