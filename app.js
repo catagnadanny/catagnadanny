@@ -49,7 +49,7 @@ function guidesView(){
  <div class="actions"><a class="button" href="map/guias/guia-${g.id}.html">Leer guía ${g.id}</a><a class="button secondary" href="${esc(g.url)}" target="_blank" rel="noopener">Trabajar en el SIG ↗</a></div>
  </article>`).join('')}
  </div>
- <aside class="guides-footer-note"><strong>Uso de las fuentes:</strong> las fichas del Atlas están disponibles para las 78 áreas; los inventarios externos detallados solo se muestran cuando tienen fuente propia. Consulta también <a href="map/mapbiomas.html">la comparación de cobertura 2000–2024</a> para las Guías 2B y 3A.</aside>
+ <aside class="guides-footer-note"><strong>Uso de las fuentes:</strong> las fichas del Atlas están disponibles para las 78 áreas; los inventarios externos detallados solo se muestran cuando tienen fuente propia. Consulta también <a href="map/mapbiomas.html">la comparación de cobertura 2000–2025</a> para las Guías 2B y 3A.</aside>
  </section>`;
 }
 
@@ -57,7 +57,7 @@ function mapView(){return `<section class="wrap map-page">${heading('Explorador 
 <div class="map-main-actions"><a class="button secondary" href="map/index.html" target="_blank" rel="noopener">Abrir mapa en página completa ↗</a></div>
 <details class="map-page-extra"><summary>Fuente cartográfica y otras herramientas</summary><div class="map-coverage"><strong>78 áreas protegidas continentales y marino-costeras, con fichas descriptivas del Atlas SNAP 2026.</strong>
 <p>La capa de IDE Ambiente comprende las áreas seleccionadas del continente y el litoral, excluyendo Galápagos y la Reserva Marina Hermandad. La fecha exacta de edición no está confirmada. <a href="http://ide.ambiente.gob.ec/mapainteractivo/" target="_blank" rel="noopener">Geoportal oficial</a> · <a href="https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/" target="_blank" rel="noopener">Atlas SNAP 2026</a>.</p></div>
-<div class="actions"><a class="text-link" href="map/assets/protected-areas.geojson" download>Descargar cartografía SNAP</a><a class="text-link" href="map/mapbiomas.html">Comparación de cobertura 2000–2024 ↗</a><a class="text-link" href="#guias">Ver guías didácticas →</a></div></details>
+<div class="actions"><a class="text-link" href="map/assets/protected-areas.geojson" download>Descargar cartografía SNAP</a><a class="text-link" href="map/mapbiomas.html">Comparación de cobertura 2000–2025 ↗</a><a class="text-link" href="#guias">Ver guías didácticas →</a></div></details>
 <iframe class="map-frame" src="map/index.html" title="Mapa interactivo de áreas protegidas del Ecuador" loading="lazy"></iframe>
 </section>`}
 function library(){return `<section class="wrap">${heading('Bibliografía','Aprende con fuentes verificables','Libros, publicaciones científicas y fuentes institucionales para contextualizar los recursos y contrastar las evidencias.')}<label class="search-label" for="bibliography-search">Buscar por autor, título o tema<input id="bibliography-search" type="search" placeholder="Biodiversidad, conservación, QGIS…"></label><ol class="bibliography">${bibliography.map(r=>`<li data-reference="${esc(r.citation.toLowerCase())}"><p>${esc(r.citation)}</p><a href="${esc(r.url)}" target="_blank" rel="noopener">Consultar fuente</a></li>`).join('')}</ol><p id="no-references" hidden>No se encontraron referencias para esa búsqueda.</p><div class="note">Los recursos incorporados deben incluir sus propias fuentes y créditos. Las normas, categorías de amenaza y cifras de biodiversidad deben contrastarse con documentos fechados.</div></section>`}

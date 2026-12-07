@@ -178,7 +178,7 @@ test('Lección Ecuador país megadiverso usa lenguaje natural sin mencionar cont
  new vm.Script(script);
 });
 
-test('MapBiomas 2000 y 2024 tiene apartado propio y leyenda junto al mapa',()=>{
+test('MapBiomas multitemporal conserva el piloto y seis capas filtrables',()=>{
  const viewer=fs.readFileSync(path.join(root,'map/index.html'),'utf8');
  const portal=fs.readFileSync(path.join(root,'map/mapbiomas.html'),'utf8');
  const bridge=fs.readFileSync(path.join(root,'map/mapbiomas-history.js'),'utf8');
@@ -199,17 +199,22 @@ test('MapBiomas 2000 y 2024 tiene apartado propio y leyenda junto al mapa',()=>{
  assert.ok(portal.includes('id="mb-map"'));
  assert.ok(portal.includes('<aside class="mb-sidebar"'));
  assert.ok(portal.includes('id="mb-legend-title"'));
- assert.equal((portal.match(/<li><span class="mb-color"/g)||[]).length,21,'Leyenda completa de códigos y colores');
+ const series=JSON.parse(fs.readFileSync(path.join(root,'map/assets/mapbiomas/series-metadata.json'),'utf8'));
+ assert.deepEqual(series.years,[2000,2005,2010,2015,2020,2025]);
+ assert.equal(new Set(series.groups.flatMap(g=>g.items.map(i=>i.code))).size,21,'Leyenda completa de códigos y colores');
+ for(const id of ['mb-from','mb-to','mb-all','mb-none','mb-layer-list','mb-play','mb-boundaries'])assert.ok(portal.includes('id="'+id+'"'));
+ for(const year of series.years){const png=fs.readFileSync(path.join(root,'map',series.yearsData[year].file));assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),1800);assert.equal(png.readUInt32BE(20),1731);assert.equal(png[25],0);}
  assert.ok(portal.includes('id="mb-mode"'));
  assert.ok(portal.includes('id="mb-area"'));
  assert.ok(portal.includes('id="mb-opacity"'));
  assert.ok(portal.includes('id="mb-split"'));
  assert.ok(portal.includes('src="mapbiomas-page.js"'));
  assert.ok(module.includes('L.imageOverlay('));
- assert.ok(module.includes('biosig-mb-2000')&&module.includes('biosig-mb-2024'));
- assert.ok(module.includes("active==='compare'"));
+ assert.ok(module.includes('mb-left-pane')&&module.includes('mb-right-pane'));
+ assert.ok(module.includes('colorize(')&&module.includes('new Set(enabled)'));
+ assert.ok(module.includes("mode.value==='compare'"));
  assert.ok(module.includes('updateClip()'));
- assert.ok(module.includes("map.createPane('mb-snap-borders')"));
+ assert.ok(module.includes("'mb-snap-borders'")&&module.includes("map.createPane(name)"));
  assert.ok(module.includes('PROTECTED_AREAS.features'));
  assert.ok(module.includes('CC BY 4.0'));
  assert.ok(css.includes('grid-template-columns:minmax(0,1fr) minmax(230px,295px)'),'Mapa y leyenda a dos columnas');
@@ -230,7 +235,7 @@ test('MapBiomas 2000 y 2024 tiene apartado propio y leyenda junto al mapa',()=>{
    assert.equal(raster.subarray(0,8).toString('hex'),'89504e470d0a1a0a','Firma PNG '+year);
    assert.equal(raster.readUInt32BE(16),900,'Ancho de raster '+year);
    assert.equal(raster.readUInt32BE(20),864,'Alto de raster '+year);
-   assert.ok(module.includes('coverage-'+year+'.png'));
+   assert.ok(raster.length>60000,'Se conserva el piloto anterior');
  }
  for(const guide of ['2B','3A']){
   const md=fs.readFileSync(path.join(root,'map/assets/guides/guia-'+guide+'.md'),'utf8');

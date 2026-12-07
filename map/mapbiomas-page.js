@@ -1,151 +1,124 @@
 (function(){
- 'use strict';
- // Visor independiente de MapBiomas. Las capas SNAP originales no se modifican.
- const BOUNDS=[[-5.153275458880048,-82.000195428055],[1.469823467876361,-75.1043679810399]];
- const FILES={'2000':'assets/mapbiomas/coverage-2000.png','2024':'assets/mapbiomas/coverage-2024.png'};
- const ATTRIBUTION='<a href="https://ecuador.mapbiomas.org/iniciativas-y-productos/cobertura-y-uso-del-suelo/cobertura-30m/" target="_blank" rel="noopener">MapBiomas Ecuador</a> · CC BY 4.0';
- function start(){
-  const container=document.getElementById('mb-map');
-  const status=document.getElementById('mb-status');
-  if(!container||!status)return;
-  if(!window.L||!window.GEOGRAPHY||typeof PROTECTED_AREAS==='undefined'){
-   status.textContent='No se pudo cargar la cartografía. Revisa la conexión y actualiza la página.';
-   return;
-  }
-  const params=new URLSearchParams(window.location.search);
-  const map=L.map(container,{scrollWheelZoom:false,minZoom:5,maxZoom:15,maxBounds:[[-7,-84],[4,-73]],maxBoundsViscosity:.85}).fitBounds(BOUNDS);
-  const basePane=map.createPane('mb-base-land');
-  basePane.style.zIndex='250';
-  basePane.style.pointerEvents='none';
-  L.geoJSON(GEOGRAPHY,{pane:'mb-base-land',style:{weight:1,color:'#aec4b0',fillColor:'#e1edda',fillOpacity:1},interactive:false}).addTo(map);
-  const pane2000=map.createPane('biosig-mb-2000');
-  const pane2024=map.createPane('biosig-mb-2024');
-  for(const [pane,z]of [[pane2000,'350'],[pane2024,'351']]){
-   pane.style.zIndex=z;
-   pane.style.pointerEvents='none';
-  }
-  const outlinesPane=map.createPane('mb-snap-borders');
-  outlinesPane.style.zIndex='450';
-  const outlineLayers=new Map();
-  const features=PROTECTED_AREAS.features;
-  const areaSelect=document.getElementById('mb-area');
-  const areaById=new Map(features.map(f=>[f.properties.id,f]));
-  const displayName=f=>f.properties.name.replace('Yasuni','Yasuní').replace('Rio ','Río ');
-  for(const f of [...features].sort((a,b)=>a.properties.name.localeCompare(b.properties.name,'es'))){
-   const option=document.createElement('option');
-   option.value=f.properties.id;
-   option.textContent=displayName(f);
-   areaSelect.appendChild(option);
-  }
-  const outlines=L.featureGroup().addTo(map);
-  for(const feature of features){
-   const a=feature.properties;
-   const shape=L.geoJSON(feature,{
-    pane:'mb-snap-borders',
-    style:{color:'#f7faf4',weight:1.1,fillColor:'#ffffff',fillOpacity:0,opacity:.9}
-   });
-   shape.bindTooltip(displayName(feature),{sticky:true});
-   shape.on('click',()=>focusArea(a.id));
-   shape.addTo(outlines);
-   outlineLayers.set(a.id,shape);
-  }
-  map.attributionControl.addAttribution(ATTRIBUTION+' · <a href="http://ide.ambiente.gob.ec/mapainteractivo/" target="_blank" rel="noopener">IDE Ambiente / SNAP</a>');
-  L.control.scale({imperial:false}).addTo(map);
-  const opacity=document.getElementById('mb-opacity');
-  const opacityValue=document.getElementById('mb-opacity-value');
-  const mode=document.getElementById('mb-mode');
-  const split=document.getElementById('mb-split');
-  const splitValue=document.getElementById('mb-split-value');
-  const swipe=document.getElementById('mb-swipe');
-  const switcher=document.getElementById('mb-switch');
-  const layers={
-   '2000':L.imageOverlay(FILES['2000'],BOUNDS,{pane:'biosig-mb-2000',opacity:.8,interactive:false,className:'mb-raster-image',attribution:ATTRIBUTION,alt:'Cobertura del suelo de 2000 según MapBiomas Ecuador'}),
-   '2024':L.imageOverlay(FILES['2024'],BOUNDS,{pane:'biosig-mb-2024',opacity:.8,interactive:false,className:'mb-raster-image',attribution:ATTRIBUTION,alt:'Cobertura del suelo de 2024 según MapBiomas Ecuador'})
-  };
-  const splitLine=document.createElement('div');
-  splitLine.className='mb-map-divider';
-  splitLine.hidden=true;
-  splitLine.setAttribute('aria-hidden','true');
-  container.appendChild(splitLine);
-  let active='';
-  let focusedArea='';
-  function updateClip(){
-   if(active!=='compare')return;
-   const image=layers['2024'].getElement();
-   if(!image)return;
-   const rect=image.getBoundingClientRect();
-   const mapRect=container.getBoundingClientRect();
-   if(!rect.width||!mapRect.width)return;
-   const splitAt=mapRect.left+mapRect.width*Number(split.value)/100;
-   const percent=Math.max(0,Math.min(100,(splitAt-rect.left)/rect.width*100));
-   image.style.clipPath='inset(0 '+(100-percent)+'% 0 0)';
-   splitLine.style.left=split.value+'%';
-   splitValue.value=split.value+' %';
-  }
-  function refreshStatus(){
-   const name=focusedArea?displayName(areaById.get(focusedArea)):null;
-   const prefix=name?'Área seleccionada: '+name+'. ':'';
-   const explanation=active==='compare'
-     ?'Comparación activa: 2024 a la izquierda y 2000 a la derecha. Ajusta el deslizador.'
-     :active?'Capa de cobertura '+active+' activa.':'Sin capa histórica; las delimitaciones SNAP siguen visibles.';
-   status.textContent=prefix+explanation;
-  }
-  function setMode(value){
-   active=['2000','2024','compare'].includes(value)?value:'';
-   mode.value=active;
-   for(const layer of Object.values(layers)){
-    if(map.hasLayer(layer))map.removeLayer(layer);
-    layer.getElement()?.style.removeProperty('clip-path');
-   }
-   if(active==='2000'||active==='compare')layers['2000'].addTo(map);
-   if(active==='2024'||active==='compare')layers['2024'].addTo(map);
-   swipe.hidden=active!=='compare';
-   splitLine.hidden=active!=='compare';
-   switcher.disabled=!active;
-   switcher.textContent=active==='compare'?'Ver solo 2000':'Alternar año';
-   refreshStatus();
-   requestAnimationFrame(updateClip);
-  }
-  function focusArea(id){
-   if(!areaById.has(id)){
-    focusedArea='';
-    areaSelect.value='';
-    map.fitBounds(BOUNDS);
-   }else{
-    focusedArea=id;
-    areaSelect.value=id;
-    const layer=outlineLayers.get(id);
-    if(layer)map.fitBounds(layer.getBounds(),{padding:[35,35],maxZoom:12});
-   }
-   for(const [key,layer]of outlineLayers){
-    layer.setStyle({
-     color:key===focusedArea?'#f5bd53':'#f7faf4',
-     weight:key===focusedArea?3.4:1.1,
-     opacity:key===focusedArea?1:.9
-    });
-    if(key===focusedArea)layer.bringToFront();
-   }
-   refreshStatus();
-  }
-  Object.entries(layers).forEach(([year,layer])=>{
-   layer.on('load',updateClip);
-   layer.on('error',()=>{status.textContent='Error al cargar la cobertura de '+year+'. Verifica la conexión y que los PNG estén disponibles.';});
-  });
-  mode.addEventListener('change',()=>setMode(mode.value));
-  opacity.addEventListener('input',()=>{
-   opacityValue.value=opacity.value+' %';
-   for(const layer of Object.values(layers))layer.setOpacity(Number(opacity.value)/100);
-  });
-  split.addEventListener('input',updateClip);
-  switcher.addEventListener('click',()=>setMode(active==='2000'?'2024':'2000'));
-  areaSelect.addEventListener('change',()=>focusArea(areaSelect.value));
-  map.on('zoomend moveend resize viewreset',updateClip);
-  const requested=params.get('mapbiomas');
-  setMode(['2000','2024','compare'].includes(requested)?requested:'compare');
-  const initialArea=params.get('area');
-  if(areaById.has(initialArea))focusArea(initialArea);
-  requestAnimationFrame(()=>{map.invalidateSize();updateClip();});
+'use strict';
+const S=typeof window!=='undefined'?window.BIOSIG_MB_SERIES:null;
+const $=id=>document.getElementById(id);
+const hexRGB=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+function colorize(codes, palette, enabled){
+ const pixels=new Uint8ClampedArray(codes.length*4), lut=new Uint8ClampedArray(256*4);
+ for(const [code,rgb] of palette){if(enabled.has(code))lut.set([...rgb,255],code*4);}
+ for(let i=0,j=0;i<codes.length;i++,j+=4){const k=codes[i]*4;pixels[j]=lut[k];pixels[j+1]=lut[k+1];pixels[j+2]=lut[k+2];pixels[j+3]=lut[k+3];}
+ return pixels;
+}
+function start(){
+ const container=$('mb-map'),status=$('mb-status');
+ if(!container||!status)return;
+ if(!S||!window.L||!window.GEOGRAPHY||typeof PROTECTED_AREAS==='undefined'){status.textContent='No se pudo cargar la cartografía. Actualiza la página.';return;}
+ const years=S.years.map(String), available=[...years,...S.legacyYears.map(String)];
+ const items=S.groups.flatMap(g=>g.items), palette=new Map(items.map(i=>[i.code,hexRGB(i.color)]));
+ const colorCodes=new Map([...palette].map(([code,rgb])=>[rgb.join(','),code]));
+ const enabled=new Set(palette.keys());
+ const params=new URLSearchParams(location.search), requested=params.get('mapbiomas');
+ const bounds=S.bounds, attribution='<a href="'+S.source+'" target="_blank" rel="noopener">MapBiomas Ecuador</a> · CC BY 4.0';
+ const map=L.map(container,{scrollWheelZoom:false,minZoom:5,maxZoom:15,maxBounds:[[-7,-84],[4,-73]],maxBoundsViscosity:.85}).fitBounds(bounds);
+ for(const [name,z] of [['mb-base-land',250],['mb-left-pane',350],['mb-right-pane',351],['mb-snap-borders',450]]){const p=map.createPane(name);p.style.zIndex=String(z);if(name!=='mb-snap-borders')p.style.pointerEvents='none';}
+ const local=L.geoJSON(GEOGRAPHY,{pane:'mb-base-land',style:{weight:1,color:'#aec4b0',fillColor:'#e1edda',fillOpacity:1},interactive:false}).addTo(map);
+ const bases={local:null,satellite:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri',maxZoom:18}),osm:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19})};
+ const outlines=L.featureGroup().addTo(map), outlineLayers=new Map(), areaById=new Map(PROTECTED_AREAS.features.map(f=>[f.properties.id,f]));
+ const displayName=f=>f.properties.name.replace('Yasuni','Yasuní').replace('Rio ','Río ');
+ for(const f of [...areaById.values()].sort((a,b)=>displayName(a).localeCompare(displayName(b),'es'))){
+  const option=document.createElement('option');option.value=f.properties.id;option.textContent=displayName(f);$('mb-area').append(option);
+  const layer=L.geoJSON(f,{pane:'mb-snap-borders',style:{color:'#f7faf4',weight:1.1,fillOpacity:0,opacity:.9}}).bindTooltip(displayName(f),{sticky:true});
+  layer.on('click',()=>focusArea(f.properties.id));layer.addTo(outlines);outlineLayers.set(f.properties.id,layer);
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
- else start();
+ map.attributionControl.addAttribution(attribution+' · <a href="http://ide.ambiente.gob.ec/mapainteractivo/" target="_blank" rel="noopener">IDE Ambiente / SNAP</a>');L.control.scale({imperial:false}).addTo(map);
+ const mode=$('mb-mode'),from=$('mb-from'),to=$('mb-to'),opacity=$('mb-opacity'),split=$('mb-split'),swipe=$('mb-swipe'),play=$('mb-play');
+ for(const select of [from,to]){
+  for(const y of years){const o=document.createElement('option');o.value=y;o.textContent=y;select.append(o);}
+  const extra=document.createElement('optgroup');extra.label='Piloto anterior';for(const y of S.legacyYears){const o=document.createElement('option');o.value=String(y);o.textContent=y+' (piloto)';extra.append(o);}select.append(extra);
+ }
+ from.value=available.includes(params.get('from'))?params.get('from'):'2000';to.value=available.includes(params.get('to'))?params.get('to'):'2025';
+ if(available.includes(requested)){mode.value='single';from.value=requested;}else if(requested==='compare'&&!params.has('to'))to.value='2024';
+ if(params.get('mode')==='none'||params.get('mode')==='single')mode.value=params.get('mode');
+ const line=document.createElement('div');line.className='mb-map-divider';line.hidden=true;line.setAttribute('aria-hidden','true');container.append(line);
+ const cache=new Map();let current=[],generation=0,focused='',playing=false,timer=null,stats=null,statsLoaded=false,trendCode=3;
+ const groupControls=[];
+ function label(text,cls){const el=document.createElement('label');el.className=cls;const cb=document.createElement('input');cb.type='checkbox';el.append(cb,document.createTextNode(text));return [el,cb];}
+ for(const group of S.groups){
+  const details=document.createElement('details');details.className='mb-layer-group';details.open=group===S.groups[0];const summary=document.createElement('summary');summary.textContent=group.name;details.append(summary);
+  const [allLabel,groupBox]=label('Activar grupo','mb-group-toggle');details.append(allLabel);const children=[];
+  for(const item of group.items){const [l,cb]=label('','mb-layer-item');const color=document.createElement('span');color.className='mb-color';color.style.background=item.color;color.setAttribute('aria-hidden','true');const name=document.createElement('span');name.textContent=item.label;const code=document.createElement('small');code.textContent=item.code;l.append(color,name,code);details.append(l);children.push([item.code,cb]);cb.addEventListener('change',()=>{if(cb.checked)enabled.add(item.code);else enabled.delete(item.code);filtersChanged();});}
+  groupBox.addEventListener('change',()=>{for(const [code] of children)if(groupBox.checked)enabled.add(code);else enabled.delete(code);filtersChanged();});groupControls.push({groupBox,children});$('mb-layer-list').append(details);
+ }
+ function refreshFilters(){for(const {groupBox,children} of groupControls){for(const [code,cb] of children)cb.checked=enabled.has(code);const count=children.filter(([code])=>enabled.has(code)).length;groupBox.checked=count===children.length;groupBox.indeterminate=count>0&&count<children.length;}$('mb-layer-count').textContent=enabled.size+' / '+palette.size+' activas';}
+ function filtersChanged(){refreshFilters();render();}
+ $('mb-all').addEventListener('click',()=>{for(const code of palette.keys())enabled.add(code);filtersChanged();});$('mb-none').addEventListener('click',()=>{enabled.clear();filtersChanged();});refreshFilters();
+ for(const y of years){const b=document.createElement('button');b.type='button';b.textContent=y;b.dataset.year=y;b.addEventListener('click',()=>{stop();from.value=y;mode.value='single';render();});$('mb-timeline').append(b);}
+ function syncControls(){const compare=mode.value==='compare';$('mb-to-label').hidden=!compare;to.disabled=!compare;from.disabled=mode.value==='none';swipe.hidden=!compare;line.hidden=!compare;$('mb-left-year').textContent=from.value+' a la izquierda';$('mb-right-year').textContent=to.value+' a la derecha';split.setAttribute('aria-label','Porcentaje del mapa de '+from.value+' a la izquierda');$('mb-switch').textContent=compare?'Ver solo el año inicial':'Comparar dos años';$('mb-switch').disabled=mode.value==='none';for(const b of $('mb-timeline').children)b.setAttribute('aria-pressed',String(mode.value!=='none'&&(b.dataset.year===from.value||compare&&b.dataset.year===to.value)));}
+ function loadCodes(year){
+  if(cache.has(year))return cache.get(year);
+  const promise=new Promise((resolve,reject)=>{const img=new Image();const entry=S.yearsData[year]||S.legacyData[year];if(!entry){reject(new Error('Año no disponible'));return;}img.onload=()=>{try{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);const rgba=ctx.getImageData(0,0,c.width,c.height).data;const codes=new Uint8Array(c.width*c.height);const legacy=Boolean(S.legacyData[year]);let unexpected=0;for(let i=0,j=0;i<codes.length;i++,j+=4){if(!rgba[j+3])continue;let code=legacy?colorCodes.get([rgba[j],rgba[j+1],rgba[j+2]].join(',')):rgba[j];if(!legacy&&(rgba[j]!==rgba[j+1]||rgba[j]!==rgba[j+2]))throw Error('PNG de clases inválido');if(code===undefined||code!==0&&!palette.has(code)){unexpected++;continue;}codes[i]=code;}if(unexpected)throw Error('La paleta contiene códigos no reconocidos ('+unexpected+')');resolve({codes,width:c.width,height:c.height});}catch(e){reject(e);}};img.onerror=()=>reject(new Error('No se pudo cargar el mapa de '+year));img.src=entry.file;});
+  cache.set(year,promise);promise.catch(()=>cache.delete(year));return promise;
+ }
+ async function makeURL(year,selection){const r=await loadCodes(year);const c=document.createElement('canvas');c.width=r.width;c.height=r.height;const ctx=c.getContext('2d');ctx.putImageData(new ImageData(colorize(r.codes,palette,selection),r.width,r.height),0,0);const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error('No se pudo generar la capa de '+year);return URL.createObjectURL(blob);}
+ function clear(){for(const item of current){map.removeLayer(item.layer);URL.revokeObjectURL(item.url);}current=[];}
+ function updateClip(){if(mode.value!=='compare'||current.length!==2)return;const rect=container.getBoundingClientRect();const at=rect.left+rect.width*Number(split.value)/100;for(const item of current){const img=item.layer.getElement();if(!img)continue;const r=img.getBoundingClientRect();if(!r.width)continue;const n=Math.max(0,Math.min(100,(at-r.left)/r.width*100));img.style.clipPath=item.side==='left'?'inset(0 '+(100-n)+'% 0 0)':'inset(0 0 0 '+n+'%)';}line.style.left=split.value+'%';$('mb-split-value').value=split.value+' %';}
+ function prefix(){return focused?'Área seleccionada: '+displayName(areaById.get(focused))+'. ':'';}
+ function refreshURL(){const u=new URL(location.href);u.searchParams.delete('mapbiomas');u.searchParams.set('mode',mode.value);u.searchParams.set('from',from.value);u.searchParams.set('to',to.value);if(focused)u.searchParams.set('area',focused);else u.searchParams.delete('area');history.replaceState(history.state,'',u);}
+ async function render(){const run=++generation;syncControls();renderStats();refreshURL();clear();if(mode.value==='none'){status.textContent=prefix()+'Sin capa de cobertura.';return;}if(mode.value==='compare'&&from.value===to.value){status.textContent=prefix()+'Selecciona dos años diferentes o activa la vista de un solo año.';return;}
+  const list=mode.value==='compare'?[from.value,to.value]:[from.value];status.textContent=prefix()+'Cargando '+list.join(' y ')+'…';const selection=new Set(enabled);
+  const results=await Promise.allSettled(list.map(y=>makeURL(y,selection)));const urls=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
+  if(run!==generation){urls.forEach(url=>URL.revokeObjectURL(url));return;}const failure=results.find(r=>r.status==='rejected');if(failure){urls.forEach(url=>URL.revokeObjectURL(url));status.textContent=prefix()+'No se pudo mostrar la cobertura: '+failure.reason.message;return;}
+  try{current=urls.map((url,i)=>{const layer=L.imageOverlay(url,bounds,{pane:i?'mb-right-pane':'mb-left-pane',opacity:Number(opacity.value)/100,interactive:false,className:'mb-raster-image',alt:'Cobertura del suelo '+list[i]+' según MapBiomas'});layer.on('load',updateClip);layer.on('error',()=>{if(run===generation)status.textContent='Error al mostrar el mapa de '+list[i];});layer.addTo(map);return{url,layer,side:i?'right':'left'};});status.textContent=prefix()+(list.length===2?'Comparación: '+list[0]+' a la izquierda y '+list[1]+' a la derecha.':'Cobertura del año '+list[0]+'.')+' '+enabled.size+' categorías activas.'+(list.includes('2024')?' El año 2024 procede del piloto anterior.':'');requestAnimationFrame(updateClip);}catch(e){clear();urls.forEach(url=>URL.revokeObjectURL(url));status.textContent='No se pudo dibujar el mapa.';}
+ }
+ function focusArea(id){focused=areaById.has(id)?id:'';$('mb-area').value=focused;if(focused){map.fitBounds(outlineLayers.get(focused).getBounds(),{padding:[35,35],maxZoom:12});}else map.fitBounds(bounds);for(const [key,layer]of outlineLayers){layer.setStyle({color:key===focused?'#f5bd53':'#f7faf4',weight:key===focused?3.4:1.1,opacity:key===focused?1:.9});if(key===focused)layer.bringToFront();}refreshURL();renderStats();if(!current.length)return;status.textContent=prefix()+(mode.value==='compare'?from.value+' a la izquierda, '+to.value+' a la derecha.':'Cobertura '+from.value+'.')+' '+enabled.size+' categorías activas.';}
+ function stop(){playing=false;if(timer!==null)clearTimeout(timer);timer=null;play.textContent='▶ Reproducir serie';play.setAttribute('aria-pressed','false');}
+ async function next(){if(!playing)return;const i=years.indexOf(from.value);from.value=years[(i+1)%years.length];await render();if(playing)timer=setTimeout(next,1600);}
+ play.addEventListener('click',async()=>{if(playing){stop();return;}playing=true;play.textContent='⏸ Pausar';play.setAttribute('aria-pressed','true');mode.value='single';from.value=years[0];await render();if(playing)timer=setTimeout(next,1600);});
+ for(const el of [mode,from,to])el.addEventListener('change',()=>{stop();render();});$('mb-switch').addEventListener('click',()=>{stop();mode.value=mode.value==='compare'?'single':'compare';render();});opacity.addEventListener('input',()=>{$('mb-opacity-value').value=opacity.value+' %';for(const i of current)i.layer.setOpacity(Number(opacity.value)/100);});split.addEventListener('input',updateClip);$('mb-area').addEventListener('change',()=>focusArea($('mb-area').value));$('mb-boundaries').addEventListener('change',()=>{$('mb-boundaries').checked?outlines.addTo(map):map.removeLayer(outlines);});$('mb-basemap').addEventListener('change',()=>{for(const b of Object.values(bases))if(b&&map.hasLayer(b))map.removeLayer(b);const b=bases[$('mb-basemap').value];if(b){if(map.hasLayer(local))map.removeLayer(local);b.addTo(map);}else if(!map.hasLayer(local))local.addTo(map);});map.on('zoomend moveend resize viewreset',updateClip);window.addEventListener('pagehide',()=>{stop();clear();});
+ function coverageFraction(d){const total=d.classifiedHa+d.unclassifiedWithinRasterHa+(d.outsideRasterGeometryHa||0);return total?d.classifiedHa/total:null;}
+ function renderTrend(host,data){
+  const choices=items.filter(i=>enabled.has(i.code));if(!choices.length)return;
+  const series=years.map(y=>data.years[y]);if(series.some(d=>!d||d.classifiedHa<=0))return;
+  if(!choices.some(i=>i.code===trendCode))trendCode=choices[0].code;
+  const wrap=document.createElement('section');wrap.className='mb-trend';
+  const h=document.createElement('h4');h.textContent='Evolución 2000–2025 por cobertura';wrap.append(h);
+  const label=document.createElement('label');label.textContent='Categoría del gráfico';
+  const sel=document.createElement('select');sel.setAttribute('aria-label','Categoría del gráfico histórico');for(const item of choices){const opt=document.createElement('option');opt.value=item.code;opt.textContent=item.label;sel.append(opt);}sel.value=String(trendCode);label.append(sel);wrap.append(label);
+  const graph=document.createElement('div');graph.className='mb-trend-graph';wrap.append(graph);
+  const nf=new Intl.NumberFormat('es-EC',{maximumFractionDigits:1});
+  function draw(){
+   graph.replaceChildren();const item=choices.find(i=>i.code===trendCode);const vals=series.map(d=>d.classes[String(trendCode)]);const maximum=Math.max(...vals,0);
+   const desc=document.createElement('p');desc.className='mb-stats-note';desc.textContent=item.label+' · hectáreas clasificadas (eje desde cero).';graph.append(desc);
+   const bars=document.createElement('div');bars.className='mb-trend-bars';
+   vals.forEach((v,i)=>{const col=document.createElement('div');col.className='mb-trend-col';const amount=document.createElement('span');amount.className='mb-trend-value';amount.textContent=nf.format(v);const track=document.createElement('div');track.className='mb-trend-track';const bar=document.createElement('div');bar.className='mb-trend-bar';bar.style.height=(maximum?v/maximum*100:0)+'%';bar.style.backgroundColor=item.color;bar.setAttribute('aria-hidden','true');track.append(bar);const year=document.createElement('span');year.textContent=years[i];col.append(amount,track,year);bars.append(col);});graph.append(bars);
+   const delta=document.createElement('p');delta.className='mb-stats-note';const change=vals.at(-1)-vals[0];delta.textContent='Diferencia 2000–2025: '+(change>0?'+':'')+nf.format(change)+' ha. Es un cambio neto de clase, no una medición directa de pérdida de especies.';graph.append(delta);
+  }
+  sel.addEventListener('change',()=>{trendCode=Number(sel.value);draw();});draw();host.append(wrap);
+ }
+ function renderStats(){
+  const host=$('mb-stats-body');host.replaceChildren();
+  if(!focused){host.textContent='Selecciona un área protegida para consultar sus superficies.';return;}
+  if(!statsLoaded){host.textContent='Consultando estadísticas…';return;}
+  if(!stats?.areas?.[focused]){host.textContent='Información cuantitativa no disponible.';return;}
+  const data=stats.areas[focused],ys=mode.value==='compare'?[from.value,to.value]:[from.value];
+  const note=(txt,cls='mb-stats-note')=>{const p=document.createElement('p');p.className=cls;p.textContent=txt;host.append(p);};
+  const nf=new Intl.NumberFormat('es-EC',{maximumFractionDigits:2});
+  note(data.name+' · Superficies calculadas en los GeoTIFF originales de aproximadamente 30 m. Se aplica la misma delimitación SNAP actual a los seis años. No son superficies legales ni censos de especies.');
+  if(mode.value==='none'){note('Activa una cobertura para consultar la comparación.');return;}
+  if(ys.some(y=>!data.years[y])){note('El año 2024 es un piloto visual y no dispone de estadísticas de origen. Selecciona uno de los seis cortes principales para comparar superficies.');renderTrend(host,data);return;}
+  for(const y of ys){const d=data.years[y];const fraction=coverageFraction(d);note(y+': '+nf.format(d.classifiedHa)+' ha clasificadas'+(fraction===null?'':' ('+nf.format(fraction*100)+' % de la superficie evaluada)')+'; '+nf.format(d.unclassifiedWithinRasterHa)+' ha sin clasificación dentro del ráster; '+nf.format(d.outsideRasterGeometryHa??0)+' ha fuera de su extensión.');}
+  if(ys.some(y=>data.years[y].classifiedHa<=0)){note('Información de cobertura no disponible para esta área en al menos un año seleccionado. No se muestran ceros como si fueran mediciones.','mb-stats-warning');return;}
+  if(ys.some(y=>coverageFraction(data.years[y])<.98))note('Cobertura parcial: las cifras solo describen la porción clasificada. Las zonas sin datos, incluidas las superficies marinas, no equivalen a pérdida de vegetación.','mb-stats-warning');
+  if(!enabled.size){note('Activa al menos una categoría para ver su superficie.');return;}
+  const wrapper=document.createElement('div');wrapper.className='mb-stats-scroll';const table=document.createElement('table');table.className='mb-stats-table';
+  const row=(tag,cells)=>{const tr=document.createElement('tr');for(const cell of cells){const td=document.createElement(tag);td.textContent=cell;if(tag==='th')td.scope='col';tr.append(td);}return tr;};
+  const head=document.createElement('thead');head.append(row('th',['Cobertura',...ys.map(y=>y+' (ha)'),...(ys.length===2?['Cambio (ha)']:[])]));table.append(head);const body=document.createElement('tbody');
+  for(const item of items.filter(i=>enabled.has(i.code))){const vals=ys.map(y=>data.years[y].classes[String(item.code)]);body.append(row('td',[item.label,...vals.map(v=>nf.format(v)),...(vals.length===2?[nf.format(vals[1]-vals[0])]:[])]));}table.append(body);wrapper.append(table);host.append(wrapper);
+  renderTrend(host,data);
+ }
+ fetch('assets/mapbiomas/area-stats.json').then(r=>{if(!r.ok)throw Error('No disponible');return r.json();}).then(d=>{stats=d;}).catch(()=>{}).finally(()=>{statsLoaded=true;renderStats();});
+ if(areaById.has(params.get('area')))focusArea(params.get('area'));render();requestAnimationFrame(()=>{map.invalidateSize();updateClip();});
+}
+if(typeof module==='object'&&module.exports)module.exports={colorize};
+if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();}
 })();

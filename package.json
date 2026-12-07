@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node build.mjs",
     "start": "node serve.mjs",
-    "check": "node --test tests/*.test.mjs",
+    "check": "node --test tests/*.test.mjs tests/mapbiomas-series.test.cjs",
     "precheck": "node scripts/materialize-atlas-images.mjs"
   },
   "engines": {
