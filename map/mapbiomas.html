@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143e32">
+<meta name="description" content="BioSIG: comparación visual de la cobertura del suelo de Ecuador entre 2000 y 2024 con MapBiomas.">
+<title>BioSIG · Cambios de cobertura 2000–2024</title>
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="mapbiomas-history.css">
+<script defer src="vendor/leaflet.js"></script>
+<script defer src="assets/geography.js"></script>
+<script defer src="assets/protected-areas.js"></script>
+<script defer src="mapbiomas-page.js"></script>
+</head>
+<body class="mb-page">
+<a class="mb-skip" href="#contenido">Saltar al contenido</a>
+<header class="mb-page-header">
+ <a class="mb-brand" href="../#inicio"><img src="../assets/favicon.svg" width="37" height="37" alt="">Bio<strong>SIG</strong></a>
+ <nav class="mb-site-nav" aria-label="Volver a BioSIG">
+  <a href="../#mapa">Mapa SIG</a>
+  <a href="../#unidades">Recursos educativos</a>
+ </nav>
+</header>
+<main id="contenido">
+ <section class="mb-page-intro" aria-labelledby="mb-title">
+  <span class="mb-kicker">BioSIG · MapBiomas Ecuador · Colección 4</span>
+  <h1 id="mb-title">Cambios de cobertura del suelo: 2000 y 2024</h1>
+  <p>Un espacio independiente para comparar la clasificación de cobertura de dos años. Puedes localizar áreas protegidas, deslizar la división temporal y leer la leyenda al lado del mapa.</p>
+  <div class="mb-source-line"><span>Mapas de cobertura anual</span><span>Selección SNAP: 78 áreas</span><span>Visualización generalizada</span></div>
+ </section>
+ <section class="mapbiomas-history mb-dedicated" id="mapbiomas-history" aria-labelledby="mb-view-title">
+  <div class="mb-top">
+   <div><span class="mb-kicker">COMPARADOR HISTÓRICO</span><h2 id="mb-view-title">Mapa de cambios de cobertura</h2></div>
+   <a class="mb-back-link" href="index.html">Volver al explorador SNAP ↗</a>
+  </div>
+  <div class="mb-controls" role="group" aria-label="Controles del mapa temporal">
+   <label for="mb-mode">Visualización
+    <select id="mb-mode">
+     <option value="">Sin capa histórica</option>
+     <option value="2000">Año 2000</option>
+     <option value="2024">Año 2024</option>
+     <option value="compare" selected>Comparar 2000 y 2024</option>
+    </select>
+   </label>
+   <label for="mb-area">Localizar área protegida
+    <select id="mb-area"><option value="">Vista de Ecuador</option></select>
+   </label>
+   <label for="mb-opacity">Intensidad del mapa <output id="mb-opacity-value" for="mb-opacity">80 %</output>
+    <input id="mb-opacity" type="range" min="25" max="100" step="5" value="80">
+   </label>
+   <button class="mb-button mb-button-secondary" id="mb-switch" type="button">Alternar año</button>
+  </div>
+  <div class="mb-view-layout">
+   <div class="mb-map-column">
+    <div class="mb-map-frame">
+     <div id="mb-map" role="region" aria-label="Mapa Leaflet para comparar la cobertura del suelo 2000 y 2024"></div>
+    </div>
+    <div class="mb-swipe" id="mb-swipe">
+     <label for="mb-split">Desliza la división entre los años</label>
+     <input id="mb-split" type="range" min="0" max="100" value="50" step="1" aria-label="Porcentaje visible de la imagen de 2024">
+     <div class="mb-swipe-hints"><span>2024 a la izquierda</span><output id="mb-split-value" for="mb-split">50 %</output><span>2000 a la derecha</span></div>
+    </div>
+    <p id="mb-status" class="mb-live" role="status" aria-live="polite">Cargando comparación temporal…</p>
+    <p class="mb-map-note">Las líneas de las áreas protegidas se dibujan por encima de las imágenes. Selecciona un polígono o un área del listado para acercarte.</p>
+   </div>
+   <aside class="mb-sidebar" aria-labelledby="mb-legend-title">
+    <div class="mb-legend-head"><span class="mb-kicker">REFERENCIA DEL MAPA</span><h3 id="mb-legend-title">Leyenda de cobertura</h3><p>Clases y colores de MapBiomas Ecuador, Colección 4.</p></div>
+    <ul class="mb-swatches" aria-label="Categorías de cobertura y códigos MapBiomas">
+     <li><span class="mb-color" style="background:#1f8d49" aria-hidden="true"></span><span>Bosque</span><small>3</small></li>
+<li><span class="mb-color" style="background:#7dc975" aria-hidden="true"></span><span>Bosque abierto</span><small>4</small></li>
+<li><span class="mb-color" style="background:#04381d" aria-hidden="true"></span><span>Manglar</span><small>5</small></li>
+<li><span class="mb-color" style="background:#026975" aria-hidden="true"></span><span>Bosque inundable</span><small>6</small></li>
+<li><span class="mb-color" style="background:#7a5900" aria-hidden="true"></span><span>Silvicultura</span><small>9</small></li>
+<li><span class="mb-color" style="background:#519799" aria-hidden="true"></span><span>Humedal no forestal</span><small>11</small></li>
+<li><span class="mb-color" style="background:#d6bc74" aria-hidden="true"></span><span>Pastizal</span><small>12</small></li>
+<li><span class="mb-color" style="background:#d89f5c" aria-hidden="true"></span><span>Otra formación natural no forestal</span><small>13</small></li>
+<li><span class="mb-color" style="background:#ffefc3" aria-hidden="true"></span><span>Mosaico de usos</span><small>21</small></li>
+<li><span class="mb-color" style="background:#ffa07a" aria-hidden="true"></span><span>Playa y duna</span><small>23</small></li>
+<li><span class="mb-color" style="background:#d4271e" aria-hidden="true"></span><span>Infraestructura urbana</span><small>24</small></li>
+<li><span class="mb-color" style="background:#db4d4f" aria-hidden="true"></span><span>Otra área antrópica sin vegetación</span><small>25</small></li>
+<li><span class="mb-color" style="background:#ffaa5f" aria-hidden="true"></span><span>Afloramiento rocoso</span><small>29</small></li>
+<li><span class="mb-color" style="background:#9c0027" aria-hidden="true"></span><span>Minería</span><small>30</small></li>
+<li><span class="mb-color" style="background:#091077" aria-hidden="true"></span><span>Acuicultura</span><small>31</small></li>
+<li><span class="mb-color" style="background:#2532e4" aria-hidden="true"></span><span>Río, lago, océano</span><small>33</small></li>
+<li><span class="mb-color" style="background:#93dfe6" aria-hidden="true"></span><span>Glaciar</span><small>34</small></li>
+<li><span class="mb-color" style="background:#e97a7a" aria-hidden="true"></span><span>Otra área natural no vegetada</span><small>68</small></li>
+<li><span class="mb-color" style="background:#be83f7" aria-hidden="true"></span><span>Banano</span><small>74</small></li>
+<li><span class="mb-color" style="background:#dfeb62" aria-hidden="true"></span><span>Vegetación herbácea y arbustiva andina</span><small>81</small></li>
+<li><span class="mb-color" style="background:#6fc179" aria-hidden="true"></span><span>Herbácea andina inundable</span><small>82</small></li>
+    </ul>
+    <p class="mb-legend-note">Una celda sin clasificación no equivale a ausencia de vegetación. Esta leyenda reproduce el resumen de códigos y colores del producto integrado.</p>
+    <a class="mb-source" href="https://ecuador.mapbiomas.org/iniciativas-y-productos/cobertura-y-uso-del-suelo/cobertura-30m/" target="_blank" rel="noopener">MapBiomas Ecuador · CC BY 4.0 ↗</a>
+   </aside>
+  </div>
+  <div class="mb-bottom-notes">
+    <p><strong>Límites de los datos:</strong> las imágenes de 2000 y 2024 se redujeron para navegación a 900 × 864 píxeles (aproximadamente 850 m por píxel). No sirven para medir hectáreas, tasas de deforestación ni cambios en poblaciones de especies. Para análisis cuantitativos utiliza los GeoTIFF originales de unos 30 m de resolución.</p>
+    <div class="mb-links">
+     <a href="assets/guides/guia-2B.md" download>Guía 2B · Flora y agua ↓</a>
+     <a href="assets/guides/guia-3A.md" download>Guía 3A · Territorio y conservación ↓</a>
+     <a href="index.html">Regresar al mapa SIG ↗</a>
+    </div>
+  </div>
+ </section>
+</main>
+<footer class="mb-page-footer"><p>BioSIG · Recurso educativo. Cartografía temporal: <a href="https://ecuador.mapbiomas.org/iniciativas-y-productos/cobertura-y-uso-del-suelo/cobertura-30m/" target="_blank" rel="noopener">MapBiomas Ecuador</a>, CC BY 4.0. Delimitaciones SNAP: IDE Ambiente.</p></footer>
+<noscript>Activa JavaScript para ver las capas históricas.</noscript>
+</body>
+</html>

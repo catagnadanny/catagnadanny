@@ -182,29 +182,51 @@ test('Lección Ecuador país megadiverso usa lenguaje natural sin mencionar cont
  new vm.Script(script);
 });
 
-test('MapBiomas 2000 y 2024 se integra al visor sin alterar geometrías SNAP',()=>{
+test('MapBiomas 2000 y 2024 tiene apartado propio y leyenda junto al mapa',()=>{
  const viewer=fs.readFileSync(path.join(root,'map/index.html'),'utf8');
- const module=fs.readFileSync(path.join(root,'map/mapbiomas-history.js'),'utf8');
+ const portal=fs.readFileSync(path.join(root,'map/mapbiomas.html'),'utf8');
+ const bridge=fs.readFileSync(path.join(root,'map/mapbiomas-history.js'),'utf8');
+ const module=fs.readFileSync(path.join(root,'map/mapbiomas-page.js'),'utf8');
  const css=fs.readFileSync(path.join(root,'map/mapbiomas-history.css'),'utf8');
+ const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
  const meta=JSON.parse(fs.readFileSync(path.join(root,'map/assets/mapbiomas/metadata.json'),'utf8'));
  assert.ok(viewer.includes('href="mapbiomas-history.css"'));
  assert.ok(viewer.includes('src="mapbiomas-history.js"'));
- assert.ok(viewer.indexOf('src="map-app.js"')<viewer.indexOf('src="mapbiomas-history.js"'));
+ assert.ok(bridge.includes('href="mapbiomas.html"'),'El SIG debe enlazar al apartado independiente');
+ assert.ok(bridge.includes("anchor.insertAdjacentElement('afterend',section)"),'La tarjeta se ubica después del mapa SNAP');
+ assert.ok(bridge.includes('window.location.replace'),'Los enlaces históricos redirigen al comparador');
+ assert.ok(!bridge.includes('L.imageOverlay'),'El mapa SNAP no debe cargar capas temporales');
+ assert.ok(home.includes('href="map/mapbiomas.html"'),'Se agrega acceso en la navegación principal');
+ assert.ok(app.includes('href="map/mapbiomas.html"'),'Se agrega acceso desde la página del mapa');
+ assert.ok(portal.includes('id="mapbiomas-history"'));
+ assert.ok(portal.includes('id="mb-map"'));
+ assert.ok(portal.includes('<aside class="mb-sidebar"'));
+ assert.ok(portal.includes('id="mb-legend-title"'));
+ assert.equal((portal.match(/<li><span class="mb-color"/g)||[]).length,21,'Leyenda completa de códigos y colores');
+ assert.ok(portal.includes('id="mb-mode"'));
+ assert.ok(portal.includes('id="mb-area"'));
+ assert.ok(portal.includes('id="mb-opacity"'));
+ assert.ok(portal.includes('id="mb-split"'));
+ assert.ok(portal.includes('src="mapbiomas-page.js"'));
  assert.ok(module.includes('L.imageOverlay('));
  assert.ok(module.includes('biosig-mb-2000')&&module.includes('biosig-mb-2024'));
  assert.ok(module.includes("active==='compare'"));
  assert.ok(module.includes('updateClip()'));
- assert.ok(module.includes('id="mb-mode"'));
- assert.ok(module.includes('id="mb-opacity"'));
- assert.ok(module.includes('id="mb-split"'));
+ assert.ok(module.includes("map.createPane('mb-snap-borders')"));
+ assert.ok(module.includes('PROTECTED_AREAS.features'));
  assert.ok(module.includes('CC BY 4.0'));
+ assert.ok(css.includes('grid-template-columns:minmax(0,1fr) minmax(230px,295px)'),'Mapa y leyenda a dos columnas');
+ assert.ok(css.includes('@media(max-width:800px)')&&css.includes('.mb-view-layout{grid-template-columns:minmax(0,1fr)}'),'Leyenda debajo del mapa en móvil');
  assert.ok(css.includes('.mb-map-divider'));
- assert.ok(css.includes('@media(max-width:760px)'));
  new vm.Script(module);
+ new vm.Script(bridge);
  assert.deepEqual(meta.years,[2000,2024]);
  assert.deepEqual(meta.web_image_size_px,[900,864]);
  assert.equal(meta.source_crs,'EPSG:4326');
  assert.ok(meta.important.includes('No calcular hectáreas'));
+ const palette=Object.keys(meta.palette_summary);
+ assert.equal(palette.length,21);
  for(const year of [2000,2024]){
    const file=path.join(root,'map/assets/mapbiomas/coverage-'+year+'.png');
    const raster=fs.readFileSync(file);
@@ -215,9 +237,9 @@ test('MapBiomas 2000 y 2024 se integra al visor sin alterar geometrías SNAP',()
    assert.ok(module.includes('coverage-'+year+'.png'));
  }
  for(const guide of ['2B','3A']){
-  const text=fs.readFileSync(path.join(root,'map/assets/guides/guia-'+guide+'.md'),'utf8');
-  assert.ok(text.includes('MapBiomas 2000–2024'));
-  assert.ok(text.includes('GeoTIFF'));
+  const md=fs.readFileSync(path.join(root,'map/assets/guides/guia-'+guide+'.md'),'utf8');
+  assert.ok(md.includes('MapBiomas 2000–2024'));
+  assert.ok(md.includes('GeoTIFF'));
  }
  const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
  assert.equal(geo.features.length,78);

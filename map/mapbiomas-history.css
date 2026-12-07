@@ -1,31 +1,76 @@
-/* Controles temporales MapBiomas: independientes del encabezado general. */
-.mapbiomas-history{position:static;display:block;clear:both;min-height:0;height:auto;max-width:100%;padding:20px 22px;margin:18px 0 25px;background:#edf4eb;border:1px solid #cbdccd;border-radius:15px;color:#173e32;overflow-wrap:anywhere}
-.mapbiomas-history .mb-head{display:block;margin:0 0 15px;padding:0;background:transparent;border:0}
-.mapbiomas-history h3{font-family:Manrope,system-ui,sans-serif;font-size:clamp(19px,2.3vw,26px);line-height:1.3;letter-spacing:-.03em;margin:5px 0 10px}
-.mapbiomas-history p{font-size:13px;line-height:1.7;color:#506958;margin:0 0 11px}
-.mb-kicker{font-size:11px;font-weight:800;letter-spacing:.1em;color:#386f52;text-transform:uppercase}
-.mb-controls{display:flex;align-items:end;flex-wrap:wrap;gap:13px;margin:12px 0}
-.mb-controls label{display:flex;flex-direction:column;gap:6px;flex:1 1 180px;min-width:0;font-size:13px;font-weight:700;line-height:1.4}
-.mb-controls select{width:100%;max-width:350px;padding:10px 12px;color:#163d33;background:#fff;border:1px solid #bccfbc;border-radius:8px;font:inherit}
-.mb-controls input[type=range]{width:100%;accent-color:#24744d;cursor:pointer}
-.mb-controls output{font-size:12px;color:#506e5e;font-weight:500}
-.mb-controls button{flex:0 0 auto;max-width:100%;white-space:normal}
-.mb-swipe{padding:14px 16px;margin:13px 0 12px;background:#fff;border:1px solid #d0e0d0;border-radius:12px}
-.mb-swipe[hidden],.mb-map-divider[hidden]{display:none!important}
-.mb-swipe label{font-size:13px;font-weight:700;display:block;margin:0 0 7px}
-.mb-swipe input{width:100%;accent-color:#24744d;cursor:ew-resize}
-.mb-swipe-hints{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;color:#446b58;font-size:11px}
-.mb-swipe-hints output{font-weight:800}
-.mapbiomas-history .mb-live{font-size:12px;font-weight:600;margin:12px 0;color:#2d6149}
-.mb-legend{border-top:1px solid #ccdccc;border-bottom:1px solid #ccdccc;padding:9px 0;margin:13px 0}
-.mb-legend summary{cursor:pointer;font-size:13px;font-weight:700}
-.mb-swatches{display:flex;flex-wrap:wrap;gap:9px 15px;margin:13px 0}
-.mb-swatches span{display:inline-flex;align-items:center;gap:6px;font-size:11px}
-.mb-swatches i{width:13px;height:13px;flex:none;display:inline-block;border:1px solid #91a992;border-radius:3px}
-.mb-links{display:flex;flex-wrap:wrap;gap:10px 18px;padding-top:9px}
-.mb-links a{font-size:12px;font-weight:700;text-decoration:underline;color:#276746;overflow-wrap:anywhere}
-.mapbiomas-history .mb-disclaimer{font-size:11px;color:#66796a;line-height:1.65}
-.mb-map-divider{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 0 1px #155744,0 0 9px #103b3180;z-index:650;pointer-events:none}
+/* Apartado MapBiomas independiente; no altera los controles del explorador SNAP. */
+.mb-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;margin:25px 0;padding:24px 26px;background:#edf5e8;border:1px solid #c9dcca;border-radius:18px;color:#183f32}
+.mb-entry h3{font-size:clamp(19px,2.2vw,26px);letter-spacing:-.03em;line-height:1.26;margin:7px 0 9px}
+.mb-entry p{font-size:14px;line-height:1.65;color:#4d6755;margin:0;max-width:760px}
+.mb-entry-link{background:#184c3b!important;color:#fff!important;text-decoration:none!important;border-radius:10px;padding:13px 20px;white-space:normal;text-align:center;font-size:14px}
+.mb-entry-link:hover{background:#286e51!important}
+.mb-kicker{font-weight:800;font-size:11px;letter-spacing:.09em;color:#3a7054;text-transform:uppercase}
+.mb-page{margin:0;background:#f8faf6;color:#173e32;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.mb-page *{box-sizing:border-box}
+.mb-page a{color:#175841}
+.mb-page a:focus-visible,.mb-page button:focus-visible,.mb-page select:focus-visible,.mb-page input:focus-visible{outline:3px solid #c48f3e;outline-offset:3px}
+.mb-page button,.mb-page select,.mb-page input{font:inherit}
+.mb-page button{cursor:pointer}
+.mb-page button:disabled{cursor:default;opacity:.6}
+.mb-skip{position:absolute;left:12px;top:-90px;z-index:2000;background:white;padding:12px 18px}
+.mb-skip:focus{top:8px}
+.mb-page-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;padding:17px max(22px,calc((100% - 1290px)/2));background:#fff;border-bottom:1px solid #dce6db}
+.mb-brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:27px;font-weight:700;color:#163f34!important;white-space:nowrap;line-height:1}
+.mb-brand img{display:block;flex:none}
+.mb-brand strong{font-weight:850}
+.mb-site-nav{display:flex;flex-wrap:wrap;gap:9px}
+.mb-site-nav a{font-size:13px;font-weight:700;text-decoration:none;padding:9px 14px;border:1px solid #d0ddcd;background:#f4f8f0;border-radius:8px}
+.mb-site-nav a:hover{background:#e2efdf}
+.mb-page main{max-width:1390px;margin:0 auto;padding:25px 24px 50px}
+.mb-page-intro{padding:18px 5px 26px}
+.mb-page-intro h1{font-size:clamp(30px,4vw,49px);letter-spacing:-.04em;line-height:1.16;margin:10px 0 15px;max-width:950px}
+.mb-page-intro>p{max-width:850px;color:#567166;font-size:17px;line-height:1.7;margin:0 0 17px}
+.mb-source-line{display:flex;gap:10px;flex-wrap:wrap}
+.mb-source-line span{border:1px solid #cbdbce;border-radius:99px;padding:5px 12px;background:#eff5ea;color:#416950;font-size:12px;font-weight:650}
+.mapbiomas-history.mb-dedicated{padding:clamp(18px,3vw,35px);border:1px solid #d2e2d2;background:#fff;border-radius:22px;box-shadow:0 10px 30px #153e3210}
+.mb-top{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.mb-top h2{font-size:clamp(23px,2.8vw,33px);letter-spacing:-.03em;line-height:1.25;margin:5px 0 0}
+.mb-back-link{font-size:13px;font-weight:700}
+.mb-controls{display:grid;grid-template-columns:minmax(160px,1fr) minmax(180px,1.25fr) minmax(145px,.85fr) auto;gap:12px;align-items:end;padding:19px;background:#edf4e9;border-radius:13px;margin-bottom:20px}
+.mb-controls label{display:flex;flex-direction:column;gap:7px;min-width:0;color:#264e39;font-weight:750;font-size:13px}
+.mb-controls select{display:block;width:100%;min-width:0;padding:10px 12px;border:1px solid #aec9b3;border-radius:9px;background:#fff;color:#183e34;min-height:46px}
+.mb-controls input[type=range]{width:100%;accent-color:#26704f;min-height:28px;cursor:pointer}
+.mb-controls output{font-size:12px;font-weight:500;color:#4e7459}
+.mb-button{border-radius:9px;border:1px solid #8eb29b;padding:10px 15px;min-height:46px;font-size:13px;font-weight:700}
+.mb-button-secondary{background:#fff;color:#255743}
+.mb-button-secondary:hover{background:#e1efde}
+.mb-view-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,295px);gap:19px;align-items:start}
+.mb-map-column{min-width:0;display:flex;flex-direction:column}
+.mb-map-frame{border:1px solid #c1d5c5;border-radius:15px;overflow:hidden;background:#e6eee7}
+.mb-page #mb-map{height:clamp(440px,54vw,660px);width:100%;position:relative;background:#e8f0e8}
+.mb-page .leaflet-container{font:12px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.mb-map-divider{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 0 1px #205b45,0 0 7px #103b3199;z-index:650;pointer-events:none}
+.mb-map-divider[hidden],.mb-swipe[hidden]{display:none!important}
 .mb-raster-image{image-rendering:pixelated;pointer-events:none}
-@media(max-width:760px){.mapbiomas-history{padding:16px;margin:15px 0 20px}.mb-controls{flex-direction:column;align-items:stretch}.mb-controls label{flex:0 1 auto;width:100%}.mb-controls select{max-width:none}.mb-controls button{align-self:flex-start}.mb-swipe{padding:12px}.mb-swipe-hints{font-size:10px}}
+.mb-swipe{background:#edf5e9;border:1px solid #d3e4d3;padding:13px 17px;border-radius:12px;margin-top:12px}
+.mb-swipe label{display:block;font-size:13px;font-weight:750;margin-bottom:5px}
+.mb-swipe input{width:100%;accent-color:#26704f;cursor:ew-resize}
+.mb-swipe-hints{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px;font-size:11px;color:#4b6d58}
+.mb-swipe-hints output{font-weight:800}
+.mb-live{font-size:13px;font-weight:650;color:#245f43;line-height:1.65;margin:12px 0 0}
+.mb-map-note{font-size:12px;color:#586e5e;line-height:1.65;margin:7px 0 0}
+.mb-sidebar{border:1px solid #cfe0cd;border-radius:15px;background:#f5f9f2;padding:20px 17px;min-width:0}
+.mb-sidebar .mb-legend-head h3{font-size:22px;letter-spacing:-.025em;line-height:1.2;margin:6px 0 7px}
+.mb-legend-head p{font-size:12px;color:#597262;margin:0 0 14px;line-height:1.6}
+.mb-swatches{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:0;margin:0;max-height:550px;overflow:auto}
+.mb-swatches li{display:grid;grid-template-columns:17px minmax(0,1fr) 24px;align-items:center;gap:9px;min-width:0;font-size:11px;line-height:1.4;padding:7px 4px;border-bottom:1px solid #e3ebe1}
+.mb-swatches li span:nth-child(2){overflow-wrap:anywhere}
+.mb-swatches .mb-color{width:15px;height:15px;border-radius:4px;border:1px solid #b0c5af}
+.mb-swatches small{font-size:10px;color:#718478;text-align:right}
+.mb-legend-note{font-size:11px;line-height:1.65;color:#63796a;margin:15px 0 8px}
+.mb-source{font-size:12px;font-weight:750}
+.mb-bottom-notes{margin-top:21px;border-top:1px solid #e0e8df;padding-top:18px}
+.mb-bottom-notes>p{font-size:13px;color:#566e5e;line-height:1.75;max-width:1000px}
+.mb-links{display:flex;flex-wrap:wrap;gap:12px 20px;padding-top:8px}
+.mb-links a{font-size:13px;font-weight:750;overflow-wrap:anywhere}
+.mb-page-footer{padding:20px 24px;border-top:1px solid #dce7da;background:#edf3ec;color:#506a5a;text-align:center;font-size:12px}
+.mb-page-footer p{margin:0}
+@media(max-width:1120px){.mb-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.mb-controls button{justify-self:start}.mb-view-layout{grid-template-columns:minmax(0,1fr) minmax(200px,260px)}}
+@media(max-width:800px){.mb-view-layout{grid-template-columns:minmax(0,1fr)}.mb-swatches{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;overflow:visible;column-gap:15px}.mb-sidebar{padding:18px}.mb-page #mb-map{height:490px}.mb-entry{grid-template-columns:1fr}.mb-entry-link{justify-self:start}}
+@media(max-width:520px){.mb-page-header{padding:16px}.mb-brand{font-size:23px}.mb-brand img{width:30px;height:30px}.mb-site-nav{gap:5px}.mb-site-nav a{font-size:11px;padding:7px 9px}.mb-page main{padding:15px 12px 35px}.mb-page-intro h1{font-size:28px}.mb-page-intro>p{font-size:14px}.mapbiomas-history.mb-dedicated{padding:14px;border-radius:15px}.mb-controls{grid-template-columns:minmax(0,1fr);gap:11px;padding:13px}.mb-controls button{width:100%;justify-self:stretch}.mb-page #mb-map{height:385px}.mb-swatches{grid-template-columns:minmax(0,1fr)}.mb-swipe{padding:12px}.mb-entry{padding:18px}.mb-top{align-items:start}.mb-top h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.mb-map-divider{transition:none!important}}
