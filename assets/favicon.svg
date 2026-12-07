@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#123f35"/><path d="M17 45C12 15 42 12 49 15C53 43 32 54 17 45M19 43L41 24" fill="#d4e9a4" stroke="#d4e9a4" stroke-width="3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BioSIG: mapa, biodiversidad y ubicación">
+  <title>BioSIG · Territorio y biodiversidad</title>
+  <rect width="64" height="64" rx="15" fill="#123f35"/>
+  <path d="M10.5 19.5 23 14l13 5 17.5-6.5v32L40 49l-13.5-4.8L10.5 50z" fill="#e9f1d0" stroke="#d3e8ad" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M23 14v30.2M36 19v28.5" fill="none" stroke="#79a18a" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 3"/>
+  <path d="M15 38c5-3 8-2 11 0s7 4 11-1 8-6 12-5" fill="none" stroke="#93b58d" stroke-width="2" stroke-linecap="round"/>
+  <path d="M32 18.3c-7.4 0-12.3 4.8-12.3 11.5 0 8.8 12.3 17.3 12.3 17.3S44.3 38.6 44.3 29.8c0-6.7-4.9-11.5-12.3-11.5z" fill="#1d664d" stroke="#f7fff3" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M27.6 32.8c-2.4-6.3 3.6-10.1 9.6-9-0.3 7-4.2 10.9-9.6 9M30 33.5l4.3-5.8" fill="#d8eb9f" stroke="#d8eb9f" stroke-width="1.1" stroke-linecap="round"/>
+</svg>

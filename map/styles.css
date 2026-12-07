@@ -80,3 +80,36 @@
   .continental-explorer .guide-card-actions .btn{max-width:100%;white-space:normal}
   .continental-explorer .guide-card-actions a{align-self:flex-start;overflow-wrap:anywhere}
 }
+
+
+/* El visor muestra el mapa y su ficha. Comparación y exportación se abren bajo demanda. */
+.continental-explorer .map-extra-tools{margin:19px 0 0;background:#f5f9f2;border:1px solid #d1dfd2;border-radius:15px;min-width:0;overflow:hidden}
+.continental-explorer .map-extra-tools>summary{cursor:pointer;display:list-item;padding:17px 22px;font-size:16px;line-height:1.5;font-weight:750;color:#204e3b}
+.continental-explorer .map-extra-tools>summary span{display:inline}
+.continental-explorer .map-extra-tools>summary small{display:block;font-size:12px;font-weight:500;color:#597462;margin:2px 0 0 20px}
+.continental-explorer .map-extra-tools[open]>summary{border-bottom:1px solid #d5e2d5}
+.continental-explorer .map-extra-tools .compare{margin:0;border:0;background:white;border-radius:0;padding:clamp(17px,3vw,26px)}
+.continental-explorer .map-extra-tools .qgis-section{margin:0!important;padding:19px;background:white}
+.continental-explorer .map-extra-tools .qgis-section .panel{border:0;padding:0}
+.continental-explorer .map-guides-link{padding:0 26px 19px;margin:0;background:#fff;font-size:14px;font-weight:700}
+.continental-explorer .map-guides-link a{color:#276545}
+.atlas-coverage-message{padding:10px 14px;background:#edf5e9;color:#315b44;border-radius:9px}
+.atlas-compare-description{font-size:13px;line-height:1.75;color:#315442;margin:0 0 12px;overflow-wrap:anywhere}
+.atlas-compare-warning{font-size:12px;line-height:1.65;border-left:3px solid #c49436;padding:9px 10px;background:#fff8e6}
+.ecological-comparison td small{display:block;font-size:11px;color:#567061;line-height:1.55;margin-top:10px}
+.ecological-comparison th:first-child{width:25%}
+.compare-history,.compare-extra-research{margin:20px 0;border:1px solid #d5e2d6;border-radius:12px;background:#f7faf5;overflow:hidden}
+.compare-history>summary,.compare-extra-research>summary{cursor:pointer;padding:14px 18px;font-size:14px;font-weight:750;color:#235d44}
+.compare-history[open]>summary,.compare-extra-research[open]>summary{border-bottom:1px solid #dae6d9}
+.compare-history .history-panel{margin:0;border:0;border-radius:0;background:#fff}
+.compare-research-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:15px;padding:16px}
+.compare-research-grid article{padding:18px;background:white;border:1px solid #d6e5d6;border-radius:12px;min-width:0}
+.compare-research-grid h4{margin:0 0 12px;font-size:19px}
+.compare-research-grid dl{margin:0}
+.compare-research-grid dt{font-size:11px;font-weight:800;color:#4b735a;letter-spacing:.025em;margin-top:12px}
+.compare-research-grid dd{font-size:13px;line-height:1.7;margin:4px 0 0;overflow-wrap:anywhere}
+.compare-extra-research>p{padding:0 16px 15px;margin:0}
+@media(max-width:760px){.continental-explorer .map-extra-tools>summary{padding:14px 16px;font-size:14px}.continental-explorer .map-extra-tools>summary small{margin-left:17px}
+ .continental-explorer .map-extra-tools .compare{padding:14px}.continental-explorer .map-guides-link{padding:0 14px 15px}
+ .compare-research-grid{grid-template-columns:minmax(0,1fr);padding:12px}.compare-research-grid article{padding:14px}
+}

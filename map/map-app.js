@@ -9,11 +9,12 @@ function title(){return ''}
 function download(name,text,type='text/plain;charset=utf-8'){const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),3000)}
 $('#main').innerHTML=explorer();initMap();
+if(initialCompare.length){const d=document.getElementById('comparacion-sig');if(d)d.open=true;}
 if(validAreaIds.has(requestedArea)||initialCompare.length){
  const layer=protectedLayers.get(selectedArea);
  if(layer&&map)map.fitBounds(layer.getBounds(),{padding:[35,35],maxZoom:12});
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-compare]');if(b){if(compareIds.includes(b.dataset.compare))return toast('Esta área ya está seleccionada.');if(compareIds.length===2)return toast('Limpia la comparación para cambiar las áreas.');compareIds.push(b.dataset.compare);renderCompare()}if(e.target.closest('#clear-compare')){compareIds=[];renderCompare()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-compare]');if(b){if(compareIds.includes(b.dataset.compare))return toast('Esta área ya está seleccionada.');if(compareIds.length===2)return toast('Limpia la comparación para cambiar las áreas.');compareIds.push(b.dataset.compare);const panel=document.getElementById('comparacion-sig');if(panel)panel.open=true;renderCompare()}if(e.target.closest('#clear-compare')){compareIds=[];renderCompare()}});
 
 // Preparar el caso de la guía en el propio visor, sin descartar ni alterar datos SIG.
 function startGuideCase(code){
@@ -22,7 +23,7 @@ function startGuideCase(code){
  $('#area-search').value='';$('#category-filter').value='';$('#subsystem-filter').value='';
  $('#area-search').dispatchEvent(new Event('input',{bubbles:true}));
  compareIds=ids.slice(0,2);
- info(ids[0]);renderCompare();
+ info(ids[0]);const panel=document.getElementById('comparacion-sig');if(panel)panel.open=true;renderCompare();
  if(map&&window.L){
   let bounds=null;
   for(const id of ids){const l=protectedLayers.get(id);if(l&&l.getBounds){bounds=bounds?bounds.extend(l.getBounds()):l.getBounds()}}
@@ -35,3 +36,16 @@ document.addEventListener('click',e=>{
  const button=e.target.closest('[data-guide-start]');
  if(button)startGuideCase(button.dataset.guideStart);
 });
+
+(function reportViewerHeight(){
+ if(window.parent===window||typeof ResizeObserver!=='function')return;
+ const main=document.getElementById('main');
+ if(!main)return;
+ const emit=()=>window.parent.postMessage({
+  type:'biosig-map-height',height:Math.ceil(document.documentElement.scrollHeight)
+ },window.location.origin);
+ new ResizeObserver(emit).observe(main);
+ document.addEventListener('toggle',emit,true);
+ window.addEventListener('load',emit);
+ requestAnimationFrame(emit);
+})();

@@ -24,3 +24,59 @@
 
 .supplementary-note{border:1px dashed #bdcfbe;border-radius:12px;background:#fafcf8;padding:20px 24px;color:#496354;margin-bottom:18px}
 .supplementary-note strong{font-size:14px;color:#245742}.supplementary-note p{font-size:13px;margin:8px 0 0;line-height:1.65}
+
+
+/* Cabecera simplificada: menú desplegable accesible en móvil y escritorio. */
+body>header{gap:18px;padding-block:14px;min-height:76px}
+body>header .brand{flex:0 0 auto;white-space:nowrap;font-size:26px;min-width:0}
+body>header .brand img{display:block;width:42px;height:42px;flex:none}
+body>header .menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0 0 0 auto;border:1px solid #c4d4c6;background:#fff;color:var(--ink);padding:9px 15px;border-radius:9px;font-size:14px;font-weight:650;order:0;min-height:46px}
+body>header .menu-toggle[aria-expanded="true"]{background:var(--pale);border-color:#799c83}
+body>header .menu-toggle span{font-size:12px;line-height:1;transition:transform .18s}
+body>header .menu-toggle[aria-expanded="true"] span{transform:rotate(180deg)}
+body>header nav#navigation{display:none;position:absolute;top:calc(100% - 1px);right:max(20px,calc((100vw - 1280px)/2));left:auto;order:0;z-index:80;flex-direction:column;align-items:stretch;gap:0;margin:0;width:min(390px,calc(100vw - 32px));max-height:min(720px,calc(100dvh - 90px));overflow-y:auto;overscroll-behavior:contain;padding:10px 15px 16px;background:#fff;border:1px solid #cddbcf;border-radius:0 0 16px 16px;box-shadow:0 18px 45px #183d3028}
+body>header nav#navigation.open{display:flex}
+body>header nav#navigation a{display:block;position:static;padding:9px 12px;font-size:13px;font-weight:650;line-height:1.45;white-space:normal;text-wrap:pretty;border:0;border-radius:8px;overflow-wrap:anywhere}
+body>header nav#navigation a:hover,body>header nav#navigation a.active{background:#edf4e8;color:#164b38}
+body>header nav#navigation .nav-group-label{display:block;font-size:10px;font-weight:850;color:#527662;letter-spacing:.1em;text-transform:uppercase;padding:15px 12px 6px}
+body>header .admin-link{order:0;margin:0;white-space:nowrap}
+body>header .brand small{display:none}
+@media(max-width:760px){body>header{padding:14px 18px;gap:9px;min-height:72px;flex-wrap:nowrap}
+ body>header .brand{font-size:23px;margin-right:auto}
+ body>header .brand img{width:35px;height:35px}
+ body>header .menu-toggle{margin:0;min-height:41px;padding:7px 10px;font-size:13px;white-space:nowrap}
+ body>header .admin-link{font-size:12px;padding:8px 9px}
+ body>header nav#navigation{top:calc(100% - 1px);right:8px;width:min(380px,calc(100vw - 16px));max-height:calc(100dvh - 83px)}
+}
+@media(max-width:380px){body>header .brand{font-size:20px;gap:5px}
+ body>header .brand img{width:29px;height:29px}
+ body>header .menu-toggle{padding:6px 8px;font-size:12px}
+ body>header .admin-link{font-size:11px;padding:7px 8px}
+}
+/* Biblioteca independiente para las cuatro guías: sin ocupar el visor principal. */
+.guides-page .page-heading{max-width:890px}
+.educational-guide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin:28px 0}
+.educational-guide-card{display:flex;flex-direction:column;min-width:0;border:1px solid #d1dfd0;background:#f3f8f0;border-radius:17px;padding:clamp(19px,3vw,30px);scroll-margin-top:115px}
+.educational-guide-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:#47735a;font-size:12px;font-weight:750}
+.educational-guide-card h2{font-size:clamp(21px,2vw,28px);line-height:1.3;margin:16px 0 9px}
+.educational-guide-card p{font-size:14px;line-height:1.75;margin:5px 0 12px;color:#426151}
+.educational-guide-card .educational-guide-subtitle{font-weight:750;color:#205e40}
+.educational-guide-card .actions{display:flex;flex-wrap:wrap;gap:9px;margin:auto 0 0;padding-top:16px}
+.educational-guide-card .actions a{max-width:100%;white-space:normal;text-align:center}
+.guides-footer-note{padding:20px 24px;background:#edf4eb;border-left:3px solid #46845d;color:#3c5c4b;border-radius:0 10px 10px 0;font-size:14px;line-height:1.75}
+/* En el mapa solo permanecen las herramientas fundamentales. */
+.map-page .page-heading{max-width:870px}
+.map-page-extra{margin:18px 0;border:1px solid #d6e2d7;border-radius:12px;background:#f3f8f0;padding:0 17px}
+.map-page-extra summary{cursor:pointer;padding:14px 0;font-weight:750;color:#245b41;font-size:14px}
+.map-page-extra[open] summary{border-bottom:1px solid #d3e1d2;margin-bottom:14px}
+.map-page-extra .map-coverage{margin:0 0 12px}
+.map-page-extra .actions{padding-bottom:17px;margin-top:12px}
+.map-main-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.map-page iframe.map-frame{display:block;width:100%;height:1240px;margin-top:18px;min-height:560px;transition:height .15s ease}
+@media(max-width:760px){
+ .educational-guide-list{grid-template-columns:minmax(0,1fr)}
+ .educational-guide-card{padding:20px}
+ .educational-guide-card .actions{flex-direction:column;align-items:stretch}
+ .educational-guide-card .actions a{width:100%}
+ .map-page iframe.map-frame{height:1360px}
+}

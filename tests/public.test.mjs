@@ -21,7 +21,7 @@ test('Documentos públicos apuntan a hojas de estilo y datos disponibles',()=>{f
 
 test('La URL raíz abre la tesis sin exigir hash',()=>{context.location.hash='';render('render()');assert.ok(el('main').innerHTML.includes('Danny Israel Catagña Rios'));assert.ok(!el('main').innerHTML.includes('Sección no encontrada'));});
 
-test('Fichas ecológicas corresponden a los nombres e identificadores SNAP',()=>{const js=fs.readFileSync(path.join(root,'map/assets/area-ecology.js'),'utf8');const profiles=JSON.parse(vm.runInNewContext(js+'\nJSON.stringify(AREA_ECOLOGY)'));const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));for(const [id,p] of Object.entries(profiles)){assert.equal(geo.features.find(f=>f.properties.id===id)?.properties.name,p.name);for(const k of ['ecosystem','flora','fauna','past','recent','official'])assert.ok(p[k]);for(const [,url] of p.sources)assert.equal(new URL(url).protocol,'https:')}assert.equal(profiles.HB01006.name,'Podocarpus');assert.ok(profiles.HB01006.official.includes('153.600,856'));const explorer=fs.readFileSync(path.join(root,'map/explorer.js'),'utf8');new vm.Script(explorer);assert.ok(explorer.includes('Sin evidencia específica verificada'));const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.ok(html.includes('<span>Bio<strong>SIG</strong></span>'));});
+test('Fichas ecológicas corresponden a los nombres e identificadores SNAP',()=>{const js=fs.readFileSync(path.join(root,'map/assets/area-ecology.js'),'utf8');const profiles=JSON.parse(vm.runInNewContext(js+'\nJSON.stringify(AREA_ECOLOGY)'));const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));for(const [id,p] of Object.entries(profiles)){assert.equal(geo.features.find(f=>f.properties.id===id)?.properties.name,p.name);for(const k of ['ecosystem','flora','fauna','past','recent','official'])assert.ok(p[k]);for(const [,url] of p.sources)assert.equal(new URL(url).protocol,'https:')}assert.equal(profiles.HB01006.name,'Podocarpus');assert.ok(profiles.HB01006.official.includes('153.600,856'));const explorer=fs.readFileSync(path.join(root,'map/explorer.js'),'utf8');new vm.Script(explorer);assert.ok(explorer.includes('atlasCompareProfile'));assert.ok(!explorer.includes('Sin evidencia específica verificada'));const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.ok(html.includes('<span>Bio<strong>SIG</strong></span>'));});
 
 test('Atlas SNAP en las 78 fichas continentales y marino-costeras',()=>{
  const atlasFile=fs.readFileSync(path.join(root,'map/assets/atlas-profiles.js'),'utf8');
@@ -59,7 +59,7 @@ test('El explorador integra 4 guías, elimina observaciones y muestra historial 
  assert.equal(cases.filter(c=>c.unit===3).length,2);
  for(const g of cases){for(const id of g.areas)assert.ok(geo.features.some(f=>f.properties.id===id));const markdown=fs.readFileSync(path.join(root,'map/assets/guides/guia-'+g.id+'.md'),'utf8');assert.ok(markdown.includes('## Ruta de trabajo en BioSIG'));assert.ok(markdown.includes('78 entidades'));assert.ok(!markdown.includes('La capa completa revisada contiene 58'))}
  assert.ok(explorer.includes('historyMarkup(arr)'));
- assert.ok(explorer.includes('guideHubMarkup()'));
+ assert.ok(explorer.includes('id="comparacion-sig"'));assert.ok(!explorer.includes('${guideHubMarkup()}'));assert.ok(render('guidesView()').includes('Guía 3B'));
  assert.ok(!explorer.includes('id="map-note-form"'));
  assert.ok(!mapApp.includes("document.addEventListener('submit'"));
  assert.ok(mapApp.includes('data-guide-start'));
@@ -244,4 +244,70 @@ test('MapBiomas 2000 y 2024 tiene apartado propio y leyenda junto al mapa',()=>{
  const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
  assert.equal(geo.features.length,78);
  for(const id of ['HB01003','HB01011','HB01068'])assert.ok(!geo.features.some(f=>f.properties.id===id));
+});
+
+test('Cabecera accesible: icono geográfico, sin subtítulo y menú con cuatro guías',()=>{
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const css=fs.readFileSync(path.join(root,'styles.css'),'utf8');
+ const icon=fs.readFileSync(path.join(root,'assets/favicon.svg'),'utf8');
+ const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
+ assert.ok(html.includes('src="assets/favicon.svg"'));
+ assert.ok(icon.includes('viewBox="0 0 64 64"'));
+ assert.ok(icon.includes('aria-label="BioSIG: mapa, biodiversidad y ubicación"'));
+ assert.ok(icon.includes('d="M10.5 19.5'));
+ assert.ok(!html.includes('REPOSITORIO EDUCATIVO'));
+ assert.ok(!html.includes('Repositorio educativo'));
+ assert.ok(html.includes('aria-controls="navigation"'));
+ assert.ok(html.includes('aria-expanded="false"'));
+ for(const code of ['2A','2B','3A','3B']){
+  assert.ok(html.includes('href="#guias/'+code+'"'),'Guía en menú: '+code);
+  assert.ok(render('guidesView()').includes('id="guia-'+code+'"'));
+  assert.ok(render('guidesView()').includes('guia-'+code+'.md'));
+ }
+ assert.ok(css.includes('nav#navigation.open{display:flex}'));
+ assert.ok(css.includes('body>header .menu-toggle{display:inline-flex'));
+ assert.ok(app.includes("route==='guias'"));
+ assert.ok(app.includes("e.key==='Escape'"));
+});
+test('Visor principal plegado: mapa prioritario y comparaciones bajo demanda',()=>{
+ const rootView=render('mapView()');
+ const explorer=fs.readFileSync(path.join(root,'map/explorer.js'),'utf8');
+ const app=fs.readFileSync(path.join(root,'map/map-app.js'),'utf8');
+ const css=fs.readFileSync(path.join(root,'map/styles.css'),'utf8');
+ assert.ok(rootView.includes('class="map-page-extra"'));
+ assert.ok(rootView.includes('<iframe class="map-frame"'));
+ assert.ok(explorer.includes('<details class="map-extra-tools" id="comparacion-sig"'));
+ assert.ok(explorer.includes('<details class="map-extra-tools" id="descargas-sig"'));
+ assert.ok(explorer.includes('href="../#guias"'));
+ assert.ok(!explorer.includes('${guideHubMarkup()}'));
+ assert.ok(app.includes("getElementById('comparacion-sig')"));
+ assert.ok(app.includes("panel.open=true"));
+ assert.ok(app.includes("type:'biosig-map-height'"));
+ assert.ok(css.includes('.map-extra-tools'));
+});
+test('Las 78 áreas muestran sus fichas del Atlas en el comparador, no faltantes artificiales',()=>{
+ const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
+ const atlas=JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets/atlas-profiles.js'),'utf8')+'\nJSON.stringify(ATLAS_PROFILES)'));
+ const research=JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets/area-ecology.js'),'utf8')+'\nJSON.stringify(AREA_ECOLOGY)'));
+ const history=JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets/bio-history.js'),'utf8')+'\nJSON.stringify({cuts:BIO_HISTORY_CUTS,records:BIO_HISTORY})'));
+ let output={innerHTML:''};
+ const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const context=vm.createContext({PROTECTED_AREAS:geo,ATLAS_PROFILES:atlas,AREA_ECOLOGY:research,BIO_HISTORY_CUTS:history.cuts,BIO_HISTORY:history.records,selectedArea:'HB01002',compareIds:[],esc:escapeHtml,$:()=>output,window:{}});
+ vm.runInContext(fs.readFileSync(path.join(root,'map/explorer.js'),'utf8'),context);
+ assert.equal(Object.keys(atlas).length,78);
+ for(const feature of geo.features){
+  const id=feature.properties.id,p=atlas[id];
+  assert.ok(p,'Falta ficha Atlas: '+id);
+  context.compareIds=[id];
+  vm.runInContext('renderCompare()',context);
+  assert.ok(output.innerHTML.includes(p.description.slice(0,22)),'No aparece la ficha del área: '+id);
+  assert.ok(output.innerHTML.includes('Atlas SNAP 2026, página '+p.page),'Falta página original: '+id);
+  assert.ok(output.innerHTML.includes('Fichas del Atlas disponibles: <strong>1 de 1</strong>'),'Contador equivocado: '+id);
+  assert.ok(!output.innerHTML.includes('Sin evidencia específica verificada'),'No confundir ausencia de inventario externo con falta del Atlas: '+id);
+ }
+ context.compareIds=['HB01006','HB01041'];
+ vm.runInContext('renderCompare()',context);
+ assert.ok(output.innerHTML.includes('Fichas del Atlas disponibles: <strong>2 de 2</strong>'));
+ assert.ok(output.innerHTML.includes('Ver investigaciones específicas adicionales'));
+ assert.ok(output.innerHTML.includes('class="compare-history"'));
 });
