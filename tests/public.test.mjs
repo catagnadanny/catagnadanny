@@ -333,6 +333,10 @@ test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conserva
   context.currentFeature=feature.properties;
   const profile=vm.runInContext('atlasProfileMarkup(currentFeature)',context);
   const expanded=vm.runInContext('atlasProfileMarkup(currentFeature,{expanded:true})',context);
+  assert.ok(expanded.includes('class="atlas-album"'),'Álbum fotográfico: '+id);
+  assert.ok(expanded.includes('atlas-album-image'),'Fotografías acreditadas: '+id);
+  assert.ok(!expanded.includes('Para observar y explicar'),'Recuadro eliminado: '+id);
+
   assert.ok(profile.includes('atlas-full-details')&&profile.includes(escapeHtml(c.fauna[0]?.common||c.flora[0]?.common)),'Ficha principal: '+id);
   assert.doesNotMatch(profile,/<details[^>]*class="[^"]*atlas-full-details/,'La biodiversidad debe verse sin abrir un desplegable: '+id);
   const hero=fieldPhotos[id]||images[p.page].hero;
