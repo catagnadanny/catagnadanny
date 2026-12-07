@@ -150,3 +150,18 @@ El catálogo conserva **546 referencias: 78 portadas y 468 entradas de especies*
 **Lectura de los gráficos:** las barras comparan cada superficie con el valor mayor del bloque mostrado. Las cifras originales en hectáreas se conservan; las barras no representan porcentajes de toda el área ni hacen exhaustiva la selección de categorías.
 
 **Enlace directo a una ficha:** `map/index.html?area=HB01002&view=ficha` abre Cotopaxi en la vista ampliada; el mismo patrón funciona con cualquiera de los identificadores válidos. La selección y comparación del mapa conservan sus rutas anteriores.
+
+### Contenidos listos para estudiar y enseñar · 7 de diciembre de 2026
+
+`/#unidades` ofrece dos temas con acceso directo a las lecciones, sus cuatro bloques de contenido y la autoevaluación. Las tarjetas mantienen la división curricular y muestran el contenido de estudio sin pasar por un catálogo de materiales pendientes de publicación.
+
+| Tema | Lección | Contenidos |
+| --- | --- | --- |
+| Ecuador, país megadiverso | `recursos/ecuador-megadiverso/index.html` | Ambientes; fauna y áreas protegidas; flora, endemismo y agua; extinción y amenazas. |
+| Conservación de la biodiversidad en el Ecuador | `recursos/conservacion-biodiversidad/index.html` | Normas y derechos de la naturaleza; SNAP; conservación in situ y ex situ; manejo y comunidades. |
+
+Ambas lecciones incluyen explicaciones, ejemplos del Ecuador continental y su litoral, actividades con retroalimentación, diez preguntas de autoevaluación, orientaciones docentes y una ficha de trabajo imprimible. Conservan la correspondencia con las unidades 2 y 3 del sílabo. Los enlaces de capítulos (`#tema-21` a `#tema-24` y `#tema-31` a `#tema-34`) abren el contenido pertinente; `#autoevaluacion` abre el reto final. La navegación entre estaciones conserva las respuestas de la sesión y permite usar atrás y adelante del navegador.
+
+El contenido principal se sirve como archivos estáticos y no depende del catálogo remoto ni de una cuenta. Los materiales que publique el docente siguen disponibles de manera opcional en `/#materiales/1` y `/#materiales/2`. Los enlaces anteriores `/#unidad/1` y `/#unidad/2` llevan directamente a la lección correspondiente. Las autoevaluaciones son formativas y calculan la retroalimentación en el navegador.
+
+Las pruebas comprueban navegación directa y por historial, conservación de respuestas, formularios incompletos, corrección y reinicio de autoevaluaciones, vínculos a capítulos, recursos locales y separación entre lecciones y materiales complementarios. El servidor y el panel administrativo conservan su funcionamiento.

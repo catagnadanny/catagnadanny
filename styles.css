@@ -80,3 +80,87 @@ body>header .brand small{display:none}
  .educational-guide-card .actions a{width:100%}
  .map-page iframe.map-frame{height:1360px}
 }
+
+/* Acceso directo a las dos lecciones y a sus contenidos de estudio. */
+.learning-hub{padding-top:42px;padding-bottom:48px}
+.learning-hub-heading{max-width:780px;margin-bottom:28px}
+.learning-hub-heading .eyebrow{font-size:14px;letter-spacing:.1em}
+.learning-hub-heading h1{font-size:clamp(30px,3.6vw,44px);line-height:1.14;margin:12px 0 16px;max-width:670px}
+.learning-hub-heading>p{font-size:17px;line-height:1.65;max-width:680px;margin:0 0 16px;color:var(--muted)}
+.learning-hub-meta{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:#345b4b}
+.learning-hub-meta span{padding:4px 10px;background:#eaf2e7;border-radius:6px}
+.learning-topic-grid{gap:24px;align-items:stretch}
+.learning-topic-card{display:flex;flex-direction:column;border-color:#cdddcf;box-shadow:0 5px 20px #173f3206}
+.learning-topic-card .learning-topic-photo{margin:0;border-radius:0;background:#f0f5ed}
+.learning-topic-card .learning-topic-photo img{display:block;width:100%;height:172px;object-fit:cover}
+.learning-topic-photo figcaption{padding:9px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;color:#4b6556;font-size:14px;line-height:1.5}
+.learning-topic-photo figcaption>span{font-weight:600}
+.learning-topic-photo details{min-width:0}
+.learning-topic-photo summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.learning-topic-photo details p{margin:8px 0 3px;max-width:340px;overflow-wrap:anywhere;font-size:14px}
+.unit-card>.learning-topic-body{display:flex;flex-direction:column;padding:25px;flex:1;min-width:0}
+.learning-topic-label{font-size:14px;font-weight:600;color:#55735f;line-height:1.5}
+.learning-topic-body h2{font-size:26px;line-height:1.25;letter-spacing:-.025em;margin:12px 0;min-height:2.5em;text-wrap:pretty}
+.learning-topic-body h2 a{color:var(--ink);text-decoration:none}
+.learning-topic-body h2 a:hover{text-decoration:underline;text-decoration-thickness:1px}
+.learning-topic-body>p{font-size:16px;line-height:1.65;margin:0 0 20px;flex:1}
+.learning-start{align-self:flex-start;min-height:48px;font-size:16px;padding:11px 22px}
+.learning-chapters{margin-top:25px;padding-top:18px;border-top:1px solid var(--line)}
+.learning-chapters h3{font-size:14px;font-weight:700;letter-spacing:0;line-height:1.5;margin:0 0 8px;color:#506a59}
+.learning-chapters ol{list-style:none;padding:0;margin:0;counter-reset:chapter}
+.learning-chapters li{counter-increment:chapter;border-bottom:1px solid #e6ece3}
+.learning-chapters li:last-child{border-bottom:0}
+.learning-chapters a{display:flex;align-items:center;gap:11px;min-height:45px;padding:7px 0;font-size:15px;line-height:1.5;text-decoration:none}
+.learning-chapters a:before{content:counter(chapter,decimal-leading-zero);font-size:14px;font-variant-numeric:tabular-nums;color:#6c816b;flex:none}
+.learning-chapters a:hover{text-decoration:underline;color:#123d2e}
+.learning-quiz-link{align-self:flex-start;margin-top:16px;font-size:14px;font-weight:650;min-height:30px}
+.learning-teaching{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:32px;padding:30px;background:#eaf2e7;border:1px solid #d3e1cf;border-radius:16px}
+.learning-teaching h2{font-size:27px;margin:8px 0 12px}
+.learning-teaching p{font-size:16px;line-height:1.7;margin:0 0 18px}
+.learning-teaching .eyebrow{font-size:14px}
+.learning-teaching .actions{gap:12px 20px;align-items:center;flex-wrap:wrap}
+.learning-teaching ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.learning-teaching li{padding-left:17px;border-left:3px solid #779a66;display:grid;gap:3px;line-height:1.6}
+.learning-teaching li strong{font-size:16px}
+.learning-teaching li span{font-size:16px;color:#4f6657}
+.learning-supplements{border-top:1px solid var(--line);margin-top:28px;padding:18px 0 0}
+.learning-supplements summary{font-size:15px;font-weight:650;cursor:pointer;width:fit-content}
+.learning-supplements p{font-size:16px;margin:12px 0}
+.learning-supplements .actions{gap:12px 25px;flex-wrap:wrap}
+.learning-supplements .text-link{font-size:15px}
+.supplementary-page .page-heading h1{font-size:clamp(28px,3.5vw,42px)}
+.supplementary-lesson{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:25px;background:#eaf2e7;border:1px solid #d3e1cf;border-radius:13px;margin-bottom:30px}
+.supplementary-lesson h2{font-size:22px;margin:0 0 8px}
+.supplementary-lesson p{margin:0;font-size:16px}
+.supplementary-lesson>.button{flex-shrink:0}
+@media(max-width:760px){
+ .learning-hub{padding-top:26px}
+ .learning-hub-heading{margin-bottom:22px}
+ .learning-hub-heading h1{max-width:560px;font-size:32px}
+ .learning-hub-heading>p{font-size:16px;line-height:1.6;margin-bottom:12px}
+ .learning-topic-card .learning-topic-photo img{height:128px}
+ .learning-topic-photo figcaption{padding:8px 18px;font-size:14px}
+ .unit-card>.learning-topic-body{padding:21px}
+ .learning-topic-body h2{font-size:25px;min-height:0}
+ .learning-topic-body>p{margin-bottom:16px}
+ .learning-teaching{grid-template-columns:minmax(0,1fr);gap:24px;padding:23px}
+ .learning-teaching h2{font-size:25px}
+ .supplementary-lesson{align-items:flex-start;flex-direction:column;padding:22px}
+}
+@media(max-width:420px){
+ .learning-hub{width:calc(100% - 32px);padding-top:23px}
+ .learning-hub-heading h1{font-size:30px;line-height:1.16;margin:10px 0 12px}
+ .learning-hub-heading .eyebrow{font-size:14px}
+ .learning-hub-meta{gap:7px;font-size:14px}
+ .learning-hub-meta span{padding:3px 8px}
+ .learning-topic-card .learning-topic-photo img{height:102px}
+ .learning-topic-photo figcaption{font-size:14px;gap:6px;padding:8px 16px}
+ .learning-topic-photo details p{font-size:14px}
+ .unit-card>.learning-topic-body{padding:18px}
+ .learning-topic-body h2{font-size:24px}
+ .learning-topic-label{font-size:14px}
+ .learning-start{width:100%;font-size:16px}
+ .learning-chapters a{font-size:15px;min-height:46px}
+ .learning-teaching{padding:21px}
+ .learning-teaching .actions{align-items:flex-start;flex-direction:column}
+}

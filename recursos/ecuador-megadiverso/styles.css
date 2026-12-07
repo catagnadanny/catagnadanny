@@ -40,3 +40,94 @@
 .teacher-section>a{margin-top:15px}
 @media(max-width:800px){.syllabus-chapter{padding:20px}.eco-region-grid,.threat-grid,.teaching-plan-grid,.glossary{grid-template-columns:1fr}.syllabus-chapter p{font-size:14px}.chapter-heading h3{font-size:23px}}
 @media(max-width:520px){.syllabus-chapter{padding:16px}.chapter-heading{gap:10px}.chapter-number{width:44px;height:44px;border-radius:10px;font-size:17px}.chapter-heading h3{font-size:20px}.learning-diagram{flex-direction:column;gap:7px}.learning-diagram>span{transform:rotate(90deg)}.learning-diagram>div{padding:12px}.curriculum-note{font-size:12px;padding:13px}.eco-region-grid article,.threat-grid article,.teaching-plan-grid article{padding:16px}.responsive-table table{font-size:12px}}
+
+/* Lección lista para leer: cabecera breve y navegación por contenido. */
+main{max-width:1160px;padding-top:22px}
+.site-nav{padding-top:13px;padding-bottom:13px}
+.site-nav nav a{font-size:14px}
+.lesson-header{padding:22px 28px;border-radius:16px;background:var(--forest-dark);color:#fff;margin-bottom:12px}
+.lesson-header .overline{color:#c6dfa9;font-size:14px;letter-spacing:.06em}
+.lesson-header h1{font-size:clamp(28px,3.4vw,42px);line-height:1.16;margin:8px 0 9px;max-width:none}
+.lesson-header h1 em{color:var(--gold)}
+.lesson-meta{font-size:14px;line-height:1.5;color:#dcece0;margin:0}
+.mission{display:block;margin:0 0 18px;padding:0;border-radius:10px}
+.mission>summary,.teacher-details>summary{cursor:pointer;font-size:14px;font-weight:750;padding:12px 16px;line-height:1.5;color:var(--forest-dark)}
+.mission-content{padding:0 18px 18px}
+.mission-content>p{font-size:16px;margin:10px 0 16px}
+.mission h2{font-size:18px;margin:0 0 12px}
+.mission ul{font-size:16px;gap:9px 25px}
+.learning{padding:24px;border-radius:15px}
+.route-head{align-items:center;margin-bottom:12px;gap:12px}
+.route-head h2{font-size:19px;line-height:1.35;margin:0}
+.route-head p{font-size:14px;margin:0}
+.progress-track{height:5px;margin-bottom:12px}
+.step-navigation{grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:18px;margin-bottom:23px}
+.step-button{text-decoration:none;padding:10px;gap:8px;min-height:48px}
+.step-button span{font-size:14px;width:28px;height:28px}
+.step-button strong{font-size:14px;line-height:1.4;overflow-wrap:normal}
+.station-intro h2{font-size:clamp(24px,2.7vw,31px);margin:8px 0 12px}
+.station-intro>p{margin-bottom:23px}
+.overline,.eyebrow,.area-kind,.area-card small,.area-facts span,.area-source,.concepts article>span,.resource-footer,.learning-diagram>div span,.threat-grid article>span,.teaching-plan-grid article>span{font-size:14px}
+.overline,.eyebrow,.area-kind,.threat-grid article>span,.teaching-plan-grid article>span{letter-spacing:.04em}
+.station-intro>p,.mission li,.area-card p,.area-summary,.learning-point,.concepts p,.exercise-heading p,.feedback,.evidence-steps p,.radio-answers label,.source-note,.quiz-question label,.result-panel p,.result-panel li,.finish-panel p,.syllabus-chapter p,.eco-region-grid p,.threat-grid p,.teaching-plan-grid p,.lesson-callout,.glossary p,.watershed-card p,.case-study p,.method-list,.resource-footer p{font-size:16px;line-height:1.7}
+.source-line{font-size:14px!important;line-height:1.65!important}
+.learning-diagram>div strong,.responsive-table table,.match-grid label,.match-grid select{font-size:16px}
+.glossary summary{font-size:16px;line-height:1.55}
+.quiz-question{min-width:0}
+.quiz-question [role="group"]{display:grid;gap:12px}
+.quiz-question label{line-height:1.55}
+.quiz-question label span{min-width:0}
+.teacher-details{margin:28px 0;border:1px solid var(--line);border-radius:12px;background:#f5f8f1}
+.teacher-details>summary{font-size:16px;padding:16px 18px}
+.teacher-details .teacher-section{border:0;border-top:1px solid var(--line);border-radius:0;margin:0;background:transparent}
+.teacher-actions,.resource-footer nav{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center}
+.teacher-actions{margin-top:20px}
+.teacher-actions>a:last-child{font-size:14px}
+.resource-footer nav{margin-bottom:22px;font-size:14px;font-weight:700}
+[id^="tema-"],#autoevaluacion,#plan-docente,#resource-title{scroll-margin-top:22px}
+summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #bb812c;outline-offset:5px}
+@media(max-width:680px){
+ .site-nav{padding:12px 16px;gap:10px}
+ .site-nav nav{gap:6px}
+ .site-nav nav a{font-size:14px;padding:7px 9px}
+ .identity{gap:7px;font-size:20px}
+ .identity img{width:30px;height:30px}
+ main{padding:16px 14px 30px}
+ .lesson-header{padding:18px 20px;border-radius:12px}
+ .lesson-header h1{font-size:29px}
+ .mission ul{grid-template-columns:1fr}
+ .learning{padding:18px 14px}
+ .route-head h2{font-size:17px}
+ .step-navigation{gap:6px;padding-bottom:16px;margin-bottom:21px}
+ .step-button{flex-direction:column;align-items:center;text-align:center;justify-content:flex-start;gap:5px;padding:9px 5px}
+ .step-button span{width:24px;height:24px}
+ .step-button strong{font-size:14px}
+ .station-intro h2{font-size:25px}
+ .chapter-heading{gap:10px}
+ .chapter-heading .eyebrow{font-size:14px}
+ .chapter-heading h3{font-size:22px}
+ .syllabus-chapter{padding:16px}
+ .chapter-number{width:40px;height:40px;font-size:18px}
+ .teaching-plan-grid,.eco-region-grid,.threat-grid,.glossary{grid-template-columns:1fr}
+ .source-line{overflow-wrap:anywhere}
+ .teacher-actions{align-items:stretch;flex-direction:column}
+ .teacher-actions .action{width:100%}
+ .resource-footer nav{align-items:flex-start;flex-direction:column;gap:10px}
+}
+@media(max-width:360px){
+ .site-nav{align-items:center;justify-content:center}
+ .site-nav nav{justify-content:center}
+ .step-navigation{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .step-button{flex-direction:row;text-align:left;align-items:center}
+ .route-head{align-items:flex-start;flex-direction:column;gap:3px}
+}
+@media print{
+ .site-nav,.lesson-header,.mission,.route-head,.progress-track,.step-navigation,.station-actions,.action,.resource-footer nav{display:none!important}
+ body{background:#fff;color:#142a21;font-size:11pt}
+ main,.learning{max-width:none;padding:0;border:0}
+ .station[hidden]{display:block!important}
+ .teacher-details>summary{display:none}
+ .teacher-details>section{display:block!important}
+ .syllabus-chapter,.exercise,.teacher-details,.finish-panel{background:#fff;color:#142a21;border-color:#aaa;break-inside:avoid}
+ .finish-panel p{color:inherit}
+}

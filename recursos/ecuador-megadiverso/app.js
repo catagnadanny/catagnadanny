@@ -23,8 +23,10 @@ const QUIZ=[
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=selector=>document.querySelector(selector);
 const $$=selector=>Array.from(document.querySelectorAll(selector));
-function goStep(index){
-  const n=Math.min(3,Math.max(0,Number(index)));
+const STEP_TARGETS=['tema-21','tema-23','tema-24','autoevaluacion'];
+function showStep(index){
+  const value=Number(index);
+  const n=Number.isFinite(value)?Math.min(3,Math.max(0,Math.trunc(value))):0;
   $$('.station').forEach((node,i)=>node.hidden=i!==n);
   $$('.step-button').forEach((button,i)=>{
     button.classList.toggle('active',i===n);
@@ -34,11 +36,48 @@ function goStep(index){
   $('#progress-label').textContent='Estación '+(n+1)+' de 4';
   $('.progress-track').setAttribute('aria-valuenow',String(n+1));
   $('#progress-fill').style.width=String((n+1)*25)+'%';
-  const title=$('[data-panel="'+n+'"] h2');
-  if(title)title.focus({preventScroll:true});
-  $('.learning').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+  return n;
 }
-$$('[data-step]').forEach(button=>button.addEventListener('click',()=>goStep(button.dataset.step)));
+function syncLocation({focus=true,scroll=true}={}){
+  let id='';
+  try{id=decodeURIComponent(window.location.hash.slice(1));}catch{return;}
+  const target=document.getElementById(id||'resource-title');
+  if(!target)return;
+  const station=target.closest('.station');
+  if(station)showStep(station.dataset.panel);
+  else if(!id)showStep(0);
+  // A heading inside the teaching notes must be visible before receiving focus.
+  for(let parent=target.parentElement;parent;parent=parent.parentElement){
+    if(parent.tagName==='DETAILS')parent.open=true;
+  }
+  if(focus){
+    if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');
+    target.focus({preventScroll:true});
+  }
+  if(scroll)target.scrollIntoView({behavior:'auto',block:'start'});
+}
+function navigateTo(hash){
+  if(window.location.hash!==hash)window.history.pushState(null,'',hash);
+  syncLocation();
+}
+function goStep(index){
+  const value=Number(index);
+  const n=Number.isFinite(value)?Math.min(3,Math.max(0,Math.trunc(value))):0;
+  navigateTo('#'+STEP_TARGETS[n]);
+}
+$$('[data-step]').forEach(control=>control.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  goStep(control.dataset.step);
+}));
+$$('a[href^="#"]:not([data-step])').forEach(link=>link.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  navigateTo(link.getAttribute('href'));
+}));
+window.addEventListener('hashchange',()=>syncLocation());
+window.addEventListener('popstate',()=>syncLocation());
+if('scrollRestoration' in window.history)window.history.scrollRestoration='manual';
 
 function areaProfile(id){
   const selected=CASES[id];if(!selected)return;
@@ -63,7 +102,8 @@ $('#matching-form').addEventListener('submit',event=>{
  event.preventDefault();
  const values=new FormData(event.currentTarget);
  const feedback=$('#matching-feedback');
- if(Object.keys(keyMap).some(k=>!values.get(k))){feedback.classList.add('needs-work');feedback.textContent='Completa las cuatro relaciones antes de comprobar.';return}
+ const missing=Object.keys(keyMap).find(k=>!values.get(k));
+ if(missing){feedback.classList.add('needs-work');feedback.textContent='Completa las cuatro relaciones antes de comprobar.';event.currentTarget.querySelector('[name="'+missing+'"]')?.focus();return}
  let correct=0;
  const details=Object.entries(keyMap).map(([key,[answer,why]],index)=>{
   const ok=values.get(key)===answer;if(ok)correct++;
@@ -76,7 +116,7 @@ $('#scenario-form').addEventListener('submit',event=>{
  event.preventDefault();
  const value=new FormData(event.currentTarget).get('scenario');
  const feedback=$('#scenario-feedback');
- if(!value){feedback.classList.add('needs-work');feedback.textContent='Selecciona una interpretación antes de comprobar.';return}
+ if(!value){feedback.classList.add('needs-work');feedback.textContent='Selecciona una interpretación antes de comprobar.';event.currentTarget.querySelector('input')?.focus();return}
  const ok=value==='b';
  feedback.classList.toggle('needs-work',!ok);
  feedback.innerHTML='<strong>'+(ok?'Interpretación justificada.':'Esta conclusión excede la evidencia disponible.')+'</strong> La respuesta mejor respaldada es revisar fechas, condiciones de toma, escala y series biológicas comparables. Una diferencia visual es un indicio, no una cifra de pérdida ni de recuperación de especies.';
@@ -92,8 +132,10 @@ renderQuiz();
 $('#quiz-form').addEventListener('submit',event=>{
  event.preventDefault();
  const values=new FormData(event.currentTarget);
- if(QUIZ.some((_,i)=>values.get('q'+i)===null)){
+ const missing=QUIZ.findIndex((_,i)=>values.get('q'+i)===null);
+ if(missing!==-1){
    $('#quiz-result').innerHTML='<h3>Faltan respuestas</h3><p>Completa las diez preguntas para obtener tu retroalimentación.</p>';
+   event.currentTarget.querySelector('[name="q'+missing+'"]')?.focus();
    return;
  }
  let total=0;
@@ -110,3 +152,6 @@ $('#quiz-form').addEventListener('submit',event=>{
 $('#quiz-restart').addEventListener('click',()=>{
  $('#quiz-form').reset();$('#quiz-result').innerHTML='';$('#quiz-form').querySelector('input')?.focus();
 });
+
+// Open direct chapter links after the forms have been initialized.
+syncLocation({focus:Boolean(window.location.hash),scroll:Boolean(window.location.hash)});

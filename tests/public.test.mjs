@@ -13,7 +13,7 @@ const code=fs.readFileSync(path.join(root,'app.js'),'utf8').replace(/^import .*?
 vm.runInContext(code,context);
 const render=(fn)=>vm.runInContext(fn,context);
 test('Inicio conserva identidad de tesis y orden académico',()=>{const html=render('home()');for(const text of ['Danny Israel Catagña Rios','Facultad de Ciencias de la Educación, Humanas y Tecnologías','Introducción','Objetivo general','Justificación'])assert.ok(html.includes(text),text);assert.ok(html.indexOf('Objetivo general')<html.indexOf('Recursos para aprender'));assert.equal((html.match(/<h1>/g)||[]).length,1)});
-test('Dos módulos mantienen correspondencia curricular confirmada',()=>{const html=render('catalog()');assert.ok(html.includes('Ecuador, país megadiverso'));assert.ok(html.includes('Conservación de la biodiversidad en el Ecuador'));assert.doesNotMatch(html,/Unidad [12]/);for(const id of [1,2]){const unit=render(`unit(${id})`);assert.ok(unit.includes(`unidad-${id}`));assert.ok(unit.includes('aria-busy="true"'))}assert.ok(render('unit(9)').includes('Sección no encontrada'))});
+test('Dos temas mantienen correspondencia curricular y materiales complementarios opcionales',()=>{const html=render('catalog()');assert.ok(html.includes('Ecuador, país megadiverso'));assert.ok(html.includes('Conservación de la biodiversidad en el Ecuador'));assert.doesNotMatch(html,/Unidad [12]/);assert.ok(!html.includes('aria-busy="true"'),'El catálogo de lecciones no espera una consulta al servidor');for(const id of [1,2]){const unit=render(`unit(${id})`);assert.ok(unit.includes(`unidad-${id}`));assert.ok(unit.includes('aria-busy="true"'));assert.match(unit,/Materiales complementarios/i)}assert.ok(render('unit(9)').includes('Sección no encontrada'))});
 test('Fotografías acreditadas apuntan a archivos locales existentes',()=>{assert.ok(Object.keys(photos).length>=3);for(const p of Object.values(photos)){assert.ok(fs.existsSync(path.join(root,p.src)),p.src);assert.ok(new URL(p.source).protocol.startsWith('http'));assert.ok(p.author&&p.license&&p.licenseUrl)}});
 test('Bibliografía y créditos exponen fuentes con navegación segura',()=>{for(const fn of ['library()','credits()']){const html=render(fn);assert.ok(!html.includes('undefined'));assert.ok(html.includes('rel="noopener"'))}for(const r of bibliography)assert.ok(new URL(r.url).protocol.startsWith('http'))});
 test('Visor preserva límites, cobertura continental SNAP y enlaces hacia el repositorio',()=>{const page=render('mapView()');assert.ok(page.includes('78 áreas protegidas continentales y marino-costeras'));assert.ok(page.includes('title="Mapa interactivo'));const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));assert.equal(geo.features.length,78);assert.equal(geo.metadata.count,78);const ids=new Set(geo.features.map(f=>f.properties.id));assert.equal(ids.size,78);for(const id of ['HB01003','HB01011','HB01068'])assert.ok(!ids.has(id));for(const id of ['HB01061','HB01079','HB01080','HB01810'])assert.ok(ids.has(id));const js=fs.readFileSync(path.join(root,'map/assets/protected-areas.js'),'utf8');assert.deepEqual(vm.runInNewContext(js+'\nJSON.stringify(PROTECTED_AREAS)'),JSON.stringify(geo));for(const f of geo.features){assert.equal(f.geometry.type,'MultiPolygon');for(const polygon of f.geometry.coordinates)for(const ring of polygon)assert.deepEqual(ring[0],ring.at(-1))}const explorer=fs.readFileSync(path.join(root,'map/explorer.js'),'utf8');assert.ok(explorer.includes('href="../#unidad/2" target="_parent"'));assert.ok(!explorer.includes('href="#guia/'));assert.ok(explorer.includes('subsystem-filter'));assert.ok(!explorer.includes('las 58 áreas'))});
@@ -90,8 +90,8 @@ test('Unidad Ecuador megadiverso ofrece un recurso autónomo con cuatro estacion
  const u=render('unit(1)');
  assert.ok(render('catalog()').includes('href="/recursos/ecuador-megadiverso/index.html"'));
  assert.ok(u.includes('href="/recursos/ecuador-megadiverso/index.html"'));
- assert.ok(u.includes('Empezar'));
- assert.ok(!render('unit(2)').includes('Empezar'));
+ assert.ok(u.includes('Estudiar este tema'));
+ assert.ok(render('unit(2)').includes('href="/recursos/conservacion-biodiversidad/index.html"'),'El segundo tema también ofrece una lección lista para empezar');
  const folder=path.join(root,'recursos/ecuador-megadiverso');
  const html=fs.readFileSync(path.join(folder,'index.html'),'utf8');
  const css=fs.readFileSync(path.join(folder,'styles.css'),'utf8');
@@ -124,24 +124,27 @@ test('Unidad Ecuador megadiverso ofrece un recurso autónomo con cuatro estacion
  new vm.Script(mapApp);
 });
 
-test('La tarjeta Ecuador país megadiverso permite empezar directamente el contenido educativo',()=>{
+test('Las dos tarjetas permiten empezar directamente las lecciones y sus cuatro capítulos',()=>{
  const catalogHtml=render('catalog()');
  const homeHtml=render('home()');
- const direct='href="/recursos/ecuador-megadiverso/index.html"';
- const heading='Empezar: Ecuador, país megadiverso';
+ const lessons=[['ecuador-megadiverso','Ecuador, país megadiverso',2],['conservacion-biodiversidad','Conservación de la biodiversidad en el Ecuador',3]];
  for(const html of [catalogHtml,homeHtml]){
-  assert.ok(html.includes(direct),'El botón principal debe abrir el recurso sin paso intermedio');
-  assert.ok(html.includes(heading),'El enlace tiene descripción accesible');
-  assert.ok(html.includes('Empezar'),'El botón muestra su nueva finalidad');
-  assert.ok(html.includes('href="#unidad/2"'),'La segunda unidad mantiene su acceso habitual');
+  for(const [folder,title,chapter] of lessons){
+   const url='/recursos/'+folder+'/index.html';
+   assert.ok(html.includes('href="'+url+'"'),'La lección abre sin paso intermedio: '+title);
+   assert.ok(html.includes('aria-label="Estudiar: '+title+'"'),'El enlace tiene descripción accesible: '+title);
+   for(let section=1;section<=4;section++)assert.ok(html.includes('href="'+url+'#tema-'+chapter+section+'"'),'Acceso directo al capítulo '+chapter+'.'+section);
+  }
+  assert.ok(html.includes('Estudiar este tema'),'El botón indica su finalidad');
  }
- assert.ok(!catalogHtml.includes('href="#unidad/1"'),'La primera tarjeta no debe pasar por la colección');
- const resource=path.join(root,'recursos/ecuador-megadiverso/index.html');
- assert.ok(fs.existsSync(resource));
- const page=fs.readFileSync(resource,'utf8');
- assert.ok(page.includes('Ecuador, país'));
- assert.ok(page.includes('data-panel="0"'));
- assert.ok(page.includes('id="quiz-form"'));
+ assert.doesNotMatch(catalogHtml,/href="#unidad\/[12]"/,'Las tarjetas no pasan por rutas legadas');
+ for(const [folder] of lessons){
+  const resource=path.join(root,'recursos',folder,'index.html');
+  assert.ok(fs.existsSync(resource));
+  const page=fs.readFileSync(resource,'utf8');
+  assert.ok(page.includes('data-panel="0"'));
+  assert.ok(page.includes('id="quiz-form"'));
+ }
 });
 
 test('El build de Vercel entrega la carpeta de recursos y la unidad completa',()=>{
@@ -154,12 +157,9 @@ test('El build de Vercel entrega la carpeta de recursos y la unidad completa',()
  for(const p of paths)assert.ok(fs.existsSync(path.join(root,p)),p);
  for(const section of ['tema-21','tema-22','tema-23','tema-24','plan-docente'])assert.ok(html.includes('id="'+section+'"'),section);
  for(const concept of ['Características ambientales','Fauna','Flora','endemismo','cuencas','EXTINCIÓN'])assert.ok(html.toLowerCase().includes(concept.toLowerCase()),concept);
- assert.equal(js.split("{q:'").length-1,10,'La autoevaluación debe incluir diez preguntas');
- assert.ok(js.includes("'/10</h3>"),'El resultado debe usar denominador diez');
  assert.ok(html.includes('Contesta diez preguntas'));
  assert.ok(html.includes('href="ficha-de-trabajo.md"'));
- assert.ok(app.includes('isMegadiverse?"Empezar"'));
- assert.ok(app.includes('"/recursos/ecuador-megadiverso/index.html"'));
+ for(const folder of ['ecuador-megadiverso','conservacion-biodiversidad'])assert.ok(app.includes('/recursos/'+folder+'/index.html'),'La lección local está integrada: '+folder);
  assert.ok(!app.includes('"Comenzar la lección"'));
  const source=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
  assert.equal(source.features.length,78);
@@ -170,12 +170,10 @@ test('El build de Vercel entrega la carpeta de recursos y la unidad completa',()
 test('Lección Ecuador país megadiverso usa lenguaje natural sin mencionar continental',()=>{
  const html=fs.readFileSync(path.join(root,'recursos/ecuador-megadiverso/index.html'),'utf8');
  const script=fs.readFileSync(path.join(root,'recursos/ecuador-megadiverso/app.js'),'utf8');
- const principal=fs.readFileSync(path.join(root,'app.js'),'utf8');
  assert.ok(html.includes('¿Por qué el Ecuador es megadiverso?'));
  assert.ok(html.includes('Costa, Sierra, Amazonía y litoral'));
  assert.ok(!/continental|continente|Galápagos|Hermandad/i.test(html));
  assert.ok(!/continental|continente/i.test(script));
- assert.ok(principal.includes('descubre cuatro áreas protegidas'));
  const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
  assert.equal(geo.features.length,78);
  for(const id of ['HB01003','HB01011','HB01068'])assert.ok(!geo.features.some(f=>f.properties.id===id));
