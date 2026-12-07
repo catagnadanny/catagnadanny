@@ -1,16 +1,10 @@
 # BioSIG · Áreas protegidas y conservación de la biodiversidad del Ecuador
 
-Versión del 4 de diciembre de 2026. Autor: Danny Israel Catagña Rios. Universidad Nacional de Chimborazo; Facultad de Ciencias de la Educación, Humanas y Tecnologías; carrera de Pedagogía de las Ciencias Experimentales Química y Biología.
+Versión del 7 de diciembre de 2026. Autor: Danny Israel Catagña Rios. Universidad Nacional de Chimborazo; Facultad de Ciencias de la Educación, Humanas y Tecnologías; carrera de Pedagogía de las Ciencias Experimentales Química y Biología.
 
 ## Estado de esta versión
 
-**La web publicada en [catagnadanny.vercel.app](https://catagnadanny.vercel.app/) está conectada al proyecto nuevo `xqfzzbqwhfgwycvsthxe`.** Se actualizaron las dos variables de entorno en Vercel y se volvió a desplegar. El endpoint público `/api/config` devuelve la URL y la clave pública correctas del proyecto nuevo.
-
-La instalación de la base está completada: existen `biosig_resources`, `biosig_storage_cleanup` y `administrators`, con RLS activo en las tres tablas, y el almacenamiento privado `biosig-ovas`. El usuario **`catagna.danny23@gmail.com`** está creado, tiene el correo confirmado y está autorizado como administrador. El catálogo ya muestra **«Un pequeño país. Un mundo de vida.»**; se verificó su apertura, el apartado Guía SIG y las cuatro imágenes iniciales. La comprobación de permisos sin iniciar sesión devuelve `false`, como corresponde a un visitante.
-
-**Producción y esta entrega no contienen todavía la misma versión del código.** La web publicada y el repositorio de GitHub conservan el código anterior: se cambió su conexión mediante variables y un nuevo despliegue. Esta copia local incluye las mejoras del panel administrativo —comprobar el catálogo antes de anunciar una conexión correcta— y elimina la conexión alternativa al proyecto antiguo. Para publicar también estas mejoras, actualiza GitHub con esta entrega y vuelve a desplegar, conservando las variables del nuevo proyecto.
-
-El inicio, el mapa, la bibliografía y los créditos conservan su contenido. No se han borrado datos ni archivos del proyecto anterior. **Se verificó la lectura y visualización del recurso publicado. No se inició sesión con la contraseña del usuario ni se realizó su carga durante esta comprobación.**
+La web está disponible en [catagnadanny.vercel.app](https://catagnadanny.vercel.app/). La revisión fotográfica del 7 de diciembre de 2026 actualiza imágenes de referencia y créditos de las 78 fichas del Atlas, conservando su información territorial y educativa.
 
 ## Contenido
 
@@ -19,47 +13,7 @@ El inicio, el mapa, la bibliografía y los créditos conservan su contenido. No 
 - Dos temas: **Ecuador, país megadiverso** y **Conservación de la biodiversidad en el Ecuador**. Se mantiene su correspondencia con las unidades 2 y 3 del sílabo; la numeración no se muestra en las tarjetas.
 - Mapa con delimitaciones, fotografías, búsqueda, filtros, comparación y descarga de cartografía.
 - Bibliografía y créditos académicos y fotográficos.
-- Panel para subir recursos interactivos, guardar borradores, publicar, editar y retirar contenidos con el nuevo Supabase.
-
-## Configuración activa
-
-El despliegue de producción está en estado **READY**: `3WU5VmY464ZpEXPv8cmY8734LozP`, commit `3b3c6aa7e118688d73396998f77c664e01a7081b`. La dirección estable es [catagnadanny.vercel.app](https://catagnadanny.vercel.app/).
-
-Las variables de **Production** en Vercel ya apuntan al proyecto nuevo:
-
-| Variable | Valor |
-| --- | --- |
-| `SUPABASE_URL` | `https://xqfzzbqwhfgwycvsthxe.supabase.co` |
-| `SUPABASE_PUBLISHABLE_KEY` | El valor completo de `.env.example` que comienza por `sb_publishable_` |
-
-Conserva ambas al actualizar el código o volver a desplegar. No uses claves privadas. La copia local lee las dos variables y, si faltan, no conecta a ningún proyecto; además separa las sesiones del navegador por proyecto. El código anterior que todavía está en GitHub conserva una alternativa al proyecto antiguo si faltan variables: esta entrega elimina ese comportamiento.
-
-La base utiliza `public.biosig_resources`, `public.biosig_storage_cleanup`, `public.administrators` y el bucket privado `biosig-ovas`. Los nombres internos conservan compatibilidad con el código; las etiquetas visibles utilizan «temas» y «recursos». Los visitantes solo consultan contenido publicado; únicamente los administradores pueden modificarlo. Los usuarios, contraseñas y archivos del proyecto anterior no se copiaron.
-
-## Reinstalar en otro proyecto vacío
-
-**Esta sección es únicamente para una instalación futura en otro proyecto nuevo y vacío. No vuelvas a ejecutar `supabase/setup.sql` en el proyecto activo `xqfzzbqwhfgwycvsthxe`: ya está instalado.**
-
-1. Abre SQL Editor del otro proyecto y comprueba que no contiene una instalación de BioSIG.
-2. Copia el contenido completo de `supabase/setup.sql` en una consulta nueva y pulsa **Run** una sola vez. El archivo crea el catálogo, los permisos, la tabla de administradores y el almacenamiento privado. El resultado esperado es **Success** sin errores.
-3. En **Authentication → Users → Add user → Create new user**, crea el usuario administrador con su contraseña y confirma el correo. Tener una cuenta en el panel de Supabase no crea automáticamente un usuario dentro de cada proyecto. Gestiona la contraseña directamente en Supabase.
-4. Ejecuta `supabase/activate-admin.sql` en ese mismo proyecto. Está preparado para `catagna.danny23@gmail.com`; si corresponde a otra persona, cambia el correo tanto en la activación como en la consulta de comprobación. El usuario debe existir antes de ejecutar el archivo.
-5. Configura la URL y clave pública de ese otro proyecto en `.env.local` para uso local, o en las variables del alojamiento para publicarlo. Actualiza ambos valores juntos.
-6. Reinicia el servidor o vuelve a desplegar. Comprueba el catálogo, el acceso administrativo y una carga/publicación real.
-
-Referencia: [claves públicas de Supabase](https://supabase.com/docs/guides/getting-started/api-keys), [permisos de Storage](https://supabase.com/docs/guides/storage/security/access-control).
-
-## Actualizar GitHub y la web publicada en Vercel
-
-**Esta versión requiere servidor: GitHub Pages por sí solo no ejecuta el visor de recursos.**
-
-1. Descomprime el ZIP y sube el contenido de `BioSIG-repositorio` a tu repositorio de GitHub, incluyendo `api`, `src`, `supabase`, `assets`, `map`, `vendor`, HTML, `package.json`, `pnpm-lock.yaml` y `vercel.json`. No subas `node_modules`, `dist` ni `.env.local`.
-2. Para la web actual, usa su proyecto existente en Vercel. Solo si publicas una copia independiente, importa el repositorio y selecciona **Other** como framework. Usa Node.js 22 o posterior compatible.
-3. Conserva `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` del nuevo proyecto, ya configuradas en **Production**. Para una copia independiente o un entorno Preview, configura también ambas variables en ese destino. Subir `.env.example` a GitHub no configura las variables de Vercel.
-4. La configuración incluida ejecuta `npm run build`, sirve `dist` y configura las funciones de `api`.
-5. Vuelve a desplegar y verifica Inicio, Recursos de aprendizaje, Mapa SIG, Bibliografía, Créditos y Administración. Comprueba que `/api/config` sigue indicando `xqfzzbqwhfgwycvsthxe`.
-
-Actualizar el código no requiere reinstalar la base ni volver a crear el administrador. Mantén las dos variables para conservar la conexión activa.
+- Panel para subir recursos interactivos, guardar borradores, publicar, editar y retirar contenidos con el catálogo del proyecto.
 
 ## Ejecutar localmente
 
@@ -73,11 +27,11 @@ pnpm start
 
 Abre `http://127.0.0.1:4173`. No abras `index.html` mediante doble clic: las consultas y el visor necesitan el servidor.
 
-Antes de ejecutar la copia descargada, copia `.env.example` como `.env.local`: los dos valores ya están completos. Después inicia o reinicia `pnpm start`. `.env.local` está excluido de Git y del paquete de entrega. La copia de trabajo en este equipo ya incluye ese archivo. No es necesario cambiar el código ni añadir claves privadas.
+Configura las variables necesarias en un archivo local excluido de Git antes de iniciar el servidor. Los valores de administración y las credenciales se gestionan fuera de esta documentación pública.
 
 ## Subir un recurso
 
-1. Abre [Administración](https://catagnadanny.vercel.app/admin) e inicia sesión con `catagna.danny23@gmail.com` y la contraseña que elegiste al crear el usuario.
+1. Abre [Administración](https://catagnadanny.vercel.app/admin) e inicia sesión con una cuenta autorizada para administrar los recursos.
 2. Pulsa **Añadir recurso**, selecciona el tema y escribe el título y propósito de aprendizaje.
 3. Selecciona un **HTML autónomo**, o una **carpeta completa del recurso** cuando incluya imágenes, CSS o JavaScript separados.
 4. Si recibiste un ZIP, descomprímelo primero. La carga directa de ZIP no está implementada.
@@ -92,9 +46,7 @@ Reemplazar un recurso conserva su identificador, carga una versión nueva y limp
 
 `pnpm run check` comprueba rutas, contenidos, imágenes, archivos, aislamiento del visor y permisos con PostgreSQL local (PGlite). También comprueba que no se cree una conexión remota sin configuración y que cada proyecto tenga su propia sesión de navegador. El esquema de instalación se prueba desde cero, sin depender de la tabla de administradores anterior.
 
-Se verificó la conexión de producción: `/api/config` respondió HTTP 200 con los datos del proyecto nuevo. La consulta inicial del catálogo devolvió `[]`; una comprobación posterior ya encontró el recurso **«Un pequeño país. Un mundo de vida.»**, con identificador `04904c95-aac9-4ace-b94e-2a5396ea1adc`. Se verificó [su apertura pública](https://catagnadanny.vercel.app/ova/04904c95-aac9-4ace-b94e-2a5396ea1adc/index.html), el funcionamiento del apartado Guía SIG y la carga completa de las cuatro imágenes iniciales. La función `is_admin()` devolvió `false` para un visitante.
-
-La consulta de la base confirmó RLS activo en las tres tablas, el bucket `biosig-ovas` privado y el administrador con correo confirmado. **Esta comprobación fue de lectura y visualización: no se inició sesión con la contraseña del usuario ni se cargó, publicó o retiró el recurso durante la revisión.** No se han cargado recursos ficticios. La verificación completa de las operaciones del panel administrativo queda pendiente.
+La revisión fotográfica del 7 de diciembre de 2026 supera las 40 pruebas automatizadas del proyecto y la compilación de producción. Se comprueba la integridad de los recursos generados y la presentación de las fichas compactas, ampliadas y del comparador.
 
 El mapa incluye **78 áreas continentales y marino-costeras**, seleccionadas de los 81 registros de la capa SNAP de [IDE Ambiente](http://ide.ambiente.gob.ec/mapainteractivo/). Excluye Galápagos y Hermandad e incluye las islas costeras del litoral. Fuente: `v_fa210_snap_dPolygon.shp`, aportada el 6 de diciembre de 2026; fecha de edición no confirmada. Geometrías reproyectadas de EPSG:32717 a EPSG:4326, simplificadas a 20 m y redondeadas a 5 decimales para consulta educativa. No utilizar para deslindes. La capa histórica de 58 áreas queda preservada en `map/assets/archive/protected-areas-58.geojson`. [Atlas oficial del SNAP](https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/).
 
@@ -179,16 +131,21 @@ Las 78 fichas muestran una portada fotográfica, superficie y fecha de creación
 
 **Imágenes y procedencia:** `map/assets/atlas-images.js` relaciona cada fotografía con su página, posición y rótulo en el PDF proporcionado. `source-assets/atlas-images.json.gz` conserva las imágenes en un paquete reproducible; `scripts/materialize-atlas-images.mjs` comprueba sus SHA-256 y genera `map/assets/atlas-images/` antes de las pruebas y de la compilación. La web sirve los WebP individualmente, sin descargar ni decodificar el paquete en el navegador. Los originales del Atlas conservan su resolución intrínseca. Las 12 fotografías de campo existentes conservan sus autores, fuentes y licencias y se priorizan como portadas; las demás áreas utilizan su fotografía del Atlas. Las imágenes de especies se presentan en tamaño compacto, adecuado a los originales, y se cargan bajo demanda.
 
-**Correcciones fotográficas documentadas:** se sustituyen seis imágenes incongruentes del PDF sin cambiar los rótulos ni atribuir las fotografías de referencia al área consultada:
+**Correcciones fotográficas documentadas:** las imágenes de referencia se contrastan con su fuente y conservan autor y licencia. Su uso no atribuye una observación ni una toma fotográfica al área consultada:
 
 | Recuadro original | Imagen de referencia utilizada |
 | --- | --- |
 | Zamarrito pechinegro, p. 19 | *Eriocnemis nigrivestis*, Alina Martin, Quito; [fotografía y fuente](https://commons.wikimedia.org/wiki/File:Eriocnemis_nigrivestis_-_Alina_Martin_-_611148176.jpeg), CC BY 4.0. |
 | Mono chorongo, p. 53 | Imagen de *Lagothrix* de Colonso Chalupas, p. 82; se conserva el nombre común sin añadir una identificación taxonómica no confirmada en el rótulo original. |
-| Mantaraya oceánica, pp. 66–68 | *Mobula birostris*, Dan Bender, Bonaire; [fotografía y fuente](https://commons.wikimedia.org/wiki/File:Mobula_birostris_179661601.jpg), CC BY 4.0. |
+| Mantaraya oceánica, pp. 66–68 | *Mobula birostris*, Victor E. Chocho, Ecuador continental; [fotografía](https://www.inaturalist.org/photos/594917798) y [observación identificada](https://www.inaturalist.org/observations/328321068), CC BY 4.0. Sustituye la imagen de Dan Bender, cuyo [registro original](https://www.inaturalist.org/observations/106887997) está identificado como *Mobula yarae*. |
 | Achupalla, p. 87 | *Puya hamata* de Pimampiro, p. 47. |
+| *Polylepis incana*, pp. 20, 48 y 72 | Eric Schmidt; [fotografía y fuente](https://www.inaturalist.org/photos/505027569), CC BY 4.0. |
+| *Polylepis reticulata*, pp. 22 y 91 | Mark Wagner; [fotografía y fuente](https://www.inaturalist.org/photos/56114154), CC BY 4.0. |
+| *Polylepis pauta*, p. 27 | Dick Culbert; [fotografía y fuente](https://commons.wikimedia.org/wiki/File:Polylepis_pauta_-_Flickr_-_Dick_Culbert.jpg), CC BY 2.0. |
 
-Las dos fotografías externas se redimensionan y comprimen a WebP, conservando autor, enlace a la fuente y [licencia CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) junto a cada uso. Las referencias de otra página del Atlas también indican su procedencia. El conjunto final contiene 542 archivos WebP que cubren las 78 portadas y 468 entradas ilustradas; las referencias compartidas se reutilizan.
+Las fotografías externas se sirven en WebP, conservando autor, enlace a la fuente, licencia y nota de conversión junto a cada uso. Las cuatro incorporadas en la revisión del 7 de diciembre de 2026 mantienen el encuadre y las dimensiones de las copias descargadas; solo se cambia el formato y la compresión. Las referencias de otra página del Atlas también indican su procedencia. Los créditos colectivos del Atlas (p. 2) se muestran en el apartado Créditos; no se atribuye a un fotógrafo individual una imagen cuyo autor no está identificado. El responsable del proyecto confirmó la autorización de uso del Atlas en BioSIG; esta autorización no equivale a una licencia Creative Commons del conjunto.
+
+El catálogo conserva **546 referencias: 78 portadas y 468 entradas de especies**. Dos imágenes quedan con `status: "withheld"` y no se muestran en las fichas ni en el comparador: la miniatura rotulada *Pleurothallis excelsa* en Machángara–Tomebamba (p. 48) no coincide visualmente con la [fotografía de referencia de EcoMinga](https://ecomingafoundation.wordpress.com/2016/04/29/second-trip-to-our-rio-machay-reserve-orchids-magnolias-insects-and-toxic-trees/); el nombre *Pyrrhura albifrons* de Arenillas (p. 76) no figura como especie aceptada en la [lista IOC 15.2](https://www.worldbirdnames.org/new/ioc-lists/master-list-2/). Sus rótulos se conservan como información de la fuente, con la revisión indicada, sin inventar una identificación ni usar una fotografía de otra especie. Las otras **544 referencias** permanecen disponibles. Las imágenes originales del Atlas se conservan en el archivo para trazabilidad; las nueve sustituciones y sus fuentes quedan documentadas en el catálogo.
 
 **Lectura de los gráficos:** las barras comparan cada superficie con el valor mayor del bloque mostrado. Las cifras originales en hectáreas se conservan; las barras no representan porcentajes de toda el área ni hacen exhaustiva la selección de categorías.
 

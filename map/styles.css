@@ -617,6 +617,9 @@
 .atlas-species-credit[open]>summary{margin-bottom:7px}
 .atlas-species-credit .atlas-image-note{margin-top:0}
 .atlas-species-credit .atlas-photo-attribution{margin-top:8px}
+.atlas-species-review{padding:5px;color:#66745e;background:#f1f4ed;font-size:10px;line-height:1.45}
+.atlas-name-review,.atlas-review-note{display:block;font-size:11px;line-height:1.55;margin-top:6px;color:#6c755e;overflow-wrap:break-word}
+.atlas-species li .atlas-name-review i{display:inline;font-size:inherit;line-height:inherit;margin:0;color:inherit}
 .atlas-dossier .atlas-species-credit{font-size:12px;padding-top:9px;border-top:1px solid #e7ebdf}
 .atlas-dossier .atlas-species-credit>summary{font-size:12px;line-height:1.5;color:#748364}
 .atlas-dossier .atlas-species-credit .atlas-image-note,.atlas-dossier .atlas-species-credit .atlas-photo-attribution{font-size:12px;line-height:1.7}

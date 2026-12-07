@@ -348,11 +348,19 @@ test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conserva
    assert.ok(markup.includes('src="'+escapeHtml(hero.src)+'"'),'Se conserva la fotografía aprobada en cada vista: '+id);
    for(const row of rows)assert.ok(markup.includes(escapeHtml(row.label))&&markup.includes(escapeHtml(row.ha)),'Se conserva el dato territorial en cada vista: '+id+' '+row.label);
    assert.ok(markup.includes('Atlas SNAP 2026, página '+p.page),'La procedencia sigue visible en cada vista: '+id);
-   const cards=[...markup.matchAll(/<li class="atlas-species-card">([\s\S]*?)<\/li>/g)].map(match=>match[1]);
+   const cards=[...markup.matchAll(/<li\b[^>]*class="[^"]*\batlas-species-card\b[^"]*"[^>]*>([\s\S]*?)<\/li>/g)].map(match=>match[1]);
    assert.equal(cards.length,6,'Se muestran los seis valores de conservación: '+id);
    for(const photo of images[p.page].species){
     const card=cards.find(card=>card.includes('<strong>'+escapeHtml(photo.common)+'</strong>'));
     assert.ok(card,'Tarjeta de '+photo.common+' en '+id);
+    if(photo.status==='withheld'){
+     assert.ok(!markup.includes(escapeHtml(photo.src)),'La fotografía en revisión no se carga ni se enlaza en ninguna vista: '+id);
+     assert.doesNotMatch(card,/<img\b/,'Se conserva el valor de conservación sin ilustrarlo con una foto dudosa: '+id);
+     assert.ok(card.includes('Fotografía en revisión'),'Se explica la ausencia de la fotografía: '+id);
+     assert.ok(photo.reviewNote&&card.includes(escapeHtml(photo.reviewNote)),'Se conserva el motivo de revisión: '+id);
+     if(photo.nameStatus==='review')assert.ok(card.includes('Nombre del Atlas en revisión'),'El rótulo de origen no se presenta como una identificación confirmada: '+id);
+     continue;
+    }
     assert.ok(card.includes('src="'+escapeHtml(photo.src)+'"'),'La fotografía corresponde al rótulo '+photo.common+' en '+id);
     assert.match(card,/alt="[^"]+"/,'La imagen tiene alternativa de texto: '+id);
     assert.ok(card.includes('loading="lazy"'),'Carga diferida de especies: '+id);
@@ -393,7 +401,7 @@ test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conserva
  assert.ok(zeroBars.includes('width:0.00%')&&!/NaN|Infinity/.test(zeroBars));
 });
 
-test('Las fotografías del Atlas cubren las 78 fichas y conservan su especie y procedencia',()=>{
+test('El catálogo de fotografías cubre las 78 fichas y conserva rótulos, revisiones y procedencia',()=>{
  const load=(file,name)=>JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets',file),'utf8')+'\nJSON.stringify('+name+')',{window:{}}));
  const profiles=load('atlas-profiles.js','ATLAS_PROFILES');
  const conservation=load('atlas-conservation.js','ATLAS_CONSERVATION');
@@ -433,7 +441,7 @@ test('Las fotografías del Atlas cubren las 78 fichas y conservan su especie y p
   assert.equal(entry.hero.sourcePage,p.page,id+' usa el paisaje de su propia ficha');
   assert.ok(entry.hero.alt&&entry.hero.credit,id+' tiene descripción y crédito');
   const expected=['flora','fauna'].flatMap(kind=>conservation[p.page][kind].map(v=>({...v,kind})));
-  assert.equal(entry.species.length,6,id+' tiene seis valores ilustrados');
+ assert.equal(entry.species.length,6,id+' conserva sus seis valores de conservación');
   assert.deepEqual(entry.species.map(signature).sort(),expected.map(signature).sort(),id+' conserva nombres y clasificación');
   for(const image of entry.species){
    checkImage(image,id+' '+image.common);
@@ -450,7 +458,7 @@ test('Las fotografías del Atlas cubren las 78 fichas y conservan su especie y p
     assert.ok(image.source,'La mantaraya usa una fotografía externa verificada, no la orca errónea del original');
    }else if(p.page===19&&image.scientific==='Eriocnemis nigrivestis'){
     assert.ok(image.source,'El zamarrito pechinegro usa una fotografía externa verificada, no la rapaz errónea del original');
-   }else{
+   }else if(!image.source){
     assert.equal(image.sourcePage,p.page,id+' '+image.common+' corresponde a su fuente');
    }
   }
@@ -466,7 +474,10 @@ test('Las fotografías del Atlas cubren las 78 fichas y conservan su especie y p
  assert.equal(chorongo.src,images[82].species.find(v=>v.common==='Mono lanudo').src);
  const mantas=[66,67,68].map(page=>images[page].species.find(v=>v.scientific==='Mobula birostris'));
  assert.equal(new Set(mantas.map(v=>v.src)).size,1,'Las tres fichas marinas comparten la referencia verificada de mantaraya');
- assert.equal(checkedFiles.size,542,'78 paisajes, 462 imágenes originales de valores y dos referencias externas');
+ const references=Object.values(images).flatMap(entry=>[entry.hero,...entry.species]);
+ assert.equal(references.length,546,'Se conservan los 78 paisajes y los 468 valores del catálogo');
+ assert.equal(references.filter(image=>image.status==='withheld').length,2,'Dos fotografías permanecen documentadas sin mostrarse');
+ assert.equal(references.filter(image=>image.status!=='withheld').length,544,'Las otras 544 referencias siguen disponibles');
  const html=fs.readFileSync(path.join(root,'map/index.html'),'utf8');
  assert.ok(html.includes('src="assets/atlas-images.js"'));
  assert.ok(html.indexOf('atlas-images.js')<html.indexOf('explorer.js'));

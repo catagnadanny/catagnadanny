@@ -104,15 +104,25 @@ function atlasSpeciesImage(v,kind,images){
  const candidates=(images?.species||[]).filter(item=>item.kind===kind&&item.common===v.common);
  return candidates.find(item=>(item.scientific||'')===(v.scientific||''))||candidates[0]||null;
 }
+function atlasPhotoCreditMarkup(photo){
+ if(!photo)return '';
+ const credit=photo.author||photo.credit;
+ if(!credit&&!photo.source)return '';
+ const source=photo.source||ATLAS_PUBLICATION;
+ return '<small class="atlas-photo-attribution"><a href="'+esc(source)+'" target="_blank" rel="noopener">'+esc(credit||'Fuente de la fotografía')+'</a>'+(photo.license?' · '+(photo.licenseUrl?'<a href="'+esc(photo.licenseUrl)+'" target="_blank" rel="noopener">'+esc(photo.license)+'</a>':esc(photo.license)):'')+'</small>';
+}
 function atlasSpeciesList(title,items,emptyText,kind,images){
  return '<section class="atlas-species '+kind+'"><div class="atlas-species-heading"><h5>'+title+'</h5>'+(items.length?'<span>'+items.length+' '+(items.length===1?'destacada':'destacadas')+'</span>':'')+'</div>'+(items.length
  ?'<ul>'+items.map(v=>{
   const photo=atlasSpeciesImage(v,kind,images);
+  const withheld=photo?.status==='withheld',nameInReview=photo?.nameStatus==='review';
   const label=v.common+(v.scientific?' ('+v.scientific+')':'');
-  const thumbnail=photo?.src?'<span class="atlas-species-thumb"><img class="atlas-species-image" src="'+esc(photo.src)+'" width="'+Number(photo.width||64)+'" height="'+Number(photo.height||64)+'" alt="'+esc(photo.alt||(photo.source?'Fotografía de referencia de '+label:label+' · Atlas SNAP 2026'))+'" loading="lazy" decoding="async"><span class="atlas-image-fallback" hidden>Sin imagen</span></span>':'<span class="atlas-species-thumb atlas-species-placeholder" aria-label="Sin fotografía verificada">Sin imagen</span>';
-  const credit=photo?.source?'<small class="atlas-photo-attribution"><a href="'+esc(photo.source)+'" target="_blank" rel="noopener">'+esc(photo.author||photo.credit||'Fuente de la fotografía')+'</a>'+(photo.license?' · '+(photo.licenseUrl?'<a href="'+esc(photo.licenseUrl)+'" target="_blank" rel="noopener">'+esc(photo.license)+'</a>':esc(photo.license)):'')+'</small>':'';
-  const sourceInfo=photo?.sourceNote||credit?'<details class="atlas-species-credit"><summary>'+(photo?.sourceNote?'Imagen de referencia · fuente':'Créditos de la imagen')+'</summary>'+(photo?.sourceNote?'<small class="atlas-image-note">'+esc(photo.sourceNote)+'</small>':'')+credit+'</details>':'';
-  return '<li class="atlas-species-card">'+thumbnail+'<div><strong>'+esc(v.common)+'</strong>'+(v.scientific?'<i>'+esc(v.scientific)+'</i>':'')+sourceInfo+'</div></li>';
+  const thumbnail=withheld?'<span class="atlas-species-thumb atlas-species-placeholder atlas-species-review">Fotografía en revisión</span>':photo?.src?'<span class="atlas-species-thumb"><img class="atlas-species-image" src="'+esc(photo.src)+'" width="'+Number(photo.width||64)+'" height="'+Number(photo.height||64)+'" alt="'+esc(photo.alt||(photo.source?'Fotografía de referencia de '+label:label+' · Atlas SNAP 2026'))+'" loading="lazy" decoding="async"><span class="atlas-image-fallback" hidden>Sin imagen</span></span>':'<span class="atlas-species-thumb atlas-species-placeholder" aria-label="Sin fotografía verificada">Sin imagen</span>';
+  const scientific=v.scientific?(nameInReview?'<small class="atlas-name-review">Nombre del Atlas en revisión: <i>'+esc(v.scientific)+'</i></small>':'<i>'+esc(v.scientific)+'</i>'):'';
+  const reviewNote=withheld&&photo.reviewNote?'<small class="atlas-review-note">'+esc(photo.reviewNote)+'</small>':'';
+  const credit=atlasPhotoCreditMarkup(photo);
+  const sourceInfo=photo?.sourceNote||credit?'<details class="atlas-species-credit"><summary>'+(withheld?'Fuente de la ficha':photo?.sourceNote?'Imagen de referencia · fuente':'Créditos de la imagen')+'</summary>'+(photo?.sourceNote?'<small class="atlas-image-note">'+esc(photo.sourceNote)+'</small>':'')+credit+'</details>':'';
+  return '<li class="atlas-species-card'+(withheld?' atlas-species-under-review':'')+'">'+thumbnail+'<div><strong>'+esc(v.common)+'</strong>'+scientific+reviewNote+sourceInfo+'</div></li>';
  }).join('')+'</ul>'
  :'<p class="atlas-scope">'+emptyText+'</p>')+'</section>';
 }
@@ -204,7 +214,7 @@ function atlasAlbumMarkup(a,r){
  if(r.images?.hero?.src)items.push({...r.images.hero,label:'Fotografía de la ficha del Atlas'});
  // La galería usa las fotografías de paisaje y atractivos de la misma ficha de origen.
  for(const [index,item] of (window.ATLAS_VISIT_IMAGES?.[r.p.page]?.attractions||[]).entries())if(item.src)items.push({...item,label:'Atractivos del área · Fotografía '+(index+1)});
- const seen=new Set(),photos=items.filter(p=>!seen.has(p.src)&&seen.add(p.src));
+ const seen=new Set(),photos=items.filter(p=>p.status!=='withheld'&&!seen.has(p.src)&&seen.add(p.src));
  if(!photos.length)return '';
  return '<section class="atlas-album" aria-label="Álbum fotográfico de '+esc(atlasDisplayName(a))+'"><div class="atlas-section-heading"><span class="atlas-section-mark" aria-hidden="true">03</span><div><h4>Álbum fotográfico</h4><p>Paisajes y atractivos del área protegida</p></div></div><div class="atlas-album-grid">'+photos.map(p=>{
   const label=p.label||p.alt||atlasDisplayName(a);
