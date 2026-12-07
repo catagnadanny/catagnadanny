@@ -49,7 +49,7 @@ Machalilla (HB01005), Yasuní (HB01009) o el área investigada en 3A. Elige una 
 1. Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01005,HB01009). El visor preparará Machalilla (HB01005) y Yasuní (HB01009) en **Comparar áreas protegidas**, descritos en el Atlas SNAP 2026, pp. 23 y 25.
 2. Elige una especie con presencia documentada en el área o en su entorno inmediato y anota el nombre científico y la fuente exacta en tu cuaderno de respuesta. Diferencia ese registro del número de especies reportado para una región entera.
 3. Contrasta los hábitats y los riesgos del área; explica qué conservación **in situ** sería pertinente y cuándo una medida **ex situ** requeriría una evaluación técnica adicional.
-4. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025**. WCS documenta una reducción de biomasa de primates entre 2005 y 2025 en un sector de Yasuní, pero no hay una curva de flora de todo el parque ni registros comparables para cada corte.
+4. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025**. Revisa las fechas y fuentes de los registros encontrados. WCS documenta una reducción de biomasa de primates entre 2005 y 2025 en un sector de Yasuní; ese seguimiento no describe la flora de todo el parque ni permite completar los años sin datos.
 5. Propón un plan de monitoreo con indicador, actores comunitarios y autoridades competentes; añade límites éticos, territoriales y de incertidumbre.
 
 **Producto:** ficha de especie, contraste de estrategias de conservación y plan participativo de seguimiento con evidencias fechadas.

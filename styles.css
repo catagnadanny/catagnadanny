@@ -39,6 +39,14 @@ body>header nav#navigation.open{display:flex}
 body>header nav#navigation a{display:block;position:static;padding:9px 12px;font-size:13px;font-weight:650;line-height:1.45;white-space:normal;text-wrap:pretty;border:0;border-radius:8px;overflow-wrap:anywhere}
 body>header nav#navigation a:hover,body>header nav#navigation a.active{background:#edf4e8;color:#164b38}
 body>header nav#navigation .nav-group-label{display:block;font-size:10px;font-weight:850;color:#527662;letter-spacing:.1em;text-transform:uppercase;padding:15px 12px 6px}
+body>header nav#navigation .nav-guides{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#f7faf5}
+body>header nav#navigation .nav-guides>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;min-height:48px;padding:12px;font-size:14px;font-weight:750;color:var(--ink);border-radius:9px}
+body>header nav#navigation .nav-guides>summary::-webkit-details-marker{display:none}
+body>header nav#navigation .nav-guides>summary:hover{background:var(--pale)}
+body>header nav#navigation .nav-guides[open]>summary{background:var(--pale);border-radius:9px 9px 0 0}
+body>header nav#navigation .nav-guides[open]>summary span{transform:rotate(180deg)}
+body>header nav#navigation .nav-guide-links{padding:5px 7px 8px;border-top:1px solid var(--line)}
+body>header nav#navigation .nav-guide-links a{display:flex;align-items:center;min-height:44px;padding:9px 12px}
 body>header .admin-link{order:0;margin:0;white-space:nowrap}
 body>header .brand small{display:none}
 @media(max-width:760px){body>header{padding:14px 18px;gap:9px;min-height:72px;flex-wrap:nowrap}

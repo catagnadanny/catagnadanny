@@ -42,17 +42,18 @@ test('Atlas SNAP en las 78 fichas continentales y marino-costeras',()=>{
  new vm.Script(explorer);
 });
 
-test('El explorador integra 4 guías, elimina observaciones y muestra historial quinquenal verificado',()=>{
+test('El explorador integra 4 guías, elimina observaciones y muestra antecedentes con fechas reales',()=>{
  const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
  const explorer=fs.readFileSync(path.join(root,'map/explorer.js'),'utf8');
  const mapApp=fs.readFileSync(path.join(root,'map/map-app.js'),'utf8');
  const html=fs.readFileSync(path.join(root,'map/index.html'),'utf8');
  const history=fs.readFileSync(path.join(root,'map/assets/bio-history.js'),'utf8');
- const timeline=JSON.parse(vm.runInNewContext(history+'\nJSON.stringify({cuts:BIO_HISTORY_CUTS,records:BIO_HISTORY})'));
- assert.deepEqual(Array.from(timeline.cuts),[2000,2005,2010,2015,2020,2025]);
- for(const [id,years] of Object.entries(timeline.records)){assert.ok(geo.features.some(f=>f.properties.id===id));for(const [year,record] of Object.entries(years)){assert.ok(timeline.cuts.includes(Number(year)));assert.ok(record.kind&&record.detail&&record.citation&&new URL(record.url).protocol==='https:')}}
- assert.ok(timeline.records.HB01009[2005]);
- assert.ok(timeline.records.HB01009[2025].detail.includes('68 %'));
+ const timeline=JSON.parse(vm.runInNewContext(history+'\nJSON.stringify({period:BIO_HISTORY_PERIOD,records:BIO_HISTORY})'));
+ assert.deepEqual(timeline.period,[2000,2025]);
+ assert.equal(Object.keys(timeline.records).length,78);
+ for(const [id,records] of Object.entries(timeline.records)){assert.ok(geo.features.some(f=>f.properties.id===id));assert.ok(Array.isArray(records));for(const record of records){assert.ok(Number.isInteger(record.year)&&record.year>=2000&&record.year<=2025);assert.ok(record.kind&&record.detail&&record.citation&&record.dateBasis&&record.scope&&new URL(record.url).protocol==='https:')}}
+ assert.ok(timeline.records.HB01009.some(r=>r.year===2005));
+ assert.ok(timeline.records.HB01009.some(r=>r.year===2025&&r.detail.includes('68 %')));
  const cases=JSON.parse(vm.runInNewContext(explorer+'\nJSON.stringify(GUIDE_CASES)',{PROTECTED_AREAS:geo,URLSearchParams,window:{}}));
  assert.deepEqual(cases.map(c=>c.id),['2A','2B','3A','3B']);
  assert.equal(cases.filter(c=>c.unit===2).length,2);
@@ -255,7 +256,7 @@ test('Cabecera accesible: icono geográfico, sin subtítulo y menú con cuatro g
  assert.ok(html.includes('aria-controls="navigation"'));
  assert.ok(html.includes('aria-expanded="false"'));
  for(const code of ['2A','2B','3A','3B']){
-  assert.ok(html.includes('href="#guias/'+code+'"'),'Guía en menú: '+code);
+  assert.ok(html.includes('href="map/guias/guia-'+code+'.html">Guía '+code+'</a>'),'Guía directa en submenú: '+code);
   assert.ok(render('guidesView()').includes('id="guia-'+code+'"'));
   assert.ok(render('guidesView()').includes('guia-'+code+'.html'));
  }
@@ -291,10 +292,10 @@ test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conserva
  const fieldPhotos=load('photos.js','window.AREA_PHOTOS');
  const geography=load('geography.js','window.GEOGRAPHY');
  const research=load('area-ecology.js','AREA_ECOLOGY');
- const history=JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets/bio-history.js'),'utf8')+'\nJSON.stringify({cuts:BIO_HISTORY_CUTS,records:BIO_HISTORY})'));
+ const history=JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets/bio-history.js'),'utf8')+'\nJSON.stringify(BIO_HISTORY)'));
  let output={innerHTML:''};
  const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const context=vm.createContext({PROTECTED_AREAS:geo,GEOGRAPHY:geography,ATLAS_PROFILES:atlas,ATLAS_GENERAL:general,ATLAS_CONSERVATION:conservation,ATLAS_METRICS:metrics,AREA_ECOLOGY:research,BIO_HISTORY_CUTS:history.cuts,BIO_HISTORY:history.records,selectedArea:'HB01002',compareIds:[],esc:escapeHtml,$:()=>output,window:{ATLAS_IMAGES:images,AREA_PHOTOS:fieldPhotos}});
+ const context=vm.createContext({PROTECTED_AREAS:geo,GEOGRAPHY:geography,ATLAS_PROFILES:atlas,ATLAS_GENERAL:general,ATLAS_CONSERVATION:conservation,ATLAS_METRICS:metrics,AREA_ECOLOGY:research,BIO_HISTORY:history,selectedArea:'HB01002',compareIds:[],esc:escapeHtml,$:()=>output,window:{ATLAS_IMAGES:images,AREA_PHOTOS:fieldPhotos}});
  vm.runInContext(fs.readFileSync(path.join(root,'map/atlas-map.js'),'utf8'),context);
  vm.runInContext(fs.readFileSync(path.join(root,'map/explorer.js'),'utf8'),context);
  for(const data of [atlas,general,conservation,metrics])assert.equal(Object.keys(data).length,78);

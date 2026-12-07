@@ -54,7 +54,7 @@ Para el caso normativo inicial compara Cotopaxi (HB01002) y Machalilla (HB01005)
 
 1. Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01006,HB01041). Compara Podocarpus (HB01006) y Yacuri (HB01041) en **Comparar áreas protegidas**, Atlas SNAP 2026 pp. 26 y 30.
 2. Examina categorías y superficies de la capa IDE. Contrasta el atributo de Podocarpus (138.492,58 ha) con la nueva superficie oficial publicada tras la ampliación de 2026 (153.600,856 ha). Explica por qué un nuevo límite no prueba por sí solo recuperación de biodiversidad.
-3. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025**. En los cortes **2000, 2005, 2010, 2015, 2020 y 2025**, separa «sin registros anuales incorporados», «inventario divulgado en 2020» y «reconocimiento del corredor Podocarpus–Yacuri en 2025». Ninguno de los dos últimos equivale a una serie de poblaciones.
+3. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025**. Registra los años reales y distingue un muestreo de campo de un inventario acumulado o divulgado. Si un área no tiene antecedentes incorporados, aparecerá **«Información no disponible»**. Consulta el reconocimiento del corredor Podocarpus–Yacuri en 2025 en las investigaciones adicionales: es una medida de gestión, no un conteo de poblaciones.
 4. Comprueba las fuentes jurídicas, plantea un indicador de fauna o flora para monitorear cada cinco años con un método consistente y explica qué datos de base harían falta.
 5. Completa la matriz histórica, calcula los cambios de superficie y redacta una decisión de manejo con fuente, fecha, limitaciones y condición para revisar la propuesta.
 

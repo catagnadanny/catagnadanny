@@ -1,0 +1,1758 @@
+{
+  "consultationDate": "2026-12-07",
+  "period": [
+    2000,
+    2025
+  ],
+  "coverageCount": 78,
+  "documentedAreas": 73,
+  "unavailableAreas": 5,
+  "recordCount": 78,
+  "method": "Búsquedas individuales por nombre de área, consulta de fuentes primarias y separación entre fecha de campo y publicación. Un resultado no localizado no demuestra inexistencia de estudios. Las declaratorias y cifras regionales sin correspondencia no se usan como registros biológicos.",
+  "areas": [
+    {
+      "id": "HB01012",
+      "name": "Antisana",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "Antisana reserva inventario aves mamíferos estudio 2019 2023 Ecuador"
+      ],
+      "sources": [
+        {
+          "url": "https://patrimonio.ambiente.gob.ec/iptmae/resource?r=smart-antisana",
+          "citation": "Cuichan et al. (2023). Registro de avistamientos de fauna durante recorridos de control y vigilancia en el Parque Nacional Antisana. MAATE. DOI: 10.60545/bhawwg."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01075",
+      "name": "Aph Ponce Paluguillo",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Ponce Paluguillo\" flora fauna estudio inventario"
+      ],
+      "sources": [
+        {
+          "url": "https://www.fonag.org.ec/web/wp-content/uploads/2024/07/INFORME-DE-CUMPLIMIENTO-METAS-FONAG_2021_compressed.pdf",
+          "citation": "FONAG (2021). Informe de cumplimiento de metas, sección Área de Protección Hídrica Ponce–Paluguillo."
+        }
+      ],
+      "notes": [
+        "No se reproducen los totales de riqueza del informe porque el texto muestra una discrepancia aritmética entre total y grupos; se conserva únicamente el antecedente de monitoreo y especies explícitas."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01013",
+      "name": "Arenillas",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Reserva Ecológica Arenillas\" aves inventario 2020"
+      ],
+      "sources": [
+        {
+          "url": "https://dspace.utpl.edu.ec/handle/123456789/69611",
+          "citation": "Inga Bustamante, S. D. (2024). Reserva Ecológica Arenillas: Un área clave para la conservación de aves del suroccidente de Ecuador. UTPL."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01052",
+      "name": "Bajo Copé",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Bajo Copé\" biodiversidad estudio peces"
+      ],
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7410851/",
+          "citation": "Cárdenas-Calle et al. (2020), BDJ 8:e53818."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01059",
+      "name": "Bellavista - Tandayapa",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Bellavista\" \"Tandayapa\" fauna inventario estudio 2015 2022",
+        "\"Bellavista\" \"olinguito\" 2013 study Ecuador reserve"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ambiente.gob.ec/wp-content/uploads/downloads/2023/01/Acuerdo-Ministerial-Nro.-MAATE-2022-151.pdf#page=16",
+          "citation": "MAATE (2021). Plan de Manejo del Área Protegida Privada Bellavista. PARG/PNUD/GEF; incorporado al Acuerdo MAATE-2022-151."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01001",
+      "name": "Cajas",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Parque Nacional Cajas\" inventario aves estudio ETAPA 2020"
+      ],
+      "sources": [
+        {
+          "url": "https://revistas.usfq.edu.ec/index.php/avances/es/article/view/2318",
+          "citation": "Iñiguez Vela, X. y Aguilar, J. M. (2022). Ciencia ciudadana e interacciones entre aves nectarívoras y plantas de páramo en el Parque Nacional Cajas. ACI Avances 14(1). DOI: 10.18272/aci.v14i1.2318."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01078",
+      "name": "Canandé",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Canandé\" amphibians birds inventory study Jocotoco 2023"
+      ],
+      "sources": [
+        {
+          "url": "https://datadryad.org/dataset/doi:10.5061/dryad.k0p2ngfj9",
+          "citation": "Neira-Salamea, K. et al. (2026). Data from: Understory frog communities recover quickly during tropical forest regeneration. Dryad. DOI: 10.5061/dryad.k0p2ngfj9."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01069",
+      "name": "Candelaria",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Candelaria\" \"Ecuador\" \"reserva\" \"flora\" estudio",
+        "\"First insights in terrestrial mammals monitoring\" Candelaria Machay"
+      ],
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10848741/",
+          "citation": "Reyes-Puig, J. P. et al. (2023). First insights in terrestrial mammals monitoring in the Candelaria and Machay Reserves in the Ecuadorian Tropical Andes. BDJ 11:e98119. DOI: 10.3897/BDJ.11.e98119."
+        }
+      ],
+      "notes": [
+        "El posterior find devolvió una página recaptcha; el artículo original y sus resultados habían sido indexados y abiertos previamente."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01050",
+      "name": "Cantagallo - Machalilla",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Cantagallo Machalilla\" monitoreo biodiversidad inventario"
+      ],
+      "sources": [
+        {
+          "url": "https://patrimonio.ambiente.gob.ec/iptmae/resource?r=monitoreo-remape-pnm-bc",
+          "citation": "Martínez Panizo et al. (2022). Monitoreo de biodiversidad del intermareal rocoso. MAATE, v1.0."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01015",
+      "name": "Cayambe Coca",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Cayambe Coca\" inventario aves mamíferos estudio",
+        "\"Guía de mastofauna\" \"Cayambe Coca\""
+      ],
+      "sources": [
+        {
+          "url": "https://repoadmin.utc.edu.ec/items/84ad5cbc-66a8-42b4-b257-9c63c8a24adc",
+          "citation": "Hurtado Vásquez, J. F. (2019). Guía de Mastofauna en el Parque Nacional Cayambe Coca Zona Alta. UTC."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01073",
+      "name": "Cazaderos",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Cazaderos\" reserva flora fauna estudio inventario"
+      ],
+      "sources": [
+        {
+          "url": "https://dspace.utpl.edu.ec/handle/20.500.11962/27233",
+          "citation": "Aponte Camacho, K. P. (2021). Diversidad y estado de conservación de los anfibios en el norte del cantón Zapotillo. UTPL."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01045",
+      "name": "Cerro Plateado",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Cerro Plateado\" reserva biológica estudio especies 2020"
+      ],
+      "sources": [
+        {
+          "url": "https://dspace.utpl.edu.ec/handle/20.500.11962/26491",
+          "citation": "Hualpa Vega, S. F. (2020). Diversidad de anfibios de la Reserva Biológica Cerro Plateado y su zona de amortiguamiento. Tesis, UTPL."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01023",
+      "name": "Chimborazo",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Chimborazo\" reserva fauna vicuña censo estudio 2023",
+        "\"Chimborazo\" \"vicuñas\" \"2024\" censo ambiente",
+        "\"Chimborazo\" \"composición\" \"diversidad florística\" 2016"
+      ],
+      "sources": [
+        {
+          "url": "https://scielo.senescyt.gob.ec/scielo.php?pid=S1390-65422016000100033&script=sci_arttext",
+          "citation": "Caranqui, J., Lozano, P. y Reyes, J. (2016). Composición y diversidad florística de los páramos en la Reserva de Producción de Fauna Chimborazo, Ecuador. Enfoque UTE 7(1):33–45. DOI: 10.29019/enfoqueute.v7n1.86."
+        }
+      ],
+      "notes": [
+        "El texto original de SciELO fue recuperado en los resultados de búsqueda. Los intentos de apertura directa de SciELO y del editor devolvieron error/Access Denied."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01017",
+      "name": "Cofán Bermejo",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Cofán Bermejo\" inventario aves anfibios estudio"
+      ],
+      "sources": [
+        {
+          "url": "https://www.greenworldjournal.com/index.php/ambiental/en/article/view/189",
+          "citation": "Gaona Jiménez, N., Choto, A. y Rosillo, J. (2025). Diversidad de anfibios en el bosque siempreverde de tierras bajas de la Reserva Ecológica Cofán Bermejo. Green World Journal. DOI: 10.53313/gwj81208."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01049",
+      "name": "Colonso Chalupas",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Colonso Chalupas\" inventario flora fauna estudio"
+      ],
+      "sources": [
+        {
+          "url": "https://repositorio.ikiam.edu.ec/jspui/handle/RD_IKIAM/248",
+          "citation": "García, E. C., Álvarez Solas, S., Peñuela Mora, M. C., Torres, T. C. y Ramis, L. (2018). Descubriendo los animales de la Reserva Colonso Chalupas. Universidad Regional Amazónica Ikiam."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01058",
+      "name": "Cordillera Oriental del Carchi",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Cordillera Oriental del Carchi\" flora fauna inventario"
+      ],
+      "sources": [
+        {
+          "url": "https://condesan.org/recursos/carchi-bosques-montanos-investigacion-conservacion-2/",
+          "citation": "Terán-Valdez, A., Pinto, E. y Cuesta, F. (2019). Carchi y sus bosques montanos: investigación y conservación. Proyecto EcoAndes, CONDESAN."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01018",
+      "name": "Cotacachi Cayapas",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Cotacachi Cayapas\" inventario flora fauna estudio 2020"
+      ],
+      "sources": [
+        {
+          "url": "https://patrimonio.ambiente.gob.ec/iptmae/resource?r=proy_paisaje_trampas_camara&v=1.1",
+          "citation": "Ministerio del Ambiente y Agua (2021). Registro de trampas cámara del monitoreo a escala de paisajes, v1.1. MAAE/WCS."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01002",
+      "name": "Cotopaxi",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Parque Nacional Cotopaxi\" monitoreo fauna registros 2023",
+        "\"Parque Nacional Cotopaxi\" \"Limpiopungo\" aves inventario tesis"
+      ],
+      "sources": [
+        {
+          "url": "https://repositorio.espe.edu.ec/items/8b21f854-a0c6-43f6-9d98-4a7deb4f70d5",
+          "citation": "Toapanta Viracocha, A. F. y Chancosí Quinatoa, S. J. (2017). Estudio del aviturismo en la zona de uso público del Parque Nacional Cotopaxi para la generación de alternativas de desarrollo sostenible. ESPE."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01067",
+      "name": "Curiquingue Gallocantana",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "unavailable",
+      "recordCount": 0,
+      "queries": [
+        "\"Curiquingue Gallocantana\" flora fauna estudio inventario",
+        "\"Curiquingue Gallocantana\" \"inventario\"",
+        "\"Curiquingue\" \"Gallocantana\" biodiversidad estudio ETAPA"
+      ],
+      "sources": [],
+      "notes": [
+        "Información no disponible: en las búsquedas realizadas no se verificó un antecedente de flora o fauna, fechado entre 2000 y 2025, cuyo muestreo o inventario se pueda atribuir a Curiquingue–Gallocantana.",
+        "Candidata revisada: https://www.cuenca.gob.ec/index.php/node/25650 (ordenanza de 2021; ref ). Cita investigaciones y planes para varias áreas, pero no presenta un inventario biológico fechado de esta área.",
+        "La noticia de incorporación al SNAP de 2022 y los porcentajes generales de endemismo no permiten reconstruir un antecedente con fecha de observación o inventario; no se usan como sustituto."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01024",
+      "name": "Cuyabeno",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Cuyabeno\" inventario mamíferos anfibios estudio 2022"
+      ],
+      "sources": [
+        {
+          "url": "https://repositorio.upse.edu.ec/handle/46000/8090",
+          "citation": "Jácome Espín, S. D. (2022). Diversidad y abundancia de anfibios en la reserva de producción de fauna Cuyabeno y la reserva de biosfera Chocó Andino, periodo 2000–2020. UPSE."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01014",
+      "name": "El Ángel",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"El Ángel\" reserva aves anfibios estudio 2020"
+      ],
+      "sources": [
+        {
+          "url": "https://patrimonio.ambiente.gob.ec/iptmae/resource?r=proy_paisaje_trampas_camara&v=1.1",
+          "citation": "Ministerio del Ambiente y Agua (2021). Registro de trampas cámara del monitoreo a escala de paisajes, v1.1. MAAE/WCS."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01031",
+      "name": "El Boliche",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"El Boliche\" inventario aves flora tesis",
+        "\"Composición de la Avifauna\" \"El Boliche\" Iturralde UTPL"
+      ],
+      "sources": [
+        {
+          "url": "https://dspace.utpl.edu.ec/handle/20.500.11962/23365",
+          "citation": "Iturralde Caicedo, M. M. (2018). Composición de la avifauna del Área Nacional de Recreación El Boliche según las formaciones vegetales presentes. UTPL."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01033",
+      "name": "El Cóndor",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "unavailable",
+      "recordCount": 0,
+      "queries": [
+        "\"Reserva Biológica El Cóndor\" inventario flora fauna estudio",
+        "\"Reserva Biológica El Cóndor\" \"estudio\" \"especies\""
+      ],
+      "sources": [],
+      "notes": [
+        "Información no disponible: no se localizó en las búsquedas realizadas un estudio verificable de flora o fauna, de 2000–2025, con cobertura específica de la Reserva Biológica El Cóndor.",
+        "Candidata: https://www.dspace.uce.edu.ec/bitstreams/23597a4a-a4dd-4cd4-90da-145211758dae/download#page=41. La descripción citada emplea cifras de toda la Cordillera del Cóndor y aclara falta de estudios específicos; esas cifras no se asignan a esta reserva.",
+        "También se excluyeron materiales didácticos y estudios de El Quimi/Cerro Plateado: compartir la cordillera no demuestra presencia dentro de El Cóndor."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01043",
+      "name": "El Pambilar",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"El Pambilar\" fauna cámaras estudio 2020"
+      ],
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12056511/",
+          "citation": "Montalvo, E. et al. (2025). Avifauna of the El Pambilar Wildlife Refuge in Ecuador. Biodiversity Data Journal 13:e147753. DOI: 10.3897/BDJ.13.e147753."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01048",
+      "name": "El Pelado",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"El Pelado\" biodiversidad inventario estudio 2020"
+      ],
+      "sources": [
+        {
+          "url": "https://patrimonio.ambiente.gob.ec/iptmae/resource?r=monitoreo-remape-pnm-bc",
+          "citation": "Martínez Panizo et al. (2022). Monitoreo de biodiversidad del intermareal rocoso. MAATE, v1.0."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01035",
+      "name": "El Quimi",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"El Quimi\" reserva biológica flora fauna estudio",
+        "\"El Quimi\" \"Pholidobolus\" 2020"
+      ],
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7406543/",
+          "citation": "Parra, V., Nunes, P. M. S. y Torres-Carvajal, O. (2020). Systematics of Pholidobolus lizards from southern Ecuador, with descriptions of four new species. ZooKeys 954."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01034",
+      "name": "El Zarza",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"El Zarza\" refugio vida silvestre inventario"
+      ],
+      "sources": [
+        {
+          "url": "https://dspace.utpl.edu.ec/handle/20.500.11962/30065",
+          "citation": "Hualpa Vega, D. A. (2021). Herpetofauna del refugio de vida silvestre El Zarza y su zona de amortiguamiento. UTPL."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01040",
+      "name": "Galera San Francisco",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Galera San Francisco\" biodiversidad estudio inventario"
+      ],
+      "sources": [
+        {
+          "url": "https://repositorio.upse.edu.ec/handle/46000/11793",
+          "citation": "Padilla Márquez, S. M. (2024). Distribución y estructura comunitaria de corales en la Reserva Marina Galera San Francisco, Esmeraldas–Ecuador. UPSE."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01060",
+      "name": "Ichubamba Yasepán",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Ichubamba Yasepán\" fauna flora estudio monitoreo"
+      ],
+      "sources": [
+        {
+          "url": "https://polodelconocimiento.com/ojs/index.php/es/article/view/4989",
+          "citation": "Toalombo Quiquintuña, E. V., Caranqui Aldaz, J. M., Lara Vásconez, N. X. y Cushquicullma Colcha, D. F. (2022). Los páramos del área protegida Ichubamba Yasepan: una aproximación a su estructura, composición y estado de conservación. Polo del Conocimiento 7(12)."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01029",
+      "name": "Isla Santa Clara",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Isla Santa Clara\" aves monitoreo estudio 2020"
+      ],
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7410851/",
+          "citation": "Cárdenas-Calle et al. (2020), BDJ 8:e53818."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01042",
+      "name": "Isla Santay",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Isla Santay\" inventario aves flora estudio"
+      ],
+      "sources": [
+        {
+          "url": "https://inabio.biodiversidad.gob.ec/2020/04/02/investigadores-de-la-universidad-de-especialidades-espiritu-santo-y-el-inabio-realizaron-un-inventario-de-la-flora-existente-en-la-ciclovia-de-la-isla-santay/",
+          "citation": "INABIO (2020). Inventario de la flora existente en la ciclovía de Isla Santay. Comunicación de resultados de Espinoza, Herrera, Ordoñez, Freire, Cruz y Rizzo."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01028",
+      "name": "Islas Corazón y las Islas Fragatas",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Islas Corazón\" \"Fragatas\" estudio aves"
+      ],
+      "sources": [
+        {
+          "url": "https://www.contraloria.gob.ec/WFDescarga.aspx?id=77629&tipo=inf#page=37",
+          "citation": "Contraloría General del Estado, examen del PASNAP; reproduce los informes MAATE-2022-DAPFC-005-CCJ-REVISICOF, MAATE-DAPFC-2023-016-REVISICOF y MAATE-DAPFC-2024-009-CCJ-REVISICOF."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01054",
+      "name": "La Bonita",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"La Bonita\" \"área\" \"conservación\" fauna inventario estudio",
+        "site:repositorio.puce.edu.ec \"Burbano\" \"inventario\" \"flora\"",
+        "\"La Bonita\" \"Burbano\" \"2019\" \"flora\"",
+        "site:repositorio.puce.edu.ec/server/api/core/bitstreams/3a127615 \"Inventario\" flora",
+        "\"La Bonita\" \"Burbano\" \"Flora\" \"especies\""
+      ],
+      "sources": [
+        {
+          "url": "https://repositorio.puce.edu.ec/items/c714739b-a645-4026-b380-d1a07b9709fe",
+          "citation": "Burbano Rayo, E. D. (2019). Evaluación ambiental del área ecológica de conservación municipal La Bonita–Cofanes–Chingual para su manejo e inclusión en el SNAP. PUCE–Ibarra."
+        }
+      ],
+      "notes": [
+        "El original incluye anexos de flora y fauna. No se reproducen sus categorías de amenaza porque no se verificó su vigencia ni coherencia taxonómica."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01030",
+      "name": "La Chiquita",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "unavailable",
+      "recordCount": 0,
+      "queries": [
+        "\"La Chiquita\" refugio flora fauna inventario estudio",
+        "\"La Chiquita\" \"inventario\" \"aves\"",
+        "\"La Chiquita\" \"biodiversidad\" \"monitoreo\" estudio",
+        "\"La Chiquita\" \"Registro de avistamientos\""
+      ],
+      "sources": [],
+      "notes": [
+        "Información no disponible: no se verificó un inventario o resultado biológico específico de La Chiquita con fecha utilizable entre 2000 y 2025.",
+        "Candidata institucional: https://ecuador.wcs.org/Soluciones/Manejo-de-%C3%A1reas-protegidas.aspx. Menciona el uso de SMART en La Chiquita, pero no proporciona fechas y resultados de sus observaciones.",
+        "Candidata de control: https://www.contraloria.gob.ec/WFDescarga.aspx?id=64918&tipo=inf#page=66. Menciona actividades de varios refugios sin desglosar resultados biológicos fechados de La Chiquita.",
+        "Se excluyó una referencia de inventario de aves de 1997 por estar fuera del período solicitado y fichas turísticas sin fecha de observación."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01010",
+      "name": "Limoncocha",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Limoncocha\" aves mamíferos estudio inventario 2020",
+        "\"Limoncocha\" \"inventario\" site:inabio.biodiversidad.gob.ec",
+        "\"Limoncocha\" \"Valdiviezo\" \"2018\""
+      ],
+      "sources": [
+        {
+          "url": "https://puceinvestiga.puce.edu.ec/es/publications/annotated-list-of-freshwater-fishes-of-the-limoncocha-lagoon-napo/",
+          "citation": "Valdiviezo-Rivera, J., Carrillo-Moreno, C. y Gea-Izquierdo, E. (2018). Annotated list of freshwater fishes of the Limoncocha Lagoon, Napo river basin, northern Amazon region of Ecuador. Check List 14(1):55–75. DOI: 10.15560/14.1.55."
+        }
+      ],
+      "notes": [
+        "Se prefirió el artículo de peces, con trabajo de campo fechado dentro de la reserva, a una síntesis de Global Big Day para la comunidad cuya correspondencia espacial exacta con la reserva no se comprobó."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01004",
+      "name": "Llanganates",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Llanganates\" flora fauna inventario estudio 2020"
+      ],
+      "sources": [
+        {
+          "url": "https://patrimonio.ambiente.gob.ec/iptmae/resource?r=checklist-pnll&request_locale=es",
+          "citation": "Endara, I., Galeas, R. y Cazco, R. (2023). Checklist de especies presentes en el Parque Nacional Llanganates, v1.1. MAATE. DOI: 10.60545/z1ri5q."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01019",
+      "name": "Los Ilinizas",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Los Ilinizas\" inventario fauna flora estudio"
+      ],
+      "sources": [
+        {
+          "url": "https://dspace.ups.edu.ec/handle/123456789/8700",
+          "citation": "Cerna, M. (2006). Participación de la Universidad Politécnica Salesiana en la exploración florística de la Reserva Ecológica Los Ilinizas. La Granja 5."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01044",
+      "name": "Los Samanes",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Los Samanes\" área nacional aves inventario estudio",
+        "\"Los Samanes\" \"diversidad\" \"aves\" tesis",
+        "\"Los Samanes\" inventario especies site:ambiente.gob.ec",
+        "\"Los Samanes\" \"inventario\" \"2011\" estudio ambiental",
+        "\"INABIO\" \"Samanes\" \"Reporte\" biodiversidad"
+      ],
+      "sources": [
+        {
+          "url": "https://es.scribd.com/document/940235130/Reporte-Tecnico-INABIO-Biodiversidad-del-ANR-Los-Samanes-Guayas",
+          "citation": "Prieto-Albuja, F., Freire, E., Garzón, C., Pazmiño-Palomino, A. y Yánez-Muñoz, M. H. (2025). Biodiversidad del Área Nacional de Recreación Los Samanes, Guayaquil, Provincia de Guayas. Reporte técnico INABIO para MAATE, 2 de abril de 2025."
+        }
+      ],
+      "notes": [
+        "Documento primario consultado en copia pública de Scribd: el cargador visible es Mario Humberto Yánez-Muñoz, nombre que figura entre los autores. No se localizó una URL institucional del reporte. Se omiten cifras agregadas para evitar atribuir observaciones del entorno a toda el área."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01005",
+      "name": "Machalilla",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Parque Nacional Machalilla\" inventario flora fauna estudio 2020"
+      ],
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7410851/",
+          "citation": "Cárdenas-Calle et al. (2020), BDJ 8:e53818."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01077",
+      "name": "Machángara - Tomebamba",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Machángara\" \"Tomebamba\" biodiversidad inventario",
+        "\"Machángara Tomebamba\" \"especies\" estudio inventario aves flora"
+      ],
+      "sources": [
+        {
+          "url": "https://dspace.uazuay.edu.ec/handle/datos/11185",
+          "citation": "Aguilar Ullauri, J. M. e Iñiguez Vela, X. P. (2021). Estructura de las interacciones planta–ave como servicio ecosistémico de la biodiversidad en ecosistemas de Páramo. Universidad del Azuay."
+        }
+      ],
+      "notes": [
+        "No se trasladan al área cifras o especies del análisis global sin desagregación local."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01079",
+      "name": "Machay",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Machay\" reserva nueva especie 2016 orquídeas magnolia EcoMinga"
+      ],
+      "sources": [
+        {
+          "url": "https://ecomingafoundation.wordpress.com/2016/04/14/exploring-the-forests-in-the-sky-our-new-rio-machay-reserve-east-ridge/",
+          "citation": "Jost, L. / Fundación EcoMinga (14-04-2016), Exploring the Forests in the Sky: our new Rio Machay Reserve, east ridge."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01020",
+      "name": "Mache Chindul",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Mache Chindul\" inventario flora fauna estudio 2015"
+      ],
+      "sources": [
+        {
+          "url": "https://scholarworks.utrgv.edu/bio_fac/296/",
+          "citation": "Carrasco, L., Berg, K. S., Litz, J., Cook, A. y Karubian, J. (2013). Avifauna of the Mache Chindul ecological reserve, northwest Ecuador. Ornitología Neotropical 24:321–334."
+        }
+      ],
+      "notes": [
+        "Una parte de la serie fuente precede a 2000; se conserva como antecedente publicado en 2013, sin tratarla como dato puntual dentro del periodo."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01016",
+      "name": "Manglares Cayapas Mataje",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Manglares Cayapas Mataje\" aves estudio 2010 2020",
+        "\"Contando playeras\" \"Cayapas\" \"2023\""
+      ],
+      "sources": [
+        {
+          "url": "https://avesconservacion.org/contando-playeras-en-el-manglar-de-cayapas-mataje-nuevo-sitio-de-la-ruta-pacifica/",
+          "citation": "Aves y Conservación (13-02-2023). Contando playeras en el Manglar de Cayapas Mataje, nuevo sitio de la Ruta Pacífica."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01021",
+      "name": "Manglares Churute",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Manglares Churute\" \"2023\" aves monitoreo"
+      ],
+      "sources": [
+        {
+          "url": "https://research.uees.edu.ec/es/publications/large-and-medium-sized-mammals-in-manglares-churute-ecological-re/",
+          "citation": "Sevilla-Sacón, L. et al. (2026). Large and medium-sized mammals in Manglares Churute Ecological Reserve (Western Ecuador). Revista Peruana de Biología 33(2), e31661. DOI: 10.15381/rpb.v33i2.31661."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01036",
+      "name": "Manglares el Morro",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Manglares el Morro\" monitoreo delfines 2021 estudio"
+      ],
+      "sources": [
+        {
+          "url": "https://repositorio.upse.edu.ec/items/4a9d7d0a-ce94-40fc-affe-5ff8f5ed30ff",
+          "citation": "Ponguillo Gordon, V. M. y Guerrero Rodríguez, K. E. (2022). Diversidad de macroinvertebrados asociados al ecosistema refugio de vida silvestre de la parroquia El Morro, Guayas, Ecuador, octubre 2021–febrero 2022. UPSE."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01027",
+      "name": "Manglares el Salado",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Manglares el Salado\" fauna estudio aves",
+        "\"Fitoplancton en la Reserva\" \"2018\" especies",
+        "\"Fitoplancton en la Reserva de Producción\" autor 2023"
+      ],
+      "sources": [
+        {
+          "url": "https://actaoceanografica.inocar.mil.ec/index.php/raop/article/view/67",
+          "citation": "Tapia, M. E., Troccoli-Ghinaglia, L., Narea, R. y Naranjo, C. (2023). Fitoplancton en la Reserva de Producción de Fauna Manglares El Salado, Guayaquil-Ecuador. Acta Oceanográfica del Pacífico 5(1):84–100. DOI:10.54140/raop.v5i2.67."
+        }
+      ],
+      "notes": [
+        "El índice web ofrece el resumen completo de la fuente editorial primaria; los intentos de apertura de la página, DOI y PDF fallaron. Las cifras no necesarias se omitieron."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01037",
+      "name": "Manglares Estuario del Río Esmeraldas",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Manglares Estuario del Río Esmeraldas\" estudio aves"
+      ],
+      "sources": [
+        {
+          "url": "https://repositorio.puce.edu.ec/items/112ed7ea-85c3-4f99-abc0-5c98af06675d",
+          "citation": "Aristizabal Morales, D. E. (2019). Estimación poblacional de la garza blanca (Ardea alba) en el Refugio de Vida Silvestre Manglares Estuario del río Esmeraldas. PUCE–Esmeraldas."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01025",
+      "name": "Manglares Estuario del Río Muisne",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Manglares Estuario del Río Muisne\" estudio fauna",
+        "\"Elaboración de una guía de interpretación ambiental de aves\" Muisne 2017 2018 especies"
+      ],
+      "sources": [
+        {
+          "url": "https://repositorio.puce.edu.ec/server/api/core/bitstreams/2b0ec3c0-23f9-4a19-a178-cd3b4784f4f8/content",
+          "citation": "Fernández Galárraga, H. S. (2018). Elaboración de una guía de interpretación ambiental de aves en el Refugio de Vida Silvestre Manglares Estuario del Río Muisne. PUCE–Esmeraldas."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01057",
+      "name": "Marcos Perez de Castilla",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Marcos Perez de Castilla\" flora fauna investigación",
+        "\"Marcos Pérez de Castilla\" biodiversidad especies estudio",
+        "\"Pristimantis tiktik\" 2018 paper Oña",
+        "\"Marcos Pérez de Castilla\" \"Pristimantis\" site:utpl.edu.ec"
+      ],
+      "sources": [
+        {
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0202332",
+          "citation": "Székely, P. et al. (2018). A new minute Pristimantis (Amphibia: Anura: Strabomantidae) from the Andes of southern Ecuador. PLOS ONE 13(8):e0202332."
+        }
+      ],
+      "notes": [
+        "La fuente usa el nombre del complejo de humedales regional y no el del área legal posterior. La correspondencia con la ficha actual es una comprobación espacial de BioSIG, no una atribución de los autores.",
+        "Se aplicó el algoritmo de cruce de rayos a los anillos de Polygon/MultiPolygon del GeoJSON de BioSIG, revisión db9ac50, excluyendo huecos. Tanto el holotipo (latitud -3.58612, longitud -79.07516) como un paratipo (latitud -3.58055, longitud -79.09312) quedaron dentro. Coordenadas de la fuente PLOS ONE; resultados y hash del GeoJSON en history_spatial_check_b.json."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01074",
+      "name": "Mashpi Tayra",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Mashpi Tayra\" nueva especie 2015 2024"
+      ],
+      "sources": [
+        {
+          "url": "https://www.fundacionfuturo.org.ec/blog/investigadores-de-batas-y-botas-descubren-a-la-rana-de-cristal-de-mashpi",
+          "citation": "Fundación Futuro (sin fecha de publicación verificable). Investigadores de batas y botas descubren a la Rana de Cristal de Mashpi."
+        }
+      ],
+      "notes": [
+        "Se utiliza 2019 porque la fuente fecha expresamente la grabación del canto; no se deduce el año de publicación de la antigüedad mostrada por el buscador."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01062",
+      "name": "Mazán",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Mazán\" inventario aves flora estudio"
+      ],
+      "sources": [
+        {
+          "url": "https://www.aviary.org/wp-content/uploads/2020/10/2011_Latta_TheCondor_113.1_TemporalChangesEcuadorianAndes.pdf",
+          "citation": "Latta, S. C., Tinoco, B. A., Astudillo, P. X. y Graham, C. H. (2011). Patterns and Magnitude of Temporal Change in Avian Communities in the Ecuadorian Andes. The Condor 113(1):24–40."
+        }
+      ],
+      "notes": [
+        "El periodo inicial precede a 2000; se identifica expresamente como línea base de la comparación publicada en 2011."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01072",
+      "name": "Neblina Norte",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Neblina Norte\" biodiversidad especies",
+        "\"Neblina\" \"2024\" \"INABIO\" \"Norte\" \"Piedra\""
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.13140/RG.2.2.22015.11680",
+          "citation": "INABIO–Rainforest Concern (2024). Biodiversidad de flora y fauna en la Reserva Neblina."
+        }
+      ],
+      "notes": [
+        "Comprobación espacial de BioSIG: NRMTc2, latitud 0.355228 y longitud -78.426875, dentro de Neblina Norte mediante cruce de rayos y exclusión de huecos del GeoJSON db9ac50. No se usa NRMTc1, que queda fuera."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01064",
+      "name": "Neblina Piedra",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Neblina Piedra\" biodiversidad especies",
+        "\"Neblina Piedra\" inventario monitoreo Rainforest"
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.13140/RG.2.2.22015.11680",
+          "citation": "INABIO–Rainforest Concern (2024). Biodiversidad de flora y fauna en la Reserva Neblina."
+        }
+      ],
+      "notes": [
+        "Correspondencia espacial calculada por BioSIG, no atribuida a los autores: latitud 0.285019 y longitud -78.445124, coordenadas de NRMTc10 en el informe.",
+        "Método: cruce de rayos sobre anillos exteriores de Polygon/MultiPolygon, excluyendo huecos, con el GeoJSON de BioSIG revisión db9ac50. No se usó la caja envolvente. Resultado y hash del archivo en history_spatial_check_b.json."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01065",
+      "name": "Neblina Sur",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Neblina Sur\" biodiversidad especies",
+        "\"Neblina\" \"2024\" \"INABIO\" \"Norte\" \"Piedra\""
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.13140/RG.2.2.22015.11680",
+          "citation": "INABIO–Rainforest Concern (2024). Biodiversidad de flora y fauna en la Reserva Neblina."
+        }
+      ],
+      "notes": [
+        "Comprobación espacial de BioSIG: NRMTc12 (latitud 0.30741, longitud -78.470798) y NRMTc14 (latitud 0.293796, longitud -78.477213), dentro de Neblina Sur mediante cruce de rayos y exclusión de huecos del GeoJSON db9ac50."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01038",
+      "name": "Pacoche",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Pacoche\" estudio fauna flora 2020 2018"
+      ],
+      "sources": [
+        {
+          "url": "https://repositorio.ute.edu.ec/entities/publication/dd0aaef2-5311-4476-ba84-33acb04b0737",
+          "citation": "Cobeña Bazurto, M. E. (2018). Caracterización de especies forestales en el refugio de vida silvestre Pacoche. Universidad UTE."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01032",
+      "name": "Parque Lago",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Parque Lago\" inventario aves investigación"
+      ],
+      "sources": [
+        {
+          "url": "https://repositorio.uees.edu.ec/items/8b255862-96db-4864-a1fc-334dd68310de",
+          "citation": "López Rodríguez, E. (2015). Caracterización y diversidad de las especies de avifauna del Área Nacional de Recreación Parque Lago. UEES."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01026",
+      "name": "Pasochoa",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Pasochoa\" flora fauna estudio 2015 2020"
+      ],
+      "sources": [
+        {
+          "url": "https://pure.ups.edu.ec/es/publications/a-study-of-biodiversity-and-water-quality-by-analysing-aquatic-ma/",
+          "citation": "Bersosa, F. et al. (2019). A study of biodiversity and water quality by analysing aquatic macroinvertebrates in the Pasochoa Wildlife Refuge, Ecuador. Applied Ecology and Environmental Research 17(2):4949–4956."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01076",
+      "name": "Pimampiro",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "unavailable",
+      "recordCount": 0,
+      "queries": [
+        "\"Pimampiro\" \"área\" \"especies\" \"2023\" biodiversidad",
+        "\"Pimampiro\" \"Sigsipamba\" \"oso\" \"estudio\""
+      ],
+      "sources": [],
+      "notes": [
+        "Información no disponible: no se verificó un antecedente biológico de 2000–2025 con localización suficientemente precisa dentro del refugio. Esta conclusión describe el resultado de la búsqueda, no la ausencia de estudios."
+      ],
+      "candidates": [
+        {
+          "url": "https://www.imbabura.gob.ec/index.php/noticias/blog-noticias/18-ambiente/906-el-maate-entrega-declaratoria-de-area-de-refugio-de-vida-silvestre-pimampiro",
+          "citation": "Prefectura de Imbabura (13-07-2023). El MAATE entrega declaratoria de Área de Refugio de Vida Silvestre Pimampiro.",
+          "reason": "La nota de declaratoria menciona fauna de forma general, pero no presenta un registro, inventario o muestreo fechado. No se convierte la declaratoria en antecedente biológico."
+        },
+        {
+          "url": "https://repositorio.utn.edu.ec/items/39872a86-1d5c-4849-8bb2-fdcde19e54b2",
+          "citation": "Bazantes Chamorro, J. A. y Revelo Morán, N. E. (2018). Interacción ser humano–oso andino en la parroquia San Francisco de Sigsipamba, cantón Pimampiro. UTN.",
+          "reason": "El estudio abarca la parroquia y conflictos comunicados por residentes; no se verificó qué registros corresponden al polígono actual del refugio."
+        }
+      ]
+    },
+    {
+      "id": "HB01046",
+      "name": "Playas de Villamil",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Playas de Villamil\" aves estudio monitoreo",
+        "\"Playas de Villamil\" \"aves\" monitoreo censo",
+        "\"Playas de Villamil\" \"2018\" \"tortugas\"",
+        "\"Playas de Villamil\" \"tortugas\" site:ambiente.gob.ec",
+        "\"Villamil\" \"aves marinas\" investigación 2022",
+        "\"Playas Villamil\" \"tortugas\" \"2022\" estudio"
+      ],
+      "sources": [
+        {
+          "url": "https://repositorio.upse.edu.ec/server/api/core/bitstreams/499a2603-1593-427d-b467-d7ffaeebb46d/content",
+          "citation": "Mero Zambrano, A. E. (2024). Diversidad y comportamiento reproductivo de la avifauna en el Área Nacional de Recreación Playas Villamil–Guayas. Universidad Estatal Península de Santa Elena."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01006",
+      "name": "Podocarpus",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 2,
+      "queries": [
+        "\"Podocarpus\" \"inventario\" \"2017\" especies aves",
+        "\"Parque Nacional Podocarpus\" \"inventario\" \"aves\" investigación"
+      ],
+      "sources": [
+        {
+          "url": "https://revistas.ups.edu.ec/index.php/granja/article/view/30.2019.01",
+          "citation": "Ordóñez-Delgado, L., Ramón-Vivanco, C. y Ortiz-Chalan, V. (2019). Revisión sistemática del estado del conocimiento de los vertebrados del Parque Nacional Podocarpus. La Granja. DOI: 10.17163/lgr.n30.2019.01."
+        },
+        {
+          "url": "https://gobernacionzamora.gob.ec/38-anos-de-creacion-del-parque-nacional-podocarpus/",
+          "citation": "Gobernación de Zamora Chinchipe, 15/12/2020"
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01066",
+      "name": "Puerto Cabuyal - Punta San Clemente",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Puerto Cabuyal\" \"Punta San Clemente\" \"monitoreo\" tortugas",
+        "\"Puerto Cabuyal\" \"2024\" \"tortugas\" monitoreo site:oceanbluetree.org",
+        "\"Puerto Cabuyal\" tiburones 2019 2021 site:migramar.org",
+        "\"Puerto Cabuyal\" \"2019\" biodiversidad estudio"
+      ],
+      "sources": [
+        {
+          "url": "https://media.migramar.org/assets/uploads/institutional_reports/MigraMar%202019%20-%20Baby%20Sharks%201st%20year_EN.pdf",
+          "citation": "Espinoza, E., Moreira, J. y Alvarez, R. (2019). Baby Shark Project: Year-1 Annual Report. MigraMar–Ocean Blue Tree, diciembre de 2019."
+        }
+      ],
+      "notes": [
+        "Se excluyó una noticia de marcaje de tiburones de febrero de 2026, porque ese trabajo de campo queda fuera del periodo solicitado."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01022",
+      "name": "Pululahua",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Pululahua\" \"diversidad\" \"aves\" estudio",
+        "\"Pululahua\" inventario \"orquídeas\" estudio"
+      ],
+      "sources": [
+        {
+          "url": "https://www.mdpi.com/2223-7747/11/5/698",
+          "citation": "Mites, M., García-Mozo, H., Galán, C. y Oña, E. (2022). Analysis of the Orchidaceae Diversity in the Pululahua Reserve, Ecuador. Plants 11(5):698. DOI: 10.3390/plants11050698."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01039",
+      "name": "Puntilla de Santa Elena",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Puntilla de Santa Elena\" \"aves\" \"2019\" estudio"
+      ],
+      "sources": [
+        {
+          "url": "https://www.scielo.sa.cr/scielo.php?pid=S0034-77442019000401059&script=sci_arttext",
+          "citation": "Félix, F., Zavala, M. y Centeno, R. (2019). Distribución espacial, estructura social y amenazas de conservación de una pequeña comunidad de delfines nariz de botella en Ecuador. Revista de Biología Tropical 67(4). DOI: 10.15517/rbt.v67i4.35223."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01047",
+      "name": "Quimsacocha",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Quimsacocha\" \"flora\" \"estudio\"",
+        "\"Quimsacocha\" \"composición\" \"flora\""
+      ],
+      "sources": [
+        {
+          "url": "https://puceinvestiga.puce.edu.ec/es/publications/report-on-the-mammals-of-quimsacocha-national-recreation-area-azu-4/",
+          "citation": "Lee, T. E., Tinoco, N., Crockett, S. C., Camacho, M. A. y Burneo, S. F. (2021). Report on the mammals of Quimsacocha National Recreation Area, Azuay Province, Ecuador. Check List 17(1):125–131. DOI: 10.15560/17.1.125."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01080",
+      "name": "Río Manduriacu",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Río Manduriacu\" \"2019\" rana especie"
+      ],
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6404656/",
+          "citation": "Guayasamin, J. M. et al. (2019). A new glassfrog (Centrolenidae) from the Chocó-Andean Río Manduriacu Reserve, Ecuador, endangered by mining. PeerJ 7:e6400. DOI: 10.7717/peerj.6400."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01055",
+      "name": "Río Negro Sopladora",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Río Negro Sopladora\" \"2017\" biodiversidad"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ambiente.gob.ec/wp-content/uploads/downloads/2018/01/Frenkel-y-Rodas_2017_Rio-Negro-Sopladora_el-descubrimiento-de-un-tesoro-natural.pdf",
+          "citation": "Frenkel, C. y Rodas, F. (2017). Río Negro–Sopladora: el descubrimiento de un tesoro natural."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01070",
+      "name": "Río Zuñag",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Río Zuñag\" \"especies\" estudio"
+      ],
+      "sources": [
+        {
+          "url": "https://revistas.usfq.edu.ec/index.php/avances/es/article/view/133",
+          "citation": "Reyes-Puig, M. M., Reyes-Puig, J. P. y Yánez-Muñoz, M. H. (2013). Ranas terrestres del género Pristimantis: lista anotada y descripción de una especie nueva de la reserva Río Zuñag. ACI Avances en Ciencias e Ingenierías 5(2). DOI: 10.18272/aci.v5i2.133."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01053",
+      "name": "Samama Mumbes",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Samama Mumbes\" \"especies\" estudio",
+        "\"Samama Mumbes\" \"2009\" \"especies\""
+      ],
+      "sources": [
+        {
+          "url": "https://www.researchgate.net/publication/316342083_CARACTERIZACION_BIOECOLOGICA_RAPIDA_DE_LA_FLORA_Y_FAUNA_DEL_BOSQUE_PROTECTOR_GUINEALES_SAMAMA_Y_MUMBES_LOS_RIOS_ECUADOR",
+          "citation": "INABIO–Museo Ecuatoriano de Ciencias Naturales (2016). Caracterización bioecológica rápida de la flora y fauna del Bosque Protector Guineales, Samama y Mumbes, Los Ríos, Ecuador. Informe técnico para el Ministerio del Ambiente; copia compartida por un autor."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01007",
+      "name": "Sangay",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Sangay\" \"mamíferos\" \"2015\" estudio"
+      ],
+      "sources": [
+        {
+          "url": "https://revistas.usp.br/paz/article/view/121266",
+          "citation": "Brito M., J. y Ojala-Barbour, R. (2016). Mamíferos no voladores del Parque Nacional Sangay, Ecuador. Papéis Avulsos de Zoologia 56(5):45–61. DOI: 10.11606/0031-1049.2016.56.05."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01051",
+      "name": "Siete Iglesias",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Siete Iglesias\" \"flora\" \"fauna\" \"estudio\"",
+        "\"Siete Iglesias\" \"inventario\" especies biodiversidad",
+        "\"Siete Iglesias\" Ecuador \"biodiversidad\" estudio",
+        "\"Siete Iglesias\" \"69\" \"2019\"",
+        "\"PDOT_SAN_JUAN_BOSCO_06042021\" plan aprobación",
+        "\"Siete Iglesias\" Ecuador \"inventario\" flora fauna",
+        "\"Siete Iglesias\" \"Plan de Manejo\" 2019",
+        "\"PDOT_SAN_JUAN_BOSCO_06042021\""
+      ],
+      "sources": [
+        {
+          "url": "https://sanjuanbosco.gob.ec/wp-content/uploads/2026/03/PDOT_2025.pdf",
+          "citation": "GAD Municipal de San Juan Bosco–INMOAMBIENT (2025). Actualización del Plan de Desarrollo y Ordenamiento Territorial y del Plan de Uso y Gestión del Suelo al año 2024. Diagnóstico, sección de flora."
+        }
+      ],
+      "notes": [
+        "La fecha de 2025 corresponde al documento firmado que compila el antecedente; las fechas de cada registro botánico original no se detallan en el apartado consultado."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01008",
+      "name": "Sumaco Napo-galeras",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Sumaco Napo Galeras\" \"inventario\" especies",
+        "site:inabio.biodiversidad.gob.ec \"Sumaco\" \"151\"",
+        "\"Evaluación de la composición florística\" \"Pacto Sumaco\" 2020"
+      ],
+      "sources": [
+        {
+          "url": "https://repositorio.uea.edu.ec/items/ca3171f6-22d6-441b-8c97-272282b9d277",
+          "citation": "Ostaiza Cedeño, L. E. (2020). Evaluación de la composición florística del bosque siempreverde piedemontano del Parque Nacional Sumaco Napo Galeras, sector Pacto Sumaco, cantón Archidona, provincia de Napo. Universidad Estatal Amazónica."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01063",
+      "name": "Taita Imbabura",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Taita Imbabura\" \"flora\" \"fauna\" estudio",
+        "\"Taita Imbabura\" \"flora\" estudio especies 2022 2023",
+        "\"Taita Imbabura\" \"03 FOR 378\"",
+        "\"Chico Navas\" \"Taita Imbabura\" 2024 especies",
+        "\"Taita Imbabura\" \"Identificación de los productos\" especies 2024"
+      ],
+      "sources": [
+        {
+          "url": "https://repositorio.usfq.edu.ec/bitstream/23000/1726/1/106528.pdf",
+          "citation": "Aldás Portilla, J. P. (2013). Estudio de variación de la cobertura vegetal y estado actual del Cerro Imbabura aplicando herramientas GIS con fines de declaración de área protegida. Universidad San Francisco de Quito."
+        }
+      ],
+      "notes": [
+        "El estudio antecede a la declaratoria; no se afirma que sus límites sean idénticos a los del refugio actual. La tesis etnobotánica de UTN de 2024 se localizó, pero la apertura del texto completo no fue satisfactoria y no se incorporaron cifras de ella."
+      ],
+      "candidates": []
+    },
+    {
+      "id": "HB01056",
+      "name": "Tambillo",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Tambillo\" \"área protegida\" \"inventario\" especies",
+        "\"Tambillo\" \"incendio\" \"especies\" \"2024\"",
+        "\"Tambillo\" \"Morocho\" \"Tenelema\" 2024"
+      ],
+      "sources": [
+        {
+          "url": "https://dspace.ucacue.edu.ec/server/api/core/bitstreams/674d7395-55e2-44c5-ad64-de4235529b2b/content",
+          "citation": "Merino Jara, J. M. (2025). Caracterización de microorganismos benéficos de montaña y de plantas obtenidos en tres zonas del Área Protegida Comunitaria Tambillo. Universidad Católica de Cuenca."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01071",
+      "name": "Tiwi Nunka",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Tiwi Nunka\" \"especies\" \"estudio\"",
+        "\"Tiwi Nunka\" \"inventario\" fauna flora"
+      ],
+      "sources": [
+        {
+          "url": "https://bndb.sisbioecuador.bio/bndb/collections/list.php?db=1&page=1&taxa=Hesperomeles&taxontype=2",
+          "citation": "Herbario Nacional del Ecuador, QCNE. Ejemplar 207714, Camilo Kajekai 534, Hesperomeles obtusifolia; recolección del 13-06-2006. Base Nacional de Datos de Biodiversidad."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01810",
+      "name": "Vírgen del Rosario",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "unavailable",
+      "recordCount": 0,
+      "queries": [
+        "\"Virgen del Rosario\" \"área\" biodiversidad especies Ecuador"
+      ],
+      "sources": [],
+      "notes": [
+        "Información no disponible: las fuentes revisadas no permitieron verificar un registro biológico del refugio con fecha de campo o publicación entre 2000 y 2025. La falta de un resultado verificable no demuestra que no existan estudios."
+      ],
+      "candidates": [
+        {
+          "url": "https://andestropicales.net/refugio-de-vida-silvestre-virgen-del-rosario-primera-area-protegida-estatal-en-sigsig/",
+          "citation": "Fundación Cordillera Tropical (02-07-2026). Refugio de Vida Silvestre Virgen del Rosario: primera área protegida estatal en Sígsig.",
+          "reason": "Relata la declaratoria de octubre de 2025 y el proceso de conservación, pero no identifica resultados de muestreo biológico ni sus fechas. La publicación de 2026 no permite fechar una observación anterior."
+        }
+      ]
+    },
+    {
+      "id": "HB01061",
+      "name": "Yacuambi",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Yacuambi\" \"reserva\" \"inventario\" flora fauna",
+        "\"Yacuambi\" \"reserva\" \"biodiversidad\" estudio"
+      ],
+      "sources": [
+        {
+          "url": "https://unl.edu.ec/sites/default/files/archivo/2025-05/Libro%20de%20Res%C3%BAmenes%20de%20III%20Simposio%20de%20Investigaci%C3%B3n%20Cient%C3%ADfica%202024.pdf",
+          "citation": "Armijos Mora, E. J., Cartuche Paqui, V. A., Yaguana Neira, R. I. y Veintimilla Ramos, D. A. (2025). Variaciones espaciales de comunidades fitoplanctónicas en lagunas de páramo, cantón Yacuambi. Libro de resúmenes del III Simposio de Investigación Científica 2024, Universidad Nacional de Loja, p. 115."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01041",
+      "name": "Yacuri",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 1,
+      "queries": [
+        "\"Yacuri\" \"estudio\" \"anfibios\" \"2015\"",
+        "\"Yacuri\" \"aves\" \"estudio\" biodiversidad",
+        "\"Yacuri\" \"2015\" \"inventario\" especies"
+      ],
+      "sources": [
+        {
+          "url": "https://puceinvestiga.puce.edu.ec/es/publications/mammals-of-yacuri-national-park-loja-province-ecuador/",
+          "citation": "Lee, T. E. et al. (2018). Mammals of Yacuri National Park, Loja Province, Ecuador. Occasional Papers, Museum of Texas Tech University 357:1–20."
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    },
+    {
+      "id": "HB01009",
+      "name": "Yasuní",
+      "reviewed": true,
+      "consultationDate": "2026-12-07",
+      "status": "documented",
+      "recordCount": 5,
+      "queries": [
+        "\"Yasuní\" \"2005\" \"2025\" WCS fauna"
+      ],
+      "sources": [
+        {
+          "url": "https://ecuador.wcs.org/Recursos/Noticias/articleType/ArticleView/articleId/26800/categoryId/558/Veinte-anos-de-monitoreo-revelan-cambios-en-la-fauna-silvestre-de-la-via-Maxus-en-el-Parque-Nacional-Yasuni.aspx",
+          "citation": "WCS Ecuador (28/10/2026)"
+        },
+        {
+          "url": "https://doi.org/10.1371/journal.pone.0008767",
+          "citation": "Bass et al., PLOS ONE (2010)"
+        }
+      ],
+      "notes": [],
+      "candidates": []
+    }
+  ],
+  "spatialVerification": {
+    "geoJSON": "map/assets/protected-areas.geojson",
+    "geoJSONSha256": "f14490f1eb9f75a7bf1994c4d683a7d4f9d355ea6b392291b2505328dd864115",
+    "method": "Ray casting sobre cada anillo exterior de Polygon/MultiPolygon; excluye agujeros interiores. Coordenadas WGS84 en orden longitud, latitud. No se usa una caja envolvente como prueba de pertenencia.",
+    "independentCheck": "Resultados contrastados mediante suma angular sobre los mismos anillos, excluyendo huecos.",
+    "checks": [
+      {
+        "point": "NRMTc1",
+        "coordinatesLongitudeLatitude": [
+          -78.416437,
+          0.35903
+        ],
+        "containingAreas": []
+      },
+      {
+        "point": "NRMTc2",
+        "coordinatesLongitudeLatitude": [
+          -78.426875,
+          0.355228
+        ],
+        "containingAreas": [
+          "Neblina Norte"
+        ]
+      },
+      {
+        "point": "NRMTc10",
+        "coordinatesLongitudeLatitude": [
+          -78.445124,
+          0.285019
+        ],
+        "containingAreas": [
+          "Neblina Piedra"
+        ]
+      },
+      {
+        "point": "NRMTc11",
+        "coordinatesLongitudeLatitude": [
+          -78.455463,
+          0.279632
+        ],
+        "containingAreas": []
+      },
+      {
+        "point": "NRMTc12",
+        "coordinatesLongitudeLatitude": [
+          -78.470798,
+          0.30741
+        ],
+        "containingAreas": [
+          "Neblina Sur"
+        ]
+      },
+      {
+        "point": "NRMTc13",
+        "coordinatesLongitudeLatitude": [
+          -78.461444,
+          0.290559
+        ],
+        "containingAreas": []
+      },
+      {
+        "point": "NRMTc14",
+        "coordinatesLongitudeLatitude": [
+          -78.477213,
+          0.293796
+        ],
+        "containingAreas": [
+          "Neblina Sur"
+        ]
+      },
+      {
+        "point": "NRMTc15",
+        "coordinatesLongitudeLatitude": [
+          -78.469544,
+          0.282046
+        ],
+        "containingAreas": []
+      },
+      {
+        "point": "NRMTc16",
+        "coordinatesLongitudeLatitude": [
+          -78.492576,
+          0.301256
+        ],
+        "containingAreas": []
+      },
+      {
+        "point": "NRMTc17",
+        "coordinatesLongitudeLatitude": [
+          -78.49545,
+          0.323541
+        ],
+        "containingAreas": []
+      },
+      {
+        "point": "NRMTc18",
+        "coordinatesLongitudeLatitude": [
+          -78.50553,
+          0.316296
+        ],
+        "containingAreas": []
+      },
+      {
+        "point": "NRMTc19",
+        "coordinatesLongitudeLatitude": [
+          -78.509311,
+          0.307782
+        ],
+        "containingAreas": []
+      },
+      {
+        "point": "NRMTc20",
+        "coordinatesLongitudeLatitude": [
+          -78.514891,
+          0.305065
+        ],
+        "containingAreas": []
+      },
+      {
+        "point": "tiktik_holotype",
+        "coordinatesLongitudeLatitude": [
+          -79.07516,
+          -3.58612
+        ],
+        "containingAreas": [
+          "Marcos Perez de Castilla"
+        ]
+      },
+      {
+        "point": "tiktik_paratype",
+        "coordinatesLongitudeLatitude": [
+          -79.09312,
+          -3.58055
+        ],
+        "containingAreas": [
+          "Marcos Perez de Castilla"
+        ]
+      }
+    ]
+  }
+}
