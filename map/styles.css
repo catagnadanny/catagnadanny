@@ -636,3 +636,10 @@
 .atlas-dossier .atlas-scope,.atlas-dossier .atlas-warning,.atlas-dossier .atlas-warning p,.atlas-dossier .atlas-legal dt,.atlas-dossier .atlas-legal dd,.atlas-dossier .atlas-legal .atlas-credit{font-size:12px}
 .atlas-dossier-summary .atlas-introduction .atlas-description{font-size:13px;line-height:1.75}
 @media(max-width:620px){.atlas-dossier-summary .atlas-introduction .atlas-description{font-size:14px;line-height:1.75}}
+
+/* Una única tabla territorial aprovecha el ancho del dossier. */
+.atlas-dossier .atlas-territory>.atlas-metric:only-child{grid-column:1/-1}
+@media(min-width:761px){
+ .atlas-dossier .atlas-territory>.atlas-metric:only-child .atlas-metric-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+ .atlas-dossier .atlas-territory>.atlas-metric:only-child .atlas-metric-list>div{padding:12px;border:1px solid #e5ebdf;border-radius:9px;background:#fbfcf8}
+}
