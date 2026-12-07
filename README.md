@@ -172,3 +172,24 @@ A partir del PDF de 100 páginas se incorporan tres registros enlazados a las 78
 - `map/assets/atlas-metrics.js`: **639 datos tabulares seleccionados** (220 coberturas de tierra, 220 ecosistemas, 158 zonas de importancia hídrica y 41 sistemas submareales). Se mantienen valores y unidades del documento, sin recalcularlos ni inferir porcentajes o tendencias. Se priorizan hasta tres categorías terrestres por bloque y datos hídricos/marinos pertinentes. La selección no reproduce todos los renglones ni apartados turísticos, sociales o de carbono del documento.
 
 El comparador presenta una ficha por área, dos columnas en pantallas amplias y una sola en móviles; datos legales desplegables, fuentes por página y advertencias explícitas. La ficha del área seleccionada en el mapa permite desplegar los mismos contenidos. La superficie publicada en el Atlas se distingue de la superficie de la geometría IDE; los datos terrestres y marinos no se equiparan y la ausencia de una lista de plantas no indica que no exista flora. Se preservan los límites SNAP, guías y registros históricos ya verificados.
+
+### Fichas visuales con fotografías · diciembre de 2026
+
+Las 78 fichas muestran una portada fotográfica, superficie y fecha de creación destacadas, imágenes de flora y fauna con sus nombres comunes y científicos, y bloques visuales para ecosistemas, cobertura, importancia hídrica y sistemas submareales. Los valores de conservación permanecen visibles al abrir la ficha. El botón **Ampliar ficha** ofrece una vista de lectura completa; cuando el mapa está integrado en la página principal, el enlace abre el visor independiente para aprovechar toda la pantalla. El comparador también utiliza las fichas ilustradas.
+
+**Imágenes y procedencia:** `map/assets/atlas-images.js` relaciona cada fotografía con su página, posición y rótulo en el PDF proporcionado. `source-assets/atlas-images.json.gz` conserva las imágenes en un paquete reproducible; `scripts/materialize-atlas-images.mjs` comprueba sus SHA-256 y genera `map/assets/atlas-images/` antes de las pruebas y de la compilación. La web sirve los WebP individualmente, sin descargar ni decodificar el paquete en el navegador. Los originales del Atlas conservan su resolución intrínseca. Las 12 fotografías de campo existentes conservan sus autores, fuentes y licencias y se priorizan como portadas; las demás áreas utilizan su fotografía del Atlas. Las imágenes de especies se presentan en tamaño compacto, adecuado a los originales, y se cargan bajo demanda.
+
+**Correcciones fotográficas documentadas:** se sustituyen seis imágenes incongruentes del PDF sin cambiar los rótulos ni atribuir las fotografías de referencia al área consultada:
+
+| Recuadro original | Imagen de referencia utilizada |
+| --- | --- |
+| Zamarrito pechinegro, p. 19 | *Eriocnemis nigrivestis*, Alina Martin, Quito; [fotografía y fuente](https://commons.wikimedia.org/wiki/File:Eriocnemis_nigrivestis_-_Alina_Martin_-_611148176.jpeg), CC BY 4.0. |
+| Mono chorongo, p. 53 | Imagen de *Lagothrix* de Colonso Chalupas, p. 82; se conserva el nombre común sin añadir una identificación taxonómica no confirmada en el rótulo original. |
+| Mantaraya oceánica, pp. 66–68 | *Mobula birostris*, Dan Bender, Bonaire; [fotografía y fuente](https://commons.wikimedia.org/wiki/File:Mobula_birostris_179661601.jpg), CC BY 4.0. |
+| Achupalla, p. 87 | *Puya hamata* de Pimampiro, p. 47. |
+
+Las dos fotografías externas se redimensionan y comprimen a WebP, conservando autor, enlace a la fuente y [licencia CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) junto a cada uso. Las referencias de otra página del Atlas también indican su procedencia. El conjunto final contiene 542 archivos WebP que cubren las 78 portadas y 468 entradas ilustradas; las referencias compartidas se reutilizan.
+
+**Lectura de los gráficos:** las barras comparan cada superficie con el valor mayor del bloque mostrado. Las cifras originales en hectáreas se conservan; las barras no representan porcentajes de toda el área ni hacen exhaustiva la selección de categorías.
+
+**Enlace directo a una ficha:** `map/index.html?area=HB01002&view=ficha` abre Cotopaxi en la vista ampliada; el mismo patrón funciona con cualquiera de los identificadores válidos. La selección y comparación del mapa conservan sus rutas anteriores.

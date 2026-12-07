@@ -1958,7 +1958,7 @@ const ATLAS_CONSERVATION = {
         "scientific": "Tremarctos ornatus"
       }
     ],
-    "note": "El rótulo de Achupalla indica una planta; la imagen asociada en la ficha no coincide. Se conserva el valor rotulado sin reproducir esa fotografía."
+    "note": "El recuadro de Achupalla (Puya hamata) incluye una fotografía incongruente en la página original. Se conserva el rótulo y se muestra como referencia la fotografía de esa misma especie en la ficha de Pimampiro (Atlas SNAP 2026, p. 47); no es una fotografía documentada en Taita Imbabura."
   },
   "88": {
     "flora": [

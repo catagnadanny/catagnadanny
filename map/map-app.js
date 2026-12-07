@@ -14,6 +14,8 @@ if(validAreaIds.has(requestedArea)||initialCompare.length){
  const layer=protectedLayers.get(selectedArea);
  if(layer&&map)map.fitBounds(layer.getBounds(),{padding:[35,35],maxZoom:12});
 }
+// Enlaces compartibles que abren directamente la ficha visual de cada área.
+if(linkedParams.get('view')==='ficha')openAtlasProfile(selectedArea);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-compare]');if(b){if(compareIds.includes(b.dataset.compare))return toast('Esta área ya está seleccionada.');if(compareIds.length===2)return toast('Limpia la comparación para cambiar las áreas.');compareIds.push(b.dataset.compare);const panel=document.getElementById('comparacion-sig');if(panel)panel.open=true;renderCompare()}if(e.target.closest('#clear-compare')){compareIds=[];renderCompare()}});
 
 // Preparar el caso de la guía en el propio visor, sin descartar ni alterar datos SIG.

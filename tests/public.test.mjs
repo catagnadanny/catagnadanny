@@ -287,16 +287,18 @@ test('Visor principal plegado: mapa prioritario y comparaciones bajo demanda',()
 });
 test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conservación y datos territoriales',()=>{
  const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
- const load=(file,name)=>JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets',file),'utf8')+'\nJSON.stringify('+name+')'));
+ const load=(file,name)=>JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets',file),'utf8')+'\nJSON.stringify('+name+')',{window:{}}));
  const atlas=load('atlas-profiles.js','ATLAS_PROFILES');
  const general=load('atlas-general.js','ATLAS_GENERAL');
  const conservation=load('atlas-conservation.js','ATLAS_CONSERVATION');
  const metrics=load('atlas-metrics.js','ATLAS_METRICS');
+ const images=load('atlas-images.js','window.ATLAS_IMAGES');
+ const fieldPhotos=load('photos.js','window.AREA_PHOTOS');
  const research=load('area-ecology.js','AREA_ECOLOGY');
  const history=JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets/bio-history.js'),'utf8')+'\nJSON.stringify({cuts:BIO_HISTORY_CUTS,records:BIO_HISTORY})'));
  let output={innerHTML:''};
  const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const context=vm.createContext({PROTECTED_AREAS:geo,ATLAS_PROFILES:atlas,ATLAS_GENERAL:general,ATLAS_CONSERVATION:conservation,ATLAS_METRICS:metrics,AREA_ECOLOGY:research,BIO_HISTORY_CUTS:history.cuts,BIO_HISTORY:history.records,selectedArea:'HB01002',compareIds:[],esc:escapeHtml,$:()=>output,window:{}});
+ const context=vm.createContext({PROTECTED_AREAS:geo,ATLAS_PROFILES:atlas,ATLAS_GENERAL:general,ATLAS_CONSERVATION:conservation,ATLAS_METRICS:metrics,AREA_ECOLOGY:research,BIO_HISTORY_CUTS:history.cuts,BIO_HISTORY:history.records,selectedArea:'HB01002',compareIds:[],esc:escapeHtml,$:()=>output,window:{ATLAS_IMAGES:images,AREA_PHOTOS:fieldPhotos}});
  vm.runInContext(fs.readFileSync(path.join(root,'map/explorer.js'),'utf8'),context);
  for(const data of [atlas,general,conservation,metrics])assert.equal(Object.keys(data).length,78);
  let values=0,numbers=0;
@@ -329,6 +331,27 @@ test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conserva
   context.currentFeature=feature.properties;
   const profile=vm.runInContext('atlasProfileMarkup(currentFeature)',context);
   assert.ok(profile.includes('atlas-full-details')&&profile.includes(escapeHtml(c.fauna[0]?.common||c.flora[0]?.common)),'Ficha principal: '+id);
+  assert.doesNotMatch(profile,/<details[^>]*class="[^"]*atlas-full-details/,'La biodiversidad debe verse sin abrir un desplegable: '+id);
+  const hero=fieldPhotos[id]||images[p.page].hero;
+  assert.ok(profile.includes('src="'+escapeHtml(hero.src)+'"'),'Paisaje visible: '+id);
+  assert.ok(html.includes('src="'+escapeHtml(hero.src)+'"'),'Paisaje en comparación: '+id);
+  for(const markup of [profile,html]){
+   const cards=[...markup.matchAll(/<li class="atlas-species-card">([\s\S]*?)<\/li>/g)].map(match=>match[1]);
+   assert.equal(cards.length,6,'Se muestran los seis valores de conservación: '+id);
+   for(const photo of images[p.page].species){
+    const card=cards.find(card=>card.includes('<strong>'+escapeHtml(photo.common)+'</strong>'));
+    assert.ok(card,'Tarjeta de '+photo.common+' en '+id);
+    assert.ok(card.includes('src="'+escapeHtml(photo.src)+'"'),'La fotografía corresponde al rótulo '+photo.common+' en '+id);
+    assert.match(card,/alt="[^"]+"/,'La imagen tiene alternativa de texto: '+id);
+    assert.ok(card.includes('loading="lazy"'),'Carga diferida de especies: '+id);
+    if(photo.sourceNote)assert.ok(card.includes(escapeHtml(photo.sourceNote)),'Se explica la imagen de referencia: '+id);
+    if(photo.source){
+     assert.ok(card.includes('href="'+escapeHtml(photo.source)+'"'),'La fotografía externa enlaza a su fuente: '+id);
+     assert.ok(card.includes(escapeHtml(photo.author)),'La fotografía externa reconoce al autor: '+id);
+     assert.ok(card.includes('href="'+escapeHtml(photo.licenseUrl)+'"')&&card.includes(escapeHtml(photo.license)),'La fotografía externa conserva su licencia: '+id);
+    }
+   }
+  }
  }
  assert.equal(values,468);
  assert.equal(numbers,639);
@@ -343,4 +366,90 @@ test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conserva
  for(const word of ['Chuquiragua','Chuquiraga jussieui','24.018,56','13.844,35','31.072,21','32.819,47'])assert.ok(output.innerHTML.includes(word),'Cotopaxi: '+word);
  const html=fs.readFileSync(path.join(root,'map/index.html'),'utf8');
  for(const file of ['atlas-general.js','atlas-conservation.js','atlas-metrics.js'])assert.ok(html.includes('src="assets/'+file+'"')&&html.indexOf(file)<html.indexOf('explorer.js'));
+ const bars=vm.runInContext("atlasMetricMarkup('Cobertura', [{label:'Mayor',ha:'24.018,56'},{label:'Intermedia',ha:'8.137,50'},{label:'Una cifra decimal',ha:'314,2'},{label:'Cero',ha:'0,00'}], 'coverage')",context);
+ const widths=[...bars.matchAll(/style="width:([\d.]+)%"/g)].map(match=>Number(match[1]));
+ assert.deepEqual(widths,[100,33.88,1.31,0],'Las barras interpretan miles/decimales y se escalan a la mayor categoría');
+ for(const value of ['24.018,56','8.137,50','314,2','0,00'])assert.ok(bars.includes(value),'Se conserva el valor publicado: '+value);
+ assert.ok(output.innerHTML.includes('no expresan porcentajes del área total'),'La escala no debe confundirse con proporciones de toda el área');
+ const zeroBars=vm.runInContext("atlasMetricMarkup('Cobertura', [{label:'Cero',ha:'0,00'}], 'coverage')",context);
+ assert.ok(zeroBars.includes('width:0.00%')&&!/NaN|Infinity/.test(zeroBars));
+});
+
+test('Las fotografías del Atlas cubren las 78 fichas y conservan su especie y procedencia',()=>{
+ const load=(file,name)=>JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets',file),'utf8')+'\nJSON.stringify('+name+')',{window:{}}));
+ const profiles=load('atlas-profiles.js','ATLAS_PROFILES');
+ const conservation=load('atlas-conservation.js','ATLAS_CONSERVATION');
+ const images=load('atlas-images.js','window.ATLAS_IMAGES');
+ assert.equal(Object.keys(images).length,78);
+ const checkedFiles=new Set();
+ const checkImage=(photo,label)=>{
+  assert.ok(photo&&typeof photo.src==='string',label+' necesita una imagen');
+  assert.match(photo.src,/^assets\/atlas-images\/[a-zA-Z0-9-]+\.webp$/,label+' usa un recurso local');
+  assert.ok(Number.isInteger(photo.width)&&photo.width>0,label+' tiene ancho original');
+  assert.ok(Number.isInteger(photo.height)&&photo.height>0,label+' tiene alto original');
+  assert.ok(photo.alt&&photo.credit,label+' tiene descripción y crédito');
+  if(photo.source){
+   assert.match(photo.source,/^https:\/\//,label+' enlaza a su fuente externa');
+   assert.match(photo.licenseUrl,/^https:\/\//,label+' enlaza a su licencia');
+   assert.ok(photo.author&&photo.license&&photo.sourceNote,label+' identifica autor, licencia y motivo de referencia');
+   assert.equal(photo.sourcePage,null,label+' no atribuye una fotografía externa al Atlas');
+   assert.equal(photo.sourceSlot,null,label+' no atribuye una fotografía externa a una posición del Atlas');
+  }else{
+   assert.ok(Number.isInteger(photo.sourcePage),label+' identifica la página de su foto');
+  }
+  if(checkedFiles.has(photo.src))return;
+  const file=path.join(root,'map',photo.src);
+  assert.ok(fs.existsSync(file),label+': '+photo.src);
+  const bytes=fs.readFileSync(file);
+  assert.ok(bytes.length>100,label+' no debe ser un archivo vacío');
+  assert.equal(bytes.toString('ascii',0,4),'RIFF',label+' es WebP');
+  assert.equal(bytes.toString('ascii',8,12),'WEBP',label+' es WebP');
+  checkedFiles.add(photo.src);
+ };
+ const signature=v=>JSON.stringify([v.kind,v.common,v.scientific||'']);
+ for(const [id,p] of Object.entries(profiles)){
+  const entry=images[p.page];
+  assert.ok(entry,id+' tiene fotografías');
+  assert.equal(entry.page,p.page,id+' mantiene su página del Atlas');
+  checkImage(entry.hero,id+' paisaje');
+  assert.equal(entry.hero.sourcePage,p.page,id+' usa el paisaje de su propia ficha');
+  assert.ok(entry.hero.alt&&entry.hero.credit,id+' tiene descripción y crédito');
+  const expected=['flora','fauna'].flatMap(kind=>conservation[p.page][kind].map(v=>({...v,kind})));
+  assert.equal(entry.species.length,6,id+' tiene seis valores ilustrados');
+  assert.deepEqual(entry.species.map(signature).sort(),expected.map(signature).sort(),id+' conserva nombres y clasificación');
+  for(const image of entry.species){
+   checkImage(image,id+' '+image.common);
+   if(!image.source)assert.ok(Number.isInteger(image.sourceSlot)&&image.sourceSlot>=1&&image.sourceSlot<=6,id+' identifica la posición en el original');
+   if(p.page===87&&image.common==='Achupalla'){
+    assert.equal(image.sourcePage,47,'La Achupalla usa la referencia botánica verificada, no la ballena errónea del original');
+    assert.equal(image.sourceSlot,1);
+    assert.ok(image.sourceNote,'La sustitución de la imagen debe explicarse');
+   }else if(p.page===53&&image.common==='Mono chorongo'){
+    assert.equal(image.sourcePage,82,'El chorongo usa la referencia verificada de Lagothrix');
+    assert.equal(image.sourceSlot,4);
+    assert.ok(image.sourceNote,'La referencia al género Lagothrix debe explicarse');
+   }else if([66,67,68].includes(p.page)&&image.scientific==='Mobula birostris'){
+    assert.ok(image.source,'La mantaraya usa una fotografía externa verificada, no la orca errónea del original');
+   }else if(p.page===19&&image.scientific==='Eriocnemis nigrivestis'){
+    assert.ok(image.source,'El zamarrito pechinegro usa una fotografía externa verificada, no la rapaz errónea del original');
+   }else{
+    assert.equal(image.sourcePage,p.page,id+' '+image.common+' corresponde a su fuente');
+   }
+  }
+ }
+ const fox=images[62].species.find(v=>v.common==='Zorro andino');
+ const wolf=images[62].species.find(v=>v.common==='Lobo de páramo');
+ assert.equal(fox.sourceSlot,2);
+ assert.equal(wolf.sourceSlot,6);
+ assert.notEqual(fox.src,wolf.src,'Los rótulos distintos con el mismo nombre científico mantienen su imagen original');
+ const achupalla=images[87].species.find(v=>v.common==='Achupalla');
+ assert.equal(achupalla.src,images[47].species.find(v=>v.common==='Achupalla').src);
+ const chorongo=images[53].species.find(v=>v.common==='Mono chorongo');
+ assert.equal(chorongo.src,images[82].species.find(v=>v.common==='Mono lanudo').src);
+ const mantas=[66,67,68].map(page=>images[page].species.find(v=>v.scientific==='Mobula birostris'));
+ assert.equal(new Set(mantas.map(v=>v.src)).size,1,'Las tres fichas marinas comparten la referencia verificada de mantaraya');
+ assert.equal(checkedFiles.size,542,'78 paisajes, 462 imágenes originales de valores y dos referencias externas');
+ const html=fs.readFileSync(path.join(root,'map/index.html'),'utf8');
+ assert.ok(html.includes('src="assets/atlas-images.js"'));
+ assert.ok(html.indexOf('atlas-images.js')<html.indexOf('explorer.js'));
 });
