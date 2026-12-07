@@ -1,0 +1,120 @@
+{
+  "title": "BioSIG · MapBiomas Ecuador: cobertura y uso del suelo",
+  "collection": "Colección 4, mapas anuales de cobertura y uso del suelo",
+  "years": [
+    2000,
+    2024
+  ],
+  "source": "https://ecuador.mapbiomas.org/iniciativas-y-productos/cobertura-y-uso-del-suelo/cobertura-30m/",
+  "license": "MapBiomas Ecuador - CC BY 4.0",
+  "derived_from": "GeoTIFF anuales 2000 y 2024 descargados por el usuario; paquete BioSIG_MapBiomas_2000_2024_piloto.zip",
+  "source_crs": "EPSG:4326",
+  "source_nominal_resolution_m": 30,
+  "map_latlng_bounds": [
+    [
+      -5.153275458880048,
+      -82.000195428055
+    ],
+    [
+      1.469823467876361,
+      -75.1043679810399
+    ]
+  ],
+  "web_image_size_px": [
+    900,
+    864
+  ],
+  "web_approx_resolution_m": 850,
+  "processing": "Visor nacional simplificado con remuestreo por vecino más cercano de las vistas clasificadas del paquete piloto, sin Galápagos, con transparencia para valores sin datos",
+  "files": {
+    "2000": "coverage-2000.png",
+    "2024": "coverage-2024.png"
+  },
+  "important": "Las imágenes web generalizadas son exclusivamente visuales. No calcular hectáreas, tasas de cambio de cobertura ni poblaciones de especies a partir de ellas. Para cuantificar usar los GeoTIFF originales de 30 m y máscaras geográficas compatibles. No confundir diferencias de cobertura con series de flora o fauna.",
+  "palette_summary": {
+    "3": {
+      "color": "#1f8d49",
+      "class": "Bosque"
+    },
+    "4": {
+      "color": "#7dc975",
+      "class": "Bosque abierto"
+    },
+    "5": {
+      "color": "#04381d",
+      "class": "Manglar"
+    },
+    "6": {
+      "color": "#026975",
+      "class": "Bosque inundable"
+    },
+    "9": {
+      "color": "#7a5900",
+      "class": "Silvicultura"
+    },
+    "11": {
+      "color": "#519799",
+      "class": "Humedal no forestal"
+    },
+    "12": {
+      "color": "#d6bc74",
+      "class": "Pastizal"
+    },
+    "13": {
+      "color": "#d89f5c",
+      "class": "Otra formación natural no forestal"
+    },
+    "21": {
+      "color": "#ffefc3",
+      "class": "Mosaico de usos"
+    },
+    "23": {
+      "color": "#ffa07a",
+      "class": "Playa y duna"
+    },
+    "24": {
+      "color": "#d4271e",
+      "class": "Infraestructura urbana"
+    },
+    "25": {
+      "color": "#db4d4f",
+      "class": "Otra área antrópica sin vegetación"
+    },
+    "29": {
+      "color": "#ffaa5f",
+      "class": "Afloramiento rocoso"
+    },
+    "30": {
+      "color": "#9c0027",
+      "class": "Minería"
+    },
+    "31": {
+      "color": "#091077",
+      "class": "Acuicultura"
+    },
+    "33": {
+      "color": "#2532e4",
+      "class": "Río, lago, océano"
+    },
+    "34": {
+      "color": "#93dfe6",
+      "class": "Glaciar"
+    },
+    "68": {
+      "color": "#e97a7a",
+      "class": "Otra área natural no vegetada"
+    },
+    "74": {
+      "color": "#be83f7",
+      "class": "Banano"
+    },
+    "81": {
+      "color": "#dfeb62",
+      "class": "Vegetación herbácea y arbustiva andina"
+    },
+    "82": {
+      "color": "#6fc179",
+      "class": "Herbácea andina inundable"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+/* Controles temporales MapBiomas: independientes del encabezado general. */
+.mapbiomas-history{position:static;display:block;clear:both;min-height:0;height:auto;max-width:100%;padding:20px 22px;margin:18px 0 25px;background:#edf4eb;border:1px solid #cbdccd;border-radius:15px;color:#173e32;overflow-wrap:anywhere}
+.mapbiomas-history .mb-head{display:block;margin:0 0 15px;padding:0;background:transparent;border:0}
+.mapbiomas-history h3{font-family:Manrope,system-ui,sans-serif;font-size:clamp(19px,2.3vw,26px);line-height:1.3;letter-spacing:-.03em;margin:5px 0 10px}
+.mapbiomas-history p{font-size:13px;line-height:1.7;color:#506958;margin:0 0 11px}
+.mb-kicker{font-size:11px;font-weight:800;letter-spacing:.1em;color:#386f52;text-transform:uppercase}
+.mb-controls{display:flex;align-items:end;flex-wrap:wrap;gap:13px;margin:12px 0}
+.mb-controls label{display:flex;flex-direction:column;gap:6px;flex:1 1 180px;min-width:0;font-size:13px;font-weight:700;line-height:1.4}
+.mb-controls select{width:100%;max-width:350px;padding:10px 12px;color:#163d33;background:#fff;border:1px solid #bccfbc;border-radius:8px;font:inherit}
+.mb-controls input[type=range]{width:100%;accent-color:#24744d;cursor:pointer}
+.mb-controls output{font-size:12px;color:#506e5e;font-weight:500}
+.mb-controls button{flex:0 0 auto;max-width:100%;white-space:normal}
+.mb-swipe{padding:14px 16px;margin:13px 0 12px;background:#fff;border:1px solid #d0e0d0;border-radius:12px}
+.mb-swipe[hidden],.mb-map-divider[hidden]{display:none!important}
+.mb-swipe label{font-size:13px;font-weight:700;display:block;margin:0 0 7px}
+.mb-swipe input{width:100%;accent-color:#24744d;cursor:ew-resize}
+.mb-swipe-hints{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;color:#446b58;font-size:11px}
+.mb-swipe-hints output{font-weight:800}
+.mapbiomas-history .mb-live{font-size:12px;font-weight:600;margin:12px 0;color:#2d6149}
+.mb-legend{border-top:1px solid #ccdccc;border-bottom:1px solid #ccdccc;padding:9px 0;margin:13px 0}
+.mb-legend summary{cursor:pointer;font-size:13px;font-weight:700}
+.mb-swatches{display:flex;flex-wrap:wrap;gap:9px 15px;margin:13px 0}
+.mb-swatches span{display:inline-flex;align-items:center;gap:6px;font-size:11px}
+.mb-swatches i{width:13px;height:13px;flex:none;display:inline-block;border:1px solid #91a992;border-radius:3px}
+.mb-links{display:flex;flex-wrap:wrap;gap:10px 18px;padding-top:9px}
+.mb-links a{font-size:12px;font-weight:700;text-decoration:underline;color:#276746;overflow-wrap:anywhere}
+.mapbiomas-history .mb-disclaimer{font-size:11px;color:#66796a;line-height:1.65}
+.mb-map-divider{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 0 1px #155744,0 0 9px #103b3180;z-index:650;pointer-events:none}
+.mb-raster-image{image-rendering:pixelated;pointer-events:none}
+@media(max-width:760px){.mapbiomas-history{padding:16px;margin:15px 0 20px}.mb-controls{flex-direction:column;align-items:stretch}.mb-controls label{flex:0 1 auto;width:100%}.mb-controls select{max-width:none}.mb-controls button{align-self:flex-start}.mb-swipe{padding:12px}.mb-swipe-hints{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.mb-map-divider{transition:none!important}}

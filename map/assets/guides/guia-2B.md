@@ -42,6 +42,14 @@ Elige Cotopaxi (HB01002) o Cajas (HB01001). Trabaja solo con esa área y su ento
 
 - Tres sectores de observación A, B y C definidos por el estudiante sobre una copia del mapa, sin alterar límites oficiales.
 
+## Actividad MapBiomas 2000–2024 · Comparar flora y cobertura
+1. Abre el [mapa BioSIG con la capa 2000](../../index.html?mapbiomas=2000) y localiza Cajas (HB01001) o Cotopaxi (HB01002) con su buscador.
+2. En **Cobertura y uso del suelo · MapBiomas**, selecciona **Año 2000**, luego **Año 2024**. Utiliza **Comparar 2000 y 2024** para desplazar el divisor sobre el mismo sector del mapa; deja visibles los límites SNAP.
+3. Registra las **clases visuales de cobertura** que parecen distintas, el año, la localización, la resolución de visualización y la fuente MapBiomas. Formula una hipótesis sobre vegetación o agua y anota los datos necesarios para comprobarla.
+4. No calcules superficies ni tasas de cambio a partir de los PNG web: están generalizados a ~850 m/píxel. Tampoco infieras presencia, ausencia o extinción de especies por cambios de color. Si el sector es pequeño o marino, escribe **«resolución insuficiente o sin datos»**.
+
+**Fuente:** [MapBiomas Ecuador, Colección 4, cobertura anual](https://ecuador.mapbiomas.org/iniciativas-y-productos/cobertura-y-uso-del-suelo/cobertura-30m/), 2000 y 2024. GeoTIFF originales de 30 m para análisis de área; vistas web solo para observación cualitativa.
+
 ## Ruta de trabajo en BioSIG · Unidad 2
 
 1. En la tarjeta **Guía 2B**, pulsa **Preparar en el SIG**. Se seleccionará Cajas (HB01001); Cotopaxi (HB01002) sigue disponible como alternativa.

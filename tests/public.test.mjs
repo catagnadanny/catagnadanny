@@ -181,3 +181,45 @@ test('Lección Ecuador país megadiverso usa lenguaje natural sin mencionar cont
  for(const id of ['HB01003','HB01011','HB01068'])assert.ok(!geo.features.some(f=>f.properties.id===id));
  new vm.Script(script);
 });
+
+test('MapBiomas 2000 y 2024 se integra al visor sin alterar geometrías SNAP',()=>{
+ const viewer=fs.readFileSync(path.join(root,'map/index.html'),'utf8');
+ const module=fs.readFileSync(path.join(root,'map/mapbiomas-history.js'),'utf8');
+ const css=fs.readFileSync(path.join(root,'map/mapbiomas-history.css'),'utf8');
+ const meta=JSON.parse(fs.readFileSync(path.join(root,'map/assets/mapbiomas/metadata.json'),'utf8'));
+ assert.ok(viewer.includes('href="mapbiomas-history.css"'));
+ assert.ok(viewer.includes('src="mapbiomas-history.js"'));
+ assert.ok(viewer.indexOf('src="map-app.js"')<viewer.indexOf('src="mapbiomas-history.js"'));
+ assert.ok(module.includes('L.imageOverlay('));
+ assert.ok(module.includes('biosig-mb-2000')&&module.includes('biosig-mb-2024'));
+ assert.ok(module.includes("active==='compare'"));
+ assert.ok(module.includes('updateClip()'));
+ assert.ok(module.includes('id="mb-mode"'));
+ assert.ok(module.includes('id="mb-opacity"'));
+ assert.ok(module.includes('id="mb-split"'));
+ assert.ok(module.includes('CC BY 4.0'));
+ assert.ok(css.includes('.mb-map-divider'));
+ assert.ok(css.includes('@media(max-width:760px)'));
+ new vm.Script(module);
+ assert.deepEqual(meta.years,[2000,2024]);
+ assert.deepEqual(meta.web_image_size_px,[900,864]);
+ assert.equal(meta.source_crs,'EPSG:4326');
+ assert.ok(meta.important.includes('No calcular hectáreas'));
+ for(const year of [2000,2024]){
+   const file=path.join(root,'map/assets/mapbiomas/coverage-'+year+'.png');
+   const raster=fs.readFileSync(file);
+   assert.ok(raster.length>60000,'Falta la imagen de cobertura '+year);
+   assert.equal(raster.subarray(0,8).toString('hex'),'89504e470d0a1a0a','Firma PNG '+year);
+   assert.equal(raster.readUInt32BE(16),900,'Ancho de raster '+year);
+   assert.equal(raster.readUInt32BE(20),864,'Alto de raster '+year);
+   assert.ok(module.includes('coverage-'+year+'.png'));
+ }
+ for(const guide of ['2B','3A']){
+  const text=fs.readFileSync(path.join(root,'map/assets/guides/guia-'+guide+'.md'),'utf8');
+  assert.ok(text.includes('MapBiomas 2000–2024'));
+  assert.ok(text.includes('GeoTIFF'));
+ }
+ const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
+ assert.equal(geo.features.length,78);
+ for(const id of ['HB01003','HB01011','HB01068'])assert.ok(!geo.features.some(f=>f.properties.id===id));
+});
