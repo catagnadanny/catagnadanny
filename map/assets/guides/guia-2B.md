@@ -43,8 +43,8 @@ Elige Cotopaxi (HB01002) o Cajas (HB01001). Trabaja solo con esa área y su ento
 - Tres sectores de observación A, B y C definidos por el estudiante sobre una copia del mapa, sin alterar límites oficiales.
 
 ## Actividad MapBiomas 2000–2024 · Comparar flora y cobertura
-1. Abre el [mapa BioSIG con la capa 2000](../../index.html?mapbiomas=2000) y localiza Cajas (HB01001) o Cotopaxi (HB01002) con su buscador.
-2. En **Cobertura y uso del suelo · MapBiomas**, selecciona **Año 2000**, luego **Año 2024**. Utiliza **Comparar 2000 y 2024** para desplazar el divisor sobre el mismo sector del mapa; deja visibles los límites SNAP.
+1. Abre el [visor MapBiomas con la capa 2000 y Cajas](../../mapbiomas.html?mapbiomas=2000&area=HB01001). En **Localizar área protegida**, selecciona Cajas (HB01001) o Cotopaxi (HB01002).
+2. En **Visualización**, selecciona **Año 2000**, luego **Año 2024**. Elige **Comparar 2000 y 2024** y usa **Desliza la división entre los años** para mover el divisor sobre el mismo sector del mapa; los límites SNAP se muestran sobre las imágenes.
 3. Registra las **clases visuales de cobertura** que parecen distintas, el año, la localización, la resolución de visualización y la fuente MapBiomas. Formula una hipótesis sobre vegetación o agua y anota los datos necesarios para comprobarla.
 4. No calcules superficies ni tasas de cambio a partir de los PNG web: están generalizados a ~850 m/píxel. Tampoco infieras presencia, ausencia o extinción de especies por cambios de color. Si el sector es pequeño o marino, escribe **«resolución insuficiente o sin datos»**.
 
@@ -52,10 +52,10 @@ Elige Cotopaxi (HB01002) o Cajas (HB01001). Trabaja solo con esa área y su ento
 
 ## Ruta de trabajo en BioSIG · Unidad 2
 
-1. En la tarjeta **Guía 2B**, pulsa **Preparar en el SIG**. Se seleccionará Cajas (HB01001); Cotopaxi (HB01002) sigue disponible como alternativa.
-2. Revisa su ficha Atlas (p. 22), los ecosistemas de páramo, la flora de Polylepis y la función de las lagunas en el abastecimiento de agua. Contrasta con fuentes de ETAPA EP.
+1. Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01001). Se preparará Cajas (HB01001) en **Comparar áreas protegidas**; Cotopaxi (HB01002) sigue disponible como alternativa. Para cambiar de caso, pulsa **Limpiar comparación**, busca Cotopaxi y pulsa **+ Comparar** en su ficha.
+2. Para el caso Cajas, revisa su ficha Atlas (p. 22), los ecosistemas de páramo, la flora de Polylepis y la función de las lagunas en el abastecimiento de agua. Contrasta con fuentes de ETAPA EP.
 3. Activa el mapa satelital y delimita en una captura tres sectores A, B y C: interior, borde y exterior. Registra la escala; distingue vegetación observada de una especie verificada científicamente.
-4. Consulta el historial quinquenal. Cuando el corte carezca de estudios comparables, anota **«sin evidencia biológica fechada incorporada»**. Una imagen reciente no permite concluir cómo estaba la vegetación en el año 2000.
+4. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025**. Cuando el corte carezca de estudios comparables, anota **«sin evidencia biológica fechada incorporada»**. Una imagen reciente no permite concluir cómo estaba la vegetación en el año 2000.
 5. Completa la tabla de sectores, dos fichas botánicas y un plan de verificación que indique qué datos de cobertura vegetal fechada, precipitación y campo necesitarías.
 
 **Producto:** mapa A–C, matriz de flora y agua, hipótesis diferenciadas de hechos y propuesta de muestreo repetible. No atribuyas variación de especies a años sin inventario.
@@ -116,7 +116,7 @@ Elige Cotopaxi (HB01002) o Cajas (HB01001). Trabaja solo con esa área y su ento
 
 - Explica tu mapa a otra pareja en tres minutos. Pídele que distinga tus observaciones de tus interpretaciones.
 
-- Corrige una confusión y registra la respuesta de salida. Guarda la evidencia en el portafolio.
+- Corrige una confusión y registra la respuesta de salida. Conserva la evidencia junto con tu cuaderno de respuesta, fuera del visor.
 
 **Comprobación:** Mapa interpretativo y mejora justificada.
 
@@ -247,21 +247,21 @@ Una especie nativa pertenece naturalmente a una región; una endémica tiene una
 
 ### Tutorial operativo de BIOSIG
 
-1. **Entrar al explorador.** Desde Inicio, abre Explorar mapa; en pantalla pequeña abre primero Menú. Pulsa Ver continente. Comprobación: Aparece el continente con las delimitaciones; el listado permite seleccionar áreas.
+1. **Entrar al explorador.** Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01001). El visor prepara Cajas en **Comparar áreas protegidas**. Para observar el contexto general, pulsa **Ver continente**. Comprobación: Las fichas corresponden al caso de esta guía y el listado permite seleccionar otras áreas.
 
-2. **Preparar la consulta.** En Categoría en la fuente selecciona Todas las categorías. Borra el texto de Buscar área. Comprobación: Áreas disponibles vuelve a mostrar la selección completa de la capa.
+2. **Preparar la consulta.** En **Categoría en la fuente** selecciona **Todas las categorías** y en **Subsistema**, **Todos los subsistemas**. Borra el texto de **Buscar área**. Comprobación: **Áreas disponibles** vuelve a mostrar la selección completa de la capa.
 
 3. **Encontrar el área.** Escribe el nombre en Buscar área y selecciona el resultado en Áreas disponibles. También puedes pulsar su polígono. Comprobación: La ficha muestra el nombre elegido; compruébalo antes de copiar datos.
 
-4. **Revisar los atributos.** Anota categoría, subsistema, superficie, escala y estado del límite. Abre Fuente, cobertura y límites de uso. Comprobación: Obtienes un registro con fuente y limitaciones; no confundes escala de origen con zoom.
+4. **Revisar los atributos.** En la ficha abre **Datos cartográficos y referencia legal** y anota categoría IDE, subsistema IDE, superficie de la capa IDE y estado del límite. Para consultar la escala de origen, revisa el atributo **scale** del GeoJSON descargado; si todavía no lo consultaste, anota «no verificada». Abre **Fuente, cobertura y límites de uso de esta cartografía** para registrar la procedencia. Comprobación: Obtienes un registro con fuente y limitaciones; no confundes escala de origen con zoom.
 
-5. **Leer el entorno.** Pulsa Acercar al área. En Mapa de fondo selecciona Satélite en línea. Activa y desactiva Mostrar delimitaciones sin cambiar de sector. Comprobación: Distingues el borde de la capa y los rasgos de la imagen. Si la imagen no carga, anota no observable.
+5. **Leer el entorno.** Pulsa **Acercar al área en el mapa**. En **Mapa de fondo** selecciona **Satélite · en línea**. Activa y desactiva **Mostrar delimitaciones** sin cambiar de sector. Comprobación: Distingues el borde de la capa y los rasgos de la imagen. Si la imagen no carga, anota no observable.
 
 6. **Conservar evidencia.** Captura la vista con la barra de escala y los créditos visibles. Pon nombre de archivo, área, fecha de consulta y descripción en tu registro. Comprobación: Puedes localizar de nuevo la observación. No atribuyes fecha de captura al mosaico si no está informada.
 
 7. **Definir sectores.** Sobre una copia de la captura marca A interior, B borde y C entorno. Comprobación: Son anotaciones de análisis, no zonificación oficial.
 
-8. **Registrar y respaldar.** Guarda una observación vinculada al área. Descarga el respaldo del portafolio y conserva las imágenes por separado. Comprobación: El respaldo no adjunta imágenes ni proyectos.
+8. **Registrar y respaldar.** Anota la observación, el área y la fuente en el **Cuaderno de respuesta** o en la matriz de esta guía, fuera del visor. Conserva una copia de tu documento, las capturas y los proyectos en tu carpeta de trabajo. Comprobación: Puedes relacionar cada registro con su evidencia; BioSIG no guarda automáticamente estas respuestas ni sus archivos.
 
 ### Comprobación individual antes y después
 
@@ -284,12 +284,12 @@ Revisión orientativa: 0, confunde el concepto; 1, reconoce el límite; 2, recon
 ### Paquete de evidencias
 
 - Mapa de sectores A, B y C y una lámina con dos fichas de flora.
-- Portafolio breve con observaciones, amenaza o hipótesis, mecanismo causal, evidencia y dato faltante.
+- Cuaderno breve con observaciones, amenaza o hipótesis, mecanismo causal, evidencia y dato faltante.
 - Plan de verificación de un sector y decisión de 200 a 300 palabras.
 
 ### Ampliación opcional en QGIS: acciones y comprobaciones
 
-1. **Descargar desde BIOSIG.** En el explorador borra el buscador y selecciona Todas las categorías. Abre Fuente, cobertura y límites de uso y descarga la capa completa con metadatos. Guarda protected-areas.geojson en una carpeta llamada Guía_SIG. Comprobación: Comprueba el archivo GeoJSON y conserva su fuente. La capa continental y marino-costera revisada contiene 78 entidades.
+1. **Descargar desde BIOSIG.** Abre **Fuente, cobertura y límites de uso de esta cartografía** y pulsa **Descargar capa con metadatos** para obtener la capa completa. Guarda protected-areas.geojson en una carpeta llamada Guía_SIG. Si necesitas únicamente el filtro actual, abre **Datos y descargas para QGIS** y pulsa **Descargar áreas visibles**: esta opción exporta las áreas que coinciden con **Buscar área**, **Categoría en la fuente** y **Subsistema**, no la pareja de comparación. Comprobación: Comprueba el archivo GeoJSON y conserva su fuente. La capa continental y marino-costera revisada contiene 78 entidades.
 
 2. **Abrir los datos.** Inicia un proyecto de QGIS. Arrastra el archivo al lienzo. Si prefieres, utiliza Capa > Añadir capa > Añadir capa vectorial, elige el archivo y pulsa Añadir. Comprobación: La capa aparece en el panel y el mapa muestra polígonos. Si no los ves, clic derecho en la capa > Zoom a la capa.
 

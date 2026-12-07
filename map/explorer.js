@@ -24,7 +24,7 @@ const GUIDE_CASES=[
   {
     "id": "2B",
     "unit": 2,
-    "title": "Flora, agua y presión territorial",
+    "title": "Flora, agua y señales de presión territorial",
     "duration": "120 min",
     "subtitle": "Ambientes, vegetación y agua",
     "focus": "Explora Cajas o Cotopaxi, identifica tres sectores y distingue observación satelital, flora documentada y posibles presiones.",
@@ -66,8 +66,8 @@ const GUIDE_CASES=[
 
 function guideHubMarkup(){
  return '<section class="guide-hub" id="guias-sig" aria-labelledby="guide-hub-title">'
- +'<header class="guide-hub-header"><span class="atlas-eyebrow">Secuencias didácticas de BioSIG</span><h4 id="guide-hub-title">Cuatro guías para explorar, investigar y conservar</h4><p>Dos guías de la Unidad 2 y dos de la Unidad 3. Usa «Preparar en el SIG» para cargar las áreas de cada actividad; descarga el documento completo para consultar pasos, matrices y rúbricas.</p></header>'
- +'<div class="guide-hub-grid">'+GUIDE_CASES.map(g=>'<article class="guide-course-card"><div class="guide-card-meta"><span>Unidad '+g.unit+' · Guía '+esc(g.id)+'</span><span>'+esc(g.duration)+'</span></div><h5>'+esc(g.title)+'</h5><p class="guide-card-subtitle">'+esc(g.subtitle)+'</p><p>'+esc(g.focus)+'</p><p class="guide-card-product"><strong>Producto:</strong> '+esc(g.product)+'</p><p class="guide-card-extra">'+esc(g.extra)+'</p><div class="guide-card-actions"><button type="button" class="btn small" data-guide-start="'+esc(g.id)+'">Preparar en el SIG</button><a href="assets/guides/guia-'+esc(g.id)+'.md" download>Descargar guía completa (.md)</a></div></article>').join('')+'</div>'
+ +'<header class="guide-hub-header"><span class="atlas-eyebrow">Secuencias didácticas de BioSIG</span><h4 id="guide-hub-title">Cuatro guías para explorar, investigar y conservar</h4><p>Dos guías de la Unidad 2 y dos de la Unidad 3. Usa «Preparar en el SIG» para cargar las áreas de cada actividad; abre la guía completa para leer e imprimir sus pasos, matrices y rúbrica.</p></header>'
+ +'<div class="guide-hub-grid">'+GUIDE_CASES.map(g=>'<article class="guide-course-card"><div class="guide-card-meta"><span>Unidad '+g.unit+' · Guía '+esc(g.id)+'</span><span>'+esc(g.duration)+'</span></div><h5>'+esc(g.title)+'</h5><p class="guide-card-subtitle">'+esc(g.subtitle)+'</p><p>'+esc(g.focus)+'</p><p class="guide-card-product"><strong>Producto:</strong> '+esc(g.product)+'</p><p class="guide-card-extra">'+esc(g.extra)+'</p><div class="guide-card-actions"><button type="button" class="btn small" data-guide-start="'+esc(g.id)+'">Preparar en el SIG</button><a href="guias/guia-'+esc(g.id)+'.html">Leer e imprimir guía '+esc(g.id)+'</a></div></article>').join('')+'</div>'
  +'<p class="small-text">El mapa permite consultar polígonos SNAP y fichas del Atlas 2026, comparar dos áreas y descargar GeoJSON. Las guías distinguen hechos respaldados por las fuentes de hipótesis estudiantiles.</p>'
  +'</section>';
 }

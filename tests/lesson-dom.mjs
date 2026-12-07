@@ -100,11 +100,16 @@ function parseInto(root,html,document){
  if(position<html.length)stack.at(-1).childNodes.push(decode(html.slice(position)));
 }
 
-export function lessonFixture(root,folder,hash=''){
- const directory=path.join(root,'recursos',folder),html=fs.readFileSync(path.join(directory,'index.html'),'utf8');
+export function htmlDocument(html){
  const document=new Element('document');document.ownerDocument=document;document.getElementById=id=>document.querySelector('#'+id);document.createElement=tag=>new Element(tag,{},document);
  document.activeElement=null;
  parseInto(document,html,document);
+ return document;
+}
+
+export function lessonFixture(root,folder,hash=''){
+ const directory=path.join(root,'recursos',folder),html=fs.readFileSync(path.join(directory,'index.html'),'utf8');
+ const document=htmlDocument(html);
  const location=new URL('https://biosig.test/recursos/'+folder+'/index.html'+hash);
  const listeners=new Map(),entries=[location.href];let historyIndex=0;
  const window={document,location,matchMedia:()=>({matches:true}),requestAnimationFrame:callback=>callback(),scrollTo(){},addEventListener(type,handler){if(!listeners.has(type))listeners.set(type,[]);listeners.get(type).push(handler);},dispatchEvent(event){for(const handler of listeners.get(event.type)||[])handler(event);},navigate(fragment){const previous=location.href;location.hash=fragment;entries.splice(++historyIndex,entries.length,location.href);window.dispatchEvent({type:'hashchange',oldURL:previous,newURL:location.href});}};

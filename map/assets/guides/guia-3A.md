@@ -43,7 +43,7 @@ Para el caso normativo inicial compara Cotopaxi (HB01002) y Machalilla (HB01005)
 - Constitución, Convenio sobre la Diversidad Biológica y lecturas de estructura del SNAP; un plan de manejo o instrumento territorial pertinente si se localiza.
 
 ## Actividad complementaria MapBiomas 2000–2024 · Antes y después
-1. En el [visor BioSIG](../../index.html?mapbiomas=compare), activa **Comparar 2000 y 2024**. Usa el control de división para observar la misma localización en ambos años y compara el contexto de Podocarpus (HB01006) y Yacuri (HB01041).
+1. Abre el [visor MapBiomas con Podocarpus](../../mapbiomas.html?mapbiomas=compare&area=HB01006). En **Visualización**, selecciona **Comparar 2000 y 2024** y usa **Desliza la división entre los años** para observar la misma localización en ambos años. En **Localizar área protegida**, alterna Podocarpus (HB01006) y Yacuri (HB01041) para comparar su contexto.
 2. Prepara una tabla de **cobertura observada en 2000 / cobertura observada en 2024 / cambio aparente / fuente / limitaciones**. Reconoce el tipo de clase mediante la leyenda de MapBiomas; no lo confundas con una categoría jurídica de manejo.
 3. Separa tres tipos de información: cambio visual de cobertura del suelo (MapBiomas), ampliación de límites o reconocimiento de corredores (normativa 2025–2026) e inventarios de flora/fauna (fuentes biológicas fechadas). **Son indicadores distintos**.
 4. Las vistas web generalizadas (~850 m/píxel) no sirven para cuantificar hectáreas ni tasas. Para cálculos exactos requiere los GeoTIFF originales a 30 m, la máscara territorial apropiada y clases/escala compatibles. La delimitación SNAP actual no representa necesariamente el límite legal vigente de 2000.
@@ -52,9 +52,9 @@ Para el caso normativo inicial compara Cotopaxi (HB01002) y Machalilla (HB01005)
 
 ## Ruta de trabajo en BioSIG · Unidad 3
 
-1. En la tarjeta **Guía 3A**, pulsa **Preparar en el SIG**. Compara Podocarpus (HB01006) y Yacuri (HB01041), Atlas SNAP 2026 pp. 26 y 30.
+1. Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01006,HB01041). Compara Podocarpus (HB01006) y Yacuri (HB01041) en **Comparar áreas protegidas**, Atlas SNAP 2026 pp. 26 y 30.
 2. Examina categorías y superficies de la capa IDE. Contrasta el atributo de Podocarpus (138.492,58 ha) con la nueva superficie oficial publicada tras la ampliación de 2026 (153.600,856 ha). Explica por qué un nuevo límite no prueba por sí solo recuperación de biodiversidad.
-3. En la línea **2000, 2005, 2010, 2015, 2020 y 2025**, separa «sin registros anuales incorporados», «inventario divulgado en 2020» y «reconocimiento del corredor Podocarpus–Yacuri en 2025». Ninguno de los dos últimos equivale a una serie de poblaciones.
+3. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025**. En los cortes **2000, 2005, 2010, 2015, 2020 y 2025**, separa «sin registros anuales incorporados», «inventario divulgado en 2020» y «reconocimiento del corredor Podocarpus–Yacuri en 2025». Ninguno de los dos últimos equivale a una serie de poblaciones.
 4. Comprueba las fuentes jurídicas, plantea un indicador de fauna o flora para monitorear cada cinco años con un método consistente y explica qué datos de base harían falta.
 5. Completa la matriz histórica, calcula los cambios de superficie y redacta una decisión de manejo con fuente, fecha, limitaciones y condición para revisar la propuesta.
 
@@ -74,17 +74,17 @@ Para el caso normativo inicial compara Cotopaxi (HB01002) y Machalilla (HB01005)
 
 ### 2. Consulta y compara con SIG · 25 min
 
-- Selecciona las dos áreas y agrégalas a comparación. Registra nombre/código, categoría de la capa, subsistema, superficie y estado del límite.
+- Revisa las dos áreas preparadas en **Comparar áreas protegidas**. Para cambiar la pareja, pulsa **Limpiar comparación** y utiliza **+ Comparar** en la ficha de cada área elegida. Registra nombre/código y, en **Datos cartográficos y referencia legal**, categoría IDE, subsistema IDE, superficie de la capa y estado del límite.
 
 - Utiliza el filtro por categoría para observar su distribución en el continente. Registra cuántas entidades muestra la selección y qué patrón aparente observas; no lo interpretes como cobertura completa del SNAP vigente.
 
-- Vuelve a las dos áreas y compara interior, borde y entorno en las imágenes. Guarda una observación por caso. Separa atributos cartográficos de observaciones visuales.
+- Vuelve a las dos áreas y compara interior, borde y entorno en las imágenes. Anota una observación por caso en la matriz de la guía, fuera del visor. Separa atributos cartográficos de observaciones visuales.
 
 **Comprobación:** Matriz de dos casos, consulta por categoría y dos observaciones geográficas.
 
 ### 3. Contrasta la documentación · 30 min
 
-- Abre la ficha cartográfica original y transcribe la referencia de creación. Busca en fuentes institucionales el documento pertinente y registra emisor, fecha, enlace y alcance.
+- En la ficha abre **Datos cartográficos y referencia legal** y transcribe la referencia de creación. Consulta también el enlace **Consultar geoportal oficial**. Busca en fuentes institucionales el documento pertinente y registra emisor, fecha, enlace y alcance.
 
 - Relaciona un principio de conservación constitucional y un instrumento internacional con el problema. Explica su pertinencia sin inventar prohibiciones concretas.
 
@@ -124,7 +124,7 @@ Para el caso normativo inicial compara Cotopaxi (HB01002) y Machalilla (HB01005)
 
 **Tiempo:** 25 minutos, dentro de la etapa 4. **Objetivo:** interpretar los cambios territoriales y distinguir la ampliación administrativa de una mejora biológica.
 
-1. En BioSIG selecciona Podocarpus y Yacuri y pulsa «Agregar a comparación». Registra categoría, ecosistemas, superficies, flora y fauna con fecha y fuente.
+1. Revisa Podocarpus y Yacuri en **Comparar áreas protegidas**. Si no están preparados, pulsa **Limpiar comparación**, selecciona cada área y pulsa **+ Comparar** en su ficha. Registra categoría, ecosistemas, superficies, flora y fauna con fecha y fuente.
 2. Contrasta las 138.492,58 ha de Podocarpus en la capa IDE con las 153.600,856 ha publicadas por el MAE tras el acuerdo del 30/10/2026. Calcula la diferencia y el porcentaje respecto de la superficie anterior. Explica por qué el polígono del visor aún no representa los límites nuevos.
 3. Contrasta la declaratoria de Yacuri de 2009, el reporte del 28/12/2024 y el corredor establecido en 2025. Identifica presiones y medidas de conservación. No deduzcas una tendencia poblacional a partir de inventarios de distinta fecha o metodología.
 4. Formula una hipótesis sobre conectividad y fauna y describe un indicador y un muestreo repetible para comprobarla.
@@ -205,7 +205,7 @@ Comprueba que consulten el documento y no solo su título. Pide distinguir selec
 
 35 minutos adicionales; no requerido para completar el recorrido WebGIS.
 
-1. Descarga la selección por categoría desde BIOSIG e impórtala en QGIS; verifica que el número de entidades coincida con el visor. Conserva los metadatos de la descarga.
+1. Aplica el filtro **Categoría en la fuente** y abre **Datos y descargas para QGIS**. Pulsa **Descargar áreas visibles** e importa el GeoJSON en QGIS; esta descarga corresponde a los filtros activos, no a la pareja de comparación. Verifica que el número de entidades coincida con **Áreas disponibles**. Conserva los metadatos de la descarga.
 
 2. Aplica simbología categorizada por subsystem y etiquetas por name. Observa cómo cambia el mensaje al representar subsistema en lugar de categoría.
 
@@ -271,21 +271,21 @@ La categoría de manejo y el subsistema son atributos distintos. La primera se r
 
 ### Tutorial operativo de BIOSIG
 
-1. **Entrar al explorador.** Desde Inicio, abre Explorar mapa; en pantalla pequeña abre primero Menú. Pulsa Ver continente. Comprobación: Aparece el continente con las delimitaciones; el listado permite seleccionar áreas.
+1. **Entrar al explorador.** Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01006,HB01041). El visor prepara Podocarpus y Yacuri en **Comparar áreas protegidas**. Para observar el contexto general, pulsa **Ver continente**. Comprobación: Las fichas corresponden al caso de esta guía y el listado permite seleccionar otras áreas.
 
-2. **Preparar la consulta.** En Categoría en la fuente selecciona Todas las categorías. Borra el texto de Buscar área. Comprobación: Áreas disponibles vuelve a mostrar la selección completa de la capa.
+2. **Preparar la consulta.** En **Categoría en la fuente** selecciona **Todas las categorías** y en **Subsistema**, **Todos los subsistemas**. Borra el texto de **Buscar área**. Comprobación: **Áreas disponibles** vuelve a mostrar la selección completa de la capa.
 
 3. **Encontrar el área.** Escribe el nombre en Buscar área y selecciona el resultado en Áreas disponibles. También puedes pulsar su polígono. Comprobación: La ficha muestra el nombre elegido; compruébalo antes de copiar datos.
 
-4. **Revisar los atributos.** Anota categoría, subsistema, superficie, escala y estado del límite. Abre Fuente, cobertura y límites de uso. Comprobación: Obtienes un registro con fuente y limitaciones; no confundes escala de origen con zoom.
+4. **Revisar los atributos.** En la ficha abre **Datos cartográficos y referencia legal** y anota categoría IDE, subsistema IDE, superficie de la capa IDE y estado del límite. Para consultar la escala de origen, revisa el atributo **scale** del GeoJSON descargado; si todavía no lo consultaste, anota «no verificada». Abre **Fuente, cobertura y límites de uso de esta cartografía** para registrar la procedencia. Comprobación: Obtienes un registro con fuente y limitaciones; no confundes escala de origen con zoom.
 
-5. **Leer el entorno.** Pulsa Acercar al área. En Mapa de fondo selecciona Satélite en línea. Activa y desactiva Mostrar delimitaciones sin cambiar de sector. Comprobación: Distingues el borde de la capa y los rasgos de la imagen. Si la imagen no carga, anota no observable.
+5. **Leer el entorno.** Pulsa **Acercar al área en el mapa**. En **Mapa de fondo** selecciona **Satélite · en línea**. Activa y desactiva **Mostrar delimitaciones** sin cambiar de sector. Comprobación: Distingues el borde de la capa y los rasgos de la imagen. Si la imagen no carga, anota no observable.
 
 6. **Conservar evidencia.** Captura la vista con la barra de escala y los créditos visibles. Pon nombre de archivo, área, fecha de consulta y descripción en tu registro. Comprobación: Puedes localizar de nuevo la observación. No atribuyes fecha de captura al mosaico si no está informada.
 
-7. **Comparar dos áreas.** Agrega la primera área a comparación. Busca la segunda y agrégala. Consulta la tabla inferior. Limpia la comparación para cambiar la pareja. Comprobación: Dos nombres distintos y atributos contrastables.
+7. **Comparar dos áreas.** Si necesitas cambiar la pareja preparada, abre **Comparar áreas protegidas** y pulsa **Limpiar comparación**. Selecciona la primera área y pulsa **+ Comparar** en su ficha; busca la segunda y repite. Consulta las fichas del apartado **Comparar áreas protegidas**. Comprobación: Dos nombres distintos y atributos contrastables.
 
-8. **Registrar y respaldar.** Guarda una observación vinculada al área. Descarga el respaldo del portafolio y conserva las imágenes por separado. Comprobación: El respaldo no adjunta imágenes ni proyectos.
+8. **Registrar y respaldar.** Anota la observación, el área y la fuente en el **Cuaderno de respuesta** o en la matriz de esta guía, fuera del visor. Conserva una copia de tu documento, las capturas y los proyectos en tu carpeta de trabajo. Comprobación: Puedes relacionar cada registro con su evidencia; BioSIG no guarda automáticamente estas respuestas ni sus archivos.
 
 ### Comprobación individual antes y después
 
@@ -313,7 +313,7 @@ Revisión orientativa: 0, confunde el concepto; 1, reconoce el límite; 2, recon
 
 ### Ampliación opcional en QGIS: acciones y comprobaciones
 
-1. **Descargar desde BIOSIG.** En el explorador borra el buscador y selecciona Todas las categorías. Abre Fuente, cobertura y límites de uso y descarga la capa completa con metadatos. Guarda protected-areas.geojson en una carpeta llamada Guía_SIG. Comprobación: Comprueba el archivo GeoJSON y conserva su fuente. La capa continental y marino-costera revisada contiene 78 entidades.
+1. **Descargar desde BIOSIG.** Abre **Fuente, cobertura y límites de uso de esta cartografía** y pulsa **Descargar capa con metadatos** para obtener la capa completa. Guarda protected-areas.geojson en una carpeta llamada Guía_SIG. Si necesitas únicamente el filtro actual, abre **Datos y descargas para QGIS** y pulsa **Descargar áreas visibles**: esta opción exporta las áreas que coinciden con **Buscar área**, **Categoría en la fuente** y **Subsistema**, no la pareja de comparación. Comprobación: Comprueba el archivo GeoJSON y conserva su fuente. La capa continental y marino-costera revisada contiene 78 entidades.
 
 2. **Abrir los datos.** Inicia un proyecto de QGIS. Arrastra el archivo al lienzo. Si prefieres, utiliza Capa > Añadir capa > Añadir capa vectorial, elige el archivo y pulsa Añadir. Comprobación: La capa aparece en el panel y el mapa muestra polígonos. Si no los ves, clic derecho en la capa > Zoom a la capa.
 

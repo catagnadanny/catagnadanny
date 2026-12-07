@@ -46,10 +46,10 @@ Machalilla (HB01005), Yasuní (HB01009) o el área investigada en 3A. Elige una 
 
 ## Ruta de trabajo en BioSIG · Unidad 3
 
-1. Desde la tarjeta **Guía 3B**, pulsa **Preparar en el SIG**. El visor seleccionará Machalilla (HB01005) y Yasuní (HB01009), descritos en el Atlas SNAP 2026, pp. 23 y 25.
-2. Elige una especie con presencia documentada en el área o en su entorno inmediato y guarda el nombre científico y la fuente exacta. Diferencia ese registro del número de especies reportado para una región entera.
+1. Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01005,HB01009). El visor preparará Machalilla (HB01005) y Yasuní (HB01009) en **Comparar áreas protegidas**, descritos en el Atlas SNAP 2026, pp. 23 y 25.
+2. Elige una especie con presencia documentada en el área o en su entorno inmediato y anota el nombre científico y la fuente exacta en tu cuaderno de respuesta. Diferencia ese registro del número de especies reportado para una región entera.
 3. Contrasta los hábitats y los riesgos del área; explica qué conservación **in situ** sería pertinente y cuándo una medida **ex situ** requeriría una evaluación técnica adicional.
-4. Abre el historial 2000–2025. WCS documenta una reducción de biomasa de primates entre 2005 y 2025 en un sector de Yasuní, pero no hay una curva de flora de todo el parque ni registros comparables para cada corte.
+4. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025**. WCS documenta una reducción de biomasa de primates entre 2005 y 2025 en un sector de Yasuní, pero no hay una curva de flora de todo el parque ni registros comparables para cada corte.
 5. Propón un plan de monitoreo con indicador, actores comunitarios y autoridades competentes; añade límites éticos, territoriales y de incertidumbre.
 
 **Producto:** ficha de especie, contraste de estrategias de conservación y plan participativo de seguimiento con evidencias fechadas.
@@ -68,7 +68,7 @@ Machalilla (HB01005), Yasuní (HB01009) o el área investigada en 3A. Elige una 
 
 ### 2. Lee el territorio con SIG · 25 min
 
-- Busca el área y consulta categoría y subsistema de la capa. Observa límite, interior y entorno con imágenes; registra escala, fuente y fecha.
+- Busca el área y abre **Datos cartográficos y referencia legal** para consultar categoría y subsistema de la capa. Observa límite, interior y entorno con imágenes; registra escala, fuente y fecha.
 
 - Sobre una copia del mapa rotula tres sectores de análisis: interior, borde y entorno. Ubícalos mediante referencias visibles. No son zonificaciones oficiales ni localizaciones confirmadas de la especie.
 
@@ -252,21 +252,21 @@ La conservación in situ se desarrolla en los ambientes donde viven las poblacio
 
 ### Tutorial operativo de BIOSIG
 
-1. **Entrar al explorador.** Desde Inicio, abre Explorar mapa; en pantalla pequeña abre primero Menú. Pulsa Ver continente. Comprobación: Aparece el continente con las delimitaciones; el listado permite seleccionar áreas.
+1. **Entrar al explorador.** Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01005,HB01009). El visor prepara Machalilla y Yasuní en **Comparar áreas protegidas**. Para observar el contexto general, pulsa **Ver continente**. Comprobación: Las fichas corresponden al caso de esta guía y el listado permite seleccionar otras áreas.
 
-2. **Preparar la consulta.** En Categoría en la fuente selecciona Todas las categorías. Borra el texto de Buscar área. Comprobación: Áreas disponibles vuelve a mostrar la selección completa de la capa.
+2. **Preparar la consulta.** En **Categoría en la fuente** selecciona **Todas las categorías** y en **Subsistema**, **Todos los subsistemas**. Borra el texto de **Buscar área**. Comprobación: **Áreas disponibles** vuelve a mostrar la selección completa de la capa.
 
 3. **Encontrar el área.** Escribe el nombre en Buscar área y selecciona el resultado en Áreas disponibles. También puedes pulsar su polígono. Comprobación: La ficha muestra el nombre elegido; compruébalo antes de copiar datos.
 
-4. **Revisar los atributos.** Anota categoría, subsistema, superficie, escala y estado del límite. Abre Fuente, cobertura y límites de uso. Comprobación: Obtienes un registro con fuente y limitaciones; no confundes escala de origen con zoom.
+4. **Revisar los atributos.** En la ficha abre **Datos cartográficos y referencia legal** y anota categoría IDE, subsistema IDE, superficie de la capa IDE y estado del límite. Para consultar la escala de origen, revisa el atributo **scale** del GeoJSON descargado; si todavía no lo consultaste, anota «no verificada». Abre **Fuente, cobertura y límites de uso de esta cartografía** para registrar la procedencia. Comprobación: Obtienes un registro con fuente y limitaciones; no confundes escala de origen con zoom.
 
-5. **Leer el entorno.** Pulsa Acercar al área. En Mapa de fondo selecciona Satélite en línea. Activa y desactiva Mostrar delimitaciones sin cambiar de sector. Comprobación: Distingues el borde de la capa y los rasgos de la imagen. Si la imagen no carga, anota no observable.
+5. **Leer el entorno.** Pulsa **Acercar al área en el mapa**. En **Mapa de fondo** selecciona **Satélite · en línea**. Activa y desactiva **Mostrar delimitaciones** sin cambiar de sector. Comprobación: Distingues el borde de la capa y los rasgos de la imagen. Si la imagen no carga, anota no observable.
 
 6. **Conservar evidencia.** Captura la vista con la barra de escala y los créditos visibles. Pon nombre de archivo, área, fecha de consulta y descripción en tu registro. Comprobación: Puedes localizar de nuevo la observación. No atribuyes fecha de captura al mosaico si no está informada.
 
 7. **Definir sectores.** Sobre una copia de la captura marca A interior, B borde y C entorno. Comprobación: Son anotaciones de análisis, no zonificación oficial.
 
-8. **Registrar y respaldar.** Guarda una observación vinculada al área. Descarga el respaldo del portafolio y conserva las imágenes por separado. Comprobación: El respaldo no adjunta imágenes ni proyectos.
+8. **Registrar y respaldar.** Anota la observación, el área y la fuente en el **Cuaderno de respuesta** o en la matriz de esta guía, fuera del visor. Conserva una copia de tu documento, las capturas y los proyectos en tu carpeta de trabajo. Comprobación: Puedes relacionar cada registro con su evidencia; BioSIG no guarda automáticamente estas respuestas ni sus archivos.
 
 ### Comprobación individual antes y después
 
@@ -294,7 +294,7 @@ Revisión orientativa: 0, confunde el concepto; 1, reconoce el límite; 2, recon
 
 ### Ampliación opcional en QGIS: acciones y comprobaciones
 
-1. **Descargar desde BIOSIG.** En el explorador borra el buscador y selecciona Todas las categorías. Abre Fuente, cobertura y límites de uso y descarga la capa completa con metadatos. Guarda protected-areas.geojson en una carpeta llamada Guía_SIG. Comprobación: Comprueba el archivo GeoJSON y conserva su fuente. La capa continental y marino-costera revisada contiene 78 entidades.
+1. **Descargar desde BIOSIG.** Abre **Fuente, cobertura y límites de uso de esta cartografía** y pulsa **Descargar capa con metadatos** para obtener la capa completa. Guarda protected-areas.geojson en una carpeta llamada Guía_SIG. Si necesitas únicamente el filtro actual, abre **Datos y descargas para QGIS** y pulsa **Descargar áreas visibles**: esta opción exporta las áreas que coinciden con **Buscar área**, **Categoría en la fuente** y **Subsistema**, no la pareja de comparación. Comprobación: Comprueba el archivo GeoJSON y conserva su fuente. La capa continental y marino-costera revisada contiene 78 entidades.
 
 2. **Abrir los datos.** Inicia un proyecto de QGIS. Arrastra el archivo al lienzo. Si prefieres, utiliza Capa > Añadir capa > Añadir capa vectorial, elige el archivo y pulsa Añadir. Comprobación: La capa aparece en el panel y el mapa muestra polígonos. Si no los ves, clic derecho en la capa > Zoom a la capa.
 

@@ -165,3 +165,11 @@ Ambas lecciones incluyen explicaciones, ejemplos del Ecuador continental y su li
 El contenido principal se sirve como archivos estáticos y no depende del catálogo remoto ni de una cuenta. Los materiales que publique el docente siguen disponibles de manera opcional en `/#materiales/1` y `/#materiales/2`. Los enlaces anteriores `/#unidad/1` y `/#unidad/2` llevan directamente a la lección correspondiente. Las autoevaluaciones son formativas y calculan la retroalimentación en el navegador.
 
 Las pruebas comprueban navegación directa y por historial, conservación de respuestas, formularios incompletos, corrección y reinicio de autoevaluaciones, vínculos a capítulos, recursos locales y separación entre lecciones y materiales complementarios. El servidor y el panel administrativo conservan su funcionamiento.
+
+### Guías del SIG: lectura e impresión
+
+Las guías 2A, 2B, 3A y 3B se abren completas en `map/guias/guia-ID.html`. Las lecciones, el catálogo de guías, los materiales complementarios y los enlaces de MapBiomas utilizan estas mismas páginas. Cada página incluye los pasos, matrices, rúbrica, fuentes y ampliaciones de su guía, un enlace al caso preparado en el SIG y un botón para imprimir ese documento. La ficha de trabajo de una lección es un recurso diferente y se identifica dentro de sus orientaciones docentes.
+
+La fuente del contenido sigue siendo `map/assets/guides/guia-ID.md`. `node scripts/render-study-guides.mjs` regenera las cuatro páginas; `npm run build` ejecuta la misma generación antes de copiar el sitio a `dist`. Para corregir una guía, edita su Markdown y regenera el HTML. La versión editable también se descarga desde la página de la guía.
+
+El caso 2B abre `map/index.html?compare=HB01001`, que prepara Cajas y su historial en el panel de comparación. Los demás casos conservan sus parejas de áreas. Las instrucciones diferencian la comparación de áreas del filtro que determina la descarga de polígonos, y el registro de respuestas se realiza en el cuaderno de trabajo del estudiante.

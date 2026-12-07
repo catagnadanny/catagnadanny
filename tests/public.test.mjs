@@ -65,10 +65,10 @@ test('El explorador integra 4 guías, elimina observaciones y muestra historial 
  assert.ok(mapApp.includes('data-guide-start'));
  assert.ok(html.includes('assets/bio-history.js'));
  assert.ok(html.indexOf('bio-history.js')<html.indexOf('explorer.js'));
- assert.ok(render('unit(1)').includes('guia-2A.md'));
- assert.ok(render('unit(1)').includes('guia-2B.md'));
- assert.ok(render('unit(2)').includes('guia-3A.md'));
- assert.ok(render('unit(2)').includes('guia-3B.md'));
+ assert.ok(render('unit(1)').includes('guia-2A.html'));
+ assert.ok(render('unit(1)').includes('guia-2B.html'));
+ assert.ok(render('unit(2)').includes('guia-3A.html'));
+ assert.ok(render('unit(2)').includes('guia-3B.html'));
  new vm.Script(explorer);new vm.Script(mapApp);
 });
 
@@ -257,7 +257,7 @@ test('Cabecera accesible: icono geográfico, sin subtítulo y menú con cuatro g
  for(const code of ['2A','2B','3A','3B']){
   assert.ok(html.includes('href="#guias/'+code+'"'),'Guía en menú: '+code);
   assert.ok(render('guidesView()').includes('id="guia-'+code+'"'));
-  assert.ok(render('guidesView()').includes('guia-'+code+'.md'));
+  assert.ok(render('guidesView()').includes('guia-'+code+'.html'));
  }
  assert.ok(css.includes('nav#navigation.open{display:flex}'));
  assert.ok(css.includes('body>header .menu-toggle{display:inline-flex'));

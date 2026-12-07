@@ -1,7 +1,9 @@
+import {buildStudyGuides} from './scripts/render-study-guides.mjs';
 import {materializeAtlasImages} from './scripts/materialize-atlas-images.mjs';
 import {build} from 'esbuild';
 import {cp,mkdir,rm,stat} from 'node:fs/promises';
 materializeAtlasImages();
+await buildStudyGuides();
 await mkdir('vendor',{recursive:true});
 await build({entryPoints:{'supabase-client':'src/client.js','admin':'src/admin.js'},outdir:'vendor',bundle:true,format:'esm',target:'es2022',minify:true});
 await rm('dist',{recursive:true,force:true});await mkdir('dist');
