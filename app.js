@@ -12,14 +12,14 @@ function catalog(){return `<section class="wrap">${heading('Recursos de aprendiz
 
 function learningGuides(unitId){
  const list=unitId===1?[['2A','Tres territorios, distintas formas de vida'],['2B','Flora, agua y presión territorial']]:[['3A','Ordenar el territorio con evidencia y normas'],['3B','Conservar con el territorio y sus comunidades']];
- return '<aside class="map-callout"><div><h3>Guías didácticas de esta unidad</h3><p>Estas actividades utilizan el SIG continental: mapas, fichas del Atlas, comparación y registros históricos documentados.</p><div class="actions">'+list.map(([code,label])=>'<a class="button secondary" href="map/assets/guides/guia-'+code+'.md" download>Guía '+code+': '+esc(label)+'</a>').join('')+'</div></div></aside>';
+ return '<aside class="map-callout"><div><h3>Guías didácticas de esta unidad</h3><p>Estas actividades utilizan el SIG de BioSIG: mapas, fichas del Atlas, comparación y registros históricos documentados.</p><div class="actions">'+list.map(([code,label])=>'<a class="button secondary" href="map/assets/guides/guia-'+code+'.md" download>Guía '+code+': '+esc(label)+'</a>').join('')+'</div></div></aside>';
 }
 
 function megaResourceCard(){
  return `<article class="featured-learning" aria-labelledby="mega-resource-title">
  <div class="featured-learning-copy"><span class="featured-label">RECURSO DIDÁCTICO DISPONIBLE · UNIDAD 2 DEL SÍLABO</span>
  <h3 id="mega-resource-title">Ecuador, país megadiverso: explora, relaciona y argumenta</h3>
- <p>Una actividad interactiva para formación docente: descubre cuatro áreas continentales, relaciona biodiversidad con agua y hábitats, evalúa evidencias de conservación y comprueba tu aprendizaje.</p>
+ <p>Una actividad interactiva para formación docente: descubre cuatro áreas protegidas, relaciona biodiversidad con agua y hábitats, evalúa evidencias de conservación y comprueba tu aprendizaje.</p>
  <ul><li>4 estaciones de aprendizaje</li><li>Fichas del Atlas SNAP y mapa SIG</li><li>Actividades con retroalimentación</li><li>Autoevaluación de diez preguntas</li></ul>
  <div class="featured-learning-actions"><a class="button" href="/recursos/ecuador-megadiverso/index.html">Empezar</a><small>Dos sesiones de 40–45 minutos sugeridas · Sin registro de usuario</small></div></div>
  <div class="featured-learning-art" aria-hidden="true"><span>⛰</span><span>🌿</span><span>🌊</span><strong>Territorio + evidencia = aprendizaje</strong></div>

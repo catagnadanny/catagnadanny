@@ -166,3 +166,18 @@ test('El build de Vercel entrega la carpeta de recursos y la unidad completa',()
  for(const id of ['HB01003','HB01011','HB01068'])assert.ok(!source.features.some(f=>f.properties.id===id));
  new vm.Script(js);
 });
+
+test('Lección Ecuador país megadiverso usa lenguaje natural sin mencionar continental',()=>{
+ const html=fs.readFileSync(path.join(root,'recursos/ecuador-megadiverso/index.html'),'utf8');
+ const script=fs.readFileSync(path.join(root,'recursos/ecuador-megadiverso/app.js'),'utf8');
+ const principal=fs.readFileSync(path.join(root,'app.js'),'utf8');
+ assert.ok(html.includes('¿Por qué el Ecuador es megadiverso?'));
+ assert.ok(html.includes('Costa, Sierra, Amazonía y litoral'));
+ assert.ok(!/continental|continente|Galápagos|Hermandad/i.test(html));
+ assert.ok(!/continental|continente/i.test(script));
+ assert.ok(principal.includes('descubre cuatro áreas protegidas'));
+ const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
+ assert.equal(geo.features.length,78);
+ for(const id of ['HB01003','HB01011','HB01068'])assert.ok(!geo.features.some(f=>f.properties.id===id));
+ new vm.Script(script);
+});
