@@ -12,7 +12,7 @@ const context=vm.createContext({bibliography,photos,thesisSections,console,URL,D
 const code=fs.readFileSync(path.join(root,'app.js'),'utf8').replace(/^import .*?;\n/,'');
 vm.runInContext(code,context);
 const render=(fn)=>vm.runInContext(fn,context);
-test('Inicio conserva identidad de tesis y orden académico',()=>{const html=render('home()');for(const text of ['Danny Israel Catagña Rios','Facultad de Ciencias de la Educación, Humanas y Tecnologías','Introducción','Objetivo general','Justificación'])assert.ok(html.includes(text),text);assert.ok(html.indexOf('Objetivo general')<html.indexOf('Recursos para aprender'));assert.equal((html.match(/<h1>/g)||[]).length,1)});
+test('Inicio conserva identidad de tesis y orden académico',()=>{const html=render('home()');for(const text of ['Danny Israel Catagña Rios','Facultad de Ciencias de la Educación, Humanas y Tecnologías','Introducción','Objetivo general','Justificación'])assert.ok(html.includes(text),text);assert.ok(html.indexOf('Introducción')<html.indexOf('Objetivo general'));assert.ok(html.indexOf('Objetivo general')<html.indexOf('Justificación'));assert.doesNotMatch(html,/learning-topic-card|Recursos para aprender con el territorio|Cómo aprender con BioSIG|Conocer los recursos/);assert.equal((html.match(/<h1>/g)||[]).length,1)});
 test('Dos temas mantienen correspondencia curricular y materiales complementarios opcionales',()=>{const html=render('catalog()');assert.ok(html.includes('Ecuador, país megadiverso'));assert.ok(html.includes('Conservación de la biodiversidad en el Ecuador'));assert.doesNotMatch(html,/Unidad [12]/);assert.ok(!html.includes('aria-busy="true"'),'El catálogo de lecciones no espera una consulta al servidor');for(const id of [1,2]){const unit=render(`unit(${id})`);assert.ok(unit.includes(`unidad-${id}`));assert.ok(unit.includes('aria-busy="true"'));assert.match(unit,/Materiales complementarios/i)}assert.ok(render('unit(9)').includes('Sección no encontrada'))});
 test('Fotografías acreditadas apuntan a archivos locales existentes',()=>{assert.ok(Object.keys(photos).length>=3);for(const p of Object.values(photos)){assert.ok(fs.existsSync(path.join(root,p.src)),p.src);assert.ok(new URL(p.source).protocol.startsWith('http'));assert.ok(p.author&&p.license&&p.licenseUrl)}});
 test('Bibliografía y créditos exponen fuentes con navegación segura',()=>{for(const fn of ['library()','credits()']){const html=render(fn);assert.ok(!html.includes('undefined'));assert.ok(html.includes('rel="noopener"'))}for(const r of bibliography)assert.ok(new URL(r.url).protocol.startsWith('http'))});
@@ -124,19 +124,16 @@ test('Unidad Ecuador megadiverso ofrece un recurso autónomo con cuatro estacion
  new vm.Script(mapApp);
 });
 
-test('Las dos tarjetas permiten empezar directamente las lecciones y sus cuatro capítulos',()=>{
+test('Las dos tarjetas del catálogo permiten empezar directamente las lecciones y sus cuatro capítulos',()=>{
  const catalogHtml=render('catalog()');
- const homeHtml=render('home()');
  const lessons=[['ecuador-megadiverso','Ecuador, país megadiverso',2],['conservacion-biodiversidad','Conservación de la biodiversidad en el Ecuador',3]];
- for(const html of [catalogHtml,homeHtml]){
-  for(const [folder,title,chapter] of lessons){
-   const url='/recursos/'+folder+'/index.html';
-   assert.ok(html.includes('href="'+url+'"'),'La lección abre sin paso intermedio: '+title);
-   assert.ok(html.includes('aria-label="Estudiar: '+title+'"'),'El enlace tiene descripción accesible: '+title);
-   for(let section=1;section<=4;section++)assert.ok(html.includes('href="'+url+'#tema-'+chapter+section+'"'),'Acceso directo al capítulo '+chapter+'.'+section);
-  }
-  assert.ok(html.includes('Estudiar este tema'),'El botón indica su finalidad');
+ for(const [folder,title,chapter] of lessons){
+  const url='/recursos/'+folder+'/index.html';
+  assert.ok(catalogHtml.includes('href="'+url+'"'),'La lección abre sin paso intermedio: '+title);
+  assert.ok(catalogHtml.includes('aria-label="Estudiar: '+title+'"'),'El enlace tiene descripción accesible: '+title);
+  for(let section=1;section<=4;section++)assert.ok(catalogHtml.includes('href="'+url+'#tema-'+chapter+section+'"'),'Acceso directo al capítulo '+chapter+'.'+section);
  }
+ assert.ok(catalogHtml.includes('Estudiar este tema'),'El botón indica su finalidad');
  assert.doesNotMatch(catalogHtml,/href="#unidad\/[12]"/,'Las tarjetas no pasan por rutas legadas');
  for(const [folder] of lessons){
   const resource=path.join(root,'recursos',folder,'index.html');
