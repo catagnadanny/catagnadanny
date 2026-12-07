@@ -129,7 +129,7 @@ async function enrich(rec,ui,curated){
 function start(){
  const main=$('contenido');const params=new URLSearchParams(location.search),rec=recordFor(params,ATLAS_CONSERVATION,window.ATLAS_IMAGES,ATLAS_PROFILES);
  if(!rec){main.replaceChildren(el('h1','Ficha de especie no disponible'),el('p','El enlace no identifica un registro válido del catálogo.'),link('Volver al mapa SIG','index.html',false));return;}
- const {species:v,photo,catalog,profile}=rec;const name=v.scientific||'',area=catalog.areaName||catalog.areaId;
+ const {species:v,photo,catalog}=rec;const name=v.scientific||'',area=catalog.areaName||catalog.areaId;
  const areaLink='index.html?area='+encodeURIComponent(catalog.areaId)+'&view=ficha';
  $('sp-back').href=areaLink;
  $('sp-back').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch{}});
@@ -151,7 +151,6 @@ function start(){
  }else photos.append(el('p','Fotografía no disponible.','sp-unavailable'));
  left.append(photos);
  const extra=box('Fotografía de referencia ampliada');extra.hidden=true;left.append(extra);
- const areaBox=box('Relación con el área protegida');areaBox.append(el('p',profile.description),el('p','Descripción del territorio según el Atlas; no equivale al hábitat completo de la especie ni demuestra su abundancia actual.','sp-note'),link('Consultar el Atlas · página '+rec.page,ATLAS));left.append(areaBox);
  const curated=!rec.nameReview?window.BIOSIG_SPECIES_STUDY?.[name]:null;
  const learning=box('Información biológica');const dl=el('dl',null,'sp-info-list');
  const family=addField(dl,'Familia',curated?.family),description=addField(dl,'Descripción e identificación',curated?.description),habitat=addField(dl,'Hábitat',curated?.habitat),distribution=addField(dl,'Distribución',curated?.distribution),role=addField(dl,'Función ecológica',curated?.role),conservation=addField(dl,'Conservación y amenazas',curated?.conservation);

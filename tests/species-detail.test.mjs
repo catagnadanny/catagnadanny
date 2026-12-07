@@ -53,3 +53,13 @@ test('La ficha conserva fuentes, foto en revisión, datos no disponibles y naveg
  const curated=ctx.window.BIOSIG_SPECIES_STUDY;assert.equal(Object.keys(curated).length,6);
  for(const p of Object.values(curated))assert.ok(p.sources.length>=2&&p.description&&p.habitat&&p.distribution&&p.role&&p.conservation);
 });
+
+
+test('Las fichas individuales no repiten la descripción del área protegida',()=>{
+ const s=read('species-detail.js');
+ assert.doesNotMatch(s,/Relación con el área protegida|profile\.description/);
+ assert.match(s,/Especie o grupo destacado en:/);
+ assert.match(s,/Atlas SNAP 2026, página/);
+ assert.match(s,/Información biológica/);
+ assert.match(s,/Fotografía del registro/);
+});
