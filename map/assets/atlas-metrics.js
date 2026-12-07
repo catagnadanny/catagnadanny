@@ -1,4 +1,4 @@
-/* Atlas SNAP 2026, PDF proporcionado. Selección transcrita visualmente de hasta tres categorías representativas de cobertura y ecosistemas, zonas de importancia hídrica y sistemas submareales publicados en cada ficha. Valores en ha conservados como texto de la fuente. No constituyen una clasificación completa ni una medición nueva. */
+/* Atlas SNAP 2026, PDF proporcionado. Selección transcrita visualmente de categorías representativas de cobertura y ecosistemas, zonas de importancia hídrica y sistemas submareales publicados en cada ficha. Valores en ha conservados como texto de la fuente. No constituyen una clasificación completa ni una medición nueva. */
 const ATLAS_METRICS = {
   "19": {
     "coverage": [
@@ -403,8 +403,20 @@ const ATLAS_METRICS = {
         "ha": "57.311,68"
       },
       {
+        "label": "Área sin cobertura vegetal",
+        "ha": "2.038,95"
+      },
+      {
+        "label": "Mosaico agropecuario",
+        "ha": "1.536,27"
+      },
+      {
         "label": "Glaciar",
         "ha": "1.240,50"
+      },
+      {
+        "label": "Otras coberturas",
+        "ha": "722,34"
       }
     ],
     "ecosystems": [
@@ -422,6 +434,20 @@ const ATLAS_METRICS = {
         "label": "Bosque siempreverde montano alto del Norte de la Cordillera Oriental de los Andes",
         "code": "BsAn01",
         "ha": "19.513,47"
+      },
+      {
+        "label": "Arbustal siempreverde y Herbazal del páramo",
+        "code": "AsSn01",
+        "ha": "9.961,17"
+      },
+      {
+        "label": "Bosque siempreverde montano bajo del Norte de la Cordillera Oriental de los Andes",
+        "code": "BsBn01",
+        "ha": "9.715,24"
+      },
+      {
+        "label": "Otros ecosistemas",
+        "ha": "6.776,13"
       }
     ],
     "water": [

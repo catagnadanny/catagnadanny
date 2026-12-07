@@ -127,7 +127,6 @@ function atlasMetricNumber(value){
  const n=Number(String(value).replace(/\s/g,'').replace(/\./g,'').replace(',','.'));
  return Number.isFinite(n)&&n>=0?n:0;
 }
-
 function atlasMetricIconType(label,kind){
  const n=String(label||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  if(/sin informacion/.test(n))return 'unknown';
@@ -203,17 +202,17 @@ function atlasAlbumMarkup(a,r){
  const local=window.AREA_PHOTOS?.[a.id];
  if(local?.src)items.push({...local,label:'Paisaje del área'});
  if(r.images?.hero?.src)items.push({...r.images.hero,label:'Fotografía de la ficha del Atlas'});
- // The Atlas species portraits are reference images, not evidence of a sighting at this site.
- for(const item of r.images?.species||[])if(item.src)items.push({...item,label:item.common,reference:true});
+ // La galería usa las fotografías de paisaje y atractivos de la misma ficha de origen.
+ for(const [index,item] of (window.ATLAS_VISIT_IMAGES?.[r.p.page]?.attractions||[]).entries())if(item.src)items.push({...item,label:'Atractivos del área · Fotografía '+(index+1)});
  const seen=new Set(),photos=items.filter(p=>!seen.has(p.src)&&seen.add(p.src));
  if(!photos.length)return '';
- return '<section class="atlas-album" aria-label="Álbum fotográfico de '+esc(atlasDisplayName(a))+'"><div class="atlas-section-heading"><span class="atlas-section-mark" aria-hidden="true">03</span><div><h4>Álbum fotográfico</h4><p>Paisajes y biodiversidad de la ficha</p></div></div><div class="atlas-album-grid">'+photos.map(p=>{
+ return '<section class="atlas-album" aria-label="Álbum fotográfico de '+esc(atlasDisplayName(a))+'"><div class="atlas-section-heading"><span class="atlas-section-mark" aria-hidden="true">03</span><div><h4>Álbum fotográfico</h4><p>Paisajes y atractivos del área protegida</p></div></div><div class="atlas-album-grid">'+photos.map(p=>{
   const label=p.label||p.alt||atlasDisplayName(a);
   const source=p.source||ATLAS_PUBLICATION;
   const credit=p.author||p.credit||('Atlas SNAP 2026 · p. '+Number(p.sourcePage||r.p.page));
   const attribution='<a href="'+esc(source)+'" target="_blank" rel="noopener">'+esc(credit)+'</a>'+(p.license?' · '+(p.licenseUrl?'<a href="'+esc(p.licenseUrl)+'" target="_blank" rel="noopener">'+esc(p.license)+'</a>':esc(p.license)):'');
   return '<figure class="atlas-album-photo'+(p.reference?' atlas-album-species':'')+'"><a class="atlas-album-image-link" href="'+esc(p.src)+'" target="_blank" rel="noopener" aria-label="Ampliar fotografía: '+esc(label)+'"><img class="atlas-album-image" src="'+esc(p.src)+'" alt="'+esc(p.alt||p.caption||label)+'" loading="lazy" decoding="async"><span class="atlas-image-fallback" hidden>Imagen no disponible</span><span class="atlas-album-expand" aria-hidden="true">↗</span></a><figcaption><strong>'+esc(label)+'</strong>'+(p.scientific?'<i>'+esc(p.scientific)+'</i>':'')+'<small>'+attribution+'</small>'+(p.sourceNote?'<small>'+esc(p.sourceNote)+'</small>':'')+'</figcaption></figure>';
- }).join('')+'</div><p class="atlas-scope">Las fotografías de especies son ilustraciones de los valores de conservación del Atlas, no registros de avistamientos. Los créditos identifican la publicación o el autor y la licencia cuando constan en la fuente.</p></section>';
+ }).join('')+'</div><p class="atlas-scope">Cada imagen conserva su procedencia. Los créditos identifican la publicación o el autor y la licencia cuando constan en la fuente.</p></section>';
 }
 
 function atlasDossierMarkup(a,r){
@@ -221,7 +220,7 @@ function atlasDossierMarkup(a,r){
  return '<section class="atlas-card atlas-rich-profile atlas-expanded-profile atlas-dossier" aria-label="Ficha territorial de '+esc(atlasDisplayName(a))+'">'
  +'<header class="atlas-dossier-heading"><div class="atlas-dossier-brand"><strong>BioSIG</strong><span>Fichas del territorio</span></div><div class="atlas-heading"><span class="atlas-eyebrow">'+esc(r.g?.category||a.category)+'</span><h3>'+esc(atlasDisplayName(a))+'</h3><p class="atlas-environment">'+esc(a.environment)+'</p></div><p class="atlas-dossier-lead">Conoce el territorio, la vida y el agua que protege.</p></header>'
  +'<div class="atlas-dossier-top"><div class="atlas-dossier-summary">'+atlasHeroMarkup(a,r)+atlasGeneralMarkup(r.g)+'<section class="atlas-introduction"><h4>¿Qué protege esta área?</h4><p class="atlas-description">'+esc(r.p.description)+'</p></section></div>'+cartography+'</div>'
- +'<div class="atlas-dossier-body">'+atlasBiologyMarkup(r.c,r.images)+atlasTerritoryMarkup(r.m)+atlasAlbumMarkup(a,r)+'</div>'
+ +'<div class="atlas-dossier-body">'+atlasBiologyMarkup(r.c,r.images)+atlasTerritoryMarkup(r.m)+atlasAlbumMarkup(a,r)+(typeof atlasVisitMarkup==='function'?atlasVisitMarkup(a,r.p.page,{attractionPhotos:false}):'')+'</div>'
  +'<footer class="atlas-dossier-footer">'+atlasNotesMarkup(r)+atlasLegalMarkup(a)+atlasSourceMarkup(r.p)+'<p class="atlas-scope">Diseño y organización didáctica: BioSIG. Los datos y fotografías conservan sus fuentes. La ficha del Atlas y la capa IDE Ambiente pueden usar delimitaciones o fechas distintas.</p></footer></section>';
 }
 function atlasLegalMarkup(a){
@@ -237,7 +236,7 @@ function atlasCompareCard(a){
  +atlasBiologyMarkup(r.c,r.images)+atlasTerritoryMarkup(r.m)+atlasNotesMarkup(r)+atlasLegalMarkup(a)+atlasSourceMarkup(r.p)+'</div></article>';
 }
 function wireAtlasImages(root){
- root.querySelectorAll('.atlas-hero-image,.atlas-species-image,.atlas-album-image').forEach(img=>{
+ root.querySelectorAll('.atlas-hero-image,.atlas-species-image,.atlas-album-image,.atlas-visit-image').forEach(img=>{
   const missing=()=>{img.hidden=true;const fallback=img.parentElement.querySelector('.atlas-image-fallback');if(fallback)fallback.hidden=false;};
   img.addEventListener('error',missing,{once:true});
   if(img.complete&&!img.naturalWidth)missing();

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "parts": [
+    "atlas-visit-images.part01",
+    "atlas-visit-images.part02",
+    "atlas-visit-images.part03",
+    "atlas-visit-images.part04",
+    "atlas-visit-images.part05",
+    "atlas-visit-images.part06",
+    "atlas-visit-images.part07",
+    "atlas-visit-images.part08",
+    "atlas-visit-images.part09",
+    "atlas-visit-images.part10",
+    "atlas-visit-images.part11",
+    "atlas-visit-images.part12",
+    "atlas-visit-images.part13",
+    "atlas-visit-images.part14",
+    "atlas-visit-images.part15"
+  ],
+  "sha256": "6882a658777fee9d83a3f8a2d503250adc1007c355e37f51940c93a284dbdce0"
+}

@@ -7,9 +7,19 @@ import {fileURLToPath} from 'node:url';
 const projectRoot=fileURLToPath(new URL('../',import.meta.url));
 
 // The archive is the source; this directory is regenerated before checks/builds.
-export function materializeAtlasImages(root=projectRoot){
- const archive=join(root,'source-assets','atlas-images.json.gz');
- const payload=JSON.parse(gunzipSync(readFileSync(archive),{maxOutputLength:64*1024*1024}).toString('utf8'));
+function materializeArchive(root,name){
+ let archiveBytes;
+ if(name==='atlas-visit-images'){
+  const manifest=JSON.parse(readFileSync(join(root,'source-assets',name+'.parts.json'),'utf8'));
+  if(manifest.version!==1||!Array.isArray(manifest.parts)||!manifest.parts.length||manifest.parts.length>64||!/^[a-f0-9]{64}$/.test(manifest.sha256))throw new Error('Invalid visit-image archive index.');
+  const seen=new Set();
+  archiveBytes=Buffer.concat(manifest.parts.map(part=>{
+   if(typeof part!=='string'||!/^atlas-visit-images\.part[0-9]{2}$/.test(part)||seen.has(part))throw new Error('Invalid visit-image archive part.');
+   seen.add(part);return readFileSync(join(root,'source-assets',part));
+  }));
+  if(createHash('sha256').update(archiveBytes).digest('hex')!==manifest.sha256)throw new Error('Visit-image archive checksum mismatch.');
+ }else archiveBytes=readFileSync(join(root,'source-assets',name+'.json.gz'));
+ const payload=JSON.parse(gunzipSync(archiveBytes,{maxOutputLength:64*1024*1024}).toString('utf8'));
  if(payload.version!==1||!Array.isArray(payload.files)||!payload.files.length)throw new Error('Invalid Atlas image archive.');
  const names=new Set();
  const files=payload.files.map(entry=>{
@@ -22,11 +32,15 @@ export function materializeAtlasImages(root=projectRoot){
   return {name:entry.name,bytes};
  });
  // Validate the whole archive before replacing generated assets.
- const destination=join(root,'map','assets','atlas-images');
+ const destination=join(root,'map','assets',name);
  rmSync(destination,{recursive:true,force:true});
  mkdirSync(destination,{recursive:true});
  for(const file of files)writeFileSync(join(destination,file.name),file.bytes);
  return files.length;
+}
+
+export function materializeAtlasImages(root=projectRoot){
+ return materializeArchive(root,'atlas-images')+materializeArchive(root,'atlas-visit-images');
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

@@ -663,6 +663,163 @@
 @media(max-width:800px){.atlas-album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(max-width:400px){.atlas-album-photo figcaption{padding:9px}.atlas-album-species .atlas-album-image{padding:8px}.atlas-album-photo figcaption strong{font-size:12px}}
 
+/* Visita y divulgación: paneles propios de BioSIG, con texto e imágenes de su fuente. */
+.atlas-dossier .atlas-visit-section{margin:25px 0 0;min-width:0;--visit-ink:#2c5340;--visit-muted:#667e6d;--visit-line:#dce6d7}
+.atlas-dossier .atlas-visit-source-note{font-size:12px;line-height:1.7;color:#7b8974;margin:0 0 18px;max-width:900px}
+.atlas-dossier .atlas-visit-main{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.45fr);gap:15px;align-items:start;min-width:0}
+.atlas-dossier .atlas-visit-main>.atlas-visit-panel:only-child{grid-column:1/-1}
+.atlas-dossier .atlas-visit-panel{background:#fff;border:1px solid var(--visit-line);border-radius:14px;padding:17px;min-width:0;overflow-wrap:break-word}
+.atlas-dossier .atlas-visit-panel-heading{display:flex;align-items:center;gap:10px;min-width:0;margin-bottom:14px}
+.atlas-dossier .atlas-visit-panel-heading>.atlas-visit-icon{width:30px;height:30px;flex:0 0 30px;background:#edf3e6;border:1px solid #dfe8d5;padding:5px;border-radius:9px;color:#6e8a59}
+.atlas-dossier .atlas-visit-panel-heading h5{font-family:Manrope,system-ui,sans-serif;font-weight:750;font-size:15px;line-height:1.45;letter-spacing:-.025em;color:var(--visit-ink);margin:0;overflow-wrap:break-word}
+.atlas-visit-icon{display:block;flex-shrink:0;width:22px;height:22px}
+.atlas-dossier .atlas-visit-copy{font-size:13px;line-height:1.75;color:var(--visit-muted);margin:0;white-space:pre-line;overflow-wrap:break-word}
+.atlas-dossier .atlas-visit-access-body{display:grid;grid-template-columns:minmax(92px,126px) minmax(0,1fr);gap:15px;align-items:start;min-width:0}
+.atlas-dossier .atlas-visit-access-body.atlas-visit-no-photo{grid-template-columns:minmax(0,1fr)}
+.atlas-dossier .atlas-visit-access-body>.atlas-visit-photo:only-child{grid-column:1/-1;max-width:300px}
+.atlas-dossier .atlas-visit-photo{margin:0;min-width:0;max-width:100%;border:1px solid #e0e8d9;border-radius:10px;overflow:hidden;background:#f7faf2}
+.atlas-dossier .atlas-visit-photo-media{display:grid;place-items:center;min-width:0;padding:8px;background:#edf3e7;overflow:hidden;min-height:135px}
+.atlas-dossier .atlas-visit-image{display:block;width:auto;height:auto;min-height:0;max-width:100%;object-fit:contain;border-radius:6px}
+.atlas-dossier .atlas-visit-photo-access .atlas-visit-image{max-height:160px}
+.atlas-dossier .atlas-visit-photo figcaption{font-size:12px;color:#7b8a71;padding:8px 9px;line-height:1.55;min-width:0;overflow-wrap:break-word;background:#fcfdf8;border-top:1px solid #e1e8db}
+.atlas-dossier .atlas-visit-photo-caption{font-size:12px;line-height:1.6;color:#667c5d;margin:0 0 7px}
+.atlas-dossier .atlas-visit-photo-credit>summary{font-size:12px;line-height:1.5;cursor:pointer;color:#77886b;overflow-wrap:break-word}
+.atlas-dossier .atlas-visit-photo-credit p{font-size:12px;line-height:1.65;margin:8px 0 0;color:#77866e;overflow-wrap:anywhere}
+.atlas-dossier .atlas-visit-photo-credit a{text-decoration:underline;text-underline-offset:2px}
+.atlas-dossier .atlas-visit-photo .atlas-image-fallback{color:#68805b;font-size:12px;padding:15px}
+.atlas-visit-image[hidden]{display:none!important}
+.atlas-dossier .atlas-visit-hours{display:flex;gap:11px;align-items:flex-start;border:1px solid #dce7d7;border-radius:10px;background:#f2f7eb;padding:13px;margin-top:16px;min-width:0}
+.atlas-dossier .atlas-visit-hours>.atlas-visit-icon{width:23px;height:23px;flex:0 0 23px;color:#698756;margin-top:1px}
+.atlas-dossier .atlas-visit-hours>div{min-width:0}
+.atlas-dossier .atlas-visit-hours h6{font-family:Manrope,system-ui,sans-serif;font-size:12px;line-height:1.5;font-weight:750;letter-spacing:0;color:#547448;margin:0 0 5px}
+.atlas-dossier .atlas-visit-hours .atlas-visit-copy{font-size:12px;line-height:1.7;color:#6d805d}
+.atlas-dossier .atlas-visit-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start;margin:0 0 15px;min-width:0}
+.atlas-dossier .atlas-visit-gallery-single{grid-template-columns:minmax(0,1fr)}
+.atlas-dossier .atlas-visit-gallery:has(>.atlas-visit-photo:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.atlas-dossier .atlas-visit-gallery .atlas-visit-photo-media{height:145px;min-height:0;padding:8px}
+.atlas-dossier .atlas-visit-gallery .atlas-visit-image{max-height:129px}
+.atlas-dossier .atlas-visit-gallery-single .atlas-visit-photo-media{height:205px}
+.atlas-dossier .atlas-visit-gallery-single .atlas-visit-image{max-height:189px}
+.atlas-dossier .atlas-visit-attractions>.atlas-visit-copy{padding-top:1px;font-size:13px;line-height:1.75}
+.atlas-dossier .atlas-visit-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:15px;margin-top:15px;align-items:stretch;min-width:0}
+.atlas-dossier .atlas-visit-facilities{background:#fcfdf8;border-color:#dde7d4}
+.atlas-dossier .atlas-visit-activities{background:#f7faf9;border-color:#d9e7e0}
+.atlas-dossier .atlas-visit-activities .atlas-visit-panel-heading>.atlas-visit-icon{background:#e9f3ef;border-color:#d9e9e0;color:#63927d}
+.atlas-dossier .atlas-visit-chips{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(134px,100%),1fr));gap:9px;min-width:0}
+.atlas-dossier .atlas-visit-chips>li{display:flex;align-items:center;gap:9px;min-width:0;border:1px solid #e0e8d8;border-radius:9px;background:#fff;padding:10px;line-height:1.5}
+.atlas-dossier .atlas-visit-chips .atlas-visit-icon{color:#73915e;width:21px;height:21px;flex:0 0 21px}
+.atlas-dossier .atlas-visit-chips>li>span{font-size:12px;line-height:1.5;color:#647b56;min-width:0;overflow-wrap:break-word}
+.atlas-dossier .atlas-visit-activities .atlas-visit-chips>li{border-color:#dce8e1}
+.atlas-dossier .atlas-visit-activities .atlas-visit-chips .atlas-visit-icon{color:#6b9b86}
+.atlas-dossier .atlas-visit-activities .atlas-visit-chips>li>span{color:#5f7b6e}
+.atlas-dossier .atlas-visit-practical{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:15px;margin-top:15px;align-items:start;min-width:0}
+.atlas-dossier .atlas-visit-practical>.atlas-visit-panel{height:100%}
+.atlas-dossier .atlas-visit-recommendations{background:#fcfbf5;border-color:#e6e3cf}
+.atlas-dossier .atlas-visit-recommendations .atlas-visit-panel-heading>.atlas-visit-icon{color:#a18d5b;border-color:#ebe3cc;background:#f5f0de}
+.atlas-dossier .atlas-visit-restrictions{background:#fbf8f4;border-color:#e7dfd5}
+.atlas-dossier .atlas-visit-restrictions .atlas-visit-panel-heading>.atlas-visit-icon{color:#a7846a;border-color:#eadbd0;background:#f5eae2}
+.atlas-dossier .atlas-visit-contacts .atlas-visit-panel-heading>.atlas-visit-icon{color:#748c72;background:#edf3e9;border-color:#deead7}
+.atlas-dossier .atlas-visit-contacts ul{padding:0;margin:0;list-style:none;display:grid;gap:9px}
+.atlas-dossier .atlas-visit-contacts li{font-size:13px;line-height:1.7;color:#69805c;overflow-wrap:anywhere}
+.atlas-dossier .atlas-visit-contacts a{color:#416b4d;text-decoration:underline;text-underline-offset:3px}
+.atlas-dossier .atlas-visit-context{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:15px;margin-top:15px;align-items:start;min-width:0}
+.atlas-dossier .atlas-visit-context>.atlas-visit-panel:only-child{grid-column:1/-1}
+.atlas-dossier .atlas-visit-education{background:#f9fcf5;border-color:#dce7d1}
+.atlas-dossier .atlas-visit-education-body{display:grid;grid-template-columns:minmax(180px,.95fr) minmax(0,1fr);gap:16px;align-items:start;min-width:0}
+.atlas-dossier .atlas-visit-education-body.atlas-visit-no-photo{grid-template-columns:minmax(0,1fr)}
+.atlas-dossier .atlas-visit-education-body>.atlas-visit-photo:only-child{grid-column:1/-1;max-width:540px}
+.atlas-dossier .atlas-visit-photo-education .atlas-visit-photo-media{height:200px;min-height:0;padding:9px}
+.atlas-dossier .atlas-visit-photo-education .atlas-visit-image{max-height:182px}
+.atlas-dossier .atlas-visit-culture{background:#fdfbf5;border-color:#e5dfcf;height:100%}
+.atlas-dossier .atlas-visit-culture .atlas-visit-panel-heading>.atlas-visit-icon{color:#9d8a61;background:#f6efdf;border-color:#e9dfc8}
+.atlas-dossier .atlas-visit-culture .atlas-visit-copy{color:#81785d}
+.atlas-dossier .atlas-carbon-section{margin-top:15px;border:1px solid #d6e3d0;border-radius:14px;background:#f7faf2;padding:18px;min-width:0}
+.atlas-dossier .atlas-carbon-section .atlas-visit-panel-heading{margin-bottom:15px}
+.atlas-dossier .atlas-carbon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:0;min-width:0}
+.atlas-dossier .atlas-carbon-card{border:1px solid #dce6d1;border-radius:11px;background:#fff;padding:16px;min-width:0}
+.atlas-dossier .atlas-carbon-card dt{font-size:12px;line-height:1.6;color:#718464;margin:0 0 10px}
+.atlas-dossier .atlas-carbon-card dd{font-family:Manrope,system-ui,sans-serif;font-size:28px;letter-spacing:-.045em;line-height:1.2;font-weight:800;color:#43613c;margin:0;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.atlas-dossier .atlas-carbon-card dd>span{display:inline-block;font-family:'DM Sans',system-ui,sans-serif;font-size:12px;line-height:1.5;letter-spacing:0;color:#7d8e6c;font-weight:600;margin-left:2px}
+.atlas-dossier .atlas-carbon-stock{background:#e7f0dc;border-color:#d2e2c3}
+.atlas-dossier .atlas-carbon-stock dt{color:#657d51}
+.atlas-dossier .atlas-carbon-stock dd{color:#315736}
+.atlas-dossier .atlas-carbon-stock dd>span{color:#688152}
+.atlas-dossier .atlas-carbon-units{font-size:12px;line-height:1.7;color:#7e8b70;margin:12px 0 0}
+.atlas-dossier .atlas-visit-record-note{font-size:12px;line-height:1.7;color:#7f795e;border-left:2px solid #d3bc87;padding-left:11px;margin:16px 0 0}
+@media(max-width:1080px){
+ .atlas-dossier .atlas-visit-main{grid-template-columns:minmax(260px,.85fr) minmax(0,1.2fr)}
+ .atlas-dossier .atlas-visit-access-body{grid-template-columns:100px minmax(0,1fr);gap:12px}
+ .atlas-dossier .atlas-visit-gallery{gap:8px}
+ .atlas-dossier .atlas-visit-gallery .atlas-visit-photo-media{height:125px;padding:7px}
+ .atlas-dossier .atlas-visit-gallery .atlas-visit-image{max-height:111px}
+ .atlas-dossier .atlas-visit-gallery-single .atlas-visit-photo-media{height:190px}
+ .atlas-dossier .atlas-visit-gallery-single .atlas-visit-image{max-height:176px}
+ .atlas-dossier .atlas-visit-education-body{grid-template-columns:minmax(0,1fr)}
+ .atlas-dossier .atlas-visit-photo-education .atlas-visit-photo-media{height:190px}
+ .atlas-dossier .atlas-visit-photo-education .atlas-visit-image{max-height:172px}
+}
+@media(max-width:800px){
+ .atlas-dossier .atlas-visit-main{grid-template-columns:minmax(0,1fr);gap:13px}
+ .atlas-dossier .atlas-visit-access-body{grid-template-columns:126px minmax(0,1fr);gap:16px}
+ .atlas-dossier .atlas-visit-gallery .atlas-visit-photo-media{height:145px;padding:8px}
+ .atlas-dossier .atlas-visit-gallery .atlas-visit-image{max-height:129px}
+ .atlas-dossier .atlas-visit-gallery-single .atlas-visit-photo-media{height:200px}
+ .atlas-dossier .atlas-visit-gallery-single .atlas-visit-image{max-height:184px}
+ .atlas-dossier .atlas-visit-options,.atlas-dossier .atlas-visit-practical{gap:13px;margin-top:13px}
+ .atlas-dossier .atlas-visit-context{grid-template-columns:minmax(0,1fr);gap:13px;margin-top:13px}
+ .atlas-dossier .atlas-visit-education-body{grid-template-columns:minmax(200px,.9fr) minmax(0,1fr)}
+}
+@media(max-width:620px){
+ .atlas-dossier .atlas-visit-section{margin-top:22px}
+ .atlas-dossier .atlas-visit-source-note{font-size:12px;margin-bottom:15px}
+ .atlas-dossier .atlas-visit-panel{padding:14px}
+ .atlas-dossier .atlas-visit-panel-heading{gap:9px;margin-bottom:13px}
+ .atlas-dossier .atlas-visit-panel-heading h5{font-size:15px}
+ .atlas-dossier .atlas-visit-panel-heading>.atlas-visit-icon{width:29px;height:29px;flex-basis:29px}
+ .atlas-dossier .atlas-visit-access-body{grid-template-columns:105px minmax(0,1fr);gap:13px}
+ .atlas-dossier .atlas-visit-copy,.atlas-dossier .atlas-visit-attractions>.atlas-visit-copy{font-size:13px;line-height:1.8}
+ .atlas-dossier .atlas-visit-photo-access .atlas-visit-photo-media{min-height:120px;padding:7px}
+ .atlas-dossier .atlas-visit-photo-access .atlas-visit-image{max-height:146px}
+ .atlas-dossier .atlas-visit-photo figcaption{padding:7px 8px}
+ .atlas-dossier .atlas-visit-gallery,.atlas-dossier .atlas-visit-gallery:has(>.atlas-visit-photo:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .atlas-dossier .atlas-visit-gallery-single{grid-template-columns:minmax(0,1fr)}
+ .atlas-dossier .atlas-visit-gallery .atlas-visit-photo-media{height:130px;padding:7px}
+ .atlas-dossier .atlas-visit-gallery .atlas-visit-image{max-height:116px}
+ .atlas-dossier .atlas-visit-gallery-single .atlas-visit-photo-media{height:185px}
+ .atlas-dossier .atlas-visit-gallery-single .atlas-visit-image{max-height:171px}
+ .atlas-dossier .atlas-visit-options,.atlas-dossier .atlas-visit-practical{grid-template-columns:minmax(0,1fr)}
+ .atlas-dossier .atlas-visit-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .atlas-dossier .atlas-visit-chips>li{padding:9px;gap:8px}
+ .atlas-dossier .atlas-visit-education-body{grid-template-columns:minmax(0,1fr);gap:14px}
+ .atlas-dossier .atlas-visit-photo-education .atlas-visit-photo-media{height:180px}
+ .atlas-dossier .atlas-visit-photo-education .atlas-visit-image{max-height:162px}
+ .atlas-dossier .atlas-carbon-section{padding:15px;margin-top:13px}
+ .atlas-dossier .atlas-carbon-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+ .atlas-dossier .atlas-carbon-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px}
+ .atlas-dossier .atlas-carbon-card dt{margin:0;font-size:12px}
+ .atlas-dossier .atlas-carbon-card dd{text-align:right;font-size:25px}
+ .atlas-dossier .atlas-carbon-card dd>span{display:block;font-size:12px;margin:3px 0 0}
+}
+@media(max-width:380px){
+ .atlas-dossier .atlas-visit-access-body{grid-template-columns:minmax(0,1fr)}
+ .atlas-dossier .atlas-visit-photo-access{max-width:200px}
+ .atlas-dossier .atlas-visit-gallery,.atlas-dossier .atlas-visit-gallery:has(>.atlas-visit-photo:nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}
+ .atlas-dossier .atlas-visit-gallery .atlas-visit-photo-media{height:150px}
+ .atlas-dossier .atlas-visit-gallery .atlas-visit-image{max-height:136px}
+ .atlas-dossier .atlas-visit-chips{grid-template-columns:minmax(0,1fr)}
+ .atlas-dossier .atlas-carbon-card dd{font-size:23px}
+}
+
+/* Conserva separados los contenidos científicos y los servicios de la fuente. */
+.atlas-dossier .atlas-visit-supplementary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:15px;margin-top:15px;min-width:0;align-items:start}
+.atlas-dossier .atlas-visit-research{background:#f6faf8;border-color:#d6e4df}
+.atlas-dossier .atlas-visit-research .atlas-visit-panel-heading>.atlas-visit-icon{color:#628e7f;background:#e8f2ed;border-color:#d6e6dd}
+.atlas-dossier .atlas-visit-supplementary .atlas-visit-gallery{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
+.atlas-dossier .atlas-visit-supplementary .atlas-visit-gallery-single{max-width:600px}
+.atlas-dossier .atlas-visit-culture .atlas-visit-gallery,.atlas-dossier .atlas-visit-recommendations .atlas-visit-gallery{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+@media(max-width:800px){.atlas-dossier .atlas-visit-supplementary{gap:13px;margin-top:13px}}
+@media(max-width:620px){.atlas-dossier .atlas-visit-supplementary{grid-template-columns:minmax(0,1fr)}}
+
 /* Pictogramas temáticos: mantienen etiquetas, cifras y barras legibles. */
 .atlas-metric h4,.atlas-dossier .atlas-metric h4{display:flex;align-items:center;gap:10px;min-width:0}
 .atlas-metric-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;border-radius:7px;background:#e9f1e3;color:#396f49}
