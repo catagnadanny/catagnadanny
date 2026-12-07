@@ -294,11 +294,13 @@ test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conserva
  const metrics=load('atlas-metrics.js','ATLAS_METRICS');
  const images=load('atlas-images.js','window.ATLAS_IMAGES');
  const fieldPhotos=load('photos.js','window.AREA_PHOTOS');
+ const geography=load('geography.js','window.GEOGRAPHY');
  const research=load('area-ecology.js','AREA_ECOLOGY');
  const history=JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets/bio-history.js'),'utf8')+'\nJSON.stringify({cuts:BIO_HISTORY_CUTS,records:BIO_HISTORY})'));
  let output={innerHTML:''};
  const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const context=vm.createContext({PROTECTED_AREAS:geo,ATLAS_PROFILES:atlas,ATLAS_GENERAL:general,ATLAS_CONSERVATION:conservation,ATLAS_METRICS:metrics,AREA_ECOLOGY:research,BIO_HISTORY_CUTS:history.cuts,BIO_HISTORY:history.records,selectedArea:'HB01002',compareIds:[],esc:escapeHtml,$:()=>output,window:{ATLAS_IMAGES:images,AREA_PHOTOS:fieldPhotos}});
+ const context=vm.createContext({PROTECTED_AREAS:geo,GEOGRAPHY:geography,ATLAS_PROFILES:atlas,ATLAS_GENERAL:general,ATLAS_CONSERVATION:conservation,ATLAS_METRICS:metrics,AREA_ECOLOGY:research,BIO_HISTORY_CUTS:history.cuts,BIO_HISTORY:history.records,selectedArea:'HB01002',compareIds:[],esc:escapeHtml,$:()=>output,window:{ATLAS_IMAGES:images,AREA_PHOTOS:fieldPhotos}});
+ vm.runInContext(fs.readFileSync(path.join(root,'map/atlas-map.js'),'utf8'),context);
  vm.runInContext(fs.readFileSync(path.join(root,'map/explorer.js'),'utf8'),context);
  for(const data of [atlas,general,conservation,metrics])assert.equal(Object.keys(data).length,78);
  let values=0,numbers=0;
@@ -330,12 +332,18 @@ test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conserva
   assert.ok(!html.includes('Sin evidencia específica verificada'),'No confundir falta de investigación externa con falta del Atlas: '+id);
   context.currentFeature=feature.properties;
   const profile=vm.runInContext('atlasProfileMarkup(currentFeature)',context);
+  const expanded=vm.runInContext('atlasProfileMarkup(currentFeature,{expanded:true})',context);
   assert.ok(profile.includes('atlas-full-details')&&profile.includes(escapeHtml(c.fauna[0]?.common||c.flora[0]?.common)),'Ficha principal: '+id);
   assert.doesNotMatch(profile,/<details[^>]*class="[^"]*atlas-full-details/,'La biodiversidad debe verse sin abrir un desplegable: '+id);
   const hero=fieldPhotos[id]||images[p.page].hero;
   assert.ok(profile.includes('src="'+escapeHtml(hero.src)+'"'),'Paisaje visible: '+id);
   assert.ok(html.includes('src="'+escapeHtml(hero.src)+'"'),'Paisaje en comparación: '+id);
-  for(const markup of [profile,html]){
+  for(const markup of [profile,expanded,html]){
+   assert.ok(markup.includes(escapeHtml(p.description)),'Se conserva la descripción completa en cada vista: '+id);
+   assert.ok(markup.includes(escapeHtml(g.areaLabel))&&markup.includes(escapeHtml(g.creation)),'Datos generales en cada vista: '+id);
+   assert.ok(markup.includes('src="'+escapeHtml(hero.src)+'"'),'Se conserva la fotografía aprobada en cada vista: '+id);
+   for(const row of rows)assert.ok(markup.includes(escapeHtml(row.label))&&markup.includes(escapeHtml(row.ha)),'Se conserva el dato territorial en cada vista: '+id+' '+row.label);
+   assert.ok(markup.includes('Atlas SNAP 2026, página '+p.page),'La procedencia sigue visible en cada vista: '+id);
    const cards=[...markup.matchAll(/<li class="atlas-species-card">([\s\S]*?)<\/li>/g)].map(match=>match[1]);
    assert.equal(cards.length,6,'Se muestran los seis valores de conservación: '+id);
    for(const photo of images[p.page].species){
@@ -475,7 +483,8 @@ test('Abrir y cerrar una ficha sincroniza su URL y conserva comparación, parám
   body:{appendChild(node){storedDialog=node;}},
   documentElement:{classList:{add(name){classes.add(name);},remove(name){classes.delete(name);}}}
  };
- const context=vm.createContext({PROTECTED_AREAS:geo,ATLAS_PROFILES:{},window:browser,document,URL});
+ const mapCalls=[];
+ const context=vm.createContext({PROTECTED_AREAS:geo,ATLAS_PROFILES:{},window:browser,document,URL,disposeAtlasProfileMap(){mapCalls.push('dispose');},mountAtlasProfileMap(host,id){assert.equal(host,dialog);assert.ok(dialog.open,'El mapa se monta cuando el diálogo ya tiene dimensiones visibles');mapCalls.push(['mount',id]);}});
  vm.runInContext(fs.readFileSync(path.join(root,'map/explorer.js'),'utf8'),context);
  const remainingParams=url=>[...url.searchParams].filter(([name])=>name!=='area'&&name!=='view');
  const assertURL=(area,view)=>{
@@ -498,4 +507,51 @@ test('Abrir y cerrar una ficha sincroniza su URL y conserva comparación, parám
  assertURL('HB01002','ficha');
  dialog.close();
  assertURL('HB01002',null);
+ assert.deepEqual(mapCalls,['dispose',['mount','HB01055'],'dispose','dispose',['mount','HB01002'],'dispose'],'Cada cambio o cierre libera el mapa anterior antes de montar la ficha siguiente');
+});
+
+test('La cartografía de cada ficha conserva su límite real y funciona sin el mapa interactivo',()=>{
+ const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
+ const geography=JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(root,'map/assets/geography.js'),'utf8')+'\nJSON.stringify(window.GEOGRAPHY)',{window:{}}));
+ const original=JSON.stringify(geo);
+ const context=vm.createContext({PROTECTED_AREAS:geo,GEOGRAPHY:geography,window:{}});
+ vm.runInContext(fs.readFileSync(path.join(root,'map/atlas-map.js'),'utf8'),context);
+ const cornerPath=vm.runInContext("atlasMapGeometryPath({type:'Polygon',coordinates:[[[-82,3],[-74,3],[-74,-5],[-82,-5],[-82,3]]]},[-82,-5,-74,3],800,800)",context);
+ const corners=[...cornerPath.matchAll(/[ML](-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)].map(([,x,y])=>[Number(x),Number(y)]);
+ assert.equal(corners.length,5);
+ assert.ok(corners[0][0]<corners[1][0]&&corners[0][1]<corners[3][1],'La proyección conserva este-oeste y orienta el norte hacia arriba');
+ assert.equal(corners[0][1],corners[1][1]);
+ assert.equal(corners[1][0],corners[2][0]);
+ assert.deepEqual(corners[0],corners[4],'El contorno permanece cerrado');
+ const projected=JSON.parse(vm.runInContext("JSON.stringify([[-78,0],[-77,0],[-78,0.9999492342960173]].map(point=>atlasMapProject(point,[-82,-5,-74,3],900,600)))",context));
+ assert.ok(Math.abs((projected[1][0]-projected[0][0])-(projected[0][1]-projected[2][1]))<1e-6,'Desplazamientos Mercator equivalentes mantienen una escala uniforme en ambos ejes');
+ for(const feature of geo.features){
+  context.area=feature.properties;
+  const panel=vm.runInContext('atlasCartographyMarkup(area)',context);
+  assert.doesNotMatch(panel,/NaN|Infinity/,'Los contornos y localizadores tienen coordenadas válidas');
+  const paths=[...panel.matchAll(/<path data-area-id="([^"]+)" d="([^"]+)"/g)];
+  assert.equal(paths.length,2,'Cada ficha conserva su contorno principal y su localizador: '+feature.properties.id);
+  for(let index=0;index<paths.length;index++){
+   const [,id,d]=paths[index];
+   assert.equal(id,feature.properties.id,'La cartografía corresponde a la ficha seleccionada');
+   assert.ok(!/NaN|Infinity/.test(d),'Coordenadas finitas para '+id);
+   const coordinates=[...d.matchAll(/[ML](-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)].map(([,x,y])=>[Number(x),Number(y)]);
+   const sourceVertices=feature.geometry.coordinates.flatMap(polygon=>polygon.flatMap(ring=>ring)).length;
+   assert.equal(coordinates.length,sourceVertices,'Se conservan los vértices de la geometría consultada: '+id);
+   const [width,height]=index===0?[725,500]:[150,150];
+   for(const [x,y]of coordinates)assert.ok(x>=-.01&&x<=width+.01&&y>=-.01&&y<=height+.01,'El límite queda dentro del encuadre: '+id);
+  }
+  assert.ok(panel.includes('role="img"')&&panel.includes('aria-label="Contorno cartográfico'),'El contorno conserva una alternativa accesible');
+  assert.ok(panel.includes('IDE Ambiente · SNAP')&&panel.includes('Natural Earth'),'La cartografía mantiene su procedencia');
+ }
+ assert.equal(JSON.stringify(geo),original,'El dibujo no modifica las geometrías ni los atributos de la fuente');
+ const region={hidden:true},fallback={hidden:false},status={textContent:''},buttons=[{disabled:false},{disabled:false},{disabled:false},{disabled:false}];
+ context.mapRoot={querySelector(selector){return selector==='.atlas-profile-map'?region:selector==='.atlas-map-fallback'?fallback:selector==='.atlas-map-status'?status:null;},querySelectorAll(){return buttons;}};
+ assert.equal(vm.runInContext("mountAtlasProfileMap(mapRoot,'HB01002')",context),null);
+ assert.equal(fallback.hidden,false,'Sin Leaflet sigue visible la cartografía local');
+ assert.equal(region.hidden,true,'No aparece un recuadro interactivo vacío');
+ assert.ok(buttons.every(button=>button.disabled),'Los controles indisponibles no prometen una interacción vacía');
+ assert.match(status.textContent,/Vista local del límite/,'Se explica qué cartografía está disponible');
+ const html=fs.readFileSync(path.join(root,'map/index.html'),'utf8');
+ assert.ok(html.indexOf('src="atlas-map.js"')>0&&html.indexOf('src="atlas-map.js"')<html.indexOf('src="explorer.js"'),'La cartografía está disponible cuando se compone la ficha');
 });

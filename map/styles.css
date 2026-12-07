@@ -374,3 +374,265 @@
 @media(prefers-reduced-motion:reduce){.atlas-dialog,.atlas-rich-profile button,.atlas-rich-profile a{scroll-behavior:auto;transition:none}}
 
 .atlas-photo-attribution{display:block;font-size:9px;line-height:1.65;color:#69815e;margin-top:7px;overflow-wrap:anywhere}.atlas-photo-attribution a{text-decoration:underline;text-underline-offset:2px}
+
+/* Fichas del territorio BioSIG: composición cartográfica propia con fuentes del Atlas. */
+.atlas-dialog{width:min(1240px,calc(100% - 32px));border-radius:20px;border-color:#cad8d1;background:#f4f6f0;max-height:calc(100dvh - 32px)}
+.atlas-dialog-toolbar{z-index:1100;background:#fbfcf8f5;border-color:#dce5dc;padding:11px 24px}
+.atlas-dialog-toolbar h2{color:#4c655b;font-size:12px;letter-spacing:.02em}
+.atlas-dialog-close{min-height:36px;background:#fff;border-color:#cddbd3;border-radius:8px}
+.atlas-dialog .atlas-rich-profile.atlas-dossier{display:block;background:#f4f6f0;overflow:visible}
+.atlas-dossier-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,260px);column-gap:32px;row-gap:16px;padding:26px 28px 28px;background:#fcfcf8;border-bottom:1px solid #dce4d8;position:relative}
+.atlas-dossier-heading:before{content:'';position:absolute;top:0;left:28px;width:54px;height:3px;background:#c89c54;border-radius:0 0 3px 3px}
+.atlas-dossier-brand{display:flex;align-items:center;gap:12px;grid-column:1/-1;min-width:0}
+.atlas-dossier-brand strong{display:inline-flex;align-items:center;color:#fff;background:#194d42;font-size:13px;letter-spacing:-.025em;border-radius:7px;padding:4px 9px;font-weight:800;line-height:1.5}
+.atlas-dossier-brand>span{color:#697d70;font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.12em;line-height:1.5}
+.atlas-dossier .atlas-heading{padding:0;background:transparent;min-width:0}
+.atlas-dossier .atlas-heading .atlas-eyebrow{font-size:12px;letter-spacing:.1em;color:#718365;margin-bottom:8px}
+.atlas-dossier .atlas-heading h3{font-size:clamp(30px,3.7vw,47px);font-weight:800;letter-spacing:-.045em;color:#133e34;line-height:1.08;max-width:860px}
+.atlas-dossier .atlas-environment{margin:9px 0 0;font-size:12px;color:#677b70;line-height:1.5}
+.atlas-dossier-lead{align-self:end;border-left:2px solid #d5dfcf;padding-left:16px;font-size:12px;color:#667b70;line-height:1.7;margin:0 0 3px;max-width:260px}
+.atlas-dossier-top{display:grid;grid-template-columns:minmax(300px,.82fr) minmax(0,1.5fr);gap:22px;align-items:start;padding:24px 28px 28px;min-width:0}
+.atlas-dossier-summary{display:flex;flex-direction:column;gap:16px;min-width:0}
+.atlas-dossier-summary>.atlas-hero{border:1px solid #d7e3d5;border-radius:14px;overflow:hidden;background:#fff}
+.atlas-dossier-summary .atlas-hero-field .atlas-hero-media{aspect-ratio:1.9/1;min-height:180px;max-height:230px}
+.atlas-dossier-summary .atlas-hero-original .atlas-hero-media{height:208px;min-height:208px;padding:12px 16px 26px;background:radial-gradient(ellipse at 16% 8%,#587158 0,transparent 66%),linear-gradient(125deg,#274b3e,#163c34)}
+.atlas-dossier-summary .atlas-hero-original .atlas-hero-image{max-height:168px;max-width:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 6px 18px #0c2d283b}
+.atlas-dossier-summary .atlas-hero figcaption{background:#fbfcf8;border-bottom:0;padding:7px 12px;font-size:12px}
+.atlas-dossier-summary .atlas-hero-label{font-size:12px;bottom:9px;left:10px;background:#0f312ad9}
+.atlas-dossier .atlas-dossier-summary .atlas-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.atlas-dossier .atlas-facts>div{border:1px solid #dce5d9;background:#fcfdf9;border-radius:11px;padding:12px}
+.atlas-dossier .atlas-facts .atlas-fact-primary{background:#e9f1df;border-color:#d8e4cd}
+.atlas-dossier .atlas-facts .atlas-fact-primary:nth-child(2){background:#edf4ee;border-color:#d8e6db}
+.atlas-dossier .atlas-facts .atlas-fact-primary dd{font-size:22px;line-height:1.2;color:#234d37;letter-spacing:-.035em}
+.atlas-dossier .atlas-facts .atlas-fact-primary dd span{font-size:12px}
+.atlas-dossier .atlas-facts dt{font-size:12px!important;margin:0 0 6px;color:#6a7d61;letter-spacing:0;text-transform:none}
+.atlas-dossier .atlas-facts>div:not(.atlas-fact-primary) dd{font-size:12px;line-height:1.5;color:#385849}
+.atlas-dossier-summary .atlas-introduction{margin:0;background:#fff;border:1px solid #dce4d8;border-radius:14px;padding:17px 18px;max-width:none}
+.atlas-dossier-summary .atlas-introduction h4{font-size:16px;line-height:1.4;letter-spacing:-.025em;color:#264f3e;margin:0 0 9px}
+.atlas-dossier-summary .atlas-introduction .atlas-description{font-size:12px;line-height:1.8;color:#596f61;margin:0;overflow-wrap:break-word}
+.atlas-dossier-map{background:#fff;border:1px solid #ceded4;border-radius:16px;overflow:hidden;min-width:0;box-shadow:0 3px 14px #254b3c04}
+.atlas-map-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 17px;background:#fbfcf8;border-bottom:1px solid #dbe6dc}
+.atlas-map-heading h4{margin:0;font-size:16px;letter-spacing:-.025em;line-height:1.35;color:#214d3d}
+.atlas-map-heading p{font-size:12px;color:#738477;margin:4px 0 0;line-height:1.5}
+.atlas-map-controls{display:flex;flex-wrap:wrap;gap:3px;background:#edf2e9;border:1px solid #dce5d6;border-radius:9px;padding:3px}
+.atlas-map-controls button{padding:6px 9px;border:0;border-radius:6px;background:transparent;color:#5a7162;font-size:12px;font-weight:650;line-height:1.4;min-height:29px}
+.atlas-map-controls button:hover{transform:none;background:#e3ebde}
+.atlas-map-controls button.active,.atlas-map-controls button[aria-pressed=true]{background:#245b4a;color:#fff;box-shadow:0 1px 3px #143e2f17}
+.atlas-map-reset{border:1px solid #d7e3d6;background:#fff;color:#4e6b5a;border-radius:7px;padding:6px 9px;font-size:12px;line-height:1.4;min-height:29px}
+.atlas-map-reset:hover{background:#edf4e9;transform:none}
+.atlas-map-stage{position:relative;min-width:0;isolation:isolate;overflow:hidden;background:#e8efe4}
+.atlas-profile-map{height:520px;width:100%;min-width:0;background:#e8efe4;position:relative;z-index:0;isolation:isolate}
+.atlas-profile-map .leaflet-control-attribution{max-width:calc(100% - 12px);font-size:12px;line-height:1.4;background:#fffffff0;color:#546d61;white-space:normal;overflow-wrap:anywhere}
+.atlas-profile-map .leaflet-control-attribution a{color:#345d4d;text-decoration:underline}
+.atlas-profile-map .leaflet-control-scale-line{font-size:12px;border-color:#527565;color:#385b49;background:#ffffffe6}
+.atlas-profile-map .leaflet-control-zoom{border:1px solid #cad9ce;box-shadow:0 2px 8px #35584416;border-radius:8px;overflow:hidden}
+.atlas-profile-map .leaflet-control-zoom a{color:#365d48;background:#fffffff5;font-weight:500}
+.atlas-profile-map .leaflet-control-zoom a:hover{background:#f1f6eb}
+.atlas-map-fallback{width:100%;height:100%;display:grid;place-items:center;min-width:0;background:linear-gradient(150deg,#e7efdf,#e7efec)}
+.atlas-map-fallback>svg{display:block;max-width:100%;max-height:100%;height:100%;width:100%}
+.atlas-locator{position:absolute;right:12px;bottom:34px;z-index:500;width:123px;margin:0;padding:8px;background:#fffffff0;border:1px solid #cfdbcf;border-radius:10px;box-shadow:0 3px 12px #203e2917;pointer-events:none}
+.atlas-locator-title{display:block;margin:0 0 4px;font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.065em;line-height:1.45;color:#546e59}
+.atlas-locator svg{display:block;width:100%;height:auto;max-height:130px;border-radius:5px}
+.atlas-locator figcaption{font-size:12px;line-height:1.45;color:#687d6b;margin-top:4px}
+.atlas-north{position:absolute;top:13px;right:15px;z-index:500;display:flex;flex-direction:column;align-items:center;gap:0;color:#214e3d;font-size:12px;font-weight:800;line-height:1.4;text-shadow:0 1px 4px #fff;pointer-events:none}
+.atlas-north span{font-size:24px;line-height:1}
+.atlas-map-footer{padding:13px 16px 14px;min-width:0;background:#fbfcf8;border-top:1px solid #dbe5d9;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.atlas-map-key{display:inline-flex;gap:7px;align-items:center;color:#4b6a55;font-size:12px;font-weight:650;line-height:1.5}
+.atlas-map-key>span{display:inline-block;width:15px;height:11px;border:2px solid #276c51;background:#78a37d38;flex:0 0 15px;border-radius:2px}
+.atlas-map-status{font-size:12px;line-height:1.6;color:#627e6e;margin:0;flex:1 1 180px;min-width:0}
+.atlas-map-source,.atlas-map-instruction{font-size:12px;line-height:1.6;color:#788a7b;flex:1 0 100%;min-width:0;margin:0;overflow-wrap:anywhere}
+.atlas-map-source a{text-decoration:underline;text-underline-offset:2px}
+.atlas-map-instruction{color:#637e6a}
+.atlas-dossier-body{padding:0 28px 28px;min-width:0}
+.atlas-dossier .atlas-section-heading{padding-top:24px;border-top:1px solid #d9e3d4;margin-bottom:15px;min-height:0}
+.atlas-dossier .atlas-section-heading h4{font-size:21px;letter-spacing:-.03em;color:#234f3d}
+.atlas-dossier .atlas-section-heading p{font-size:12px;color:#73826b}
+.atlas-dossier .atlas-section-mark{width:35px;height:35px;flex-basis:35px;background:#e4edda;border-color:#d4e1c9;color:#6a8053;border-radius:10px}
+.atlas-dossier .atlas-data-section.atlas-biology{margin:0 0 24px}
+.atlas-dossier .atlas-species-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;align-items:stretch}
+.atlas-dossier .atlas-species-grid:has(.flora li:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.atlas-dossier .atlas-species-grid:has(.flora>.atlas-scope){grid-template-columns:minmax(180px,.62fr) minmax(0,2.38fr)}
+.atlas-dossier .atlas-species{padding:14px;background:#fbfdf7;border:1px solid #dce6d5;border-radius:14px;min-width:0}
+.atlas-dossier .atlas-species.fauna{background:#f7faf6;border-color:#dbe6db}
+.atlas-dossier .atlas-species-heading{margin-bottom:12px}
+.atlas-dossier .atlas-species-heading h5{font-size:12px;color:#415d3e;font-weight:750}
+.atlas-dossier .atlas-species-heading>span{font-size:12px;color:#7f8b71}
+.atlas-dossier .atlas-species ul{grid-template-columns:repeat(auto-fit,minmax(min(124px,100%),1fr));gap:9px;align-items:stretch}
+.atlas-dossier .atlas-species li.atlas-species-card,.atlas-dossier .atlas-species li.atlas-species-card:first-child,.atlas-dossier .atlas-species li.atlas-species-card:last-child{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;padding:12px 10px;border-radius:11px;border-color:#e1e8d9;background:#fff;min-width:0;height:100%}
+.atlas-dossier .atlas-species-thumb,.atlas-dossier .atlas-species-image{width:64px;height:64px;min-height:0;border-radius:11px}
+.atlas-dossier .atlas-species li strong{font-size:12px;line-height:1.4;color:#38533d}
+.atlas-dossier .atlas-species li i{font-size:12px;line-height:1.5;color:#718166;margin:5px 0 0}
+.atlas-dossier .atlas-image-note{font-size:12px;line-height:1.6;text-align:left;color:#72816a;margin:9px 0 0}
+.atlas-dossier .atlas-photo-attribution{font-size:12px;line-height:1.6;text-align:left;color:#73846c}
+.atlas-dossier .atlas-biology-source{padding-top:11px;font-size:12px;color:#7a8772}
+.atlas-dossier .atlas-territory-section{margin:0}
+.atlas-dossier .atlas-territory{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.atlas-dossier .atlas-territory .atlas-metric{background:#fff;border:1px solid #dce5d6;border-radius:14px;padding:16px;min-width:0}
+.atlas-dossier .atlas-territory .atlas-metric h4{font-size:14px;line-height:1.4;color:#385b3f;margin:0 0 12px;letter-spacing:-.015em}
+.atlas-dossier .atlas-metric-list{border:0;border-radius:0;background:transparent;padding:0}
+.atlas-dossier .atlas-metric-list>div{padding:11px 0;row-gap:8px;column-gap:8px;grid-template-columns:minmax(0,1fr) auto;border-color:#e7ece2}
+.atlas-dossier .atlas-metric-list>div:first-child{padding-top:0}
+.atlas-dossier .atlas-metric-list>div:last-child{padding-bottom:0}
+.atlas-dossier .atlas-metric-list dt{font-size:12px;color:#687b61;line-height:1.6}
+.atlas-dossier .atlas-metric-list dt small{font-size:12px;color:#929c87}
+.atlas-dossier .atlas-metric-list dd{font-size:12px;color:#385d3e;line-height:1.5}
+.atlas-dossier .atlas-metric-list dd span{font-size:12px;color:#7d8c70}
+.atlas-dossier .atlas-metric-track{height:5px;background:#e8eddf;border-radius:6px}
+.atlas-dossier .atlas-metric-track>span{background:#8da667;border-radius:6px}
+.atlas-dossier .atlas-territory .atlas-metric-water{background:#f7fbfb;border-color:#d4e4e0}
+.atlas-dossier .atlas-metric-water h4{color:#316c67!important}
+.atlas-dossier .atlas-metric-water .atlas-metric-list{background:transparent}
+.atlas-dossier .atlas-metric-water .atlas-metric-track{background:#e1eeeb}
+.atlas-dossier .atlas-metric-water .atlas-metric-track>span{background:#64998f}
+.atlas-dossier .atlas-metric-marine .atlas-metric-track{background:#e3edef}
+.atlas-dossier .atlas-metric-marine .atlas-metric-track>span{background:#6a9aa7}
+.atlas-dossier .atlas-metric-ecosystems .atlas-metric-track>span{background:#9c9c78}
+.atlas-dossier .atlas-metric-help{font-size:12px;color:#5e7a72;line-height:1.65;margin:0 0 13px}
+.atlas-dossier .atlas-bar-legend{font-size:12px;color:#75836d;border-color:#cbdabb;padding-left:10px;margin-top:15px!important}
+.atlas-dossier .atlas-territory-section>.atlas-scope{font-size:12px;line-height:1.7;color:#7d8875}
+.atlas-dossier-footer{padding:0 28px 25px;min-width:0}
+.atlas-dossier-footer>.atlas-warning{margin:0 0 17px;background:#fbf6e8;border-color:#c7a466;border-radius:0 10px 10px 0;color:#796c45}
+.atlas-dossier-footer .atlas-legal{margin:0 0 14px;background:#fbfcf7;border-color:#d9e3d3;border-radius:10px}
+.atlas-dossier-footer .atlas-legal summary{font-size:12px;color:#5f7750}
+.atlas-dossier-footer .atlas-legal dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.atlas-dossier-footer>.atlas-credit{font-size:12px;color:#6d7d61;margin:0 0 7px}
+.atlas-dossier-footer>.atlas-scope{font-size:12px;line-height:1.65;color:#819074}
+.atlas-compact-profile .atlas-dossier-brand{padding:14px 20px;background:#fcfcf8;border-bottom:1px solid #e3eadc;gap:10px}
+.atlas-compact-profile .atlas-dossier-brand strong{font-size:12px;padding:3px 8px;border-radius:5px}
+.atlas-compact-profile .atlas-dossier-brand>span{font-size:12px;letter-spacing:.11em}
+.atlas-compact-profile .atlas-species-image{width:64px;height:64px;min-height:0;object-fit:cover}
+.atlas-compact-profile .atlas-species-thumb{min-height:0}
+.atlas-compact-profile .atlas-metric-help{font-size:12px;line-height:1.65;color:#607f72;margin:0 0 11px}
+@media(min-width:1450px){.atlas-dossier-top{grid-template-columns:minmax(350px,.82fr) minmax(0,1.5fr)}}
+@media(max-width:1080px){
+ .atlas-dossier-top{grid-template-columns:minmax(280px,.84fr) minmax(0,1.3fr);padding-inline:22px;gap:18px}
+ .atlas-dossier-heading{padding-inline:22px;column-gap:22px}
+ .atlas-dossier-heading:before{left:22px}
+ .atlas-dossier-body,.atlas-dossier-footer{padding-inline:22px}
+ .atlas-dossier .atlas-facts .atlas-fact-primary dd{font-size:20px}
+ .atlas-dossier .atlas-territory .atlas-metric{padding:13px}
+ .atlas-map-heading{padding:13px 14px}
+ .atlas-map-controls button{padding-inline:8px}
+ .atlas-dossier .atlas-species ul{grid-template-columns:repeat(auto-fit,minmax(min(112px,100%),1fr))}
+ .atlas-dossier .atlas-species li.atlas-species-card{padding:11px 8px}
+}
+@media(max-width:900px){
+ .atlas-dossier-top{grid-template-columns:minmax(0,1fr);padding:20px 22px 24px;gap:20px}
+ .atlas-dossier-map{order:-1}
+ .atlas-profile-map{height:400px}
+ .atlas-dossier-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+ .atlas-dossier-summary>.atlas-introduction{grid-column:1/-1}
+ .atlas-dossier-summary>.atlas-hero{height:100%}
+ .atlas-dossier-summary .atlas-hero-field .atlas-hero-media{height:calc(100% - 32px);min-height:180px}
+ .atlas-dossier .atlas-dossier-summary .atlas-facts{height:100%;align-items:stretch}
+ .atlas-dossier .atlas-facts>div{display:flex;flex-direction:column;justify-content:center}
+ .atlas-dossier .atlas-species-grid,.atlas-dossier .atlas-species-grid:has(.flora li:nth-child(3)),.atlas-dossier .atlas-species-grid:has(.flora>.atlas-scope){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .atlas-dossier .atlas-territory{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .atlas-dossier .atlas-territory .atlas-metric:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(max-width:620px){
+ .atlas-dialog{width:calc(100% - 14px);max-height:calc(100dvh - 14px);border-radius:14px}
+ .atlas-dialog-toolbar{padding:9px 13px;gap:9px}
+ .atlas-dialog-toolbar h2{font-size:12px}
+ .atlas-dossier-heading{grid-template-columns:minmax(0,1fr);row-gap:13px;padding:22px 17px 20px}
+ .atlas-dossier-heading:before{left:17px}
+ .atlas-dossier-brand{gap:10px}
+ .atlas-dossier-brand strong{font-size:12px}
+ .atlas-dossier-brand>span{font-size:12px;letter-spacing:.09em}
+ .atlas-dossier .atlas-heading h3{font-size:32px;line-height:1.15;letter-spacing:-.04em}
+ .atlas-dossier .atlas-heading .atlas-eyebrow{font-size:12px;letter-spacing:.09em}
+ .atlas-dossier .atlas-environment{font-size:12px;margin-top:7px}
+ .atlas-dossier-lead{font-size:12px;max-width:none;align-self:auto;border-left:0;padding-left:0;margin:0;line-height:1.6}
+ .atlas-dossier-top{padding:17px;gap:16px}
+ .atlas-profile-map{height:320px}
+ .atlas-map-heading{padding:12px;gap:9px}
+ .atlas-map-heading h4{font-size:14px}
+ .atlas-map-heading p{font-size:12px}
+ .atlas-map-controls{padding:3px;gap:2px;max-width:100%}
+ .atlas-map-controls button{padding:6px 8px;font-size:12px;min-height:30px}
+ .atlas-map-reset{font-size:12px;padding:6px 8px;min-height:30px}
+ .atlas-map-footer{padding:11px 12px;gap:7px 10px}
+ .atlas-map-status,.atlas-map-key{font-size:12px}
+ .atlas-map-source,.atlas-map-instruction{font-size:12px}
+ .atlas-locator{width:94px;right:8px;bottom:43px;padding:6px;border-radius:8px}
+ .atlas-locator-title{font-size:12px;letter-spacing:.02em}
+ .atlas-locator figcaption{font-size:12px}
+ .atlas-north{top:12px;right:12px;font-size:12px}
+ .atlas-dossier-summary{display:flex;flex-direction:column;gap:13px}
+ .atlas-dossier-summary>.atlas-hero,.atlas-dossier-summary>.atlas-facts,.atlas-dossier-summary>.atlas-introduction{width:100%}
+ .atlas-dossier-summary .atlas-hero-field .atlas-hero-media{height:auto;aspect-ratio:1.85/1;min-height:165px;max-height:225px}
+ .atlas-dossier-summary .atlas-hero-original .atlas-hero-media{height:208px;min-height:208px}
+ .atlas-dossier .atlas-dossier-summary .atlas-facts{height:auto;gap:8px}
+ .atlas-dossier .atlas-facts>div{padding:12px}
+ .atlas-dossier .atlas-facts .atlas-fact-primary dd{font-size:21px}
+ .atlas-dossier-summary .atlas-introduction{padding:16px}
+ .atlas-dossier-summary .atlas-introduction .atlas-description{font-size:12px;line-height:1.8}
+ .atlas-dossier-body{padding:0 17px 22px}
+ .atlas-dossier .atlas-section-heading{padding-top:21px;gap:10px;margin-bottom:14px}
+ .atlas-dossier .atlas-section-heading h4{font-size:19px}
+ .atlas-dossier .atlas-section-heading p{font-size:12px}
+ .atlas-dossier .atlas-species-grid,.atlas-dossier .atlas-species-grid:has(.flora li:nth-child(3)),.atlas-dossier .atlas-species-grid:has(.flora>.atlas-scope){grid-template-columns:minmax(0,1fr);gap:12px}
+ .atlas-dossier .atlas-species{padding:12px}
+ .atlas-dossier .atlas-species ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .atlas-dossier .atlas-species li.atlas-species-card,.atlas-dossier .atlas-species li.atlas-species-card:first-child,.atlas-dossier .atlas-species li.atlas-species-card:last-child{padding:12px 9px;gap:10px}
+ .atlas-dossier .atlas-species li strong{font-size:12px}
+ .atlas-dossier .atlas-species li i{font-size:12px}
+ .atlas-dossier .atlas-territory{grid-template-columns:minmax(0,1fr);gap:12px}
+ .atlas-dossier .atlas-territory .atlas-metric:last-child:nth-child(odd){grid-column:auto}
+ .atlas-dossier .atlas-territory .atlas-metric{padding:16px}
+ .atlas-dossier .atlas-metric-list>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}
+ .atlas-dossier .atlas-metric-list dt{font-size:12px}
+ .atlas-dossier .atlas-metric-list dd{font-size:12px;text-align:right}
+ .atlas-dossier-footer{padding:0 17px 23px}
+ .atlas-dossier-footer .atlas-legal dl{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media(max-width:360px){
+ .atlas-dossier .atlas-heading h3{font-size:28px}
+ .atlas-dossier .atlas-facts .atlas-fact-primary dd{font-size:18px}
+ .atlas-dossier .atlas-facts>div{padding:10px}
+ .atlas-dossier .atlas-species-thumb,.atlas-dossier .atlas-species-image{width:60px;height:60px}
+ .atlas-dossier .atlas-species li strong{font-size:12px}
+ .atlas-dossier .atlas-species li i{font-size:12px}
+ .atlas-dossier .atlas-species li.atlas-species-card,.atlas-dossier .atlas-species li.atlas-species-card:first-child,.atlas-dossier .atlas-species li.atlas-species-card:last-child{padding:10px 7px}
+ .atlas-map-heading{align-items:flex-start}
+ .atlas-map-controls button{padding-inline:7px}
+}
+
+/* Las regiones de ficha no heredan la estructura del pie general del sitio. */
+.atlas-dossier-footer{display:block;grid-template-columns:none;gap:0;border-top:0}
+.atlas-dossier-footer div{display:block}
+.atlas-dossier-footer p,.atlas-map-footer p{text-align:left}
+.atlas-map-stage{z-index:0}
+.atlas-map-legend-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;width:100%;min-width:0}
+.atlas-map-legend-row .atlas-map-reset{margin-left:auto}
+.atlas-map-key>.atlas-map-nearby-key{border:1px dashed #4b866e;background:#92baa514}
+.atlas-north svg{display:block;width:18px;height:25px;filter:drop-shadow(0 1px 2px #ffffffa6)}
+.atlas-map-fallback{height:520px}
+.atlas-profile-map[hidden],.atlas-map-fallback[hidden],.atlas-map-nearby-legend[hidden]{display:none!important}
+.atlas-dossier .atlas-map-heading .atlas-eyebrow{font-size:12px;letter-spacing:.045em;margin-bottom:5px;color:#7b8b72}
+.atlas-water-explainer{font-size:11px;line-height:1.65;color:#627e74;margin:0 0 12px}
+.atlas-dossier .atlas-water-explainer{font-size:12px;line-height:1.7;color:#5d7a70;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #e0ebe5}
+.atlas-species-credit{font-size:10px;line-height:1.5;margin-top:8px;color:#6c7d60;min-width:0;text-align:left}
+.atlas-species-credit>summary{font-size:10px;line-height:1.5;cursor:pointer;color:#6e7f60;overflow-wrap:break-word}
+.atlas-species-credit[open]>summary{margin-bottom:7px}
+.atlas-species-credit .atlas-image-note{margin-top:0}
+.atlas-species-credit .atlas-photo-attribution{margin-top:8px}
+.atlas-dossier .atlas-species-credit{font-size:12px;padding-top:9px;border-top:1px solid #e7ebdf}
+.atlas-dossier .atlas-species-credit>summary{font-size:12px;line-height:1.5;color:#748364}
+.atlas-dossier .atlas-species-credit .atlas-image-note,.atlas-dossier .atlas-species-credit .atlas-photo-attribution{font-size:12px;line-height:1.7}
+.atlas-dossier-question{margin:25px 0 0;border:1px solid #e3d6b8;border-left:3px solid #c19a52;background:#fbf7ec;border-radius:0 13px 13px 0;padding:17px 20px;min-width:0}
+.atlas-dossier-question>span{display:block;font-size:12px;font-weight:750;letter-spacing:.065em;text-transform:uppercase;color:#948256;margin-bottom:7px}
+.atlas-dossier-question h4{font-size:17px;letter-spacing:-.02em;line-height:1.45;color:#6b603f;margin:0 0 7px}
+.atlas-dossier-question p{font-size:12px;line-height:1.75;color:#8a7e5b;margin:0;max-width:850px}
+@media(max-width:900px){.atlas-map-fallback{height:400px}}
+@media(max-width:620px){
+ .atlas-map-fallback{height:320px}
+ .atlas-map-legend-row{gap:8px 12px}
+ .atlas-map-legend-row .atlas-map-reset{margin-left:0}
+ .atlas-map-heading .atlas-map-controls{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .atlas-dossier-question{padding:16px;margin-top:21px}
+ .atlas-dossier-question h4{font-size:16px}
+}
+.atlas-dossier .atlas-scope,.atlas-dossier .atlas-warning,.atlas-dossier .atlas-warning p,.atlas-dossier .atlas-legal dt,.atlas-dossier .atlas-legal dd,.atlas-dossier .atlas-legal .atlas-credit{font-size:12px}
+.atlas-dossier-summary .atlas-introduction .atlas-description{font-size:13px;line-height:1.75}
+@media(max-width:620px){.atlas-dossier-summary .atlas-introduction .atlas-description{font-size:14px;line-height:1.75}}

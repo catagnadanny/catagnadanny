@@ -94,7 +94,7 @@ function atlasHeroMarkup(a,r,lazy=false){
  return '<figure class="atlas-hero '+(field?'atlas-hero-field':'atlas-hero-original')+'"><div class="atlas-hero-media"><img class="atlas-hero-image" src="'+esc(photo.src)+'" alt="'+esc(caption)+'"'+(photo.width?' width="'+Number(photo.width)+'"':'')+(photo.height?' height="'+Number(photo.height)+'"':'')+' loading="'+(lazy?'lazy':'eager')+'" decoding="async"><span class="atlas-hero-label">'+(field?'Paisaje del área':'Fotografía del Atlas')+'</span><span class="atlas-image-fallback" hidden>Imagen no disponible</span></div><figcaption><details class="atlas-image-credit"><summary>Créditos de la fotografía</summary><p>'+credit+'</p></details></figcaption></figure>';
 }
 function atlasHeadingMarkup(a,r){
- return '<div class="atlas-heading"><span class="atlas-eyebrow">Atlas SNAP 2026 · Página '+Number(r.p.page)+'</span><h3>'+esc(atlasDisplayName(a))+'</h3><p class="atlas-environment">'+esc(a.environment)+'</p></div>';
+ return '<div class="atlas-heading"><span class="atlas-eyebrow">BioSIG · Fichas del territorio</span><h3>'+esc(atlasDisplayName(a))+'</h3><p class="atlas-environment">'+esc(a.environment)+'</p></div>';
 }
 function atlasGeneralMarkup(g){
  if(!g)return '';
@@ -111,7 +111,8 @@ function atlasSpeciesList(title,items,emptyText,kind,images){
   const label=v.common+(v.scientific?' ('+v.scientific+')':'');
   const thumbnail=photo?.src?'<span class="atlas-species-thumb"><img class="atlas-species-image" src="'+esc(photo.src)+'" width="'+Number(photo.width||64)+'" height="'+Number(photo.height||64)+'" alt="'+esc(photo.alt||(photo.source?'Fotografía de referencia de '+label:label+' · Atlas SNAP 2026'))+'" loading="lazy" decoding="async"><span class="atlas-image-fallback" hidden>Sin imagen</span></span>':'<span class="atlas-species-thumb atlas-species-placeholder" aria-label="Sin fotografía verificada">Sin imagen</span>';
   const credit=photo?.source?'<small class="atlas-photo-attribution"><a href="'+esc(photo.source)+'" target="_blank" rel="noopener">'+esc(photo.author||photo.credit||'Fuente de la fotografía')+'</a>'+(photo.license?' · '+(photo.licenseUrl?'<a href="'+esc(photo.licenseUrl)+'" target="_blank" rel="noopener">'+esc(photo.license)+'</a>':esc(photo.license)):'')+'</small>':'';
-  return '<li class="atlas-species-card">'+thumbnail+'<div><strong>'+esc(v.common)+'</strong>'+(v.scientific?'<i>'+esc(v.scientific)+'</i>':'')+(photo?.sourceNote?'<small class="atlas-image-note">'+esc(photo.sourceNote)+'</small>':'')+credit+'</div></li>';
+  const sourceInfo=photo?.sourceNote||credit?'<details class="atlas-species-credit"><summary>'+(photo?.sourceNote?'Imagen de referencia · fuente':'Créditos de la imagen')+'</summary>'+(photo?.sourceNote?'<small class="atlas-image-note">'+esc(photo.sourceNote)+'</small>':'')+credit+'</details>':'';
+  return '<li class="atlas-species-card">'+thumbnail+'<div><strong>'+esc(v.common)+'</strong>'+(v.scientific?'<i>'+esc(v.scientific)+'</i>':'')+sourceInfo+'</div></li>';
  }).join('')+'</ul>'
  :'<p class="atlas-scope">'+emptyText+'</p>')+'</section>';
 }
@@ -129,7 +130,8 @@ function atlasMetricNumber(value){
 function atlasMetricMarkup(title,rows,kind){
  if(!rows||!rows.length)return '';
  const maximum=Math.max(...rows.map(r=>atlasMetricNumber(r.ha)),0);
- return '<section class="atlas-data-section atlas-metric atlas-metric-'+kind+'"><h4>'+title+'</h4><dl class="atlas-metric-list">'+rows.map(r=>{
+ const explanation=kind==='water'?'<p class="atlas-water-explainer">Superficie clasificada por su importancia para los recursos hídricos, según el Atlas. Las hectáreas expresan extensión de territorio, no cantidad de agua.</p>':'';
+ return '<section class="atlas-data-section atlas-metric atlas-metric-'+kind+'"><h4>'+title+'</h4>'+explanation+'<dl class="atlas-metric-list">'+rows.map(r=>{
   const width=maximum?Math.max(0,Math.min(100,atlasMetricNumber(r.ha)/maximum*100)):0;
   return '<div><dt>'+esc(r.label)+(r.code?'<small>'+esc(r.code)+'</small>':'')+'</dt><dd>'+esc(r.ha)+' <span>ha</span></dd><span class="atlas-metric-track" aria-hidden="true"><span style="width:'+width.toFixed(2)+'%"></span></span></div>';
  }).join('')+'</dl></section>';
@@ -147,14 +149,24 @@ function atlasNotesMarkup(record){
 function atlasProfileMarkup(a,options={}){
  const r=atlasRecord(a);
  if(!r)return '<section class="atlas-card" aria-label="Información del Atlas"><h4>Información del Atlas SNAP</h4><p>Ficha pendiente de vincular a su página de origen.</p></section>';
- return '<section class="atlas-card atlas-rich-profile'+(options.expanded?' atlas-expanded-profile':'')+(!window.AREA_PHOTOS?.[a.id]?' atlas-original-layout':'')+'" aria-label="Descripción de '+esc(a.name)+' según el Atlas">'
+ if(options.expanded)return atlasDossierMarkup(a,r);
+ return '<section class="atlas-card atlas-rich-profile atlas-compact-profile'+(!window.AREA_PHOTOS?.[a.id]?' atlas-original-layout':'')+'" aria-label="Descripción de '+esc(a.name)+' según el Atlas">'
  +atlasHeroMarkup(a,r)+atlasHeadingMarkup(a,r)
- +(options.expanded?'':'<div class="atlas-profile-actions"><a class="atlas-expand-button" id="open-area-profile" href="index.html?area='+esc(a.id)+'&amp;view=ficha" target="_top">Ampliar ficha <span aria-hidden="true">↗</span></a><button type="button" class="atlas-compare-button" data-compare="'+esc(a.id)+'">+ Comparar</button></div>')
+ +'<div class="atlas-profile-actions"><a class="atlas-expand-button" id="open-area-profile" href="index.html?area='+esc(a.id)+'&amp;view=ficha" target="_top">Ampliar ficha <span aria-hidden="true">↗</span></a><button type="button" class="atlas-compare-button" data-compare="'+esc(a.id)+'">+ Comparar</button></div>'
  +'<div class="atlas-profile-body">'+atlasGeneralMarkup(r.g)
  +'<section class="atlas-introduction"><h4>¿Qué protege esta área?</h4><p class="atlas-description">'+esc(r.p.description)+'</p></section>'
  +'<div class="atlas-full-details">'+atlasBiologyMarkup(r.c,r.images)+atlasTerritoryMarkup(r.m)+'</div>'
  +atlasNotesMarkup(r)+atlasLegalMarkup(a)+atlasSourceMarkup(r.p)
  +'<p class="atlas-scope">La ficha del Atlas y la capa IDE Ambiente pueden usar delimitaciones o fechas distintas.</p></div></section>';
+}
+function atlasDossierMarkup(a,r){
+ const cartography=typeof atlasCartographyMarkup==='function'?atlasCartographyMarkup(a):'<section class="atlas-dossier-map"><h4>Mapa del área protegida</h4><p>La delimitación está disponible en el visor principal.</p></section>';
+ const question=a.environment.toLowerCase().includes('marin')?'¿Cómo se relacionan los ambientes marinos y las especies que protege esta área?':'¿Cómo se relacionan la vegetación, el agua y la conservación de esta área?';
+ return '<section class="atlas-card atlas-rich-profile atlas-expanded-profile atlas-dossier" aria-label="Ficha territorial de '+esc(atlasDisplayName(a))+'">'
+ +'<header class="atlas-dossier-heading"><div class="atlas-dossier-brand"><strong>BioSIG</strong><span>Fichas del territorio</span></div><div class="atlas-heading"><span class="atlas-eyebrow">'+esc(r.g?.category||a.category)+'</span><h3>'+esc(atlasDisplayName(a))+'</h3><p class="atlas-environment">'+esc(a.environment)+'</p></div><p class="atlas-dossier-lead">Conoce el territorio, la vida y el agua que protege.</p></header>'
+ +'<div class="atlas-dossier-top"><div class="atlas-dossier-summary">'+atlasHeroMarkup(a,r)+atlasGeneralMarkup(r.g)+'<section class="atlas-introduction"><h4>¿Qué protege esta área?</h4><p class="atlas-description">'+esc(r.p.description)+'</p></section></div>'+cartography+'</div>'
+ +'<div class="atlas-dossier-body">'+atlasBiologyMarkup(r.c,r.images)+atlasTerritoryMarkup(r.m)+'<aside class="atlas-dossier-question"><span>Para observar y explicar</span><h4>'+question+'</h4><p>Usa el mapa, las imágenes y los datos de la ficha para justificar tu explicación. Distingue lo que observas de lo que documentan las fuentes.</p></aside></div>'
+ +'<footer class="atlas-dossier-footer">'+atlasNotesMarkup(r)+atlasLegalMarkup(a)+atlasSourceMarkup(r.p)+'<p class="atlas-scope">Diseño y organización didáctica: BioSIG. Los datos y fotografías conservan sus fuentes. La ficha del Atlas y la capa IDE Ambiente pueden usar delimitaciones o fechas distintas.</p></footer></section>';
 }
 function atlasLegalMarkup(a){
  const ha=a.hectares!=null&&Number.isFinite(Number(a.hectares))?Number(a.hectares).toLocaleString('es-EC',{minimumFractionDigits:2,maximumFractionDigits:2})+' ha':'Atributo sin dato';
@@ -196,14 +208,16 @@ function openAtlasProfile(id){
   const close=()=>dialog.close();
   dialog.querySelector('.atlas-dialog-close').addEventListener('click',close);
   dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)close();});
-  dialog.addEventListener('close',()=>{document.documentElement.classList.remove('atlas-dialog-open');syncAtlasProfileURL(null,false);});
+  dialog.addEventListener('close',()=>{if(typeof disposeAtlasProfileMap==='function')disposeAtlasProfileMap();document.documentElement.classList.remove('atlas-dialog-open');syncAtlasProfileURL(null,false);});
  }
+ if(typeof disposeAtlasProfileMap==='function')disposeAtlasProfileMap();
  dialog.querySelector('#atlas-dialog-title').textContent='Ficha · '+atlasDisplayName(area);
  dialog.querySelector('.atlas-dialog-content').innerHTML=atlasProfileMarkup(area,{expanded:true});
  if(!dialog.open)dialog.showModal();
  syncAtlasProfileURL(id,true);
  document.documentElement.classList.add('atlas-dialog-open');
  dialog.scrollTop=0;wireAtlasImages(dialog);
+ if(typeof mountAtlasProfileMap==='function')mountAtlasProfileMap(dialog,id);
 }
 function info(id){
  const f=AREA_INDEX.get(id);if(!f)return;
