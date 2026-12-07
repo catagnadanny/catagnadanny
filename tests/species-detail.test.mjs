@@ -10,7 +10,7 @@ vm.runInContext(read('assets/atlas-conservation.js'),ctx);
 vm.runInContext(read('assets/atlas-images.js'),ctx);
 vm.runInContext(read('assets/species-study.js'),ctx);
 vm.runInContext(read('species-detail.js'),ctx);
-const {recordFor,exactTaxon,gbifMatch,openPhoto,wikiPage}=ctx.module.exports;
+const {recordFor,exactTaxon,gbifMatch,openPhoto,wikiPage,highResolution,referenceAllowed,observationPhotos,REFERENCE_PHOTOS}=ctx.module.exports;
 const [catalog,images,profiles]=vm.runInContext('[ATLAS_CONSERVATION,window.ATLAS_IMAGES,ATLAS_PROFILES]',ctx);
 test('Cada una de las 468 entradas abre su ficha individual, con el área y página correctas',()=>{
  let n=0,held=0;
@@ -62,4 +62,31 @@ test('Las fichas individuales no repiten la descripción del área protegida',()
  assert.match(s,/Atlas SNAP 2026, página/);
  assert.match(s,/Información biológica/);
  assert.match(s,/Fotografía del registro/);
+});
+
+
+test('La fotografía principal se valida por resolución y las miniaturas no se estiran',()=>{
+ assert.equal(highResolution(64,64),false);assert.equal(highResolution(800,300),false);
+ assert.equal(highResolution(960,640),true);assert.equal(highResolution(600,1000),true);
+ const fox=REFERENCE_PHOTOS['Lycalopex culpaeus'];
+ assert.equal(fox.credit,'Dallas Krentzel');assert.equal(fox.license,'CC BY 2.0');assert.ok(highResolution(fox.width,fox.height));
+ assert.match(fox.source,/commons\.wikimedia\.org\/wiki\/File:/);
+ const s=read('species-detail.js'),css=read('species-detail.css');
+ assert.ok(s.indexOf("const extra=box('Fotografía de la especie'")<s.indexOf("const photos=box('Fotografía del registro'"));
+ assert.match(s,/highResolution\(img\.naturalWidth,img\.naturalHeight\)/);
+ assert.match(css,/sp-original img\{width:auto;max-width:100%;height:auto/);
+ assert.match(s,/No se encontró una fotografía de alta resolución/);
+});
+test('Selección fotográfica automática: taxón exacto, observaciones de investigación y licencia abierta',()=>{
+ const taxon={id:1,name:'Lycalopex culpaeus'},p={id:4,attribution:'Autor, CC BY',license_code:'cc-by',url:'https://inaturalist-open-data.s3.amazonaws.com/photos/4/square.jpg',original_dimensions:{width:1200,height:800}};
+ const valid={id:12,taxon,quality_grade:'research',captive:false,photos:[p]};
+ const bad=[{...valid,id:13,taxon:{id:2}},{...valid,id:14,quality_grade:'needs_id'},{...valid,id:15,captive:true},{...valid,id:16,photos:[{...p,id:5,url:p.url.replace('/4/','/5/'),license_code:'cc-by-nc'}]},{...valid,id:17,photos:[{...p,id:6,url:p.url.replace('/4/','/6/'),original_dimensions:{width:100,height:100}}]}];
+ assert.equal(observationPhotos(bad,taxon,true).length,0);
+ const selected=observationPhotos([valid,valid,...bad],taxon,true);
+ assert.equal(selected.length,1);assert.match(selected[0].url,/large\.jpg$/);assert.match(selected[0].observation,/observations\/12$/);
+ assert.match(selected[0].context,/Ecuador continental/);
+ assert.equal(referenceAllowed({species:{scientific:taxon.name},photo:{status:'withheld'}}),false);
+ assert.equal(referenceAllowed({species:{scientific:taxon.name},nameReview:true}),false);
+ assert.equal(referenceAllowed({species:{scientific:''}}),false);
+ assert.equal(referenceAllowed({species:{scientific:taxon.name}}),true);
 });
