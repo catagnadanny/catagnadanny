@@ -175,6 +175,17 @@ function wireAtlasImages(root){
   if(img.complete&&!img.naturalWidth)missing();
  });
 }
+function atlasProfileURL(href,id,expanded){
+ const url=new URL(href);
+ if(id)url.searchParams.set('area',id);
+ if(expanded)url.searchParams.set('view','ficha');else url.searchParams.delete('view');
+ return url.href;
+}
+function syncAtlasProfileURL(id,expanded){
+ if(window.parent!==window)return;
+ const url=atlasProfileURL(window.location.href,id,expanded);
+ if(url!==window.location.href)window.history.replaceState(window.history.state,'',url);
+}
 function openAtlasProfile(id){
  const area=AREA_INDEX.get(id)?.properties;if(!area)return;
  let dialog=document.getElementById('atlas-dialog');
@@ -185,11 +196,12 @@ function openAtlasProfile(id){
   const close=()=>dialog.close();
   dialog.querySelector('.atlas-dialog-close').addEventListener('click',close);
   dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)close();});
-  dialog.addEventListener('close',()=>document.documentElement.classList.remove('atlas-dialog-open'));
+  dialog.addEventListener('close',()=>{document.documentElement.classList.remove('atlas-dialog-open');syncAtlasProfileURL(null,false);});
  }
  dialog.querySelector('#atlas-dialog-title').textContent='Ficha · '+atlasDisplayName(area);
  dialog.querySelector('.atlas-dialog-content').innerHTML=atlasProfileMarkup(area,{expanded:true});
  if(!dialog.open)dialog.showModal();
+ syncAtlasProfileURL(id,true);
  document.documentElement.classList.add('atlas-dialog-open');
  dialog.scrollTop=0;wireAtlasImages(dialog);
 }

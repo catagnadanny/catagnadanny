@@ -453,3 +453,49 @@ test('Las fotografías del Atlas cubren las 78 fichas y conservan su especie y p
  assert.ok(html.includes('src="assets/atlas-images.js"'));
  assert.ok(html.indexOf('atlas-images.js')<html.indexOf('explorer.js'));
 });
+
+test('Abrir y cerrar una ficha sincroniza su URL y conserva comparación, parámetros y fragmento',()=>{
+ const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
+ const initialURL=new URL('https://biosig.test/map/index.html?area=HB01002&view=ficha&compare=HB01002%2CHB01055&modo=clase&tema=flora&tema=fauna#comparacion-sig');
+ const historyState={position:3};
+ const browser={location:new URL(initialURL),history:{state:historyState,replaceState(state,title,url){this.state=state;browser.location.href=url;}}};
+ browser.parent=browser;
+ const events=new Map(),classes=new Set(),heading={textContent:''},content={innerHTML:''};
+ let storedDialog=null,closeClick;
+ const dialog={
+  open:false,setAttribute(){},
+  querySelector(selector){return selector==='#atlas-dialog-title'?heading:selector==='.atlas-dialog-content'?content:{addEventListener(type,callback){if(type==='click')closeClick=callback;}};},
+  querySelectorAll(){return [];},
+  addEventListener(type,callback){events.set(type,callback);},
+  showModal(){this.open=true;},
+  close(){this.open=false;events.get('close')();}
+ };
+ const document={
+  getElementById(){return storedDialog;},createElement(){return dialog;},
+  body:{appendChild(node){storedDialog=node;}},
+  documentElement:{classList:{add(name){classes.add(name);},remove(name){classes.delete(name);}}}
+ };
+ const context=vm.createContext({PROTECTED_AREAS:geo,ATLAS_PROFILES:{},window:browser,document,URL});
+ vm.runInContext(fs.readFileSync(path.join(root,'map/explorer.js'),'utf8'),context);
+ const remainingParams=url=>[...url.searchParams].filter(([name])=>name!=='area'&&name!=='view');
+ const assertURL=(area,view)=>{
+  const current=new URL(browser.location.href);
+  assert.equal(current.searchParams.get('area'),area,'El enlace identifica la ficha que se está consultando');
+  assert.equal(current.searchParams.get('view'),view,'La URL refleja si la ficha está abierta');
+  assert.equal(current.origin+current.pathname,initialURL.origin+initialURL.pathname);
+  assert.deepEqual(remainingParams(current),remainingParams(initialURL),'No se pierden la comparación ni otros parámetros, incluidos los repetidos');
+  assert.equal(current.hash,initialURL.hash);
+  assert.equal(browser.history.state,historyState,'Se conserva el estado de navegación existente');
+ };
+ vm.runInContext("openAtlasProfile('HB01055')",context);
+ assert.ok(dialog.open&&classes.has('atlas-dialog-open'));
+ assert.ok(heading.textContent.includes(geo.features.find(f=>f.properties.id==='HB01055').properties.name));
+ assertURL('HB01055','ficha');
+ closeClick();
+ assert.ok(!dialog.open&&!classes.has('atlas-dialog-open'));
+ assertURL('HB01055',null);
+ vm.runInContext("openAtlasProfile('HB01002')",context);
+ assertURL('HB01002','ficha');
+ dialog.close();
+ assertURL('HB01002',null);
+});
