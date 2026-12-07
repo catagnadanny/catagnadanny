@@ -127,13 +127,51 @@ function atlasMetricNumber(value){
  const n=Number(String(value).replace(/\s/g,'').replace(/\./g,'').replace(',','.'));
  return Number.isFinite(n)&&n>=0?n:0;
 }
+
+function atlasMetricIconType(label,kind){
+ const n=String(label||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ if(/sin informacion/.test(n))return 'unknown';
+ if(kind==='water')return 'drop';
+ if(/glaciar|nieve|hielo/.test(n))return 'ice';
+ if(/coral|arrecife/.test(n))return 'coral';
+ if(/isla|islote/.test(n))return 'island';
+ if(/rocoso|roca|sin cobertura vegetal/.test(n))return 'rock';
+ if(/manglar/.test(n))return 'mangrove';
+ if(/bosque inund/.test(n))return 'mangrove';
+ if(/bosque|forestal/.test(n))return 'forest';
+ if(/paramo|herbazal|arbustal|vegetacion arbustiva|pastizal/.test(n))return 'grass';
+ if(/agropecuario|cultivo/.test(n))return 'farm';
+ if(/infraestructura|poblada|intervencion/.test(n))return 'buildings';
+ if(kind==='marine'||/marina|oceano/.test(n))return 'waves';
+ if(/agua|rio|lago/.test(n))return 'waves';
+ return 'land';
+}
+function atlasMetricIcon(type){
+ const shapes={
+ forest:'<path d="M7 21v-4m10 4v-4M2 17l5-7 5 7H2zm10 0 5-7 5 7H12zM7 10V3m10 7V3M3 10l4-6 4 6m2 0 4-6 4 6"/>',
+ grass:'<path d="M3 21h18M6 20c0-6-2-9-4-12m9 12C11 12 8 7 5 4m7 16c0-7 3-12 6-16m-1 16c0-5 2-8 5-11"/>',
+ farm:'<path d="M3 21h18M3 16l7-6m-7 11 13-11m-6 11 11-9M14 9V3m0 4c-3 0-4-2-4-4 3 0 4 1 4 4zm0 0c3 0 4-2 4-4-3 0-4 1-4 4z"/>',
+ rock:'<path d="M2 20l4-9 5-3 5 4 4 1 2 7H2zm4-9 5 5 5-4m-5 4v4"/>',
+ ice:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4m10 14-1-4 4-1M4 14l4 1-1 4m10-14-1 4 4 1"/>',
+ drop:'<path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13zM8 15a4 4 0 0 0 4 4"/>',
+ waves:'<path d="M2 7c3-4 5 4 10 0s7 4 10 0M2 12c3-4 5 4 10 0s7 4 10 0M2 17c3-4 5 4 10 0s7 4 10 0"/>',
+ mangrove:'<path d="M12 16V9M7 9a3 3 0 0 1 1-6 4 4 0 0 1 7 0 3 3 0 0 1 2 6H7zm5 5-5 4m5-4 5 4M2 21c3-3 5 3 10 0s7 3 10 0"/>',
+ buildings:'<path d="M3 21V8h8v13M11 21V3h10v18M1 21h22M6 12h2m-2 4h2m6-9h4m-4 4h4m-4 4h4"/>',
+ coral:'<path d="M12 22V5m0 10-6-4V6m0 5-3-2m9 8 6-5V6m0 6 3-3M12 9l4-4V2M7 22h10"/>',
+ island:'<path d="M2 18c4-2 7-2 10 0s7 2 10 0M4 14c2-4 5-5 8-5s6 1 8 5H4zM12 9V3m0 0c-3-2-5 0-6 2m6-2c3-2 5 0 6 2"/>',
+ unknown:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1.5-1 2m0 3h.01"/>',
+ land:'<path d="M2 20h20L16 8l-4 5-4-9-6 16zM6 8l2 2 2-2"/>'
+ };
+ return '<span class="atlas-metric-icon atlas-icon-'+type+'" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+(shapes[type]||shapes.land)+'</svg></span>';
+}
+
 function atlasMetricMarkup(title,rows,kind){
  if(!rows||!rows.length)return '';
  const maximum=Math.max(...rows.map(r=>atlasMetricNumber(r.ha)),0);
  const explanation=kind==='water'?'<p class="atlas-water-explainer">Superficie clasificada por su importancia para los recursos hídricos, según el Atlas. Las hectáreas expresan extensión de territorio, no cantidad de agua.</p>':'';
- return '<section class="atlas-data-section atlas-metric atlas-metric-'+kind+'"><h4>'+title+'</h4>'+explanation+'<dl class="atlas-metric-list">'+rows.map(r=>{
+ return '<section class="atlas-data-section atlas-metric atlas-metric-'+kind+'"><h4>'+atlasMetricIcon(({coverage:'forest',water:'drop',ecosystems:'land',marine:'waves'})[kind]||'land')+'<span>'+title+'</span></h4>'+explanation+'<dl class="atlas-metric-list">'+rows.map(r=>{
   const width=maximum?Math.max(0,Math.min(100,atlasMetricNumber(r.ha)/maximum*100)):0;
-  return '<div><dt>'+esc(r.label)+(r.code?'<small>'+esc(r.code)+'</small>':'')+'</dt><dd>'+esc(r.ha)+' <span>ha</span></dd><span class="atlas-metric-track" aria-hidden="true"><span style="width:'+width.toFixed(2)+'%"></span></span></div>';
+  return '<div><dt>'+atlasMetricIcon(atlasMetricIconType(r.label,kind))+'<span class="atlas-metric-label">'+esc(r.label)+(r.code?'<small>'+esc(r.code)+'</small>':'')+'</span></dt><dd>'+esc(r.ha)+' <span>ha</span></dd><span class="atlas-metric-track" aria-hidden="true"><span style="width:'+width.toFixed(2)+'%"></span></span></div>';
  }).join('')+'</dl></section>';
 }
 function atlasTerritoryMarkup(m){

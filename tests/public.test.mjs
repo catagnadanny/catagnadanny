@@ -367,6 +367,12 @@ test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conserva
  }
  assert.equal(values,468);
  assert.equal(numbers,639);
+ assert.equal(vm.runInContext("atlasMetricIconType('Bosque nativo','coverage')",context),'forest');
+ assert.equal(vm.runInContext("atlasMetricIconType('Páramo','coverage')",context),'grass');
+ assert.equal(vm.runInContext("atlasMetricIconType('Glaciar','coverage')",context),'ice');
+ assert.equal(vm.runInContext("atlasMetricIconType('Muy alta','water')",context),'drop');
+ assert.equal(vm.runInContext("atlasMetricIconType('Fondo arrecife de coral','marine')",context),'coral');
+
  context.compareIds=['HB01006','HB01041'];
  vm.runInContext('renderCompare()',context);
  assert.ok(output.innerHTML.includes('Fichas del Atlas disponibles: <strong>2 de 2</strong>'));

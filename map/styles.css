@@ -662,3 +662,22 @@
 .atlas-album>.atlas-scope{margin-top:12px}
 @media(max-width:800px){.atlas-album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(max-width:400px){.atlas-album-photo figcaption{padding:9px}.atlas-album-species .atlas-album-image{padding:8px}.atlas-album-photo figcaption strong{font-size:12px}}
+
+/* Pictogramas temáticos: mantienen etiquetas, cifras y barras legibles. */
+.atlas-metric h4,.atlas-dossier .atlas-metric h4{display:flex;align-items:center;gap:10px;min-width:0}
+.atlas-metric-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;border-radius:7px;background:#e9f1e3;color:#396f49}
+.atlas-metric-icon svg{display:block;width:19px;height:19px}
+.atlas-metric h4>.atlas-metric-icon{flex-basis:34px;width:34px;height:34px}
+.atlas-metric h4>.atlas-metric-icon svg{width:23px;height:23px}
+.atlas-metric-list dt{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.atlas-metric-label{flex:1;min-width:0;overflow-wrap:anywhere;padding-top:3px}
+.atlas-metric-list dt .atlas-metric-icon{margin-top:0}
+.atlas-icon-grass{background:#edf1db;color:#6e7b38}
+.atlas-icon-farm{background:#f3efdc;color:#88702e}
+.atlas-icon-rock,.atlas-icon-buildings,.atlas-icon-unknown{background:#eef0ed;color:#656e67}
+.atlas-icon-ice{background:#e3f2f8;color:#397b9a}
+.atlas-icon-drop,.atlas-icon-waves{background:#e0f1f3;color:#25758a}
+.atlas-icon-mangrove{background:#e2efe6;color:#367762}
+.atlas-icon-coral,.atlas-icon-island{background:#e3f1f2;color:#397a86}
+.atlas-metric-water .atlas-metric-list>div:nth-child(1) .atlas-icon-drop{background:#d8eceb;color:#216a71}
+@media(max-width:420px){.atlas-metric-list dt{gap:6px}.atlas-metric-list dt .atlas-metric-icon{flex-basis:25px;width:25px;height:25px}.atlas-metric-list dt .atlas-metric-icon svg{width:17px;height:17px}}
