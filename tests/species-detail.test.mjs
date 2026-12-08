@@ -50,7 +50,7 @@ test('La ficha conserva fuentes, foto en revisión, datos no disponibles y naveg
  for(const name of ['Descripción e identificación','Hábitat','Distribución','Función ecológica','Conservación y amenazas','Clasificación taxonómica y fuentes externas'])assert.ok(s.includes(name));
  assert.ok(s.includes("photo?.status==='withheld'"));assert.ok(s.includes('Información específica no disponible'));assert.ok(s.includes('textContent'));assert.doesNotMatch(s,/innerHTML/);
  assert.ok(!bridge.includes('mapbiomas-entry'));assert.ok(bridge.includes('window.location.replace'));
- const curated=ctx.window.BIOSIG_SPECIES_STUDY;assert.equal(Object.keys(curated).length,123);
+ const curated=ctx.window.BIOSIG_SPECIES_STUDY;assert.equal(Object.keys(curated).length,145);
  for(const p of Object.values(curated))assert.ok(p.sources.length>=1&&p.description&&p.habitat&&p.distribution&&p.family);
 });
 

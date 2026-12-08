@@ -2258,5 +2258,359 @@ window.BIOSIG_SPECIES_STUDY = {
       ]
     ],
     "reviewedAt": "2026-12-08"
+  },
+  "Bartramia longicauda": {
+    "family": "Scolopacidae",
+    "description": "Ave limícola migratoria de cuerpo esbelto y cola relativamente larga.",
+    "habitat": "Pastizales abiertos; durante la migración utiliza potreros y campos agrícolas, incluidos pastizales andinos.",
+    "distribution": "Se reproduce en Norteamérica y pasa la estación no reproductiva en Sudamérica. Cornell documenta uso de pastizales en los Andes de Ecuador.",
+    "role": "Consume principalmente insectos y otros invertebrados terrestres; también semillas.",
+    "conservation": "La transformación de pastizales puede afectar su hábitat; no se dispone aquí de una estimación de la población del área.",
+    "sources": [
+      [
+        "Cornell Lab of Ornithology · All About Birds",
+        "https://www.allaboutbirds.org/guide/Upland_Sandpiper/lifehistory"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Charadrius semipalmatus": {
+    "family": "Charadriidae",
+    "description": "Chorlito pequeño de dorso pardo, pico corto y una banda oscura en el pecho.",
+    "habitat": "Orillas fangosas, bancos de arena, playas y márgenes de humedales de agua dulce, salobre o marina.",
+    "distribution": "Se reproduce en regiones árticas y subárticas de Norteamérica; migra hacia latitudes más bajas del continente americano.",
+    "role": "Captura gusanos, crustáceos, moluscos e insectos pequeños en el sustrato.",
+    "conservation": "Cornell señala riesgos por contaminación, caza en parte de Sudamérica y cambios en los hábitats árticos.",
+    "sources": [
+      [
+        "Cornell Lab of Ornithology · All About Birds",
+        "https://www.allaboutbirds.org/guide/Semipalmated_Plover/lifehistory"
+      ],
+      [
+        "Cornell Lab · identificación",
+        "https://www.allaboutbirds.org/guide/Semipalmated_Plover/overview"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Numenius hudsonicus": {
+    "family": "Scolopacidae",
+    "description": "Zarapito americano de pico largo curvado hacia abajo. Clements lo reconoce como especie separada desde 2025.",
+    "habitat": "Se reproduce en tundras de la región neártica; utiliza ambientes costeros durante su migración.",
+    "distribution": "Taxón migratorio de las Américas; distinto del zarapito euroasiático Numenius phaeopus en la revisión de 2025.",
+    "role": "Ave limícola que busca pequeños invertebrados en el sustrato.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se infieren amenazas ni población local.",
+    "sources": [
+      [
+        "Cornell Lab · Clements Checklist, revisión de octubre de 2025",
+        "https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2025/"
+      ],
+      [
+        "American Ornithological Society · revisión 2026",
+        "https://americanornithology.org/split-decisions-with-a-first-for-guatemala-67th-supplement-checklist-of-north-american-birds-publishes/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Egretta thula": {
+    "family": "Ardeidae",
+    "description": "Garza blanca de tamaño mediano con patas oscuras y pies amarillos.",
+    "habitat": "Manglares, estuarios, marismas y otros humedales de aguas someras.",
+    "distribution": "América; utiliza humedales costeros e interiores en distintas etapas del ciclo anual.",
+    "role": "Captura peces, crustáceos, insectos y otros animales acuáticos, removiendo a veces el sustrato con los pies.",
+    "conservation": "La protección de humedales de alimentación y reproducción es relevante; no se estima la población local.",
+    "sources": [
+      [
+        "Cornell Lab of Ornithology · All About Birds",
+        "https://www.allaboutbirds.org/guide/Snowy_Egret/lifehistory"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Ardea egretta": {
+    "family": "Ardeidae",
+    "description": "Garza blanca grande, de cuello largo y pico robusto. La revisión AOS de 2026 separa la población americana de Ardea alba.",
+    "habitat": "Humedales interiores y costeros, desde agua dulce hasta ambientes salobres.",
+    "distribution": "Taxón americano según la revisión AOS de 2026; las descripciones ecológicas anteriores empleaban Ardea alba en sentido amplio.",
+    "role": "Depredador de peces pequeños y otros animales acuáticos.",
+    "conservation": "Las fuentes históricas señalan pérdida de humedales y contaminación; las evaluaciones previas de Ardea alba no deben trasladarse automáticamente al nuevo taxón.",
+    "sources": [
+      [
+        "American Ornithological Society · revisión 2026",
+        "https://americanornithology.org/split-decisions-with-a-first-for-guatemala-67th-supplement-checklist-of-north-american-birds-publishes/"
+      ],
+      [
+        "Cornell Lab of Ornithology · All About Birds",
+        "https://www.allaboutbirds.org/guide/Great_Egret/lifehistory"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Dendrocygna autumnalis": {
+    "family": "Anatidae",
+    "description": "Pato silbador de patas largas que también se posa en árboles.",
+    "habitat": "Lagunas someras, ríos, manglares, campos agrícolas y otros ambientes húmedos.",
+    "distribution": "América tropical y subtropical.",
+    "role": "Se alimenta principalmente de semillas y otras partes vegetales; consume también pequeños invertebrados.",
+    "conservation": "Cornell identifica la degradación de humedales y la mala calidad del agua como riesgos.",
+    "sources": [
+      [
+        "Cornell Lab of Ornithology · All About Birds",
+        "https://www.allaboutbirds.org/guide/Black-bellied_Whistling-Duck/lifehistory"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Pelecanus occidentalis": {
+    "family": "Pelecanidae",
+    "description": "Pelícano costero de gran tamaño con bolsa gular; se sumerge desde el aire para pescar.",
+    "habitat": "Estuarios, aguas marinas litorales, manglares e islas de reproducción.",
+    "distribution": "Costas americanas. Cornell sitúa el extremo sur de la distribución reproductiva del Pacífico en Ecuador meridional.",
+    "role": "Captura principalmente peces pequeños que forman cardúmenes cerca de la superficie.",
+    "conservation": "Amenazas descritas: hidrocarburos, perturbación de colonias y enredos con aparejos de pesca.",
+    "sources": [
+      [
+        "Cornell Lab of Ornithology · All About Birds",
+        "https://www.allaboutbirds.org/guide/Brown_Pelican/lifehistory"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Parabuteo unicinctus": {
+    "family": "Accipitridae",
+    "description": "Ave rapaz diurna que puede cazar en grupos.",
+    "habitat": "Ambientes semiabiertos, matorrales y sabanas; algunas poblaciones usan humedales y áreas urbanas.",
+    "distribution": "América; Cornell describe principalmente poblaciones de Norteamérica.",
+    "role": "Depredador de mamíferos medianos, aves y reptiles; la caza cooperativa está documentada.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se infieren amenazas ni población local.",
+    "sources": [
+      [
+        "Cornell Lab of Ornithology · All About Birds",
+        "https://www.allaboutbirds.org/guide/Harriss_Hawk/lifehistory"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Bradypus variegatus": {
+    "family": "Bradypodidae",
+    "description": "Perezoso de tres dedos, garganta parda y extremidades con garras largas; pasa gran parte de su vida en el dosel.",
+    "habitat": "Bosques tropicales, bosques semideciduos y algunos pantanos subtropicales.",
+    "distribution": "América Central meridional y Sudamérica, incluido Ecuador.",
+    "role": "Herbívoro que consume principalmente hojas. Su pelaje puede albergar algas.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se infieren amenazas ni población local.",
+    "sources": [
+      [
+        "University of Michigan · Animal Diversity Web",
+        "https://animaldiversity.org/accounts/Bradypus_variegatus/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Desmodus rotundus": {
+    "family": "Phyllostomidae",
+    "description": "Murciélago de pelaje gris pardo, hocico compacto y sin cola visible.",
+    "habitat": "Zonas cálidas tropicales y subtropicales; se refugia en cuevas, árboles huecos y otras cavidades.",
+    "distribution": "Desde México hasta Argentina y Chile.",
+    "role": "Mamífero especializado en alimentación hematófaga; es importante distinguirlo de otros murciélagos insectívoros, frugívoros o nectarívoros.",
+    "conservation": "La gestión sanitaria debe distinguir a esta especie de otros murciélagos; no se justifica la eliminación indiscriminada de murciélagos.",
+    "sources": [
+      [
+        "University of Michigan · Animal Diversity Web",
+        "https://animaldiversity.org/accounts/Desmodus_rotundus/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Caenolestes caniventer": {
+    "family": "Caenolestidae",
+    "description": "Marsupial pequeño de rostro alargado, pelaje oscuro y vientre grisáceo. No posee marsupio externo.",
+    "habitat": "Bosques subtropicales y montanos húmedos andinos, especialmente ambientes frescos por encima de 1500 m.",
+    "distribution": "Ecuador y noroeste de Perú, principalmente vertientes occidentales andinas.",
+    "role": "Pequeño mamífero terrestre integrante de la comunidad del suelo del bosque; la dieta local no se ha verificado.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se infieren amenazas ni población local.",
+    "sources": [
+      [
+        "University of Michigan · Animal Diversity Web",
+        "https://animaldiversity.org/accounts/Caenolestes_caniventer/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Cerdocyon thous": {
+    "family": "Canidae",
+    "description": "Cánido de patas cortas y pelaje gris pardo, con tonos rojizos en cara y extremidades.",
+    "habitat": "Sabanas, bordes de bosque y otros ambientes abiertos o arbolados.",
+    "distribution": "La fuente consultada describe una distribución sudamericana desde Colombia y Venezuela hasta Paraguay, Uruguay y norte de Argentina. No confirma presencia en Manglares El Salado.",
+    "role": "Cánido omnívoro oportunista.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se infieren amenazas ni población local.",
+    "sources": [
+      [
+        "University of Michigan · Animal Diversity Web",
+        "https://animaldiversity.org/accounts/Cerdocyon_thous/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Vicugna vicugna": {
+    "family": "Camelidae",
+    "description": "Camélido silvestre sudamericano de cuerpo esbelto y pelaje fino.",
+    "habitat": "Pastizales de los Andes altos.",
+    "distribution": "Andes de Perú, Bolivia, Chile y Argentina; la fuente consultada documenta una población introducida en Ecuador en 1988.",
+    "role": "Herbívoro pastador de vegetación altoandina.",
+    "conservation": "Las cifras históricas de introducción no representan el tamaño poblacional actual; no se aporta una estimación local sin censo fechado.",
+    "sources": [
+      [
+        "University of Michigan · Animal Diversity Web",
+        "https://animaldiversity.org/accounts/Vicugna_vicugna/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Sphyrna lewini": {
+    "family": "Sphyrnidae",
+    "description": "Tiburón martillo con borde anterior de la cabeza festoneado.",
+    "habitat": "Ambientes marinos tropicales y templado-cálidos, con zonas litorales y oceánicas.",
+    "distribution": "Distribución amplia en mares cálidos, incluido el Pacífico oriental.",
+    "role": "Depredador marino que se alimenta de peces y otros animales.",
+    "conservation": "NOAA identifica la pesca como amenaza y distingue poblaciones con diferentes categorías legales; no deben confundirse estas categorías con las evaluaciones mundiales.",
+    "sources": [
+      [
+        "NOAA Fisheries · Scalloped Hammerhead Shark",
+        "https://www.fisheries.noaa.gov/species/scalloped-hammerhead-shark"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Galeocerdo cuvier": {
+    "family": "Galeocerdonidae",
+    "description": "Tiburón de hocico ancho; los ejemplares jóvenes presentan manchas y bandas oscuras que se atenúan con la edad.",
+    "habitat": "Aguas costeras, estuarios y mar abierto.",
+    "distribution": "Mares tropicales y templados del mundo, salvo el Mediterráneo según la fuente consultada.",
+    "role": "Depredador marino de dieta variada y capacidad de desplazamiento oceánico.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se infieren amenazas ni población local.",
+    "sources": [
+      [
+        "Florida Museum · Discover Fishes",
+        "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tiger-shark/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Ucides occidentalis": {
+    "family": "Ocypodidae",
+    "description": "Cangrejo rojo de manglar de hábitos excavadores.",
+    "habitat": "Sustratos intermareales de bosques de manglar y zonas estuarinas.",
+    "distribution": "Existen estudios específicos en el estuario del río Guayas y en isla Manglecito Grande, Puerto El Morro.",
+    "role": "Retira y transporta hojarasca; los experimentos realizados en manglares del Guayas documentan su participación en la dinámica de materia orgánica.",
+    "conservation": "La evidencia de 2024 en Puerto El Morro procede de muestreos localizados; no equivale a un censo actualizado de toda el área.",
+    "sources": [
+      [
+        "Estudio científico de dinámica de hojarasca · PubMed",
+        "https://pubmed.ncbi.nlm.nih.gov/28307495/"
+      ],
+      [
+        "UPSE · estructura poblacional, estudio 2025",
+        "https://repositorio.upse.edu.ec/items/8beced99-09e5-4dd1-a28b-9dfeb88befab"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Anadara tuberculosa": {
+    "family": "Arcidae",
+    "description": "Molusco bivalvo conocido como concha prieta, recolectado en manglares.",
+    "habitat": "Sustratos intermareales de manglar.",
+    "distribution": "Su captura se ha documentado específicamente en el Refugio de Vida Silvestre Manglares El Morro mediante monitoreos de 2022.",
+    "role": "Bivalvo filtrador y recurso para la pesca artesanal.",
+    "conservation": "Un estudio de UPSE publicado en 2023 documentó el esfuerzo de captura y recomendó mantener el manejo y control del aprovechamiento. Los datos son históricos.",
+    "sources": [
+      [
+        "FAO AGRIS · estudio de captura en El Morro (2023)",
+        "https://agris.fao.org/search/es/records/674897677625988a371e2851"
+      ],
+      [
+        "Repositorio UPSE",
+        "https://repositorio.upse.edu.ec/handle/46000/9635"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Buddleja incana": {
+    "family": "Scrophulariaceae",
+    "description": "Árbol de la familia Scrophulariaceae; nombre aceptado en POWO.",
+    "habitat": "Bioma tropical estacionalmente seco según Kew.",
+    "distribution": "Nativo de Bolivia, Colombia, Ecuador y Perú.",
+    "role": "Kew registra usos ambientales, alimentarios, medicinales y como combustible.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se infieren amenazas ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:545779-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Bactris gasipaes": {
+    "family": "Arecaceae",
+    "description": "Palmera arborescente conocida como chonta; nombre aceptado en POWO.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "Nativa de América Central y Sudamérica tropical, incluido Ecuador.",
+    "role": "Palmera con usos alimentarios humanos y animales; Kew registra usos sociales y ambientales.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se infieren amenazas ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:28453-2"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Croton lechleri": {
+    "family": "Euphorbiaceae",
+    "description": "Árbol de nombre aceptado en POWO, conocido por su látex denominado sangre de drago.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "Nativo de Bolivia, Colombia, Ecuador y Perú.",
+    "role": "Kew registra usos medicinales; no se deducen propiedades clínicas a partir de su uso tradicional.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se infieren amenazas ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:342842-1"
+      ],
+      [
+        "Kew · Medicinal Plant Names Services",
+        "https://mpns.science.kew.org/mpns-portal/plantDetail?dbs=wcs&filter=&fuzzy=false&nameType=all&plantId=50333&query=dmm"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Ocotea pacifica": {
+    "family": "Lauraceae",
+    "description": "Árbol del género Ocotea, descrito en 2009 y aceptado por Kew.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "Nativo de Colombia y Ecuador.",
+    "role": "Sin información específica documentada en las fuentes revisadas; no se infieren amenazas ni población local.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se infieren amenazas ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77105641-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Ocotea floribunda": {
+    "family": "Lauraceae",
+    "description": "Árbol de la familia Lauraceae, cuyo nombre científico es aceptado en POWO.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "América tropical, incluido Ecuador.",
+    "role": "Kew registra uso alimentario; no se infiere una interacción ecológica específica.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se infieren amenazas ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1146025-2"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
   }
 };

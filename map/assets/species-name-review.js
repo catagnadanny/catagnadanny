@@ -738,5 +738,45 @@ window.BIOSIG_NAME_REVIEW = {
       "Kew · búsqueda del género",
       "https://powo.science.kew.org/results?q=Teagueya"
     ]
+  },
+  "33:fauna:2": {
+    "taxon": "Numenius hudsonicus",
+    "provisional": true,
+    "blockReference": true,
+    "note": "Clements (2025) y AOS (2026) separan el zarapito americano Numenius hudsonicus del euroasiático N. phaeopus. Se presenta una referencia biológica americana, no una identificación verificada del ejemplar original.",
+    "source": [
+      "Cornell Lab · Clements Checklist, revisión de octubre de 2025",
+      "https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2025/"
+    ]
+  },
+  "55:fauna:2": {
+    "taxon": "Ardea egretta",
+    "provisional": true,
+    "blockReference": true,
+    "note": "La AOS (2026) separa el taxón americano Ardea egretta de Ardea alba. Se conserva el rótulo original y se presenta una referencia al taxón americano, sin confirmar un individuo ni una fotografía.",
+    "source": [
+      "American Ornithological Society · revisión 2026",
+      "https://americanornithology.org/split-decisions-with-a-first-for-guatemala-67th-supplement-checklist-of-north-american-birds-publishes/"
+    ]
+  },
+  "54:fauna:0": {
+    "taxon": "Vicugna vicugna",
+    "provisional": false,
+    "blockReference": true,
+    "note": "GBIF resuelve Lama vicugna como sinónimo de Vicugna vicugna. La ficha muestra el nombre aceptado como referencia y conserva el original.",
+    "source": [
+      "GBIF · nombre aceptado",
+      "https://www.gbif.org/species/5220192"
+    ]
+  },
+  "55:fauna:1": {
+    "taxon": "Cerdocyon thous",
+    "provisional": true,
+    "blockReference": true,
+    "note": "Animal Diversity Web no confirma la presencia del taxón en Manglares El Salado. Se ofrece información general de la especie como referencia, sin verificar la localidad ni sustituir la identificación.",
+    "source": [
+      "University of Michigan · Animal Diversity Web",
+      "https://animaldiversity.org/accounts/Cerdocyon_thous/"
+    ]
   }
 };
