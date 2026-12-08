@@ -40,3 +40,19 @@ test('La consulta GBIF conserva los metadatos y no convierte coincidencias en pr
 test('Las revisiones de 2025–2026 distinguen taxones americanos y conservan el dato original',()=>{const ctx={window:{}};vm.runInNewContext(read('map/assets/species-name-review.js'),ctx);const r=ctx.window.BIOSIG_NAME_REVIEW;assert.equal(r['33:fauna:2'].taxon,'Numenius hudsonicus');assert.equal(r['55:fauna:2'].taxon,'Ardea egretta');assert.ok(r['33:fauna:2'].blockReference&&r['55:fauna:2'].blockReference&&r['55:fauna:1'].provisional);});
 
 test('Cierre de los 32 registros: se conserva la incertidumbre y no se inventan identificaciones',()=>{const report=JSON.parse(read('docs/revision-especies-2026-12-08.json'));assert.equal(report.summary.editorialReviewed,468);assert.equal(report.summary.editorialUnreviewed,0);assert.equal(report.summary.exact+report.summary.reference+report.summary.group+report.summary.unresolved,468);const ctx={window:{}};vm.runInNewContext(read('map/assets/species-name-review.js'),ctx);const r=ctx.window.BIOSIG_NAME_REVIEW;assert.equal(r['48:flora:1'].taxon,'Stelis excelsa');assert.ok(r['48:flora:1'].blockReference);assert.equal(r['56:fauna:4'].taxon,'Octopus mimus');assert.ok(r['56:fauna:4'].provisional);assert.ok(r['76:fauna:0'].unresolved&&!r['76:fauna:0'].taxon);const groups=Object.values(r).filter(v=>v.group);assert.equal(groups.length,17);for(const v of groups){assert.ok(v.group.family&&v.group.habitat&&v.group.distribution&&v.group.role&&v.group.conservation&&v.group.source);assert.ok(v.blockReference);}assert.match(read('map/species-detail.js'),/Imagen conservada del catálogo original/);});
+
+test('Herramientas complementarias plegadas por defecto y navegación principal accesible',()=>{
+ const src=read('map/study-tools.js');
+ assert.match(src,/createElement\('details'\)/);
+ assert.match(src,/panel\.open=false/);
+ assert.match(src,/<summary class="study-tools-summary">/);
+ assert.match(src,/Herramientas complementarias del SIG/);
+ assert.match(src,/BIOSIG_STUDY_ACTIVE=\(\)=>panel\.open&&mode\.value!=='none'/);
+ assert.match(src,/if\(!panel\.open\|\|k==='none'/);
+ assert.match(src,/panel\.addEventListener\('toggle',\(\)=>\{if\(!panel\.open\)\{mode\.value='none';draw\(\)/);
+ for(const id of ['study-mode','study-center','study-undo','study-clear','study-export','study-svg','study-result'])assert.ok(src.includes('id="'+id+'"'));
+ assert.match(read('map/explorer.js'),/href="\.\.\/index\.html#inicio" target="_top"/);
+ assert.match(read('map/explorer.js'),/Volver a la página principal/);
+ assert.match(read('map/styles.css'),/\.continental-explorer \.map-home-nav\{display:flex;position:static/);
+ assert.ok(fs.existsSync(new URL('../index.html',import.meta.url)));
+});
