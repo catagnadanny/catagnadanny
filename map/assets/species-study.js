@@ -2612,5 +2612,441 @@ window.BIOSIG_SPECIES_STUDY = {
       ]
     ],
     "reviewedAt": "2026-12-08"
+  },
+  "Ateuchus aeneomicans": {
+    "family": "Scarabaeidae",
+    "description": "Escarabajo coprófago descrito por Harold en 1868; incluido en el catálogo de Scarabaeinae de Ecuador.",
+    "habitat": "Bosques húmedos siempreverdes amazónicos; INABIO lo incluye entre las especies de interés en la Reserva de Biosfera Sumaco.",
+    "distribution": "El catálogo de 2019 registra Brasil, Colombia, Costa Rica, Ecuador y Panamá; INABIO publicó registros en la reserva de biosfera Sumaco en 2026.",
+    "role": "Como escarabajo coprófago interviene en el procesamiento de excrementos. El catálogo documenta capturas mediante trampas cebadas con heces.",
+    "conservation": "No se dispone de una evaluación específica en las fuentes consultadas.",
+    "sources": [
+      [
+        "INABIO · inventario de Sumaco, 2026",
+        "https://inabio.biodiversidad.gob.ec/2026/07/06/se-registran-62-especies-de-escarabajos-coprofagos-en-la-reserva-de-biosfera-sumaco/"
+      ],
+      [
+        "Chamorro et al. (2019) · catálogo de Scarabaeinae",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6405737/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Rhaebo olallai": {
+    "family": "Bufonidae",
+    "description": "Sapo mediano pardo con glándulas parotoideas alargadas y tubérculos prominentes en los flancos.",
+    "habitat": "Bosques húmedos de piedemonte, cerca de quebradas, entre 1300 y 1600 m según BIOWEB; de hábitos nocturnos y arborícolas.",
+    "distribution": "Endémico de Ecuador; BIOWEB reconoce Tandayapa y Manduriacu como localidades conocidas.",
+    "role": "Consumidor de invertebrados; el análisis del ejemplar tipo identificó hormigas y escarabajos.",
+    "conservation": "En peligro crítico (CR), según las evaluaciones ecuatorianas de 2021 y 2025 citadas por BIOWEB; no se aporta una cifra poblacional local.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/amphibia/taxa/card?name=Rhaebo+olallai&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Pristimantis mallii": {
+    "family": "Strabomantidae",
+    "description": "Rana pequeña de dorso café claro y manchas oscuras irregulares. BIOWEB señala la forma distintiva de sus pliegues escapulares respecto a P. miktos.",
+    "habitat": "Sin información específica verificada en las fuentes consultadas.",
+    "distribution": "BIOWEB ofrece registros y ejemplares de museo de Ecuador; su identificación fue publicada en 2019.",
+    "role": "Sin información específica verificada en las fuentes consultadas.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/amphibia/taxa/card?name=Pristimantis+mallii&rank=species"
+      ],
+      [
+        "BIOWEB Ecuador · mapa de registros",
+        "https://bioweb.bio/amphibia/taxa/maps?name=Pristimantis+mallii&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Pristimantis phoxocephalus": {
+    "family": "Strabomantidae",
+    "description": "Rana pequeña a mediana, de dorso pardo y vientre blanco o crema; destaca una quilla vertical del hocico según BIOWEB.",
+    "habitat": "Sin información específica verificada en las fuentes consultadas.",
+    "distribution": "BIOWEB documenta registros de Ecuador; la distribución debe contrastarse con las revisiones del complejo de especies.",
+    "role": "Sin información específica verificada en las fuentes consultadas.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/amphibia/taxa/card?name=Pristimantis+phoxocephalus&rank=species"
+      ],
+      [
+        "BIOWEB Ecuador · mapa de registros",
+        "https://bioweb.bio/amphibia/taxa/maps?name=Pristimantis+phoxocephalus&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Chimerella mariaelenae": {
+    "family": "Centrolenidae",
+    "description": "Rana de cristal pequeña, de dorso verde amarillento con puntos grises; iris claro con pigmentación oscura periférica.",
+    "habitat": "Sin información específica verificada en las fuentes consultadas.",
+    "distribution": "BIOWEB registra la especie en la vertiente amazónica de Ecuador.",
+    "role": "Sin información específica verificada en las fuentes consultadas.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/amphibia/taxa/card?name=Chimerella+mariaelenae&rank=species"
+      ],
+      [
+        "BIOWEB Ecuador · mapa de registros",
+        "https://bioweb.bio/amphibia/taxa/maps?name=Chimerella+mariaelenae&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Boana cinerascens": {
+    "family": "Hylidae",
+    "description": "Rana arborícola verde con pequeños puntos claros, zona ventral parcialmente transparente y discos digitales desarrollados.",
+    "habitat": "BIOWEB conserva registros sonoros en ambientes amazónicos; no se deducen los requisitos precisos de hábitat solo de esos registros.",
+    "distribution": "Registrada en Ecuador; existen grabaciones documentadas de Yasuní, Sangay y Llanganates.",
+    "role": "Sus cantos documentados constituyen material útil para la identificación bioacústica.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/amphibia/taxa/card?name=Boana+cinerascens&rank=species"
+      ],
+      [
+        "BIOWEB · registros acústicos",
+        "https://bioweb.bio/amphibia/taxa/audios?name=Boana+cinerascens&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Oophaga sylvatica": {
+    "family": "Dendrobatidae",
+    "description": "Rana pequeña o mediana cuyo color varía entre rojo, naranja, pardo y negro; el patrón por sí solo no permite reconocer todos los ejemplares.",
+    "habitat": "Sin información específica verificada en las fuentes consultadas.",
+    "distribution": "BIOWEB la incluye entre los dendrobátidos del occidente de Ecuador.",
+    "role": "Sin información específica verificada en las fuentes consultadas.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/amphibia/taxa/card?name=Oophaga+sylvatica&rank=species"
+      ],
+      [
+        "BIOWEB Ecuador · mapa de registros",
+        "https://bioweb.bio/amphibia/taxa/maps?name=Oophaga+sylvatica&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Anolis soinii": {
+    "family": "Dactyloidae",
+    "description": "Lagartija del género Anolis descrita en 2008; BIOWEB señala una longitud máxima hocico-cloaca de 82 mm y caracteres de escamación diagnósticos.",
+    "habitat": "Sin información específica verificada en las fuentes consultadas.",
+    "distribution": "BIOWEB conserva registros de Ecuador; no se infiere la presencia exacta en el área protegida solo del mapa.",
+    "role": "Sin información específica verificada en las fuentes consultadas.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/reptilia/taxa/card?name=Anolis+soinii&rank=species"
+      ],
+      [
+        "BIOWEB Ecuador · mapa de registros",
+        "https://bioweb.bio/reptilia/taxa/maps?name=Anolis+soinii&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Caiman fuscus": {
+    "family": "Alligatoridae",
+    "description": "Caimán de hocico ancho y cresta ósea entre los ojos; juveniles con bandas oscuras.",
+    "habitat": "Lagunas, ríos, pantanos, canales y estuarios salobres, con actividad predominantemente nocturna.",
+    "distribution": "Desde Honduras hasta el noroeste de Ecuador; la fuente ecuatoriana de 2024 documenta registros al oeste de los Andes.",
+    "role": "Depredador acuático: juveniles consumen invertebrados y anfibios, adultos principalmente peces.",
+    "conservation": "Reptiles of Ecuador identifica sobreexplotación y reducción de poblaciones. Su propuesta NT no equivale a una evaluación formal de la UICN para este taxón.",
+    "sources": [
+      [
+        "Arteaga (2024) · Reptiles of Ecuador",
+        "https://reptilesofecuador.com/caiman_fuscus.html"
+      ],
+      [
+        "DOI",
+        "https://doi.org/10.47051/DKZU8617"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Melanosuchus niger": {
+    "family": "Alligatoridae",
+    "description": "Caimán grande de color oscuro, con bandas grises o pardas en la mandíbula y marcas claras laterales.",
+    "habitat": "Ríos amazónicos de corriente lenta, lagos, pantanos e inundaciones estacionales.",
+    "distribution": "Cuenca amazónica, incluido Ecuador según BIOWEB.",
+    "role": "Depredador acuático; la dieta incluye peces, moluscos y vertebrados, y varía con el tamaño del individuo.",
+    "conservation": "La fuente histórica identifica caza comercial y pérdida de hábitat como amenazas; no se extrapola su estimación poblacional al presente.",
+    "sources": [
+      [
+        "University of Michigan · Animal Diversity Web",
+        "https://animaldiversity.org/accounts/Melanosuchus_niger/"
+      ],
+      [
+        "BIOWEB Ecuador · mapa de registros",
+        "https://bioweb.bio/reptilia/taxa/maps?name=Melanosuchus+niger&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Podocnemis unifilis": {
+    "family": "Podocnemididae",
+    "description": "Tortuga fluvial conocida como charapa pequeña; se distingue por las manchas amarillas cefálicas, especialmente visibles en juveniles.",
+    "habitat": "Ambientes fluviales amazónicos; un neonato documentado por la PUCE procede de la ribera del río Tiputini.",
+    "distribution": "Amazonía, con registros de museo en Ecuador; ejemplar QCAZR18318 de Yasuní, 2022.",
+    "role": "Forma parte de las comunidades acuáticas de ríos y lagunas; no se asigna una dieta local sin fuente.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "Reptiles of Ecuador · tortugas fluviales",
+        "https://www.reptilesofecuador.com/podocnemididae.html"
+      ],
+      [
+        "PUCE · espécimen QCAZR18318",
+        "https://bioweb.bio/portal/QCAZ/Especimen/810741"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Opisthocomus hoazin": {
+    "family": "Opisthocomidae",
+    "description": "Ave con cresta, piel facial azul y cola larga. Las crías poseen garras funcionales en las alas.",
+    "habitat": "Pantanos, bosques de galería y márgenes de ríos y lagos.",
+    "distribution": "Cuenca amazónica y zonas del norte y centro de Sudamérica.",
+    "role": "Ave principalmente folívora; la fermentación microbiana en su tracto digestivo anterior facilita el aprovechamiento de hojas.",
+    "conservation": "La fuente consultada describe caza y pérdida de hábitat como amenazas; no aporta un censo actualizado del área.",
+    "sources": [
+      [
+        "University of Michigan · Animal Diversity Web",
+        "https://animaldiversity.org/accounts/Opisthocomus_hoazin/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Lagothrix lagothricha": {
+    "family": "Atelidae",
+    "description": "Primate robusto de cola prensil musculosa y orejas poco visibles; los machos suelen ser más grandes.",
+    "habitat": "Bosques tropicales; el mapa ecuatoriano de BIOWEB permite consultar registros de la especie.",
+    "distribution": "BIOWEB documenta ejemplares de Ecuador; el alcance del nombre depende del tratamiento taxonómico del género.",
+    "role": "Primate arborícola; se requiere bibliografía específica para cuantificar su papel ecológico local.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Lagothrix+lagothricha&rank=species"
+      ],
+      [
+        "BIOWEB Ecuador · mapa de registros",
+        "https://bioweb.bio/mammalia/taxa/maps?name=Lagothrix+lagothricha&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Lesbia victoriae": {
+    "family": "Trochilidae",
+    "description": "Colibrí verde metálico; el macho tiene una cola negra muy larga y profundamente bifurcada, y un pico corto ligeramente curvo.",
+    "habitat": "Ambientes montanos andinos; la ficha ecuatoriana permite contrastar sus registros.",
+    "distribution": "Registros documentados en Ecuador por BIOWEB.",
+    "role": "Colibrí nectarívoro; no se atribuye una interacción concreta con una planta del área.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Lesbia+victoriae&rank=species"
+      ],
+      [
+        "BIOWEB Ecuador · mapa de registros",
+        "https://bioweb.bio/aves/taxa/maps?name=Lesbia+victoriae&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Pharomachrus auriceps": {
+    "family": "Trogonidae",
+    "description": "Quetzal de aproximadamente 33–35 cm, cabeza verde dorada, pecho esmeralda y vientre rojo; cola oscura por debajo.",
+    "habitat": "Bosques montanos húmedos andinos.",
+    "distribution": "BIOWEB reúne registros de Ecuador.",
+    "role": "Ave frugívora de bosque; se requiere evidencia específica para identificar sus interacciones de dispersión locales.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Pharomachrus+auriceps&rank=species"
+      ],
+      [
+        "BIOWEB Ecuador · mapa de registros",
+        "https://bioweb.bio/aves/taxa/maps?name=Pharomachrus+auriceps&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Colaptes rubiginosus": {
+    "family": "Picidae",
+    "description": "Carpintero de dorso oliva dorado, vientre barrado y marcas cefálicas rojas que varían entre sexos.",
+    "habitat": "Ambientes arbolados; no se asigna un rango altitudinal local sin fuente específica.",
+    "distribution": "BIOWEB registra esta especie en Ecuador.",
+    "role": "Ave insectívora que busca alimento en árboles; no se infiere una tasa de consumo.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Colaptes+rubiginosus&rank=species"
+      ],
+      [
+        "BIOWEB Ecuador · mapa de registros",
+        "https://bioweb.bio/aves/taxa/maps?name=Colaptes+rubiginosus&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Ortalis erythroptera": {
+    "family": "Cracidae",
+    "description": "Chachalaca de cabeza rojiza, normalmente observada en grupos pequeños.",
+    "habitat": "Bosques secos y húmedos, matorrales y ambientes arbolados del occidente.",
+    "distribution": "Región tumbesina del occidente ecuatoriano y zonas fronterizas de Perú y Colombia.",
+    "role": "BIOWEB documenta una alimentación principalmente frugívora.",
+    "conservation": "BIOWEB la señala como vulnerable en evaluaciones nacionales e internacionales; BirdLife destaca pérdida y fragmentación del bosque.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Ortalis+erythroptera&rank=species"
+      ],
+      [
+        "BirdLife International · DataZone",
+        "https://datazone.birdlife.org/species/factsheet/rufous-headed-chachalaca-ortalis-erythroptera"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Brotogeris pyrrhoptera": {
+    "family": "Psittacidae",
+    "description": "Perico de tamaño pequeño, conocido como perico macareño o de mejillas grises.",
+    "habitat": "Bosques deciduos con ceibos, bosques húmedos, matorrales secos y paisajes semiabiertos.",
+    "distribution": "Occidente de Ecuador y extremo noroccidental de Perú; BirdLife identifica Cazaderos-Los Guayacanes como área clave.",
+    "role": "Consume semillas, frutos y flores en parejas o bandadas pequeñas.",
+    "conservation": "Vulnerable (VU) en la evaluación de 2021 de BirdLife; la captura para comercio ilegal y pérdida del hábitat son amenazas principales.",
+    "sources": [
+      [
+        "BirdLife International · DataZone",
+        "https://datazone.birdlife.org/species/factsheet/grey-cheeked-parakeet-brotogeris-pyrrhoptera"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Pyrrhura albipectus": {
+    "family": "Psittacidae",
+    "description": "Perico de pecho claro que suele desplazarse en bandadas.",
+    "habitat": "Bosques tropicales de montaña, principalmente entre 900 y 2000 m según BirdLife.",
+    "distribution": "Sureste de Ecuador y norte de Perú; BirdLife documenta Cordillera del Cóndor, Cutucú y Podocarpus.",
+    "role": "Consume frutos, semillas y flores, especialmente en el dosel.",
+    "conservation": "Vulnerable (VU) en la evaluación de 2021 de BirdLife, por pérdida y degradación de bosque y captura.",
+    "sources": [
+      [
+        "BirdLife International · DataZone",
+        "https://datazone.birdlife.org/species/factsheet/white-necked-parakeet-pyrrhura-albipectus"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Ara militaris": {
+    "family": "Psittacidae",
+    "description": "Guacamayo de gran tamaño, predominantemente verde, perteneciente a la familia de los loros.",
+    "habitat": "Ambientes terrestres con vegetación forestal; BirdLife documenta una amplia variación altitudinal.",
+    "distribution": "América, con registros ecuatorianos documentados por BIOWEB.",
+    "role": "Loro que aprovecha recursos vegetales; no se atribuye una función local específica.",
+    "conservation": "Vulnerable (VU) en la evaluación de 2020 citada por BirdLife, principalmente por pérdida de hábitat y captura para comercio.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Ara+militaris&rank=species"
+      ],
+      [
+        "BirdLife International · DataZone",
+        "https://datazone.birdlife.org/species/factsheet/military-macaw-ara-militaris"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Heliangelus regalis": {
+    "family": "Trochilidae",
+    "description": "Colibrí conocido como solángel real, del género Heliangelus.",
+    "habitat": "Ambientes de montaña de la Cordillera del Cóndor; la fuente no permite fijar el microhábitat del registro de Cerro Plateado.",
+    "distribution": "Norte de Perú y sureste de Ecuador. BirdLife documenta registros en la Cordillera del Cóndor y valle del Nangaritza.",
+    "role": "Nectarívoro; las interacciones con especies vegetales concretas necesitan fuente adicional.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BirdLife International · DataZone",
+        "https://datazone.birdlife.org/species/factsheet/royal-sunangel-heliangelus-regalis"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Heliangelus exortis": {
+    "family": "Trochilidae",
+    "description": "Colibrí conocido como solángel turmalina; el macho presenta una gorguera brillante.",
+    "habitat": "Bosques montanos y sus bordes, según la guía regional consultada.",
+    "distribution": "Colombia y Ecuador; BIOWEB documenta registros ecuatorianos.",
+    "role": "Nectarívoro; frecuenta arbustos floridos.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · mapa de registros",
+        "https://bioweb.bio/aves/taxa/maps?name=Heliangelus+exortis&rank=species"
+      ],
+      [
+        "Guía regional de aves andinas",
+        "https://vorstman.com/vogelgids_andw/es/especies/solangel-turmalina.html"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Metallura baroni": {
+    "family": "Trochilidae",
+    "description": "Colibrí de cola con brillo metálico, conocido como metalura de Azuay.",
+    "habitat": "Páramo, bosques altos montanos y áreas con Polylepis, según la guía regional consultada.",
+    "distribution": "Endémico de Ecuador, en la región de Cajas (Azuay y Cañar).",
+    "role": "Nectarívoro; aprovecha flores de la vegetación montana.",
+    "conservation": "No se asigna una categoría fechada sin consultar la evaluación oficial completa.",
+    "sources": [
+      [
+        "Guía regional de aves andinas",
+        "https://www.vorstman.com/vogelgids_andw/es/especies/metalura-gorgivioleta.html"
+      ],
+      [
+        "Síntesis de AVONET y BirdLife",
+        "https://hummingbirds.world/es/especies/metalura-de-azuay/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Chloroceryle americana": {
+    "family": "Alcedinidae",
+    "description": "Martín pescador pequeño de pico largo, dorso verdoso y zonas ventrales claras.",
+    "habitat": "Márgenes de ríos, lagunas, esteros y manglares.",
+    "distribution": "BIOWEB documenta la distribución de la especie en Ecuador.",
+    "role": "Depredador de peces y otros animales pequeños asociados al agua.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Chloroceryle+americana&rank=species"
+      ],
+      [
+        "BIOWEB Ecuador · mapa de registros",
+        "https://bioweb.bio/aves/taxa/maps?name=Chloroceryle+americana&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
   }
 };

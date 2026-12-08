@@ -778,5 +778,15 @@ window.BIOSIG_NAME_REVIEW = {
       "University of Michigan · Animal Diversity Web",
       "https://animaldiversity.org/accounts/Cerdocyon_thous/"
     ]
+  },
+  "58:fauna:3": {
+    "taxon": "Caiman fuscus",
+    "provisional": true,
+    "blockReference": true,
+    "note": "Reptiles of Ecuador (Arteaga, 2024) trata Caiman fuscus a nivel de especie como propuesta preliminar, mientras GBIF conserva Caiman crocodilus fuscus. Se documenta la alternativa sin modificar el original ni identificar nuevamente la fotografía.",
+    "source": [
+      "Reptiles of Ecuador",
+      "https://reptilesofecuador.com/caiman_fuscus.html"
+    ]
   }
 };
