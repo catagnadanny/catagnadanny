@@ -112,7 +112,16 @@ test('Los bloques de estudio ocupan todo el ancho sin una columna vacía',()=>{
  for(const section of ['learning','taxonomyBox','wiki','activity'])assert.ok(s.includes('layout.append('+section+');'));
  assert.match(css,/\.sp-grid\{display:grid;grid-template-columns:minmax\(0,1fr\);/);
  assert.match(css,/\.sp-grid>\.sp-box\{width:100%;margin-bottom:0\}/);
- assert.match(h,/species-detail\.css\?v=5/);
+ assert.match(h,/species-detail\.css\?v=6/);
  assert.match(h,/species-detail\.js\?v=5/);
  assert.match(s,/main\.replaceChildren\(intro,extra,layout\)/);
+});
+
+
+test('La marca BioSIG se presenta como una sola palabra, sin separación interna',()=>{
+ const h=read('especie.html'),css=read('species-detail.css');
+ assert.match(h,/<span class="sp-wordmark">BioSIG<\/span>/);
+ assert.doesNotMatch(h,/Bio<strong>|Bio SIG/);
+ assert.match(css,/\.sp-brand \.sp-wordmark\{white-space:nowrap\}/);
+ assert.doesNotMatch(css,/\.sp-brand strong\{/);
 });
