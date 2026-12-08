@@ -3048,5 +3048,351 @@ window.BIOSIG_SPECIES_STUDY = {
       ]
     ],
     "reviewedAt": "2026-12-08"
+  },
+  "Lophostrix cristata": {
+    "family": "Strigidae",
+    "description": "Búho forestal con penachos de plumas cefálicos conspicuos, llamado búho penachudo o crestado.",
+    "habitat": "Bosques tropicales; consultar los registros de BIOWEB para delimitar su presencia local.",
+    "distribution": "BIOWEB documenta la especie en Ecuador.",
+    "role": "Rapaz nocturna; no se ha verificado la composición de su dieta en el área.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Lophostrix+cristata&rank=species"
+      ],
+      [
+        "BIOWEB Ecuador · mapa de registros",
+        "https://bioweb.bio/aves/taxa/maps?name=Lophostrix+cristata&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Colibri cyanotus": {
+    "family": "Trochilidae",
+    "description": "Colibrí verde con parche auricular violeta, diferenciado de Colibri thalassinus en clasificaciones recientes.",
+    "habitat": "Bordes y claros de bosques montanos y ambientes arbolados.",
+    "distribution": "Registros en Centroamérica y los Andes, incluido Ecuador.",
+    "role": "Colibrí que aprovecha néctar; no se ha cuantificado su interacción con plantas locales.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "Cornell Lab · eBird Status and Trends",
+        "https://science.ebird.org/en/status-and-trends/species/lesvio1/range-map"
+      ],
+      [
+        "Guía regional de aves andinas",
+        "https://www.vorstman.com/vogelgids_andw/es/especies/colibri-oreja-violeta-menor.html"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Myioborus melanocephalus": {
+    "family": "Parulidae",
+    "description": "Reinita de cabeza oscura, vientre amarillo y marcas amarillas alrededor de los ojos.",
+    "habitat": "Bosques montanos, bordes y vegetación secundaria.",
+    "distribution": "Andes de Ecuador, Perú y Bolivia; consultar BIOWEB para los registros ecuatorianos.",
+    "role": "Ave insectívora que puede acompañar bandadas mixtas; no se cuantifica su función local.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Myioborus+melanocephalus&rank=species"
+      ],
+      [
+        "Guía regional de aves andinas",
+        "https://vorstman.com/vogelgids_andw/en/species/spectacled-whitestart.html"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Nasuella olivacea": {
+    "family": "Procyonidae",
+    "description": "Coatí andino pequeño, de hocico móvil y cola relativamente corta respecto a otros coatíes.",
+    "habitat": "Bosques montanos y páramos; un estudio ecuatoriano documenta registros entre 1300 y 3862 m.",
+    "distribution": "Andes de Colombia y Ecuador según las publicaciones consultadas. GBIF trata este nombre como sinónimo de Nasua olivacea; se conserva la combinación utilizada en los estudios.",
+    "role": "Omnívoro, consume recursos vegetales e invertebrados, y puede capturar pequeños vertebrados.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "Estudio de distribución y ecología del coatí andino",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7000484/"
+      ],
+      [
+        "Biodiversity Data Journal",
+        "https://doi.org/10.3897/BDJ.6.e29160"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Crypturellus transfasciatus": {
+    "family": "Tinamidae",
+    "description": "Tinamú terrestre conocido como tinamú cejipálido, de plumaje discreto y ceja clara.",
+    "habitat": "Bosques secos de la región tumbesina.",
+    "distribution": "Residente nativo del occidente de Ecuador y Perú según BirdLife.",
+    "role": "Sin información específica verificada en las fuentes consultadas.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BirdLife International · DataZone",
+        "https://datazone.birdlife.org/species/factsheet/pale-browed-tinamou-crypturellus-transfasciatus"
+      ],
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Crypturellus+transfasciatus&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Sula granti": {
+    "family": "Sulidae",
+    "description": "Ave marina denominada piquero de Nazca, de plumaje predominantemente blanco y negro y pico anaranjado.",
+    "habitat": "Ambientes marinos y colonias insulares de reproducción.",
+    "distribution": "Pacífico oriental, con registros ecuatorianos; no se deduce reproducción en la localidad del catálogo.",
+    "role": "Ave marina del género Sula; su alimentación incluye presas marinas. La información de dieta consultada corresponde al género y no a un estudio local.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "UICN · evaluación de 2018",
+        "https://doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22728990A132659882.en"
+      ],
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Sula+granti&rank=species"
+      ],
+      [
+        "University of Michigan · Animal Diversity Web",
+        "https://animaldiversity.org/accounts/Sula/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Anhima cornuta": {
+    "family": "Anhimidae",
+    "description": "Ave acuática grande con una estructura alargada sobre la cabeza y espolones en las alas.",
+    "habitat": "Humedales tropicales de agua dulce, con vegetación emergente y árboles para descanso.",
+    "distribution": "Norte de Sudamérica, incluido Ecuador.",
+    "role": "Principalmente herbívora; consume hojas, semillas y otros tejidos vegetales asociados a humedales.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "University of Michigan · Animal Diversity Web",
+        "https://animaldiversity.org/accounts/Anhima_cornuta/"
+      ],
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Anhima+cornuta&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Artibeus fraterculus": {
+    "family": "Phyllostomidae",
+    "description": "Murciélago frutero del suroccidente ecuatoriano, perteneciente a la subfamilia Stenodermatinae.",
+    "habitat": "Además de tierras bajas occidentales, se ha documentado una colonia en matorral húmedo montano de Loja.",
+    "distribution": "Occidente de Ecuador; la publicación de 2019 amplió el rango conocido de la especie en Loja.",
+    "role": "Frugívoro; su consumo de frutos lo vincula con procesos de dispersión de semillas. No se han medido esos procesos en el área del catálogo.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Artibeus+fraterculus&rank=species"
+      ],
+      [
+        "Loaiza (2019) · Boletín Técnico, Serie Zoológica",
+        "https://journal.espe.edu.ec/ojs/index.php/revista-serie-zoologica/es/article/view/1430"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Saimiri macrodon": {
+    "family": "Cebidae",
+    "description": "Mono ardilla ecuatoriano, primate pequeño de la subfamilia Saimiriinae. Anteriormente incluido en Saimiri sciureus macrodon y en Saimiri cassiquiarensis.",
+    "habitat": "Bosques amazónicos; la base de mamíferos documenta un ejemplar fotografiado en Yasuní.",
+    "distribution": "Amazonía occidental de Brasil, oriente de Ecuador y norte y oriente de Perú según Mammal Diversity Database.",
+    "role": "Primate arborícola; no se dispone de una evaluación específica de dieta para este registro del Atlas.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "Mammal Diversity Database · taxón 1000853",
+        "https://www.mammaldiversity.org/taxon/1000853/"
+      ],
+      [
+        "Natural History Museum · holotipo procedente de Pastaza",
+        "https://data.nhm.ac.uk/dataset/collection-specimens/resource/05ff2255-c38a-40c9-b657-4ccb55ab2feb/record/3622837"
+      ],
+      [
+        "Tirira (2026) · Zootaxa",
+        "https://mapress.com/zt/article/view/zootaxa.5842.1.1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Artibeus glaucus": {
+    "family": "Phyllostomidae",
+    "description": "Murciélago frutero pequeño de la familia Phyllostomidae.",
+    "habitat": "Bosques húmedos tropicales y subtropicales.",
+    "distribution": "Registros de Ecuador y Perú documentados en la monografía científica consultada.",
+    "role": "Frugívoro que aprovecha recursos del dosel; se han descrito refugios bajo hojas modificadas de plantas.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "Mammalian Species · revisión de la especie",
+        "https://academic.oup.com/mspecies/article/47/928/107/2609402"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Heliangelus micraster": {
+    "family": "Trochilidae",
+    "description": "Colibrí pequeño de pico recto; el macho presenta garganta anaranjada iridiscente y cola bifurcada.",
+    "habitat": "Bosque montano húmedo y musgoso, especialmente bordes y vegetación arbustiva.",
+    "distribution": "Vertiente oriental de los Andes del sureste de Ecuador y norte de Perú; la evaluación de 2016 recoge 2300–3400 m.",
+    "role": "Consume néctar y artrópodos; puede defender recursos florales.",
+    "conservation": "Preocupación menor (LC) en la evaluación global de 2016; la tendencia de población se indicó como desconocida.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Heliangelus+micraster&rank=species"
+      ],
+      [
+        "UICN · evaluación global 2016",
+        "https://doi.org/10.2305/IUCN.UK.2016-3.RLTS.T22729181A95008989.en"
+      ],
+      [
+        "Guía regional de aves andinas",
+        "https://www.vorstman.com/vogelgids_andw/es/especies/solangel-chico.html"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Rupicola peruvianus": {
+    "family": "Cotingidae",
+    "description": "Gallo de la peña andino, conocido por los despliegues colectivos de los machos durante la reproducción.",
+    "habitat": "Bosques de estribaciones andinas, quebradas y desfiladeros, incluidos bosques secundarios conservados.",
+    "distribution": "Andes desde Venezuela hasta Bolivia; en Ecuador se encuentra en ambas vertientes.",
+    "role": "Consume principalmente frutos, además de insectos y pequeños vertebrados; contribuye potencialmente a la dispersión de semillas.",
+    "conservation": "BIOWEB lo registra como preocupación menor en la lista nacional y en el apéndice II de CITES.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Rupicola+peruvianus&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Eriocnemis aline": {
+    "family": "Trochilidae",
+    "description": "Colibrí verde bronceado con plumones blancos llamativos alrededor de las patas y una zona clara en el pecho.",
+    "habitat": "Bosques nublados y montanos de los Andes.",
+    "distribution": "Colombia, Ecuador y Perú; la combinación aceptada por BIOWEB es Eriocnemis aline.",
+    "role": "Nectarívoro; las interacciones con plantas específicas de La Bonita no se han verificado.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Eriocnemis+aline&rank=species"
+      ],
+      [
+        "Guía regional de aves andinas",
+        "https://www.vorstman.com/vogelgids_andw/es/especies/calzadito-pechiblanco.html"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Chalcostigma herrani": {
+    "family": "Trochilidae",
+    "description": "Colibrí de pico corto, cola bifurcada y cresta rojiza; el macho posee una banda gular iridiscente multicolor.",
+    "habitat": "Límites superiores de bosques andinos, matorrales de páramo y sectores rocosos.",
+    "distribution": "Andes desde el sur de Colombia hasta el norte de Perú; BIOWEB recoge un rango ecuatoriano de 2800–3700 m.",
+    "role": "Consume néctar, incluido el de Puya y Brachyotum, y captura pequeños insectos.",
+    "conservation": "BIOWEB lo registra como preocupación menor en la lista nacional y en el apéndice II de CITES.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Chalcostigma+herrani&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Cnemathraupis eximia": {
+    "family": "Thraupidae",
+    "description": "Tangara montana pechinegra, anteriormente tratada como Buthraupis eximia.",
+    "habitat": "Bosque altoandino, vegetación achaparrada y matorral cercano al límite arbóreo.",
+    "distribution": "Andes del norte, desde Venezuela hasta el extremo norte de Perú, con registros en Ecuador.",
+    "role": "Ave de bosque que busca alimento en grupos pequeños; no se ha verificado una dieta específica en el área.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Cnemathraupis+eximia&rank=species"
+      ],
+      [
+        "Guía regional de aves andinas",
+        "https://www.vorstman.com/vogelgids_andw/es/especies/tangara-montana-pechinegra.html"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Penelope montagnii": {
+    "family": "Cracidae",
+    "description": "Pava andina de aproximadamente 53–59 cm, plumaje pardo oliváceo, jaspeado claro en cabeza y cuello y pequeña carúncula roja.",
+    "habitat": "Bosques montanos andinos; consultar el mapa de registros para las localidades ecuatorianas.",
+    "distribution": "Especie andina registrada en Ecuador por BIOWEB.",
+    "role": "Ave forestal que aprovecha recursos vegetales; no se ha documentado la composición de su dieta en el área.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Penelope+montagnii&rank=species"
+      ],
+      [
+        "BIOWEB Ecuador · mapa de registros",
+        "https://bioweb.bio/aves/taxa/maps?name=Penelope+montagnii&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Oreotrochilus cyanolaemus": {
+    "family": "Trochilidae",
+    "description": "Colibrí endémico de Ecuador descrito en 2018, conocido por la garganta azul de los machos.",
+    "habitat": "Páramos del suroccidente, con parches arbustivos, afloramientos rocosos y plantas del género Chuquiraga.",
+    "distribution": "Restringido al suroccidente ecuatoriano. La evaluación de 2021 señala elevaciones de 3325–3680 m.",
+    "role": "Nectarívoro asociado a arbustos del páramo, especialmente Chuquiraga; su hábitat floral es clave para la conservación.",
+    "conservation": "En peligro crítico (CR) en la evaluación global de la UICN de 2021. No se infiere su abundancia ni presencia actual en Candelaria.",
+    "sources": [
+      [
+        "Sornoza-Molina y colaboradores (2018) · descripción original",
+        "https://academic.oup.com/auk/article/135/4/1146/5149014"
+      ],
+      [
+        "UICN · evaluación 2021",
+        "https://doi.org/10.2305/IUCN.UK.2021-3.RLTS.T200250452A200270409.en"
+      ],
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Oreotrochilus+cyanolaemus&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Psittacara erythrogenys": {
+    "family": "Psittacidae",
+    "description": "Perico verde de cola larga y marcas rojas conspicuas en cabeza y alas; los jóvenes muestran menos rojo.",
+    "habitat": "Principalmente bosques secos del occidente, también sectores arbolados y ambientes urbanos.",
+    "distribution": "Nativo del occidente ecuatoriano y noroeste peruano; existen poblaciones introducidas fuera de su distribución natural. BIOWEB utiliza Psittacara, mientras GBIF ofrece la combinación Aratinga erythrogenys.",
+    "role": "Ave que aprovecha frutos y otros recursos vegetales; no se han cuantificado sus interacciones locales.",
+    "conservation": "Sin información específica verificada en las fuentes consultadas.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Psittacara+erythrogenys&rank=species"
+      ],
+      [
+        "National Audubon Society · guía de identificación",
+        "https://www.audubon.org/field-guide/bird/red-masked-parakeet"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
   }
 };

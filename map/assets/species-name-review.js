@@ -788,5 +788,35 @@ window.BIOSIG_NAME_REVIEW = {
       "Reptiles of Ecuador",
       "https://reptilesofecuador.com/caiman_fuscus.html"
     ]
+  },
+  "78:fauna:0": {
+    "taxon": "Saimiri macrodon",
+    "provisional": true,
+    "blockReference": true,
+    "note": "Mammal Diversity Database reconoce Saimiri macrodon para la Amazonía ecuatoriana y documenta su tratamiento histórico dentro de S. sciureus. Se ofrece como referencia regional; no se confirma la identidad del ejemplar original.",
+    "source": [
+      "Mammal Diversity Database",
+      "https://www.mammaldiversity.org/taxon/1000853/"
+    ]
+  },
+  "90:fauna:0": {
+    "taxon": "Eriocnemis aline",
+    "provisional": false,
+    "blockReference": true,
+    "note": "BIOWEB y GBIF reconocen Eriocnemis aline. Se conserva la grafía Eriocnemis alinae del catálogo; la ficha de referencia no valida la identificación de la fotografía.",
+    "source": [
+      "BIOWEB Ecuador · PUCE",
+      "https://bioweb.bio/aves/taxa/card?name=Eriocnemis+aline&rank=species"
+    ]
+  },
+  "90:fauna:2": {
+    "taxon": "Cnemathraupis eximia",
+    "provisional": false,
+    "blockReference": true,
+    "note": "BIOWEB y GBIF emplean Cnemathraupis eximia en lugar de Buthraupis eximia. Se conserva el nombre original.",
+    "source": [
+      "BIOWEB Ecuador · PUCE",
+      "https://bioweb.bio/aves/taxa/card?name=Cnemathraupis+eximia&rank=species"
+    ]
   }
 };
