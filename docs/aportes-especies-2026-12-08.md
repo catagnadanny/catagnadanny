@@ -79,3 +79,7 @@ Fotografía no disponible en la documentación aportada. No se sustituirá por o
 - [BioWeb · Plantas del Ecuador](https://bioweb.bio/plantae/taxa/card?name=Guzmania+dalstroemii&rank=species)
 - [Kew · Plants of the World Online](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:301548-2/general-information)
 - [World Flora Online](https://www.worldfloraonline.org/taxon/wfo-0000432014)
+
+## Actualización de referencias fotográficas
+
+Se añaden referencias externas para Atelopus bomolochos, Chaetocercus berlepschi y Hyalinobatrachium mashpi, además de conservar la figura de Hyloscirtus tolkieni. BioWeb: uso educativo no comercial bajo CC BY-NC-ND 4.0 conforme a su política general y la autorización indicada por el usuario; las referencias no se editan en BioSIG. La primera imagen coincide con la guía fotográfica acreditada, y la estrellita tiene una alternativa de iNaturalist con licencia revisada en Commons. La rana de cristal utiliza una alternativa de la publicación original, no el adjunto. No se transfirieron los archivos binarios aportados: el conector de GitHub no tiene acceso directo a sus bytes. La carga remota se comprueba en el navegador; esta actualización no certifica su visualización en producción. Atelopus nanay queda pendiente de fuente/licencia individual y Magnolia mashpi del archivo original del pliego con condiciones verificadas. Se preservan los créditos y notas previos.

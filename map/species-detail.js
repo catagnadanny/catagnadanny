@@ -101,6 +101,56 @@ const PUBLISHED_SPECIES_PHOTOS=Object.freeze({
     "license": "CC BY 4.0",
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "context": "Cuatro vistas fotográficas del mismo ejemplar vivo (holotipo), según la publicación original. No es la imagen aportada de BioWeb. Se conserva la figura sin modificaciones."
+  },
+  "Atelopus bomolochos": {
+    "scientific": "Atelopus bomolochos",
+    "url": "https://www.eluniverso.com/resizer/v2/SNXGK3G44BGTZHK7K5BJAQDVP4.jpg?auth=7c3eceac49d4fd850f5f75edbf68f757b3a989b86d96094f26dd64e027b655a2&height=533&quality=75&smart=true&width=800",
+    "source": "https://multimedia20stg.blob.core.windows.net/guias/Anfibios/14%20-%20Matorral%20Interandino/Amphibia%20Web%20Ecuador%20-%20Matorral%20interandino%20-%20Fotos.pdf#page=5",
+    "credit": "Javier González de Rueda – BIOWEB",
+    "license": "CC BY-NC-ND 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "context": "Fotografía identificada en la guía fotográfica de Anfibios del Ecuador. Referencia alojada por El Universo; BioSIG no modifica la imagen. Uso educativo no comercial.",
+    "alternatives": [
+      {
+        "scientific": "Atelopus bomolochos",
+        "url": "https://multimedia20stg.blob.core.windows.net/especies/_mg_6493.jpg",
+        "source": "https://multimedia20stg.blob.core.windows.net/guias/Anfibios/14%20-%20Matorral%20Interandino/Amphibia%20Web%20Ecuador%20-%20Matorral%20interandino%20-%20Fotos.pdf#page=5",
+        "credit": "Javier González de Rueda – BIOWEB",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "context": "Fotografía alternativa de la misma especie documentada en la guía fotográfica de BIOWEB. Uso educativo no comercial."
+      }
+    ]
+  },
+  "Chaetocercus berlepschi": {
+    "scientific": "Chaetocercus berlepschi",
+    "url": "https://multimedia20stg.blob.core.windows.net/especies/01_Chaetocercus%20berlepschi.jpg",
+    "source": "https://bioweb.bio/galeria/Foto/Chaetocercus%20berlepschi/General/513794",
+    "credit": "Roger Ahlman – BIOWEB",
+    "license": "CC BY-NC-ND 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "context": "Fotografía de referencia procedente de BIOWEB, presentada sin modificaciones para uso educativo no comercial.",
+    "alternatives": [
+      {
+        "scientific": "Chaetocercus berlepschi",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Chaetocercus_berlepschi_35533145.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Chaetocercus_berlepschi_35533145.jpg",
+        "credit": "Edison Ocaña",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "observation": "https://www.inaturalist.org/observations/22923930",
+        "context": "Fotografía alternativa de iNaturalist; licencia revisada en Wikimedia Commons. No acredita presencia en esta área."
+      }
+    ]
+  },
+  "Hyalinobatrachium mashpi": {
+    "scientific": "Hyalinobatrachium mashpi",
+    "url": "https://assets.realclear.com/images/57/572860_5_.jpg",
+    "source": "https://doi.org/10.7717/peerj.13109",
+    "credit": "Carlos Morochz · Guayasamin et al. (2022), PeerJ 10:e13109, figura 8A",
+    "license": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "context": "Referencia alternativa de la publicación que describe la especie: fotografía de cuidado parental, panel A de la figura 8, reproducido por RealClearScience. No es la fotografía aportada de Rebecca Brunner."
   }
 });
 function publishedPhoto(rec){
@@ -130,8 +180,11 @@ async function loadReference(rec,host){
  try{
   const reviewed=reviewedPhoto(rec)||publishedPhoto(rec);
   if(reviewed){
-   const img=await probePhoto(reviewed.url);
-   if(img){await showReference(host,reviewed,img,rec.species.scientific);return;}
+   for(const candidate of [reviewed,...(reviewed.alternatives||[])]){
+    if(candidate.scientific!==rec.species.scientific)continue;
+    const img=await probePhoto(candidate.url);
+    if(img){await showReference(host,candidate,img,rec.species.scientific);return;}
+   }
    // Never fall back to the previously reported image.
    host.replaceChildren(el('h2','Fotografía de la especie'),el('p','La fotografía revisada no pudo cargarse.','sp-unavailable'),link('Consultar fuente de la fotografía',reviewed.source));photoSourceNote(host,rec);return;
   }

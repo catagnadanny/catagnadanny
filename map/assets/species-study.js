@@ -128,8 +128,12 @@ window.BIOSIG_SPECIES_STUDY = {
         "https://www.conservationneeds.org/Assessment/AssessmentResults?assessmentId=3121&countryId=104&speciesId=2525"
       ]
     ],
-    "photoNote": "Se recibió una fotografía de Javier González de Rueda, atribuida a BioWeb. Pendiente confirmar las condiciones del archivo original antes de reproducirla.",
+    "photoNote": "La fotografía aportada coincide con una imagen acreditada a Javier González de Rueda en la guía de BIOWEB. Se configura su referencia externa y una alternativa de la misma especie, bajo las condiciones de uso educativo no comercial de la guía; no se sube el adjunto.",
     "photoSources": [
+      [
+        "BIOWEB · guía fotográfica, página 5",
+        "https://multimedia20stg.blob.core.windows.net/guias/Anfibios/14%20-%20Matorral%20Interandino/Amphibia%20Web%20Ecuador%20-%20Matorral%20interandino%20-%20Fotos.pdf#page=5"
+      ],
       [
         "Galería BioWeb · Atelopus bomolochos",
         "https://bioweb.bio/amphibia/taxa/photos?name=Atelopus+bomolochos&rank=species"
@@ -185,7 +189,7 @@ window.BIOSIG_SPECIES_STUDY = {
         "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Centrolenidae/Hyalinobatrachinae/Hyalinobatrachium/Hyalinobatrachium-mashpi"
       ]
     ],
-    "photoNote": "Fotografía aportada con crédito a Rebecca Brunner-BioWeb. Pendiente confirmar el archivo original. La publicación de 2022 contiene imágenes alternativas con licencia CC BY 4.0; la figura 8 documenta cuidado parental.",
+    "photoNote": "Se configura una fotografía alternativa del panel A de la figura 8 de Guayasamin et al. (2022), acreditada a Carlos Morochz, CC BY 4.0. La imagen aportada de Rebecca Brunner no se ha transferido al repositorio.",
     "photoSources": [
       [
         "Guayasamin et al. · figura 8",
@@ -269,11 +273,15 @@ window.BIOSIG_SPECIES_STUDY = {
         "https://doi.org/10.2305/IUCN.UK.2020-3.RLTS.T22688279A179854329.en"
       ]
     ],
-    "photoNote": "Fotografía aportada con crédito a Roger Ahlman-BioWeb. Pendiente confirmar la página original y sus condiciones de uso.",
+    "photoNote": "Se configura la referencia de Roger Ahlman-BIOWEB sin modificar y, si no carga, una fotografía alternativa de Edison Ocaña con licencia CC BY 4.0 revisada en Wikimedia Commons.",
     "photoSources": [
       [
         "Galería BioWeb",
         "https://bioweb.bio/aves/taxa/photos?name=Chaetocercus+berlepschi&rank=species"
+      ],
+      [
+        "Wikimedia Commons · fotografía alternativa",
+        "https://commons.wikimedia.org/wiki/File:Chaetocercus_berlepschi_35533145.jpg"
       ]
     ]
   },

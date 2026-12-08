@@ -113,7 +113,7 @@ test('Los bloques de estudio ocupan todo el ancho sin una columna vacía',()=>{
  assert.match(css,/\.sp-grid\{display:grid;grid-template-columns:minmax\(0,1fr\);/);
  assert.match(css,/\.sp-grid>\.sp-box\{width:100%;margin-bottom:0\}/);
  assert.match(h,/species-detail\.css\?v=6/);
- assert.match(h,/species-detail\.js\?v=6/);
+ assert.match(h,/species-detail\.js\?v=7/);
  assert.match(s,/main\.replaceChildren\(intro,extra,layout\)/);
 });
 
@@ -141,5 +141,19 @@ test('La figura fotográfica del holotipo de Hyloscirtus tolkieni procede de la 
  const r={species:{scientific:'Hyloscirtus tolkieni'}};
  const p=publishedPhoto(r);assert.equal(p.license,'CC BY 4.0');assert.match(p.source,/90290\.figure2/);assert.match(p.context,/mismo ejemplar vivo/);
  assert.equal(publishedPhoto({...r,nameReview:true}),null);
- assert.equal(publishedPhoto({species:{scientific:'Hyalinobatrachium mashpi'}}),null);
+ assert.equal(publishedPhoto({species:{scientific:'Puya lanata'}}),null);
+});
+
+
+test('Referencias fotográficas adicionales conservan taxón, autor y licencia',()=>{
+ for(const name of ['Atelopus bomolochos','Chaetocercus berlepschi','Hyalinobatrachium mashpi']){
+  const rec={species:{scientific:name}};
+  const p=publishedPhoto(rec);assert.equal(p.scientific,name);assert.ok(p.credit&&p.source&&p.licenseURL);
+  for(const a of p.alternatives||[])assert.equal(a.scientific,name);
+  assert.equal(publishedPhoto({...rec,nameReview:true}),null);
+ }
+ assert.equal(publishedPhoto({species:{scientific:'Atelopus nanay'}}),null);
+ assert.equal(publishedPhoto({species:{scientific:'Magnolia mashpi'}}),null);
+ assert.equal(publishedPhoto({species:{scientific:'Atelopus bomolochos'}}).license,'CC BY-NC-ND 4.0');
+ assert.equal(publishedPhoto({species:{scientific:'Chaetocercus berlepschi'}}).alternatives[0].license,'CC BY 4.0');
 });
