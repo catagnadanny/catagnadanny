@@ -80,7 +80,7 @@ Este complemento es opcional y se realiza después de consultar las fichas visua
 
 - Busca el área, acerca el mapa, activa el fondo satelital y conserva visible su límite. Registra escala, fuente y fecha de consulta; no atribuyas una fecha de captura que el mosaico no indica.
 
-- En una copia o captura del mapa rotula A, B y C: un sector interior, uno próximo al borde y otro exterior. Describe su ubicación relativa y añade una referencia visible para poder encontrarlos nuevamente. Mantén una escala comparable.
+- Con las herramientas de estudio del mapa BioSIG o en una copia o captura del mapa rotula A, B y C: un sector interior, uno próximo al borde y otro exterior. Describe su ubicación relativa y añade una referencia visible para poder encontrarlos nuevamente. Mantén una escala comparable.
 
 - Describe cobertura aparente, agua visible y posibles huellas de uso del suelo. Si la imagen no permite distinguirlas, registra "no observable". No deduzcas especies, calidad del agua o deforestación reciente por el color.
 

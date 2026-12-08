@@ -16,3 +16,17 @@ test('Guia 2B admite alternativa de flora y MapBiomas opcional',()=>{
 });
 test('Mapa temporal: piloto separado y comparacion porcentual condicionada',()=>{const s=read('map/mapbiomas-page.js');assert.match(s,/requested==='compare'&&!params.has\('to'\)\)to.value='2025'/);assert.match(s,/No comparable/);assert.match(read('map/mapbiomas.html'),/Abrir piloto 2024/);});
 test('Referencia fotografica corregida y respaldo taxonomico local',()=>{assert.match(read('map/species-detail.js'),/commons\/2\/27\/Ucides_occidentalis\.jpg/);const ctx={window:{}};vm.runInNewContext(read('map/assets/species-reference-index.js'),ctx);assert.ok(Object.keys(ctx.window.BIOSIG_SPECIES_REFERENCE_INDEX).length>100);});
+
+test('Mediciones aproximadas y validacion de coordenadas',()=>{
+ const ctx={module:{exports:{}}};vm.runInNewContext(read('map/study-tools.js'),ctx);
+ const {distance,polygonArea,validPoint}=ctx.module.exports;
+ assert.ok(Math.abs(distance([0,0],[0,1])-111195)<100);
+ assert.equal(distance([0,0],[0,0]),0);assert.equal(polygonArea([[0,0],[0,1]]),0);
+ assert.ok(Math.abs(polygonArea([[0,0],[0,1],[1,1],[1,0]])-12363718145)<1000000);
+ assert.ok(validPoint([-1.5,-78.6]));assert.ok(!validPoint([91,0]));
+});
+test('Las nuevas fichas biologicas se conservan localmente con fuentes',()=>{
+ const ctx={window:{}};vm.runInNewContext(read('map/assets/species-study.js'),ctx);const data=ctx.window.BIOSIG_SPECIES_STUDY;
+ for(const n of ['Tremarctos ornatus','Tapirus pinchaque','Panthera onca','Megaptera novaeangliae','Rhizophora mangle','Avicennia germinans','Spizaetus isidori','Leopardus pardalis','Ateles fusciceps']){assert.ok(data[n].family&&data[n].habitat&&data[n].distribution&&data[n].sources.length);}
+});
+test('Cache de fotos opcional con respaldo original y atribucion intacta',()=>{const s=read('map/species-detail.js');assert.match(s,/probeCachedPhoto/);assert.match(s,/return probePhoto\(record.url\)/);assert.match(read('build.mjs'),/cacheReferencePhotos/);});

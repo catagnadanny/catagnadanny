@@ -81,6 +81,11 @@ function probePhoto(url){
   img.onerror=()=>finish(null);img.src=url;
  });
 }
+async function probeCachedPhoto(record){
+ const local=window.BIOSIG_PHOTO_CACHE?.[record.url];
+ if(typeof local==='string'&&/^assets\/reference-photos\/[a-f0-9]{24}\.(?:jpg|png|webp)$/.test(local)){const img=await probePhoto(local);if(img)return img;}
+ return probePhoto(record.url);
+}
 async function showReference(host,record,img,name){
  const caption=record.credit+' · '+record.context;
  const links=[['Fuente de la fotografía',record.source],[record.license,record.licenseURL]];
@@ -216,7 +221,7 @@ async function loadReference(rec,host){
   if(reviewed){
    for(const candidate of [reviewed,...(reviewed.alternatives||[])]){
     if(candidate.scientific!==rec.species.scientific)continue;
-    const img=await probePhoto(candidate.url);
+    const img=await probeCachedPhoto(candidate);
     if(img){await showReference(host,candidate,img,rec.species.scientific);return;}
    }
    // Never fall back to the previously reported jaguar image.
@@ -224,7 +229,7 @@ async function loadReference(rec,host){
    // Other published alternatives may fall back to the licensed exact-taxon catalog.
   }
   const data=await json('assets/inaturalist-photos.json?v=1'),p=catalogPhoto(rec,data);
-  if(p){const img=await probePhoto(p.url);if(img){await showReference(host,{...p,context:p.context+' Selección por taxón, licencia y resolución; revisión visual individual pendiente.'},img,rec.species.scientific);return;}
+  if(p){const img=await probeCachedPhoto(p);if(img){await showReference(host,{...p,context:p.context+' Selección por taxón, licencia y resolución; revisión visual individual pendiente.'},img,rec.species.scientific);return;}
    host.replaceChildren(el('p','La fotografía externa adicional no pudo cargarse en este momento.','sp-note'),link('Consultar observación original',p.observation));return;
   }
   const status=data.entries?.find(e=>e.key===rec.page+':'+rec.kind+':'+rec.index)?.status;

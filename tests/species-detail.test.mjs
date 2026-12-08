@@ -113,7 +113,7 @@ test('Los bloques de estudio ocupan todo el ancho sin una columna vacía',()=>{
  assert.match(css,/\.sp-grid\{display:grid;grid-template-columns:minmax\(0,1fr\);/);
  assert.match(css,/\.sp-grid>\.sp-box\{width:100%;margin-bottom:0\}/);
  assert.match(h,/species-detail\.css\?v=7/);
- assert.match(h,/species-detail\.js\?v=8/);
+ assert.match(h,/species-detail\.js\?v=10/);
  assert.match(s,/main\.replaceChildren\(intro,extra,layout\)/);
 });
 

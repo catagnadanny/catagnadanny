@@ -395,5 +395,171 @@ window.BIOSIG_SPECIES_STUDY = {
         "https://bioweb.bio/plantae/taxa/card?name=Guzmania+dalstroemii&rank=species"
       ]
     ]
+  },
+  "Tremarctos ornatus": {
+    "family": "Ursidae",
+    "description": "Oso de pelaje oscuro, cuerpo robusto y marcas faciales claras variables entre individuos. Es un hábil trepador.",
+    "habitat": "Bosques montanos, incluidos bosques nublados y transiciones hacia pastizales de altura.",
+    "distribution": "Cordillera de los Andes tropicales, incluido Ecuador; en el país ocupa ambientes andinos y sus estribaciones.",
+    "role": "Consume frutos, bromelias y otros recursos vegetales; también puede consumir animales pequeños. Su protección favorece la conservación de hábitats compartidos con otros vertebrados andinos.",
+    "conservation": "La transformación del hábitat, la caza y los conflictos asociados a cultivos y ganado son amenazas documentadas.",
+    "sources": [
+      [
+        "BioWeb · Mamíferos del Ecuador",
+        "https://bioweb.bio/mammalia/taxa/card?name=Tremarctos+ornatus&rank=species"
+      ],
+      [
+        "Smithsonian · Andean bear",
+        "https://nationalzoo.si.edu/es/animals/andean-bear"
+      ]
+    ]
+  },
+  "Tapirus pinchaque": {
+    "family": "Tapiridae",
+    "description": "Tapir de montaña con pelaje oscuro y lanoso, una franja clara alrededor de la boca y hocico flexible.",
+    "habitat": "Bosques y matorrales montanos, páramos y humedales de montaña.",
+    "distribution": "Colombia, Ecuador y Perú, según la evaluación global publicada en 2016.",
+    "role": "Herbívoro que transporta y dispersa semillas durante sus desplazamientos, contribuyendo a la regeneración vegetal.",
+    "conservation": "En peligro (EN), evaluación global UICN realizada en 2014 y publicada en 2016; requiere actualización. Amenazas: caza, expansión agropecuaria y pérdida de hábitat.",
+    "sources": [
+      [
+        "BioWeb · Mamíferos del Ecuador",
+        "https://bioweb.bio/mammalia/taxa/card?name=Tapirus+pinchaque&rank=species"
+      ],
+      [
+        "UICN · evaluación 2016",
+        "https://doi.org/10.2305/IUCN.UK.2016-1.RLTS.T21473A45173922.en"
+      ],
+      [
+        "Smithsonian · Movement of Life",
+        "https://movementoflife.si.edu/species/tapir/"
+      ]
+    ]
+  },
+  "Panthera onca": {
+    "family": "Felidae",
+    "description": "Felino americano de gran tamaño, cabeza robusta y pelaje con manchas en roseta; puede presentar melanismo.",
+    "habitat": "Bosques tropicales y subtropicales, con necesidad de territorios y presas suficientes.",
+    "distribution": "Desde México y América Central hasta el sur de Sudamérica; en Ecuador habita la Costa, Amazonía y estribaciones andinas.",
+    "role": "Depredador de vertebrados que forma parte de las redes tróficas; su conservación exige conectividad entre hábitats.",
+    "conservation": "En peligro (EN) en Ecuador según Tirira (2021); categoría global casi amenazada (NT), citada por BioWeb. Las poblaciones regionales tienen evaluaciones diferenciadas.",
+    "sources": [
+      [
+        "BioWeb · Mamíferos del Ecuador",
+        "https://bioweb.bio/mammalia/taxa/card?name=Panthera+onca&rank=species"
+      ],
+      [
+        "ESPOL · Bosque Protector",
+        "https://www.bosqueprotector.espol.edu.ec/biodiversidad/"
+      ]
+    ]
+  },
+  "Megaptera novaeangliae": {
+    "family": "Balaenopteridae",
+    "description": "Cetáceo con barbas, aletas pectorales muy largas y patrones individuales de pigmentación en la cola.",
+    "habitat": "Aguas oceánicas y costeras; presenta desplazamientos entre áreas de reproducción y alimentación.",
+    "distribution": "Se encuentra en océanos de ambos hemisferios. BioWeb documenta su presencia en aguas del litoral ecuatoriano.",
+    "role": "Consumidor de pequeños peces y crustáceos que filtra del agua; participa en las redes tróficas marinas.",
+    "conservation": "Amenazas documentadas: enmallamiento en artes de pesca, colisiones con embarcaciones y cambios en las condiciones oceánicas. El estado de conservación depende de la población y del ámbito de evaluación.",
+    "sources": [
+      [
+        "BioWeb · Ballena jorobada",
+        "https://bioweb.bio/faunaweb/mammaliaweb/FichaEspecie/Megaptera%20novaeangliae"
+      ],
+      [
+        "NOAA Fisheries · Humpback whale",
+        "https://www.fisheries.noaa.gov/species/humpback-whale"
+      ]
+    ]
+  },
+  "Rhizophora mangle": {
+    "family": "Rhizophoraceae",
+    "description": "Árbol de manglar con hojas opuestas y coriáceas; presenta raíces aéreas de sostén características.",
+    "habitat": "Estuarios y zonas intermareales tropicales, con sustratos fangosos y salinidad variable.",
+    "distribution": "Costas tropicales y subtropicales de América y África occidental; presente en los manglares ecuatorianos.",
+    "role": "Las raíces retienen sedimentos, amortiguan parte de la energía del oleaje y ofrecen refugio a peces juveniles y otros organismos.",
+    "conservation": "Preocupación menor (LC) según la ficha de Kew que remite a UICN. En Ecuador, la conversión de manglares para acuicultura y agricultura afecta al ecosistema.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30061148-2/general-information"
+      ],
+      [
+        "Universidad Nacional de Loja · Bosques Latitud Cero",
+        "https://revistas.unl.edu.ec/index.php/bosques/article/view/827"
+      ]
+    ]
+  },
+  "Avicennia germinans": {
+    "family": "Acanthaceae",
+    "description": "Árbol o arbusto de manglar con hojas de envés pálido y numerosos neumatóforos verticales que sobresalen del sustrato.",
+    "habitat": "Humedales costeros salinos, incluidos sectores intermareales más elevados que los ocupados por el mangle rojo.",
+    "distribution": "Costas tropicales americanas y de África occidental; Kew incluye Ecuador entre sus áreas nativas.",
+    "role": "Los neumatóforos facilitan el intercambio de gases en suelos inundados; sus estructuras radicales participan en la estabilización del sustrato.",
+    "conservation": "Preocupación menor (LC), evaluación UICN de 2021 citada por Kew. La pérdida de ecosistemas de manglar por cambios de uso del suelo constituye una presión regional.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/861125-1"
+      ],
+      [
+        "USA National Phenology Network",
+        "https://mynpn.usanpn.org/npnapps/species/Avicennia/germinans"
+      ],
+      [
+        "Universidad Nacional de Loja · Bosques Latitud Cero",
+        "https://revistas.unl.edu.ec/index.php/bosques/article/view/827"
+      ]
+    ]
+  },
+  "Spizaetus isidori": {
+    "family": "Accipitridae",
+    "description": "Águila andina de gran tamaño y plumaje predominantemente oscuro con tonos castaños.",
+    "habitat": "Bosques montanos húmedos andinos; presenta alta dependencia de ambientes forestales.",
+    "distribution": "Andes desde Colombia y Venezuela hasta Argentina. BirdLife identifica sitios importantes en Ecuador, entre ellos Cayambe Coca y Sangay.",
+    "role": "Rapaz que ocupa un nivel trófico alto y depende de presas vertebradas y de bosques adecuados para reproducirse.",
+    "conservation": "En peligro (EN) a escala global según investigación publicada en 2024. La pérdida de bosque y la persecución directa representan amenazas.",
+    "sources": [
+      [
+        "BirdLife International · ficha de especie",
+        "https://datazone.birdlife.org/species/factsheet/black-and-chestnut-eagle-spizaetus-isidori"
+      ],
+      [
+        "Scientific Reports · investigación de 2024",
+        "https://www.nature.com/articles/s41598-024-63947-3"
+      ]
+    ]
+  },
+  "Leopardus pardalis": {
+    "family": "Felidae",
+    "description": "Felino mediano con pelaje corto y manchas oscuras alargadas; presenta líneas características en cabeza y cuello.",
+    "habitat": "Bosques tropicales y subtropicales y otros ambientes con cobertura vegetal densa.",
+    "distribution": "América, desde el sur de Estados Unidos hasta el norte de Argentina y Uruguay; en Ecuador se encuentra a ambos lados de los Andes.",
+    "role": "Depredador oportunista, principalmente de mamíferos pequeños, además de otras presas; contribuye a las interacciones de las redes tróficas.",
+    "conservation": "Casi amenazado (NT) en Ecuador según Tirira (2021), citado por BioWeb; la misma fuente indica preocupación menor (LC) global. La conservación de cobertura vegetal es relevante para su hábitat.",
+    "sources": [
+      [
+        "BioWeb · Mamíferos del Ecuador",
+        "https://bioweb.bio/mammalia/taxa/card?name=Leopardus+pardalis&rank=species"
+      ]
+    ]
+  },
+  "Ateles fusciceps": {
+    "family": "Atelidae",
+    "description": "Primate arbóreo de extremidades largas, pulgar reducido y cola prensil que utiliza para desplazarse entre ramas.",
+    "habitat": "Bosques tropicales del Chocó y del noroccidente de Ecuador; depende de la continuidad del dosel.",
+    "distribution": "Desde el este de Panamá hacia Colombia y Ecuador occidental, según la ficha de BioWeb.",
+    "role": "La dependencia del dosel y la movilidad arbórea permiten estudiar la importancia ecológica de mantener la conectividad entre fragmentos forestales.",
+    "conservation": "En peligro crítico (CR) en Ecuador según Tirira (2021), citado por BioWeb. La fragmentación y pérdida de conectividad son presiones documentadas.",
+    "sources": [
+      [
+        "BioWeb · Mamíferos del Ecuador",
+        "https://bioweb.bio/mammalia/taxa/card?name=Ateles+fusciceps&rank=species"
+      ],
+      [
+        "Estudio de distribución potencial y fragmentación",
+        "https://doi.org/10.47230/ra.v8i2.145"
+      ]
+    ]
   }
 };
