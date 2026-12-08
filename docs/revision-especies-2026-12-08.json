@@ -2,13 +2,16 @@
   "date": "2026-12-08",
   "summary": {
     "total": 468,
-    "exact": 295,
-    "reference": 46,
-    "pending": 127,
-    "curatedTaxa": 93,
-    "sourceNameNotes": 55,
-    "additionalPublishedVisuals": 4,
-    "recordsWithNewPublishedVisuals": 5
+    "exact": 320,
+    "reference": 51,
+    "pending": 97,
+    "curatedTaxa": 123,
+    "sourceNameNotes": 75,
+    "additionalPublishedVisuals": 5,
+    "recordsWithNewPublishedVisuals": 6,
+    "group": 12,
+    "taxonomicMetadata": 64,
+    "unresolved": 21
   },
   "records": [
     {
@@ -72,7 +75,7 @@
       "kind": "fauna",
       "common": "Zamarrito pechinegro",
       "original": "Eriocnemis nigrivestis",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -336,9 +339,9 @@
       "kind": "fauna",
       "common": "Coral negro",
       "original": "Antipatharia",
-      "status": "pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
+      "nota": "Orden de corales negros, no especie determinada. No se atribuye distribución, amenaza ni fotografía de una especie a todo el grupo.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -392,10 +395,11 @@
       "kind": "fauna",
       "common": "Cuvives",
       "original": "Bartramia longicauda",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2481705"
     },
     {
       "key": "24:fauna:4",
@@ -403,10 +407,11 @@
       "kind": "fauna",
       "common": "Cutín sardinayacu",
       "original": "Pristimantis petersioides",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": true,
+      "fuenteFoto": "https://commons.wikimedia.org/wiki/File:Pristimantis_petersioides_(10.3897-evolsyst.5.62661)_Figure_3.jpg"
     },
     {
       "key": "25:flora:0",
@@ -425,7 +430,7 @@
       "kind": "fauna",
       "common": "Mono araña de vientre amarillo",
       "original": "Ateles belzebuth",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -645,10 +650,11 @@
       "kind": "fauna",
       "common": "Escarabajo coprófago",
       "original": "Ateuchus aeneomicans",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/1086282"
     },
     {
       "key": "28:fauna:4",
@@ -656,10 +662,11 @@
       "kind": "fauna",
       "common": "Guacamayo militar",
       "original": "Ara militaris",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/5959230"
     },
     {
       "key": "28:fauna:5",
@@ -700,7 +707,7 @@
       "kind": "flora",
       "common": "Yawill",
       "original": "Gynoxys fuliginosa",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -799,9 +806,9 @@
       "kind": "fauna",
       "common": "Rana de cristal",
       "original": "Centrolenidae",
-      "status": "pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
+      "nota": "Ranas de cristal: familia de anfibios del orden Anura, no una especie determinada.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -865,10 +872,11 @@
       "kind": "fauna",
       "common": "Anolis de Soini",
       "original": "Anolis soinii",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/7601132"
     },
     {
       "key": "32:flora:0",
@@ -887,10 +895,11 @@
       "kind": "fauna",
       "common": "Colacintillo colinegro",
       "original": "Lesbia victoriae",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/5228496"
     },
     {
       "key": "32:fauna:1",
@@ -986,10 +995,11 @@
       "kind": "fauna",
       "common": "Chorlo semipalmeado",
       "original": "Charadrius semipalmatus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2480295"
     },
     {
       "key": "33:fauna:2",
@@ -997,10 +1007,11 @@
       "kind": "fauna",
       "common": "Zarapito trinador",
       "original": "Numenius phaeopus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2481784"
     },
     {
       "key": "34:flora:0",
@@ -1030,10 +1041,11 @@
       "kind": "fauna",
       "common": "Kiki",
       "original": "Oophaga sylvatica",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2429139"
     },
     {
       "key": "34:fauna:2",
@@ -1052,10 +1064,11 @@
       "kind": "fauna",
       "common": "Perezoso de tres dedos",
       "original": "Bradypus variegatus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2436353"
     },
     {
       "key": "34:fauna:4",
@@ -1063,10 +1076,11 @@
       "kind": "fauna",
       "common": "Búho crestado",
       "original": "Lophostrix cristata",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2497873"
     },
     {
       "key": "35:flora:0",
@@ -1107,10 +1121,11 @@
       "kind": "fauna",
       "common": "Martín pescador",
       "original": "Chloroceryle americana",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2475486"
     },
     {
       "key": "35:fauna:2",
@@ -1140,9 +1155,9 @@
       "kind": "flora",
       "common": "Helecho arborescente",
       "original": "Cyathea spp. / Alsophila spp.",
-      "status": "pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
+      "nota": "Dos géneros de helechos arborescentes. El rótulo no permite determinar qué género o especie corresponde al ejemplar.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -1196,10 +1211,11 @@
       "kind": "fauna",
       "common": "Rana arborícola",
       "original": "Boana cinerascens",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/10039315"
     },
     {
       "key": "37:flora:0",
@@ -1251,10 +1267,11 @@
       "kind": "fauna",
       "common": "Cangrejo rojo de manglar",
       "original": "Ucides occidentalis",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/5971233"
     },
     {
       "key": "37:fauna:4",
@@ -1262,10 +1279,11 @@
       "kind": "fauna",
       "common": "Concha de pata de mula",
       "original": "Anadara tuberculosa",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/5188932"
     },
     {
       "key": "38:flora:0",
@@ -1295,10 +1313,11 @@
       "kind": "fauna",
       "common": "Garceta blanca",
       "original": "Egretta thula",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2480873"
     },
     {
       "key": "38:fauna:1",
@@ -1339,7 +1358,7 @@
       "kind": "flora",
       "common": "Higuerón",
       "original": "Ficus insipida",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -1383,7 +1402,7 @@
       "kind": "fauna",
       "common": "Mono capuchino",
       "original": "Cebus aequatorialis",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -1482,10 +1501,11 @@
       "kind": "flora",
       "common": "Jigua",
       "original": "Ocotea pacifica",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/7467169"
     },
     {
       "key": "41:flora:2",
@@ -1559,10 +1579,11 @@
       "kind": "fauna",
       "common": "Solángel de gorguera",
       "original": "Heliangelus exortis",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2476708"
     },
     {
       "key": "42:fauna:2",
@@ -1570,7 +1591,7 @@
       "kind": "fauna",
       "common": "Tucán andino piquilaminado",
       "original": "Andigena laminirostris",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -1581,10 +1602,11 @@
       "kind": "fauna",
       "common": "Quetzal cabecidorado",
       "original": "Pharomachrus auriceps",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2496720"
     },
     {
       "key": "42:fauna:4",
@@ -1671,7 +1693,7 @@
       "original": "Geranium laxicaule",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null,
+      "nota": "Kew reconoce Geranium laxicaule como especie nativa del occidente de Perú, no de Ecuador. El registro de Río Zuñag exige comprobar el ejemplar y la fuente; no se sustituye por otra especie.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -1680,9 +1702,9 @@
       "kind": "flora",
       "common": "Orquídea",
       "original": "Brachionidium zunagense",
-      "status": "pendiente",
-      "taxonReferencia": null,
-      "nota": null,
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Brachionidium tuberculatum",
+      "nota": "Kew y Colombian Plants made accessible reconocen la sinonimia. Se conserva el rótulo del Atlas.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -1702,10 +1724,11 @@
       "kind": "fauna",
       "common": "Rana cutín de Malli",
       "original": "Pristimantis mallii",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/10641612"
     },
     {
       "key": "44:fauna:1",
@@ -1713,7 +1736,7 @@
       "kind": "fauna",
       "common": "Rana de cristal de Sirena",
       "original": "Nymphargus siren",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -1856,7 +1879,7 @@
       "kind": "fauna",
       "common": "Rana marsupial de Papallacta",
       "original": "Gastrotheca orophylax",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -1878,9 +1901,9 @@
       "kind": "flora",
       "common": "Orquídea del bosque nublado",
       "original": "Pleurothallis spp.",
-      "status": "pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
+      "nota": "El catálogo identifica un género de orquídeas, no una especie determinada. Sus especies se deben estudiar y fotografiar por separado.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -1955,10 +1978,11 @@
       "kind": "fauna",
       "common": "Metalura de Azuay",
       "original": "Metallura baroni",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2476869"
     },
     {
       "key": "48:fauna:1",
@@ -2011,7 +2035,7 @@
       "kind": "fauna",
       "common": "Oso hormiguero gigante",
       "original": "Myrmecophaga tridactyla",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -2067,9 +2091,9 @@
       "kind": "flora",
       "common": "Colca",
       "original": "Miconia spp.",
-      "status": "pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
+      "nota": "El rótulo corresponde a varias especies del género Miconia. No permite escoger una especie concreta ni asignarle una categoría UICN.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -2078,7 +2102,7 @@
       "kind": "fauna",
       "common": "Osornosapo de Simpson",
       "original": "Osornophryne simpsoni",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -2089,10 +2113,11 @@
       "kind": "fauna",
       "common": "Orejivioleta ventriazul",
       "original": "Colibri cyanotus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/9053125"
     },
     {
       "key": "50:fauna:2",
@@ -2100,10 +2125,11 @@
       "kind": "fauna",
       "common": "Candelita de anteojos",
       "original": "Myioborus melanocephalus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2489830"
     },
     {
       "key": "50:fauna:3",
@@ -2122,10 +2148,11 @@
       "kind": "fauna",
       "common": "Cuchuhco",
       "original": "Nasuella olivacea",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2433588"
     },
     {
       "key": "51:fauna:0",
@@ -2178,7 +2205,7 @@
       "kind": "fauna",
       "common": "Rana de cristal de Manduriacu",
       "original": "Nymphargus manduriacu",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -2189,10 +2216,11 @@
       "kind": "fauna",
       "common": "Sapo andino de Tandayapa",
       "original": "Rhaebo olallai",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/8671792"
     },
     {
       "key": "52:flora:0",
@@ -2255,10 +2283,11 @@
       "kind": "fauna",
       "common": "Musaraña marsupial del Azuay",
       "original": "Caenolestes caniventer",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2433364"
     },
     {
       "key": "53:flora:0",
@@ -2266,9 +2295,9 @@
       "kind": "flora",
       "common": "Guarango de agua",
       "original": "Macrolobium spp.",
-      "status": "pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
+      "nota": "Varias especies de Macrolobium, género de Fabaceae. No se puede inferir cuál corresponde al registro.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -2332,10 +2361,11 @@
       "kind": "flora",
       "common": "Quishuar",
       "original": "Buddleja incana",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/7288255"
     },
     {
       "key": "54:fauna:0",
@@ -2343,10 +2373,11 @@
       "kind": "fauna",
       "common": "Vicuña",
       "original": "Lama vicugna",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/9214214"
     },
     {
       "key": "54:fauna:1",
@@ -2387,7 +2418,7 @@
       "kind": "fauna",
       "common": "Colibrí del Chimborazo",
       "original": "Oreotrochilus chimborazo",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -2442,10 +2473,11 @@
       "kind": "fauna",
       "common": "Zorro cangrejero",
       "original": "Cerdocyon thous",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2434584"
     },
     {
       "key": "55:fauna:2",
@@ -2453,10 +2485,11 @@
       "kind": "fauna",
       "common": "Garza blanca",
       "original": "Ardea alba",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/9752617"
     },
     {
       "key": "56:fauna:0",
@@ -2464,9 +2497,9 @@
       "kind": "fauna",
       "common": "Corales",
       "original": "Pocillopora spp.",
-      "status": "pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
+      "nota": "Varias especies del género de corales Pocillopora. La identificación a especie requiere evidencia morfológica y, en algunos casos, genética.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -2530,7 +2563,7 @@
       "kind": "flora",
       "common": "Mortiño",
       "original": "Vaccinium floribundum",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -2552,7 +2585,7 @@
       "kind": "flora",
       "common": "Sacha chocho",
       "original": "Lupinus pubescens",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -2651,10 +2684,11 @@
       "kind": "fauna",
       "common": "Caimán de anteojos",
       "original": "Caiman crocodilus fuscus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/6162966"
     },
     {
       "key": "59:flora:0",
@@ -2697,7 +2731,7 @@
       "original": "",
       "status": "identificacion_pendiente",
       "taxonReferencia": "Psittacara erythrogenys",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "nota": "Correspondencia bibliográfica posible del nombre común; requiere verificar el ejemplar del Atlas.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -2706,10 +2740,11 @@
       "kind": "fauna",
       "common": "Sirirí ventrinegro",
       "original": "Dendrocygna autumnalis",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2498393"
     },
     {
       "key": "59:fauna:4",
@@ -2739,7 +2774,7 @@
       "kind": "flora",
       "common": "Membrillo",
       "original": "Cydonia oblonga",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -2761,10 +2796,11 @@
       "kind": "fauna",
       "common": "Chachalaca cabecirrufa",
       "original": "Ortalis erythroptera",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/5229435"
     },
     {
       "key": "60:fauna:1",
@@ -2772,10 +2808,11 @@
       "kind": "fauna",
       "common": "Tinamú cejiblanco",
       "original": "Crypturellus transfasciatus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2477545"
     },
     {
       "key": "60:fauna:2",
@@ -2783,10 +2820,11 @@
       "kind": "fauna",
       "common": "Carpintero olividorado",
       "original": "Colaptes rubiginosus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/7340161"
     },
     {
       "key": "61:flora:0",
@@ -2827,10 +2865,11 @@
       "kind": "fauna",
       "common": "Pelícano",
       "original": "Pelecanus occidentalis",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/5229158"
     },
     {
       "key": "61:fauna:2",
@@ -3157,10 +3196,11 @@
       "kind": "fauna",
       "common": "Piquero de Nazca",
       "original": "Sula granti",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2480971"
     },
     {
       "key": "67:fauna:4",
@@ -3256,10 +3296,11 @@
       "kind": "fauna",
       "common": "Tiburón tigre",
       "original": "Galeocerdo cuvier",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2418234"
     },
     {
       "key": "69:fauna:1",
@@ -3267,10 +3308,11 @@
       "kind": "fauna",
       "common": "Tiburón martillo festoneado",
       "original": "Sphyrna lewini",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2418789"
     },
     {
       "key": "69:fauna:2",
@@ -3333,10 +3375,11 @@
       "kind": "fauna",
       "common": "Canclón",
       "original": "Anhima cornuta",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2497983"
     },
     {
       "key": "71:fauna:1",
@@ -3344,10 +3387,11 @@
       "kind": "fauna",
       "common": "Murciélago fraternal",
       "original": "Artibeus fraterculus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2433275"
     },
     {
       "key": "71:fauna:2",
@@ -3531,7 +3575,7 @@
       "kind": "flora",
       "common": "Cedro",
       "original": "Cedrela odorata",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -3575,7 +3619,7 @@
       "kind": "fauna",
       "common": "Pájaro paraguas de barbilla larga",
       "original": "Cephalopterus penduliger",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -3586,7 +3630,7 @@
       "kind": "flora",
       "common": "Sande",
       "original": "Brosimum utile",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -3696,10 +3740,11 @@
       "kind": "fauna",
       "common": "Gavilán acanelado",
       "original": "Parabuteo unicinctus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2480410"
     },
     {
       "key": "76:fauna:2",
@@ -3729,7 +3774,7 @@
       "kind": "flora",
       "common": "Chuncho",
       "original": "Cedrelinga cateniformis",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -3740,9 +3785,9 @@
       "kind": "flora",
       "common": "Copal",
       "original": "Protium",
-      "status": "pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
+      "nota": "Género botánico Protium; el rótulo de copal no permite una determinación a nivel de especie.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -3795,10 +3840,11 @@
       "kind": "fauna",
       "common": "Mono ardilla",
       "original": "Saimiri sciureus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2436661"
     },
     {
       "key": "78:fauna:1",
@@ -3806,10 +3852,11 @@
       "kind": "fauna",
       "common": "Tortuga charapa",
       "original": "Podocnemis unifilis",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2442782"
     },
     {
       "key": "78:fauna:2",
@@ -3817,10 +3864,11 @@
       "kind": "fauna",
       "common": "Caimán negro",
       "original": "Melanosuchus niger",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2441409"
     },
     {
       "key": "78:fauna:3",
@@ -3828,10 +3876,11 @@
       "kind": "fauna",
       "common": "Hoatzín",
       "original": "Opisthocomus hoazin",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2496202"
     },
     {
       "key": "78:fauna:4",
@@ -3850,9 +3899,9 @@
       "kind": "flora",
       "common": "Planta carnívora",
       "original": "Drosera spp.",
-      "status": "pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
+      "nota": "Género de plantas carnívoras. El rótulo no identifica una especie concreta; no se asigna categoría de amenaza ni fotografía específica.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -3863,7 +3912,7 @@
       "original": "Hyloxalus jacobuspetersi",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null,
+      "nota": "BIOWEB denomina a este taxón rana cohete de Quito, no rana nodriza del Cóndor. GBIF registra otra combinación taxonómica. Es necesario confirmar el ejemplar asociado a El Cóndor antes de utilizar imágenes o inferir presencia.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -3872,10 +3921,11 @@
       "kind": "fauna",
       "common": "Perico de pecho blanco",
       "original": "Pyrrhura albipectus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2479839"
     },
     {
       "key": "79:fauna:2",
@@ -3883,10 +3933,11 @@
       "kind": "fauna",
       "common": "Vampiro común",
       "original": "Desmodus rotundus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2433298"
     },
     {
       "key": "79:fauna:3",
@@ -3916,9 +3967,9 @@
       "kind": "flora",
       "common": "Drosera Cóndor (planta carnívora)",
       "original": "",
-      "status": "identificacion_pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
+      "nota": "Referencia a plantas carnívoras del género Drosera, sin epíteto específico confirmado. Se mantiene la incertidumbre del rótulo.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -3938,10 +3989,11 @@
       "kind": "fauna",
       "common": "Murciélago frutero plateado",
       "original": "Artibeus glaucus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2433262"
     },
     {
       "key": "80:fauna:1",
@@ -3982,9 +4034,9 @@
       "kind": "flora",
       "common": "Bambú enano",
       "original": "Neurolepis asymmetrica",
-      "status": "pendiente",
-      "taxonReferencia": null,
-      "nota": null,
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Chusquea asymmetrica",
+      "nota": "Kew reconoce una sinonimia homotípica; se conserva el nombre del Atlas.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -3993,10 +4045,11 @@
       "kind": "fauna",
       "common": "Colibrí solángel real",
       "original": "Heliangelus regalis",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2476709"
     },
     {
       "key": "81:fauna:1",
@@ -4004,10 +4057,11 @@
       "kind": "fauna",
       "common": "Colibrí lucero",
       "original": "Heliangelus micraster",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2476695"
     },
     {
       "key": "81:fauna:2",
@@ -4037,7 +4091,7 @@
       "kind": "fauna",
       "common": "Rana torrente del Cóndor",
       "original": "Hyloscirtus condor",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -4059,10 +4113,11 @@
       "kind": "flora",
       "common": "Canelo negro",
       "original": "Ocotea floribunda",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/3034082"
     },
     {
       "key": "82:flora:2",
@@ -4081,10 +4136,11 @@
       "kind": "fauna",
       "common": "Mono lanudo",
       "original": "Lagothrix lagothricha",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/5786085"
     },
     {
       "key": "82:fauna:1",
@@ -4114,7 +4170,7 @@
       "kind": "flora",
       "common": "Orquídea del cráter",
       "original": "Pleurothallis truncata",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -4204,7 +4260,7 @@
       "original": "Clusia flavoflora",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null,
+      "nota": "La Prefectura del Carchi documenta este nombre vernáculo y científico en su consulta de 2016; no se ha confirmado su nombre aceptado en una fuente taxonómica. Se conserva la denominación original.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -4257,9 +4313,9 @@
       "kind": "flora",
       "common": "Yumbingue",
       "original": "Tococa guianensis",
-      "status": "pendiente",
-      "taxonReferencia": null,
-      "nota": null,
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Miconia tococa",
+      "nota": "Kew trata esta denominación como sinónimo del nombre aceptado.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -4268,10 +4324,11 @@
       "kind": "fauna",
       "common": "Cutín silvador",
       "original": "Pristimantis phoxocephalus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2425439"
     },
     {
       "key": "85:fauna:1",
@@ -4312,7 +4369,7 @@
       "kind": "flora",
       "common": "Sarar",
       "original": "Weinmannia fagaroides",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -4521,10 +4578,11 @@
       "kind": "fauna",
       "common": "Gallo de la peña andino",
       "original": "Rupicola peruvianus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/5230374"
     },
     {
       "key": "89:fauna:1",
@@ -4587,10 +4645,11 @@
       "kind": "fauna",
       "common": "Zamarrito pechiblanco",
       "original": "Eriocnemis alinae",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/5228531"
     },
     {
       "key": "90:fauna:1",
@@ -4598,10 +4657,11 @@
       "kind": "fauna",
       "common": "Picoespina arcoíris",
       "original": "Chalcostigma herrani",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2476805"
     },
     {
       "key": "90:fauna:2",
@@ -4609,10 +4669,11 @@
       "kind": "fauna",
       "common": "Tángara de montaña de pecho negro",
       "original": "Buthraupis eximia",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2488298"
     },
     {
       "key": "90:fauna:3",
@@ -4664,9 +4725,9 @@
       "kind": "flora",
       "common": "Orquídeas de altura",
       "original": "Pleurothallis",
-      "status": "pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
+      "nota": "El nombre corresponde a un género de orquídeas. No se puede identificar una especie por el rótulo.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -4708,9 +4769,9 @@
       "kind": "fauna",
       "common": "Cutín Tik Tik",
       "original": "Pristimantis tikbit",
-      "status": "pendiente",
-      "taxonReferencia": null,
-      "nota": null,
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Pristimantis tiktik",
+      "nota": "La descripción original de 2018 utiliza Pristimantis tiktik; el rótulo tikbit requiere corrección editorial, sin reidentificar el ejemplar.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -4730,10 +4791,11 @@
       "kind": "fauna",
       "common": "Pava andina",
       "original": "Penelope montagnii",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2482198"
     },
     {
       "key": "92:fauna:3",
@@ -4774,10 +4836,11 @@
       "kind": "flora",
       "common": "Chonta",
       "original": "Bactris gasipaes",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2733060"
     },
     {
       "key": "93:fauna:0",
@@ -4785,10 +4848,11 @@
       "kind": "fauna",
       "common": "Rana de cristal de María Elena",
       "original": "Chimerella mariaelenae",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/10860177"
     },
     {
       "key": "93:fauna:1",
@@ -4796,7 +4860,7 @@
       "kind": "fauna",
       "common": "Tapir amazónico",
       "original": "Tapirus terrestris",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -4972,9 +5036,9 @@
       "kind": "flora",
       "common": "Orquídea",
       "original": "Teagueya spp.",
-      "status": "pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
+      "nota": "Género de orquídeas Teagueya, sin identificación a especie. Consultar el catálogo botánico; no se asigna distribución específica.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -4983,10 +5047,11 @@
       "kind": "flora",
       "common": "Sangre de drago",
       "original": "Croton lechleri",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/3057776"
     },
     {
       "key": "96:fauna:0",
@@ -5005,10 +5070,11 @@
       "kind": "fauna",
       "common": "Estrella de garganta azul",
       "original": "Oreotrochilus cyanolaemus",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/10734190"
     },
     {
       "key": "96:fauna:2",
@@ -5027,7 +5093,7 @@
       "kind": "fauna",
       "common": "Cutín de la Candelaria",
       "original": "Pristimantis bellae",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
       "nota": null,
       "fotoReferenciaPublicada": false
@@ -5104,9 +5170,9 @@
       "kind": "flora",
       "common": "Guayacán",
       "original": "Tabebuia billbergii",
-      "status": "pendiente",
-      "taxonReferencia": null,
-      "nota": null,
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Handroanthus billbergii",
+      "nota": "Kew registra el nombre como sinónimo; no se asigna la subespecie a este registro.",
       "fotoReferenciaPublicada": false
     },
     {
@@ -5115,10 +5181,11 @@
       "kind": "fauna",
       "common": "Perico cachetirojo",
       "original": "Psittacara erythrogenys",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/7947677"
     },
     {
       "key": "98:fauna:1",
@@ -5137,10 +5204,11 @@
       "kind": "fauna",
       "common": "Perico macareño",
       "original": "Brotogeris pyrrhoptera",
-      "status": "pendiente",
+      "status": "metadatos_taxonomicos",
       "taxonReferencia": null,
       "nota": null,
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "fuenteTaxonomica": "https://www.gbif.org/species/2479580"
     },
     {
       "key": "98:fauna:3",
@@ -5165,5 +5233,5 @@
       "fotoReferenciaPublicada": false
     }
   ],
-  "updateNotes": "Ampliación 2: fuentes científicas y visuales publicadas; se distinguen referencias provisionales de identificación. No se han alterado los catálogos originales."
+  "updateNotes": "Ampliación 3: síntesis de fuentes consultadas, metadatos taxonómicos GBIF obtenidos el 8 de diciembre de 2026 y referencias a grupos sin determinación específica. Los metadatos y grupos no cuentan como síntesis biológicas completas. Se excluyen las listas de localidades devueltas por la API por contener valores incoherentes. No se sustituyen las identificaciones originales."
 }

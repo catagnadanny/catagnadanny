@@ -117,6 +117,15 @@ function reviewedPhoto(rec){
  return Object.hasOwn(VISUALLY_REVIEWED_PHOTOS,rec.species.scientific)?VISUALLY_REVIEWED_PHOTOS[rec.species.scientific]:null;
 }
 const PUBLISHED_SPECIES_PHOTOS=Object.freeze({
+"Pristimantis petersioides": {
+    "scientific": "Pristimantis petersioides",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pristimantis_petersioides_(10.3897-evolsyst.5.62661)_Figure_3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pristimantis_petersioides_(10.3897-evolsyst.5.62661)_Figure_3.jpg",
+    "credit": "Juan Carlos Sánchez (vistas vivas A/B) y Julio C. Carrión-Olmedo (vistas preservadas C/D); Carrión-Olmedo y Ron (2021), Evolutionary Systematics",
+    "license": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "context": "Lámina original del holotipo, incluye vistas del ejemplar vivo y preservado; sin modificaciones. Ver descripción DOI 10.3897/evolsyst.5.62661."
+  },
 "Centrolene zarza": {
     "scientific": "Centrolene zarza",
     "url": "https://binary.pensoft.net/fig/814297/oo/file.jpg",
@@ -407,9 +416,13 @@ function start(){
  const direct=!rec.nameReview&&!nameReview?.blockReference?window.BIOSIG_SPECIES_STUDY?.[name]:null;
  const related=!rec.nameReview&&nameReview?.taxon?window.BIOSIG_SPECIES_STUDY?.[nameReview.taxon]:null;
  const curated=direct||related||null;
+ const gbifOffline=!rec.nameReview&&!nameReview?.blockReference?window.BIOSIG_GBIF_SNAPSHOT?.[name]:null;
+ const group=nameReview?.group;
  if(!referenceAllowed(rec)&&curated?.photoSources){extra.append(el('p',curated.photoNote||'Consultar referencias visuales externas.','sp-note'));appendSources(extra,curated.photoSources);}
  const learning=box('Información biológica');const dl=el('dl',null,'sp-info-list');
- const family=addField(dl,'Familia',curated?.family),description=addField(dl,'Descripción e identificación',curated?.description),habitat=addField(dl,'Hábitat',curated?.habitat),distribution=addField(dl,'Distribución',curated?.distribution),role=addField(dl,'Función ecológica',curated?.role),conservation=addField(dl,'Conservación y amenazas',curated?.conservation);
+ const family=addField(dl,'Familia',curated?.family||gbifOffline?.family),description=addField(dl,'Descripción e identificación',curated?.description||group?.description),habitat=addField(dl,'Hábitat',curated?.habitat||(gbifOffline?.habitats?.length?gbifOffline.habitats.join(', ')+' (clasificación general de GBIF, consultada el 8 de diciembre de 2026).':null)),distribution=addField(dl,'Distribución',curated?.distribution||group?.distribution),role=addField(dl,'Función ecológica',curated?.role),conservation=addField(dl,'Conservación y amenazas',curated?.conservation);
+ if(group){learning.append(el('p','Nivel de identificación del Atlas: '+group.rank+'. La información corresponde al grupo, no a una especie determinada.','sp-note'));appendSources(learning,[group.source]);}
+ if(!curated&&gbifOffline)learning.append(el('p','Ficha parcial: metadatos taxonómicos almacenados localmente. La descripción, distribución, función ecológica y amenazas específicas aún necesitan fuentes.','sp-note'));
  if(!direct&&related)learning.append(el('p','Síntesis del taxón de referencia, no una identificación confirmada del ejemplar original.','sp-note'));
  learning.append(dl);if(curated?.sources){learning.append(el('h3','Fuentes de esta síntesis'));appendSources(learning,curated.sources);}
  layout.append(learning);
@@ -418,6 +431,17 @@ function start(){
  const snapshot=window.BIOSIG_SPECIES_REFERENCE_INDEX?.[name];
  if(!curated&&name&&!rec.nameReview&&isBinomial(name)){const pending=el('p','Síntesis local pendiente de revisión editorial. Consulta el nombre en las fuentes taxonómicas; sus resultados no demuestran presencia en el área.','sp-note');pending.append(document.createTextNode(' '),link('Buscar en GBIF','https://www.gbif.org/species/search?q='+encodeURIComponent(name)));if(rec.kind==='flora')pending.append(document.createTextNode(' · '),link('Buscar en Kew POWO','https://powo.science.kew.org/results?q='+encodeURIComponent(name)));taxonomyBox.append(pending);}
  if(snapshot&&!rec.nameReview){const offline=el('p','Referencia taxonómica del catálogo local, verificada el '+snapshot.date+': ','sp-note');offline.append(link('iNaturalist · '+name,'https://www.inaturalist.org/taxa/'+snapshot.id));taxonomyBox.append(offline);}
+ if(gbifOffline){
+ const local=el('dl',null,'sp-info-list');
+ for(const [label,k] of [['Reino','kingdom'],['Filo o división','phylum'],['Clase','class'],['Orden','order'],['Familia','family']])if(gbifOffline[k])addField(local,label,gbifOffline[k]);
+ addField(local,'Nombre consultado',gbifOffline.name);
+ addField(local,'Nombre canónico indicado por GBIF',gbifOffline.canonical);
+ addField(local,'Estado del nombre según GBIF',gbifOffline.status==='ACCEPTED'?'Aceptado':'Sinónimo (no sustituye el rótulo del Atlas)');
+ taxonomy.replaceChildren(local);
+ refs.append(el('p','Metadatos GBIF guardados el 8 de diciembre de 2026. No constituyen evidencia de presencia en el área protegida. La taxonomía puede diferir entre fuentes.','sp-note'),link('Registro del nombre en GBIF','https://www.gbif.org/species/'+gbifOffline.matchedKey),document.createTextNode(' · '),link('Nombre aceptado en GBIF','https://www.gbif.org/species/'+gbifOffline.key));
+ const red={LEAST_CONCERN:'LC · Preocupación menor',NEAR_THREATENED:'NT · Casi amenazada',VULNERABLE:'VU · Vulnerable',ENDANGERED:'EN · En peligro',CRITICALLY_ENDANGERED:'CR · En peligro crítico',DATA_DEFICIENT:'DD · Datos insuficientes'};
+ if(gbifOffline.status==='ACCEPTED'&&Object.hasOwn(red,gbifOffline.category)){conservation.append(el('p','Categoría global referida por el servicio GBIF: '+red[gbifOffline.category]+'. Fecha de evaluación no disponible en la respuesta; contrasta la evaluación original.','sp-note'),link('Consultar evaluación de la UICN','https://www.iucnredlist.org/search?query='+encodeURIComponent(name)));}
+ }
  taxonomyBox.append(status,taxonomy,refs);layout.append(taxonomyBox);
  const wiki=box('Descripción general complementaria');wiki.hidden=true;layout.append(wiki);
  const activity=box('Aprende con esta ficha','sp-activity');activity.append(el('p',rec.kind==='flora'?'Observa las características de la planta. ¿Qué relación puedes proponer entre su forma y el ambiente? Contrasta tu explicación con una fuente.':'Observa los rasgos del animal. ¿Qué relación puede existir entre ellos, su alimentación y el ambiente? Contrasta tu explicación con una fuente.'),el('p','Registra nombre, área, fuente y fecha. Distingue la observación de la imagen, el dato documentado y tu hipótesis.'));layout.append(activity);

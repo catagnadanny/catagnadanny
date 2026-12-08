@@ -1738,5 +1738,525 @@ window.BIOSIG_SPECIES_STUDY = {
       ]
     ],
     "reviewedAt": "2026-12-08"
+  },
+  "Pristimantis petersioides": {
+    "family": "Strabomantidae",
+    "description": "Rana terrestre del grupo lacrimosus, delimitada en 2021 mediante evidencia genética y morfológica. El material tipo incluye ejemplares del Parque Nacional Sangay.",
+    "habitat": "Bosques montanos y piemontanos orientales.",
+    "distribution": "Endémica de Ecuador; BIOWEB registra Napo, Pastaza y Morona Santiago.",
+    "role": "El artículo documenta el grupo de desarrollo directo; permite contrastar la reproducción terrestre con la de otros anfibios.",
+    "conservation": "BIOWEB cita la evaluación nacional de 2021 como vulnerable (VU); la ficha indica que no había evaluación global en su actualización de 2022.",
+    "sources": [
+      [
+        "BIOWEB · Anfibios del Ecuador",
+        "https://bioweb.bio/faunaweb/amphibiaweb/FichaEspecie/Pristimantis%20petersioides"
+      ],
+      [
+        "Carrión-Olmedo y Ron (2021)",
+        "https://doi.org/10.3897/evolsyst.5.62661"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Gastrotheca orophylax": {
+    "family": "Hemiphractidae",
+    "description": "Rana marsupial verde, de tamaño mediano a grande; la hembra porta los embriones en una bolsa dorsal.",
+    "habitat": "Bosques nublados y subpáramos; también sitios modificados próximos a bosque.",
+    "distribution": "Vertiente oriental andina de Ecuador y Colombia; BIOWEB registra 2620–3074 m.",
+    "role": "Su reproducción ilustra cuidado parental y desarrollo de los embriones en la bolsa materna.",
+    "conservation": "BIOWEB cita NT en Ecuador (2021) y VU en la Lista Roja global consultada; señala fragmentación, agricultura y deforestación.",
+    "sources": [
+      [
+        "BIOWEB · Anfibios del Ecuador",
+        "https://bioweb.bio/faunaweb/amphibiaweb/FichaEspecie/Gastrotheca%20orophylax"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Osornophryne simpsoni": {
+    "family": "Bufonidae",
+    "description": "Sapo pequeño con diferencias de coloración entre sexos y dedos externos del pie relativamente largos.",
+    "habitat": "No se obtuvo información específica de hábitat en el extracto consultado.",
+    "distribution": "BIOWEB documenta localidades de registro en Ecuador; consultar su mapa.",
+    "role": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/amphibia/taxa/card?name=Osornophryne+simpsoni&rank=species"
+      ],
+      [
+        "BIOWEB · mapa",
+        "https://bioweb.bio/amphibia/taxa/maps?name=Osornophryne+simpsoni&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Hyloscirtus condor": {
+    "family": "Hylidae",
+    "description": "Rana de torrente grande, con hocico corto, dorso pardo canela punteado de amarillo y discos digitales anchos.",
+    "habitat": "Ambientes asociados a torrentes; no se deduce un rango altitudinal sin consultar la descripción completa.",
+    "distribution": "BIOWEB documenta la distribución ecuatoriana de este taxón de la cordillera del Cóndor.",
+    "role": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/amphibia/taxa/card?name=Hyloscirtus+condor&rank=species"
+      ],
+      [
+        "BIOWEB · mapa",
+        "https://bioweb.bio/amphibia/taxa/maps?name=Hyloscirtus+condor&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Nymphargus siren": {
+    "family": "Centrolenidae",
+    "description": "Rana de talla pequeña con dorso verde salpicado de amarillo, vientre parcialmente translúcido y huesos verdes.",
+    "habitat": "Bosques nublados de la vertiente amazónica andina; machos documentados vocalizando sobre hojas.",
+    "distribution": "BIOWEB registra Ecuador y Colombia, entre 1410 y 2000 m. ASW incluye además Perú en su tratamiento; consultar la diferencia de criterios.",
+    "role": "La vocalización sobre vegetación permite estudiar la relación entre reproducción y microhábitat.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "BIOWEB · ficha",
+        "https://biowebecuador.azurewebsites.net/faunaweb/amphibiaweb/FichaEspecie/Nymphargus%20siren"
+      ],
+      [
+        "American Museum of Natural History · Amphibian Species of the World",
+        "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Centrolenidae/Centroleninae/Nymphargus/Nymphargus-siren"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Nymphargus manduriacu": {
+    "family": "Centrolenidae",
+    "description": "Rana de cristal de dorso verdoso con puntos amarillos y dedos con discos ensanchados; descrita formalmente en 2019.",
+    "habitat": "Quebradas de bosque andino occidental.",
+    "distribution": "Endémica de Ecuador; los registros de la descripción se sitúan en la reserva Río Manduriacu, Imbabura, aproximadamente 1215–1250 m.",
+    "role": "Las vocalizaciones y la asociación con vegetación ribereña están documentadas en la descripción científica.",
+    "conservation": "La publicación original señala amenazas asociadas a la minería y a la reducida distribución conocida; no se estima población actual.",
+    "sources": [
+      [
+        "Guayasamin et al. (2019) · PeerJ",
+        "https://doi.org/10.7717/peerj.6400"
+      ],
+      [
+        "American Museum of Natural History · Amphibian Species of the World",
+        "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Centrolenidae/Centroleninae/Nymphargus/Nymphargus-manduriacu"
+      ]
+    ],
+    "reviewedAt": "2026-12-08",
+    "photoNote": "La publicación original incluye fotografías del holotipo y paratipos. Consulte sus figuras directamente; no se importa una copia sin verificar el archivo de imagen.",
+    "photoSources": [
+      [
+        "PeerJ · figuras del artículo original",
+        "https://doi.org/10.7717/peerj.6400"
+      ]
+    ]
+  },
+  "Pristimantis bellae": {
+    "family": "Strabomantidae",
+    "description": "Rana pequeña con tubérculos cónicos alrededor de ojos y extremidades, dorso de color variable y grandes manchas blancas sobre vientre oscuro.",
+    "habitat": "Bosques montanos y nublados de la vertiente amazónica.",
+    "distribution": "Endémica de Ecuador; ASW sitúa la especie en Tungurahua, Napo y Pastaza, entre 1358 y 2791 m. Su localidad tipo es Cerro Candelaria.",
+    "role": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "conservation": "La descripción de 2012 destaca la relevancia de la conservación del corredor Llanganates–Sangay.",
+    "sources": [
+      [
+        "Reyes-Puig y Yánez-Muñoz (2012)",
+        "https://doi.org/10.1590/S0031-10492012000600001"
+      ],
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/amphibia/taxa/card?name=Pristimantis+bellae&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Pristimantis tiktik": {
+    "family": "Strabomantidae",
+    "description": "Rana diminuta descrita en 2018, con piel dorsal tuberculada y diferencias de color entre sexos. Los machos adultos de la serie tipo midieron aproximadamente 16–18 mm.",
+    "habitat": "Ambientes altoandinos del sur de Ecuador.",
+    "distribution": "La descripción científica documenta Saraguro, Loja, a unos 3094–3300 m.",
+    "role": "El nombre alude al sonido de su vocalización; la especie es útil para estudiar comunicación y microhábitats de anfibios.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "Székely et al. (2018) · PLOS ONE",
+        "https://doi.org/10.1371/journal.pone.0202332"
+      ],
+      [
+        "Artículo de acceso abierto",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6114709/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08",
+    "photoNote": "La publicación original dispone de láminas fotográficas del ejemplar tipo. No se asocia automáticamente una fotografía a la denominación tikbit del Atlas.",
+    "photoSources": [
+      [
+        "PLOS ONE · fotografías de la descripción",
+        "https://doi.org/10.1371/journal.pone.0202332"
+      ],
+      [
+        "Wikimedia Commons · archivos del taxón",
+        "https://commons.wikimedia.org/wiki/Category:Pristimantis_tiktik"
+      ]
+    ]
+  },
+  "Ateles belzebuth": {
+    "family": "Atelidae",
+    "description": "Primate de extremidades largas, pulgar reducido y pelaje oscuro con vientre claro.",
+    "habitat": "Bosques amazónicos y otros bosques tropicales de su rango.",
+    "distribution": "Amazonía ecuatoriana y regiones vecinas de Colombia, Venezuela, Perú y Brasil.",
+    "role": "Su locomoción arbórea permite estudiar conectividad del dosel; no se infiere una observación local de dispersión.",
+    "conservation": "La información histórica de 2011 indica EN; el registro taxonómico de GBIF debe contrastarse con una evaluación actual y fechada.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Ateles+belzebuth&rank=species"
+      ],
+      [
+        "BIOWEB · distribución",
+        "https://bioweb.bio/mammalia/taxa/maps?name=Ateles+belzebuth&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Cebus aequatorialis": {
+    "family": "Cebidae",
+    "description": "Capuchino de pelaje dorsal rufo claro, cara blanquecina y banda frontal más oscura.",
+    "habitat": "Bosques del occidente ecuatoriano.",
+    "distribution": "BIOWEB documenta el taxón ecuatoriano; la delimitación de su rango debe consultarse en su ficha.",
+    "role": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Cebus+aequatorialis&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Myrmecophaga tridactyla": {
+    "family": "Myrmecophagidae",
+    "description": "Mamífero de cuerpo grande, hocico alargado y una franja oscura bordeada de blanco sobre hombro y tronco.",
+    "habitat": "Bosques húmedos y pastizales, con preferencia por ambientes que mantienen recursos y refugios.",
+    "distribution": "América tropical y subtropical. BIOWEB señala registros ecuatorianos amazónicos y occidentales; los registros de occidente son escasos y algunos no confirmados.",
+    "role": "Consumidor especializado de hormigas y termitas; forma parte de las redes tróficas terrestres.",
+    "conservation": "BIOWEB cita VU para la evaluación nacional de 2021 y global; el estado de poblaciones occidentales requiere evidencia adicional.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Myrmecophaga+tridactyla&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Tapirus terrestris": {
+    "family": "Tapiridae",
+    "description": "Tapir de cuerpo cilíndrico, hocico móvil, pelaje corto oscuro y crías con bandas claras.",
+    "habitat": "Bosques amazónicos de tierra firme e inundables, pantanos y bosques de galería.",
+    "distribution": "Tierras bajas de Sudamérica oriental; BIOWEB documenta Amazonía ecuatoriana y estribaciones bajas de los Andes.",
+    "role": "Consume frutos, brotes y ramas tiernas; puede transportar semillas y abrir senderos utilizados por otros animales.",
+    "conservation": "BIOWEB cita EN en Ecuador (2021) y VU global. La caza y la baja tasa reproductiva limitan la recuperación.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Tapirus+terrestris&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Eriocnemis nigrivestis": {
+    "family": "Trochilidae",
+    "description": "Colibrí de unos 8–9 cm; el macho tiene pecho negro, brillo púrpura en la garganta y plumones blancos en las patas.",
+    "habitat": "Bosques montanos y bordes de bosque andino; consultar la ficha para localidades específicas.",
+    "distribution": "BIOWEB documenta registros ecuatorianos; no se deduce presencia actual en toda Cotacachi Cayapas.",
+    "role": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Eriocnemis+nigrivestis&rank=species"
+      ],
+      [
+        "BIOWEB · mapa",
+        "https://bioweb.bio/aves/taxa/maps?name=Eriocnemis+nigrivestis&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Oreotrochilus chimborazo": {
+    "family": "Trochilidae",
+    "description": "Colibrí altoandino de la familia Trochilidae; la ficha cartográfica y el material fotográfico permiten contrastar su identificación.",
+    "habitat": "Pastizales tropicales de altura; BirdLife lo caracteriza como migrante altitudinal y no dependiente del bosque.",
+    "distribution": "Andes; BirdLife reconoce sitios ecuatorianos como Chimborazo, Cotopaxi, Antisana y Cajas.",
+    "role": "La relación entre aves y vegetación de páramo puede investigarse mediante observación y fuentes complementarias.",
+    "conservation": "BirdLife: preocupación menor (LC), evaluación global 2025. Número de individuos maduros y tendencia poblacional indicados como desconocidos.",
+    "sources": [
+      [
+        "BirdLife · evaluación 2025",
+        "https://datazone.birdlife.org/species/factsheet/ecuadorian-hillstar-oreotrochilus-chimborazo"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Andigena laminirostris": {
+    "family": "Ramphastidae",
+    "description": "Tucán de unos 42–44 cm, con placa amarilla sobre el pico, cabeza oscura y pecho gris azulado.",
+    "habitat": "Ambientes andinos occidentales; BIOWEB distingue su rango del de otros tucanes andinos.",
+    "distribution": "BIOWEB documenta su distribución en Ecuador occidental.",
+    "role": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Andigena+laminirostris&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Cephalopterus penduliger": {
+    "family": "Cotingidae",
+    "description": "Ave negra de tamaño mediano; el macho presenta una cresta prominente y una larga estructura plumosa que cuelga del cuello. La hembra tiene estas estructuras menos desarrolladas.",
+    "habitat": "Ambientes forestales del occidente tropical; consultar la ficha completa para el rango.",
+    "distribution": "BIOWEB documenta registros ecuatorianos y mapas.",
+    "role": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Cephalopterus+penduliger&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Gynoxys fuliginosa": {
+    "family": "Asteraceae",
+    "description": "Arbusto o árbol pequeño del género Gynoxys.",
+    "habitat": "Ambientes andinos de montaña; el rango de elevación publicado por Kew para Colombia es 1600–3830 m, no se extrapola al registro ecuatoriano.",
+    "distribution": "Nativa de Colombia y Ecuador según Kew.",
+    "role": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:211117-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Ficus insipida": {
+    "family": "Moraceae",
+    "description": "Árbol conocido como higuerón, con nombre aceptado en Kew.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "Desde México hasta América tropical meridional, incluido Ecuador.",
+    "role": "Kew documenta su uso como alimento animal; las interacciones específicas requieren fuente adicional.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:853024-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Pleurothallis truncata": {
+    "family": "Orchidaceae",
+    "description": "Orquídea epífita; Kew reconoce el nombre y registra Acronia truncata como sinónimo.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "Nativa de Ecuador según Kew.",
+    "role": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:653735-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Chusquea asymmetrica": {
+    "family": "Poaceae",
+    "description": "Bambú perenne, de rizomas cortos y tallos leñosos erectos; Kew registra Neurolepis asymmetrica como sinónimo.",
+    "habitat": "Bioma tropical montano.",
+    "distribution": "Ecuador, Perú y Bolivia.",
+    "role": "Forma parte de la vegetación montana; no se atribuyen funciones específicas sin fuente.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77105867-1"
+      ],
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:307013-2"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Miconia tococa": {
+    "family": "Melastomataceae",
+    "description": "Planta tropical del género Miconia; Kew reconoce Tococa guianensis como sinónimo.",
+    "habitat": "Bioma tropical húmedo; puede ocupar diversos tipos de cobertura.",
+    "distribution": "Desde el sur de México hasta Sudamérica tropical, incluido Ecuador.",
+    "role": "Kew documenta usos ambientales y alimentarios; no se asigna una función específica local.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77207761-1"
+      ],
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:576582-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Handroanthus billbergii": {
+    "family": "Bignoniaceae",
+    "description": "Árbol denominado guayacán; Kew acepta Handroanthus billbergii y reconoce Tabebuia billbergii como sinónimo.",
+    "habitat": "Bioma tropical; la subespecie ampla se asocia al bioma tropical estacionalmente seco.",
+    "distribution": "Desde el Caribe hasta el norte de Perú. Kew indica que la subespecie ampla es nativa de Ecuador y Perú; no se asigna una subespecie al registro del Atlas sin evidencia.",
+    "role": "Kew documenta usos ambientales y como alimento animal.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77085061-1"
+      ],
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77085062-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Brachionidium tuberculatum": {
+    "family": "Orchidaceae",
+    "description": "Orquídea epífita; Kew acepta el nombre Brachionidium tuberculatum e incluye B. zunagense en su sinonimia.",
+    "habitat": "Bioma tropical húmedo; el catálogo colombiano lo registra en los Andes.",
+    "distribution": "Sudamérica occidental y noroccidente de Venezuela, incluido Ecuador.",
+    "role": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:617910-1"
+      ],
+      [
+        "Colombian Plants made accessible · sinonimia",
+        "https://colplanta.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A617910-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Weinmannia fagaroides": {
+    "family": "Cunoniaceae",
+    "description": "Arbusto o árbol del género Weinmannia, denominado sarar en el catálogo.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "América Central y Sudamérica tropical, incluido Ecuador.",
+    "role": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:268190-2"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Cedrela odorata": {
+    "family": "Meliaceae",
+    "description": "Árbol de tronco recto y hojas compuestas; flores pequeñas verdosas en inflorescencias ramificadas.",
+    "habitat": "Bioma tropical estacionalmente seco según Kew.",
+    "distribution": "Nativo de México y América tropical, incluido Ecuador; su rango introducido se distingue del nativo.",
+    "role": "Kew documenta usos ambientales y como alimento de invertebrados.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:51010-2"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Brosimum utile": {
+    "family": "Moraceae",
+    "description": "Árbol del género Brosimum, denominado sande o árbol de leche.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "Kew incluye Ecuador entre sus territorios nativos y reconoce varias subespecies; no se asigna una de ellas al registro del Atlas.",
+    "role": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:582724-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Cedrelinga cateniformis": {
+    "family": "Fabaceae",
+    "description": "Árbol tropical, único representante aceptado del género Cedrelinga en Kew.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "Sudamérica tropical, incluido Ecuador.",
+    "role": "Kew documenta usos ambientales y aprovechamiento de madera.",
+    "conservation": "Kew enlaza la evaluación UICN LC y la información de 2021; no equivale a una evaluación del bosque local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:51040-2"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Vaccinium floribundum": {
+    "family": "Ericaceae",
+    "description": "Arbusto o árbol de montaña llamado mortiño.",
+    "habitat": "Bioma tropical montano.",
+    "distribution": "Desde Costa Rica hasta los Andes meridionales, incluido Ecuador.",
+    "role": "Kew documenta uso alimentario humano y animal; permite estudiar relaciones entre frutos y consumidores.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:858930-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Lupinus pubescens": {
+    "family": "Fabaceae",
+    "description": "Subarbusto del género Lupinus, conocido como sacha chocho.",
+    "habitat": "Bioma subtropical según Kew.",
+    "distribution": "Nativo de Colombia, Ecuador, Bolivia y Venezuela.",
+    "role": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "conservation": "Sin información específica documentada en las fuentes revisadas; no se deduce una función, amenaza ni población local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:504972-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Cydonia oblonga": {
+    "family": "Rosaceae",
+    "description": "Árbol frutal llamado membrillo; Kew reconoce el nombre científico.",
+    "habitat": "Bioma templado.",
+    "distribution": "Su rango nativo va del Cáucaso a Asia central; no es nativo de Ecuador según Kew. Su presencia en el parque urbano requiere verificar que el rótulo se refiere a una planta cultivada.",
+    "role": "Especie frutal utilizada como alimento; no se la presenta como elemento endémico del Ecuador.",
+    "conservation": "Kew enlaza una categoría global LC; no se deduce que sea invasora ni que exista población silvestre local.",
+    "sources": [
+      [
+        "Royal Botanic Gardens, Kew · POWO",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:724549-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
   }
 };

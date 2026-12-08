@@ -223,11 +223,12 @@ window.BIOSIG_NAME_REVIEW = {
   "59:fauna:2": {
     "taxon": "Psittacara erythrogenys",
     "source": [
-      "BioWeb Ecuador · PUCE",
-      "https://bioweb.bio/aves/taxa/card?name=Psittacara+erythrogenys&rank=species"
+      "GBIF · nombre original consultado",
+      "https://www.gbif.org/species/7947677"
     ],
     "provisional": true,
-    "note": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    "note": "Correspondencia bibliográfica posible del nombre común; requiere verificar el ejemplar del Atlas.",
+    "blockReference": true
   },
   "61:fauna:2": {
     "taxon": "Lepidochelys olivacea",
@@ -469,6 +470,273 @@ window.BIOSIG_NAME_REVIEW = {
     "source": [
       "Journal of Molluscan Studies · 2021",
       "https://academic.oup.com/mollus/article/87/4/eyab039/6470382"
+    ]
+  },
+  "44:flora:0": {
+    "blockReference": true,
+    "note": "Kew reconoce Geranium laxicaule como especie nativa del occidente de Perú, no de Ecuador. El registro de Río Zuñag exige comprobar el ejemplar y la fuente; no se sustituye por otra especie.",
+    "source": [
+      "Royal Botanic Gardens, Kew · POWO",
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:109183-2"
+    ]
+  },
+  "44:flora:1": {
+    "taxon": "Brachionidium tuberculatum",
+    "note": "Kew y Colombian Plants made accessible reconocen la sinonimia. Se conserva el rótulo del Atlas.",
+    "source": [
+      "Colombian Plants made accessible",
+      "https://colplanta.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A617910-1"
+    ],
+    "provisional": true,
+    "blockReference": true
+  },
+  "79:fauna:0": {
+    "blockReference": true,
+    "note": "BIOWEB denomina a este taxón rana cohete de Quito, no rana nodriza del Cóndor. GBIF registra otra combinación taxonómica. Es necesario confirmar el ejemplar asociado a El Cóndor antes de utilizar imágenes o inferir presencia.",
+    "source": [
+      "BIOWEB · mapa",
+      "https://bioweb.bio/amphibia/taxa/maps?name=Hyloxalus+jacobuspetersi&rank=species"
+    ]
+  },
+  "81:flora:0": {
+    "taxon": "Chusquea asymmetrica",
+    "note": "Kew reconoce una sinonimia homotípica; se conserva el nombre del Atlas.",
+    "source": [
+      "Royal Botanic Gardens, Kew · POWO",
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:307013-2"
+    ],
+    "provisional": true,
+    "blockReference": true
+  },
+  "84:flora:2": {
+    "blockReference": true,
+    "note": "La Prefectura del Carchi documenta este nombre vernáculo y científico en su consulta de 2016; no se ha confirmado su nombre aceptado en una fuente taxonómica. Se conserva la denominación original.",
+    "source": [
+      "Prefectura del Carchi · consulta 2016",
+      "https://gobiernoabierto.carchi.gob.ec/es/debates/39?stage=discussion"
+    ]
+  },
+  "85:flora:1": {
+    "taxon": "Miconia tococa",
+    "note": "Kew trata esta denominación como sinónimo del nombre aceptado.",
+    "source": [
+      "Royal Botanic Gardens, Kew · POWO",
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:576582-1"
+    ],
+    "provisional": true,
+    "blockReference": true
+  },
+  "92:fauna:0": {
+    "taxon": "Pristimantis tiktik",
+    "note": "La descripción original de 2018 utiliza Pristimantis tiktik; el rótulo tikbit requiere corrección editorial, sin reidentificar el ejemplar.",
+    "source": [
+      "PLOS ONE · descripción original",
+      "https://doi.org/10.1371/journal.pone.0202332"
+    ],
+    "provisional": true,
+    "blockReference": true
+  },
+  "98:flora:0": {
+    "taxon": "Handroanthus billbergii",
+    "note": "Kew registra el nombre como sinónimo; no se asigna la subespecie a este registro.",
+    "source": [
+      "Royal Botanic Gardens, Kew · POWO",
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77085061-1"
+    ],
+    "provisional": true,
+    "blockReference": true
+  },
+  "23:fauna:3": {
+    "blockReference": true,
+    "group": {
+      "description": "Orden de corales negros, no especie determinada. No se atribuye distribución, amenaza ni fotografía de una especie a todo el grupo.",
+      "source": [
+        "WoRMS · búsqueda taxonómica",
+        "https://www.marinespecies.org/aphia.php?p=taxlist&tName=Antipatharia"
+      ],
+      "rank": "Orden"
+    },
+    "note": "Orden de corales negros, no especie determinada. No se atribuye distribución, amenaza ni fotografía de una especie a todo el grupo.",
+    "source": [
+      "WoRMS · búsqueda taxonómica",
+      "https://www.marinespecies.org/aphia.php?p=taxlist&tName=Antipatharia"
+    ]
+  },
+  "30:fauna:4": {
+    "blockReference": true,
+    "group": {
+      "description": "Ranas de cristal: familia de anfibios del orden Anura, no una especie determinada.",
+      "distribution": "América tropical, incluidas vertientes andinas y Amazonía.",
+      "source": [
+        "American Museum of Natural History · Amphibian Species of the World",
+        "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Centrolenidae"
+      ],
+      "rank": "Familia"
+    },
+    "note": "Ranas de cristal: familia de anfibios del orden Anura, no una especie determinada.",
+    "source": [
+      "American Museum of Natural History · Amphibian Species of the World",
+      "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Centrolenidae"
+    ]
+  },
+  "36:flora:0": {
+    "blockReference": true,
+    "group": {
+      "description": "Dos géneros de helechos arborescentes. El rótulo no permite determinar qué género o especie corresponde al ejemplar.",
+      "source": [
+        "Kew · búsqueda de Cyathea",
+        "https://powo.science.kew.org/results?q=Cyathea"
+      ],
+      "rank": "Grupo de géneros"
+    },
+    "note": "Dos géneros de helechos arborescentes. El rótulo no permite determinar qué género o especie corresponde al ejemplar.",
+    "source": [
+      "Kew · búsqueda de Cyathea",
+      "https://powo.science.kew.org/results?q=Cyathea"
+    ]
+  },
+  "47:flora:1": {
+    "blockReference": true,
+    "group": {
+      "description": "El catálogo identifica un género de orquídeas, no una especie determinada. Sus especies se deben estudiar y fotografiar por separado.",
+      "source": [
+        "Kew · búsqueda del género",
+        "https://powo.science.kew.org/results?q=Pleurothallis"
+      ],
+      "rank": "Género"
+    },
+    "note": "El catálogo identifica un género de orquídeas, no una especie determinada. Sus especies se deben estudiar y fotografiar por separado.",
+    "source": [
+      "Kew · búsqueda del género",
+      "https://powo.science.kew.org/results?q=Pleurothallis"
+    ]
+  },
+  "50:flora:0": {
+    "blockReference": true,
+    "group": {
+      "description": "El rótulo corresponde a varias especies del género Miconia. No permite escoger una especie concreta ni asignarle una categoría UICN.",
+      "source": [
+        "Kew · búsqueda del género",
+        "https://powo.science.kew.org/results?q=Miconia"
+      ],
+      "rank": "Género"
+    },
+    "note": "El rótulo corresponde a varias especies del género Miconia. No permite escoger una especie concreta ni asignarle una categoría UICN.",
+    "source": [
+      "Kew · búsqueda del género",
+      "https://powo.science.kew.org/results?q=Miconia"
+    ]
+  },
+  "53:flora:0": {
+    "blockReference": true,
+    "group": {
+      "description": "Varias especies de Macrolobium, género de Fabaceae. No se puede inferir cuál corresponde al registro.",
+      "source": [
+        "Kew · búsqueda del género",
+        "https://powo.science.kew.org/results?q=Macrolobium"
+      ],
+      "rank": "Género"
+    },
+    "note": "Varias especies de Macrolobium, género de Fabaceae. No se puede inferir cuál corresponde al registro.",
+    "source": [
+      "Kew · búsqueda del género",
+      "https://powo.science.kew.org/results?q=Macrolobium"
+    ]
+  },
+  "56:fauna:0": {
+    "blockReference": true,
+    "group": {
+      "description": "Varias especies del género de corales Pocillopora. La identificación a especie requiere evidencia morfológica y, en algunos casos, genética.",
+      "source": [
+        "WoRMS · búsqueda taxonómica",
+        "https://www.marinespecies.org/aphia.php?p=taxlist&tName=Pocillopora"
+      ],
+      "rank": "Género"
+    },
+    "note": "Varias especies del género de corales Pocillopora. La identificación a especie requiere evidencia morfológica y, en algunos casos, genética.",
+    "source": [
+      "WoRMS · búsqueda taxonómica",
+      "https://www.marinespecies.org/aphia.php?p=taxlist&tName=Pocillopora"
+    ]
+  },
+  "77:flora:2": {
+    "blockReference": true,
+    "group": {
+      "description": "Género botánico Protium; el rótulo de copal no permite una determinación a nivel de especie.",
+      "source": [
+        "Kew · búsqueda del género",
+        "https://powo.science.kew.org/results?q=Protium"
+      ],
+      "rank": "Género"
+    },
+    "note": "Género botánico Protium; el rótulo de copal no permite una determinación a nivel de especie.",
+    "source": [
+      "Kew · búsqueda del género",
+      "https://powo.science.kew.org/results?q=Protium"
+    ]
+  },
+  "79:flora:0": {
+    "blockReference": true,
+    "group": {
+      "description": "Género de plantas carnívoras. El rótulo no identifica una especie concreta; no se asigna categoría de amenaza ni fotografía específica.",
+      "source": [
+        "Kew · búsqueda del género",
+        "https://powo.science.kew.org/results?q=Drosera"
+      ],
+      "rank": "Género"
+    },
+    "note": "Género de plantas carnívoras. El rótulo no identifica una especie concreta; no se asigna categoría de amenaza ni fotografía específica.",
+    "source": [
+      "Kew · búsqueda del género",
+      "https://powo.science.kew.org/results?q=Drosera"
+    ]
+  },
+  "80:flora:0": {
+    "blockReference": true,
+    "group": {
+      "description": "Referencia a plantas carnívoras del género Drosera, sin epíteto específico confirmado. Se mantiene la incertidumbre del rótulo.",
+      "source": [
+        "Kew · búsqueda del género",
+        "https://powo.science.kew.org/results?q=Drosera"
+      ],
+      "rank": "Grupo provisional"
+    },
+    "note": "Referencia a plantas carnívoras del género Drosera, sin epíteto específico confirmado. Se mantiene la incertidumbre del rótulo.",
+    "source": [
+      "Kew · búsqueda del género",
+      "https://powo.science.kew.org/results?q=Drosera"
+    ]
+  },
+  "91:flora:2": {
+    "blockReference": true,
+    "group": {
+      "description": "El nombre corresponde a un género de orquídeas. No se puede identificar una especie por el rótulo.",
+      "source": [
+        "Kew · búsqueda del género",
+        "https://powo.science.kew.org/results?q=Pleurothallis"
+      ],
+      "rank": "Género"
+    },
+    "note": "El nombre corresponde a un género de orquídeas. No se puede identificar una especie por el rótulo.",
+    "source": [
+      "Kew · búsqueda del género",
+      "https://powo.science.kew.org/results?q=Pleurothallis"
+    ]
+  },
+  "96:flora:0": {
+    "blockReference": true,
+    "group": {
+      "description": "Género de orquídeas Teagueya, sin identificación a especie. Consultar el catálogo botánico; no se asigna distribución específica.",
+      "source": [
+        "Kew · búsqueda del género",
+        "https://powo.science.kew.org/results?q=Teagueya"
+      ],
+      "rank": "Género"
+    },
+    "note": "Género de orquídeas Teagueya, sin identificación a especie. Consultar el catálogo botánico; no se asigna distribución específica.",
+    "source": [
+      "Kew · búsqueda del género",
+      "https://powo.science.kew.org/results?q=Teagueya"
     ]
   }
 };
