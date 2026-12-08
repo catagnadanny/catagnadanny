@@ -92,6 +92,27 @@ function reviewedPhoto(rec){
  if(!referenceAllowed(rec))return null;
  return Object.hasOwn(VISUALLY_REVIEWED_PHOTOS,rec.species.scientific)?VISUALLY_REVIEWED_PHOTOS[rec.species.scientific]:null;
 }
+const PUBLISHED_SPECIES_PHOTOS=Object.freeze({
+  "Hyloscirtus tolkieni": {
+    "scientific": "Hyloscirtus tolkieni",
+    "url": "https://binary.pensoft.net/fig/797467",
+    "source": "https://doi.org/10.3897/zookeys.1141.90290.figure2",
+    "credit": "Juan C. Sánchez-Nivicela · Sánchez-Nivicela, Falcón-Reibán y Cisneros-Heredia (2023), ZooKeys 1141, figura 2",
+    "license": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "context": "Cuatro vistas fotográficas del mismo ejemplar vivo (holotipo), según la publicación original. No es la imagen aportada de BioWeb. Se conserva la figura sin modificaciones."
+  }
+});
+function publishedPhoto(rec){
+ if(!referenceAllowed(rec))return null;
+ return Object.hasOwn(PUBLISHED_SPECIES_PHOTOS,rec.species.scientific)?PUBLISHED_SPECIES_PHOTOS[rec.species.scientific]:null;
+}
+function photoSourceNote(host,rec){
+ const detail=window.BIOSIG_SPECIES_STUDY?.[rec.species.scientific];
+ if(!detail?.photoNote)return;
+ host.append(el('p',detail.photoNote,'sp-note'));
+ if(detail.photoSources?.length)appendSources(host,detail.photoSources);
+}
 function catalogPhoto(rec,data){
  if(!referenceAllowed(rec)||data?.schemaVersion!==1)return null;
  const key=rec.page+':'+rec.kind+':'+rec.index;
@@ -107,12 +128,12 @@ function catalogPhoto(rec,data){
 async function loadReference(rec,host){
  if(!referenceAllowed(rec))return;
  try{
-  const reviewed=reviewedPhoto(rec);
+  const reviewed=reviewedPhoto(rec)||publishedPhoto(rec);
   if(reviewed){
    const img=await probePhoto(reviewed.url);
    if(img){await showReference(host,reviewed,img,rec.species.scientific);return;}
    // Never fall back to the previously reported image.
-   host.replaceChildren(el('h2','Fotografía de la especie'),el('p','La fotografía revisada no pudo cargarse.','sp-unavailable'),link('Consultar fuente de la fotografía',reviewed.source));return;
+   host.replaceChildren(el('h2','Fotografía de la especie'),el('p','La fotografía revisada no pudo cargarse.','sp-unavailable'),link('Consultar fuente de la fotografía',reviewed.source));photoSourceNote(host,rec);return;
   }
   const data=await json('assets/inaturalist-photos.json?v=1'),p=catalogPhoto(rec,data);
   if(p){const img=await probePhoto(p.url);if(img){await showReference(host,{...p,context:p.context+' Selección por taxón, licencia y resolución; revisión visual individual pendiente.'},img,rec.species.scientific);return;}
@@ -120,9 +141,9 @@ async function loadReference(rec,host){
   }
   const status=data.entries?.find(e=>e.key===rec.page+':'+rec.kind+':'+rec.index)?.status;
   const message=status==='no_exact_active_taxon'?'Fotografía no disponible: no se obtuvo una coincidencia taxonómica activa exacta.':status==='request_failed'?'Fotografía no disponible: la consulta de este taxón no pudo completarse.':'No se encontró una fotografía de alta resolución que cumpla los criterios. No se muestra una ilustración ni una miniatura como sustituto.';
-  host.replaceChildren(el('h2','Fotografía de la especie'),el('p',message,'sp-unavailable')); 
+  host.replaceChildren(el('h2','Fotografía de la especie'),el('p',message,'sp-unavailable'));photoSourceNote(host,rec); 
  }catch{
-  host.replaceChildren(el('h2','Fotografía de la especie'),el('p','No se pudo cargar el catálogo fotográfico. Fotografía no disponible.','sp-unavailable'));
+  host.replaceChildren(el('h2','Fotografía de la especie'),el('p','No se pudo cargar el catálogo fotográfico. Fotografía no disponible.','sp-unavailable'));photoSourceNote(host,rec);
  }
 }
 
@@ -246,6 +267,6 @@ function start(){
  if(referenceAllowed(rec))loadReference(rec,extra);
  enrich(rec,{status,taxonomy,refs,wiki,family,description,habitat,distribution,role,conservation},curated).catch(()=>{status.textContent='No fue posible consultar información externa. La ficha original y sus fuentes permanecen disponibles.';});
 }
-if(typeof module==='object'&&module.exports)module.exports={recordFor,isBinomial,exactTaxon,gbifMatch,openPhoto,wikiPage,highResolution,referenceAllowed,observationPhotos,catalogPhoto,reviewedPhoto};
+if(typeof module==='object'&&module.exports)module.exports={recordFor,isBinomial,exactTaxon,gbifMatch,openPhoto,wikiPage,highResolution,referenceAllowed,observationPhotos,catalogPhoto,reviewedPhoto,publishedPhoto};
 if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();}
 })();

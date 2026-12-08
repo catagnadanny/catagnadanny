@@ -10,7 +10,7 @@ vm.runInContext(read('assets/atlas-conservation.js'),ctx);
 vm.runInContext(read('assets/atlas-images.js'),ctx);
 vm.runInContext(read('assets/species-study.js'),ctx);
 vm.runInContext(read('species-detail.js'),ctx);
-const {recordFor,exactTaxon,gbifMatch,openPhoto,wikiPage,highResolution,referenceAllowed,observationPhotos,catalogPhoto,reviewedPhoto}=ctx.module.exports;
+const {recordFor,exactTaxon,gbifMatch,openPhoto,wikiPage,highResolution,referenceAllowed,observationPhotos,catalogPhoto,reviewedPhoto,publishedPhoto}=ctx.module.exports;
 const [catalog,images,profiles]=vm.runInContext('[ATLAS_CONSERVATION,window.ATLAS_IMAGES,ATLAS_PROFILES]',ctx);
 test('Cada una de las 468 entradas abre su ficha individual, con el área y página correctas',()=>{
  let n=0,held=0;
@@ -50,8 +50,8 @@ test('La ficha conserva fuentes, foto en revisión, datos no disponibles y naveg
  for(const name of ['Descripción e identificación','Hábitat','Distribución','Función ecológica','Conservación y amenazas','Clasificación taxonómica y fuentes externas'])assert.ok(s.includes(name));
  assert.ok(s.includes("photo?.status==='withheld'"));assert.ok(s.includes('Información específica no disponible'));assert.ok(s.includes('textContent'));assert.doesNotMatch(s,/innerHTML/);
  assert.ok(!bridge.includes('mapbiomas-entry'));assert.ok(bridge.includes('window.location.replace'));
- const curated=ctx.window.BIOSIG_SPECIES_STUDY;assert.equal(Object.keys(curated).length,6);
- for(const p of Object.values(curated))assert.ok(p.sources.length>=2&&p.description&&p.habitat&&p.distribution&&p.role&&p.conservation);
+ const curated=ctx.window.BIOSIG_SPECIES_STUDY;assert.equal(Object.keys(curated).length,16);
+ for(const p of Object.values(curated))assert.ok(p.sources.length>=2&&p.description&&p.habitat&&p.distribution&&p.family);
 });
 
 
@@ -113,7 +113,7 @@ test('Los bloques de estudio ocupan todo el ancho sin una columna vacía',()=>{
  assert.match(css,/\.sp-grid\{display:grid;grid-template-columns:minmax\(0,1fr\);/);
  assert.match(css,/\.sp-grid>\.sp-box\{width:100%;margin-bottom:0\}/);
  assert.match(h,/species-detail\.css\?v=6/);
- assert.match(h,/species-detail\.js\?v=5/);
+ assert.match(h,/species-detail\.js\?v=6/);
  assert.match(s,/main\.replaceChildren\(intro,extra,layout\)/);
 });
 
@@ -124,4 +124,22 @@ test('La marca BioSIG se presenta como una sola palabra, sin separación interna
  assert.doesNotMatch(h,/Bio<strong>|Bio SIG/);
  assert.match(css,/\.sp-brand \.sp-wordmark\{white-space:nowrap\}/);
  assert.doesNotMatch(css,/\.sp-brand strong\{/);
+});
+
+
+test('Diez taxones aportados reciben información documentada sin inventar los campos faltantes',()=>{
+ const data=ctx.window.BIOSIG_SPECIES_STUDY;
+ const names=['Atelopus bomolochos','Atelopus nanay','Hyalinobatrachium mashpi','Hyloscirtus tolkieni','Eriocnemis godini','Chaetocercus berlepschi','Magnolia mashpi','Puya lanata','Humiriastrum procerum','Guzmania dalstroemii'];
+ for(const name of names){const p=data[name];assert.ok(p.family&&p.description&&p.habitat&&p.distribution&&p.sources.length>=2&&p.photoNote&&p.photoSources.length);}
+ assert.match(data['Eriocnemis godini'].conservation,/posiblemente extinto/);
+ assert.match(data['Guzmania dalstroemii'].distribution,/necesita contraste/);
+ assert.match(data['Magnolia mashpi'].photoNote,/espécimen preservado/);
+ assert.equal(data['Puya lanata'].role,undefined);
+ assert.equal(data['Puya lanata'].conservation,undefined);
+});
+test('La figura fotográfica del holotipo de Hyloscirtus tolkieni procede de la publicación original',()=>{
+ const r={species:{scientific:'Hyloscirtus tolkieni'}};
+ const p=publishedPhoto(r);assert.equal(p.license,'CC BY 4.0');assert.match(p.source,/90290\.figure2/);assert.match(p.context,/mismo ejemplar vivo/);
+ assert.equal(publishedPhoto({...r,nameReview:true}),null);
+ assert.equal(publishedPhoto({species:{scientific:'Hyalinobatrachium mashpi'}}),null);
 });

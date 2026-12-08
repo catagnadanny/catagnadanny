@@ -1,4 +1,4 @@
-/* Fichas educativas de referencia, síntesis con fuentes específicas. No constituyen censos locales. */
+/* Síntesis educativas con fuentes específicas. Los campos no documentados no se infieren. No constituyen censos locales. */
 window.BIOSIG_SPECIES_STUDY = {
   "Chuquiraga jussieui": {
     "family": "Asteraceae",
@@ -109,6 +109,282 @@ window.BIOSIG_SPECIES_STUDY = {
       [
         "Ministerio de Ambiente · monitoreo en páramos del Azuay, 2021–2022",
         "https://patrimonio.ambiente.gob.ec/iptmae_test/resource?r=condor_andino_paramos_azuay&request_locale=es"
+      ]
+    ]
+  },
+  "Atelopus bomolochos": {
+    "family": "Bufonidae",
+    "description": "Anfibio mediano conocido también como jambato de Cuenca. Su coloración puede ser amarilla, verdosa o parduzca, con puntos oscuros; tiene extremidades cortas y verrugas en los flancos.",
+    "habitat": "Ambientes montanos andinos, páramo y matorral interandino, según BioWeb.",
+    "distribution": "Endémico de Ecuador según BioWeb; no se infiere presencia actual en cada área del Atlas.",
+    "conservation": "La evaluación de necesidades de conservación de 2012 lo consignó en peligro crítico (CR) tanto a escala nacional como global. Se necesita consultar la evaluación vigente para actualizar la fecha y los criterios.",
+    "sources": [
+      [
+        "BioWeb · Anfibios del Ecuador",
+        "https://bioweb.bio/amphibia/taxa/card?name=Atelopus+bomolochos&rank=species"
+      ],
+      [
+        "Amphibian Ark / ASG · evaluación 2012",
+        "https://www.conservationneeds.org/Assessment/AssessmentResults?assessmentId=3121&countryId=104&speciesId=2525"
+      ]
+    ],
+    "photoNote": "Se recibió una fotografía de Javier González de Rueda, atribuida a BioWeb. Pendiente confirmar las condiciones del archivo original antes de reproducirla.",
+    "photoSources": [
+      [
+        "Galería BioWeb · Atelopus bomolochos",
+        "https://bioweb.bio/amphibia/taxa/photos?name=Atelopus+bomolochos&rank=species"
+      ]
+    ]
+  },
+  "Atelopus nanay": {
+    "family": "Bufonidae",
+    "description": "Sapo andino de tamaño pequeño, robusto, con patas cortas, dorso oscuro y zona ventral más clara.",
+    "habitat": "Páramos de la cordillera Occidental.",
+    "distribution": "Endémico de Ecuador. Se conocen registros en Azuay y Cañar, aproximadamente entre 3209 y 4183 m de altitud, según Amphibian Species of the World.",
+    "conservation": "En la evaluación de 2012 figuró en peligro crítico (CR). La UICN informó en 2018 de su redescubrimiento en 2007 y 2008; la degradación del hábitat y la trucha introducida siguen siendo motivos de preocupación en esa fuente.",
+    "sources": [
+      [
+        "BioWeb · Anfibios del Ecuador",
+        "https://bioweb.bio/amphibia/taxa/card?name=Atelopus+nanay&rank=species"
+      ],
+      [
+        "AMNH · Amphibian Species of the World",
+        "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Bufonidae/Atelopus/Atelopus-nanay"
+      ],
+      [
+        "UICN · especies redescubiertas (2018)",
+        "https://iucn.org/es/news/species/201807/reptiles-de-australia-amenazados-por-las-especies-invasoras-y-el-cambio-climatico-lista-roja-de-la-uicn"
+      ],
+      [
+        "Amphibian Ark / ASG · evaluación 2012",
+        "https://www.conservationneeds.org/summaryreport/3154"
+      ]
+    ],
+    "photoNote": "Fotografía aportada con crédito a Chelsea Korfel. Pendiente confirmar el enlace original y el permiso de reproducción.",
+    "photoSources": [
+      [
+        "Galería BioWeb · Atelopus nanay",
+        "https://bioweb.bio/amphibia/taxa/photos?name=Atelopus+nanay&rank=species"
+      ]
+    ]
+  },
+  "Hyalinobatrachium mashpi": {
+    "family": "Centrolenidae",
+    "description": "Rana de cristal descrita en 2022. Es pequeña, con dorso verde y manchas claras; los machos de la descripción original miden aproximadamente 20–21 mm. La identificación de especies similares requiere información especializada.",
+    "habitat": "Vegetación asociada a quebradas y arroyos de bosques andinos occidentales.",
+    "distribution": "Registros documentados en el noroeste de Ecuador, entre 976 y 1501 m según Amphibian Species of the World; su posible presencia en Colombia requiere confirmación.",
+    "role": "Los machos permanecen junto a las puestas adheridas a la cara inferior de hojas sobre cursos de agua. Este comportamiento permite estudiar el cuidado parental y la relación entre la reproducción y la conservación de arroyos.",
+    "conservation": "Guayasamin y colaboradores propusieron en 2022 la categoría En peligro (EN) por distribución restringida y deterioro del hábitat. Es una recomendación de los autores, no una afirmación de una evaluación oficial vigente. Señalaron pérdida de bosque y contaminación asociada a agricultura, ganadería y minería.",
+    "sources": [
+      [
+        "Guayasamin et al. (2022) · PeerJ",
+        "https://doi.org/10.7717/peerj.13109"
+      ],
+      [
+        "AMNH · Amphibian Species of the World",
+        "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Centrolenidae/Hyalinobatrachinae/Hyalinobatrachium/Hyalinobatrachium-mashpi"
+      ]
+    ],
+    "photoNote": "Fotografía aportada con crédito a Rebecca Brunner-BioWeb. Pendiente confirmar el archivo original. La publicación de 2022 contiene imágenes alternativas con licencia CC BY 4.0; la figura 8 documenta cuidado parental.",
+    "photoSources": [
+      [
+        "Guayasamin et al. · figura 8",
+        "https://doi.org/10.7717/peerj.13109/fig-8"
+      ],
+      [
+        "Galería BioWeb",
+        "https://bioweb.bio/amphibia/taxa/photos?name=Hyalinobatrachium+mashpi&rank=species"
+      ]
+    ]
+  },
+  "Hyloscirtus tolkieni": {
+    "family": "Hylidae",
+    "description": "Rana de torrente descrita en 2023. La hembra tipo medía 64,9 mm de longitud corporal. Presenta dorso gris verdoso con reticulación y manchas, zonas ventrales amarillas con marcas negras e iris rosado claro.",
+    "habitat": "Bosque montano alto de la vertiente oriental de los Andes del sur de Ecuador.",
+    "distribution": "Endémica de Ecuador. La descripción original documentó el Parque Nacional Río Negro-Sopladora, a 3190 m; la síntesis de Amphibian Species of the World incluye un segundo registro publicado en 2026 en Azuay, a 3070 m.",
+    "conservation": "La distribución conocida es reducida; es importante mantener los bosques montanos y continuar los estudios de campo. No se asigna una categoría oficial sin verificar la evaluación correspondiente.",
+    "sources": [
+      [
+        "Sánchez-Nivicela et al. (2023) · ZooKeys",
+        "https://doi.org/10.3897/zookeys.1141.90290"
+      ],
+      [
+        "BioWeb · Anfibios del Ecuador",
+        "https://bioweb.bio/faunaweb/amphibiaweb/FichaEspecie/Hyloscirtus%20tolkieni"
+      ],
+      [
+        "AMNH · Amphibian Species of the World",
+        "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Hylidae/Hyloscirtus/Hyloscirtus-tolkieni"
+      ]
+    ],
+    "photoNote": "Fotografía aportada atribuida a J. C. Sánchez-Nivicela et al., 2023-BioWeb. La figura 2 de la publicación original contiene fotografías del ejemplar vivo, con licencia CC BY 4.0. Se enlaza dicha figura como referencia científica alternativa.",
+    "photoSources": [
+      [
+        "ZooKeys · figura 2, fotografías del holotipo vivo",
+        "https://doi.org/10.3897/zookeys.1141.90290.figure2"
+      ],
+      [
+        "Pensoft · archivo original de figura 2",
+        "https://binary.pensoft.net/fig/797467"
+      ]
+    ]
+  },
+  "Eriocnemis godini": {
+    "family": "Trochilidae",
+    "description": "Colibrí de aproximadamente 8–9 cm, conocido por la pequeña zona de color turquesa en la garganta descrita en ejemplares históricos. No se dispone de una fotografía moderna confirmada en esta revisión.",
+    "habitat": "La evaluación de la UICN indica ambientes forestales y arbustivos, entre 2100 y 2300 m. Sus requerimientos específicos no están bien establecidos.",
+    "distribution": "Registro histórico en Pichincha, Ecuador; la posible presencia en Colombia es incierta. La mención del Atlas no confirma que actualmente sobreviva en el área destacada.",
+    "conservation": "En peligro crítico, posiblemente extinto (CR, PE), según la evaluación global de BirdLife/UICN de 2020. El último registro confirmado que recoge esa evaluación data de 1850; una observación posterior no está confirmada. La pérdida del hábitat histórico es una preocupación fundamental.",
+    "sources": [
+      [
+        "BioWeb · Aves del Ecuador",
+        "https://bioweb.bio/aves/taxa/card?name=Eriocnemis+godini&rank=species"
+      ],
+      [
+        "BirdLife International / UICN · evaluación 2020",
+        "https://doi.org/10.2305/IUCN.UK.2020-3.RLTS.T22687922A182244989.en"
+      ]
+    ],
+    "photoNote": "Fotografía no disponible. No se utilizará una imagen de otro zamarrito ni una ilustración en sustitución de una fotografía real.",
+    "photoSources": [
+      [
+        "BioWeb · ficha de la especie",
+        "https://bioweb.bio/aves/taxa/card?name=Eriocnemis+godini&rank=species"
+      ]
+    ]
+  },
+  "Chaetocercus berlepschi": {
+    "family": "Trochilidae",
+    "description": "Colibrí conocido como estrellita esmeraldeña o colibrí de Esmeraldas.",
+    "habitat": "Bosques y ambientes terrestres modificados de tierras bajas, según BirdLife/UICN; su evaluación registra elevaciones de 50 a 350 m.",
+    "distribution": "Nativo de Ecuador según la evaluación global de 2020.",
+    "conservation": "Vulnerable (VU) en la evaluación global de BirdLife/UICN de 2020, con tendencia poblacional decreciente y fragmentación marcada. La pérdida de calidad del hábitat es un factor de preocupación.",
+    "sources": [
+      [
+        "BioWeb · Aves del Ecuador",
+        "https://bioweb.bio/aves/taxa/card?name=Chaetocercus+berlepschi&rank=species"
+      ],
+      [
+        "BirdLife International / UICN · evaluación 2020",
+        "https://doi.org/10.2305/IUCN.UK.2020-3.RLTS.T22688279A179854329.en"
+      ]
+    ],
+    "photoNote": "Fotografía aportada con crédito a Roger Ahlman-BioWeb. Pendiente confirmar la página original y sus condiciones de uso.",
+    "photoSources": [
+      [
+        "Galería BioWeb",
+        "https://bioweb.bio/aves/taxa/photos?name=Chaetocercus+berlepschi&rank=species"
+      ]
+    ]
+  },
+  "Magnolia mashpi": {
+    "family": "Magnoliaceae",
+    "description": "Árbol descrito en 2016. Presenta hojas anchas con nervios laterales arqueados y envés pubescente; la descripción científica permite distinguirlo de otras magnolias.",
+    "habitat": "Bosques tropicales húmedos del occidente ecuatoriano.",
+    "distribution": "Nativo de Ecuador según Kew. El ejemplar tipo recolectado en 2014 procede de la reserva Mashpi, Pichincha, y se conserva en el herbario QCA con el número de colección 7557, según IPNI.",
+    "conservation": "La distribución y el hábitat documentados justifican la importancia de conservar los bosques húmedos. No se asigna aquí una categoría de amenaza sin verificar la fecha y alcance de la evaluación.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/77159874-1"
+      ],
+      [
+        "IPNI · registro del tipo",
+        "https://www.ipni.org/n/77159874-1"
+      ],
+      [
+        "Pérez et al. (2016) · descripción original",
+        "https://doi.org/10.11646/phytotaxa.286.4.5"
+      ]
+    ],
+    "photoNote": "Se recibió una imagen del pliego de herbario QCA, colección 7557. Es evidencia de un espécimen preservado, no una fotografía de la planta viva. Su reproducción requiere confirmar las condiciones del archivo original.",
+    "photoSources": [
+      [
+        "Herbario QCA",
+        "https://bioweb.bio/QCA"
+      ],
+      [
+        "IPNI · ejemplar tipo",
+        "https://www.ipni.org/n/77159874-1"
+      ]
+    ]
+  },
+  "Puya lanata": {
+    "family": "Bromeliaceae",
+    "description": "Planta perenne del género Puya, conocida en el Atlas como achupalla. El nombre es aceptado por Kew.",
+    "habitat": "Bioma subtropical según Kew. La ficha de BioWeb aportada documenta bosque montano occidental y un intervalo altitudinal de 1410–3520 m.",
+    "distribution": "Suroccidente de Ecuador y noroccidente de Perú; BioWeb registra Azuay y Loja. No es endémica de Ecuador.",
+    "sources": [
+      [
+        "BioWeb · Plantas del Ecuador",
+        "https://bioweb.bio/plantae/taxa/card?name=Puya+lanata&rank=species"
+      ],
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:124480-1"
+      ]
+    ],
+    "photoNote": "Fotografía no disponible en la documentación aportada. Se mantiene la información botánica sin emplear una imagen de otra especie.",
+    "photoSources": [
+      [
+        "BioWeb · ficha de la especie",
+        "https://bioweb.bio/plantae/taxa/card?name=Puya+lanata&rank=species"
+      ]
+    ]
+  },
+  "Humiriastrum procerum": {
+    "family": "Humiriaceae",
+    "description": "Árbol conocido como chanul; nombre aceptado en Plants of the World Online.",
+    "habitat": "Bosques tropicales húmedos. BioWeb registra bosques húmedos del Chocó y piemontanos occidentales, entre 45 y 500 m de altitud en su ficha ecuatoriana.",
+    "distribution": "Occidente de Colombia y Ecuador, según Kew. No es endémico de Ecuador.",
+    "conservation": "Kew recoge la categoría Vulnerable (VU) de la UICN; la evaluación citada para el ámbito global es de 2021. Las categorías nacionales pueden diferir.",
+    "sources": [
+      [
+        "BioWeb · Plantas del Ecuador",
+        "https://bioweb.bio/plantae/taxa/card?name=Humiriastrum+procerum&rank=species"
+      ],
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:124807-2/general-information"
+      ],
+      [
+        "UICN · evaluación global",
+        "https://www.iucnredlist.org/species/144823011/145025929"
+      ]
+    ],
+    "photoNote": "Fotografía no disponible en la documentación aportada.",
+    "photoSources": [
+      [
+        "BioWeb · ficha de la especie",
+        "https://bioweb.bio/plantae/taxa/card?name=Humiriastrum+procerum&rank=species"
+      ]
+    ]
+  },
+  "Guzmania dalstroemii": {
+    "family": "Bromeliaceae",
+    "description": "Bromelia epífita, es decir, crece sobre otras plantas como soporte. El nombre es aceptado por Kew.",
+    "habitat": "BioWeb indica bosque andino alto y un registro a 2500 m; Kew la asocia a ambientes tropicales húmedos.",
+    "distribution": "Endémica de Ecuador; BioWeb y Kew señalan Tungurahua. La mención en El Zarza del Atlas necesita contraste independiente antes de interpretarse como registro de presencia.",
+    "conservation": "Vulnerable (VU), categoría recogida por Kew y World Flora Online a partir de la Lista Roja de la UICN.",
+    "sources": [
+      [
+        "BioWeb · Plantas del Ecuador",
+        "https://bioweb.bio/plantae/taxa/card?name=Guzmania+dalstroemii&rank=species"
+      ],
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:301548-2/general-information"
+      ],
+      [
+        "World Flora Online",
+        "https://www.worldfloraonline.org/taxon/wfo-0000432014"
+      ]
+    ],
+    "photoNote": "Fotografía no disponible en la documentación aportada. No se sustituirá por otra bromelia.",
+    "photoSources": [
+      [
+        "BioWeb · ficha de la especie",
+        "https://bioweb.bio/plantae/taxa/card?name=Guzmania+dalstroemii&rank=species"
       ]
     ]
   }
