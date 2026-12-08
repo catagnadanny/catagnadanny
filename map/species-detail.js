@@ -86,7 +86,8 @@ function probePhoto(url,allowModerate=false){
 async function probeCachedPhoto(record){
  const local=window.BIOSIG_PHOTO_CACHE?.[record.url];
  if(typeof local==='string'&&/^assets\/reference-photos\/[a-f0-9]{24}\.(?:jpg|png|webp)$/.test(local)){const img=await probePhoto(local,record.moderateResolution===true);if(img)return img;}
- return record.moderateResolution===true?probePhoto(record.url,true):probePhoto(record.url);
+ if(record.moderateResolution===true)return probePhoto(record.url,true);
+ return probePhoto(record.url);
 }
 async function showReference(host,record,img,name){
  const caption=record.credit+' · '+record.context;
