@@ -572,7 +572,7 @@ window.BIOSIG_SPECIES_STUDY = {
     "sources": [
       [
         "Kew Science · Plants of the World Online",
-        "https://powo.science.kew.org/taxon/91189-1/general-information"
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:91189-1/general-information"
       ],
       [
         "UICN · evaluación enlazada por Kew",
@@ -591,7 +591,7 @@ window.BIOSIG_SPECIES_STUDY = {
     "sources": [
       [
         "Kew Science · Plants of the World Online",
-        "https://powo.science.kew.org/taxon/51087-2/general-information"
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:51087-2/general-information"
       ],
       [
         "Kew · taxonomía y distribución",
@@ -610,7 +610,7 @@ window.BIOSIG_SPECIES_STUDY = {
     "sources": [
       [
         "Kew Science · Plants of the World Online",
-        "https://powo.science.kew.org/taxon/77085066-1/general-information"
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77085066-1/general-information"
       ]
     ],
     "reviewedAt": "2026-12-08"
@@ -625,7 +625,7 @@ window.BIOSIG_SPECIES_STUDY = {
     "sources": [
       [
         "Kew Science · Plants of the World Online",
-        "https://powo.science.kew.org/taxon/206516-2/general-information"
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:206516-2/general-information"
       ],
       [
         "UICN",
@@ -769,7 +769,7 @@ window.BIOSIG_SPECIES_STUDY = {
     "sources": [
       [
         "Kew Science · Plants of the World Online",
-        "https://powo.science.kew.org/taxon/294882-1/general-information"
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:294882-1/general-information"
       ],
       [
         "UICN",
@@ -788,7 +788,7 @@ window.BIOSIG_SPECIES_STUDY = {
     "sources": [
       [
         "Kew Science · Plants of the World Online",
-        "https://powo.science.kew.org/taxon/577770-1/general-information"
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:577770-1/general-information"
       ],
       [
         "UICN",
@@ -807,7 +807,7 @@ window.BIOSIG_SPECIES_STUDY = {
     "sources": [
       [
         "Kew Science · Plants of the World Online",
-        "https://powo.science.kew.org/taxon/1166232-2/general-information"
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1166232-2/general-information"
       ],
       [
         "BirdLife · árboles de nidificación de Harpia harpyja",
@@ -826,7 +826,7 @@ window.BIOSIG_SPECIES_STUDY = {
     "sources": [
       [
         "Kew Science · Plants of the World Online",
-        "https://powo.science.kew.org/taxon/667594-1/general-information"
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:667594-1/general-information"
       ]
     ],
     "reviewedAt": "2026-12-08"
@@ -841,7 +841,7 @@ window.BIOSIG_SPECIES_STUDY = {
     "sources": [
       [
         "Kew Science · Plants of the World Online",
-        "https://powo.science.kew.org/taxon/263553-1/general-information"
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:263553-1/general-information"
       ]
     ],
     "reviewedAt": "2026-12-08"
@@ -856,7 +856,7 @@ window.BIOSIG_SPECIES_STUDY = {
     "sources": [
       [
         "Kew Science · Plants of the World Online",
-        "https://powo.science.kew.org/taxon/97756-2/general-information"
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:97756-2/general-information"
       ]
     ],
     "reviewedAt": "2026-12-08"
@@ -871,7 +871,7 @@ window.BIOSIG_SPECIES_STUDY = {
     "sources": [
       [
         "Kew Science · Plants of the World Online",
-        "https://powo.science.kew.org/taxon/97760-2/general-information"
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:97760-2/general-information"
       ]
     ],
     "reviewedAt": "2026-12-08"
@@ -1034,7 +1034,7 @@ window.BIOSIG_SPECIES_STUDY = {
     "sources": [
       [
         "Kew Science · Plants of the World Online",
-        "https://powo.science.kew.org/taxon/381830-1/general-information"
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:381830-1/general-information"
       ],
       [
         "UICN",
@@ -1053,7 +1053,7 @@ window.BIOSIG_SPECIES_STUDY = {
     "sources": [
       [
         "Kew Science · Plants of the World Online",
-        "https://powo.science.kew.org/taxon/77359001-1/general-information"
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77359001-1/general-information"
       ],
       [
         "Kew · taxonomía",
@@ -1072,7 +1072,7 @@ window.BIOSIG_SPECIES_STUDY = {
     "sources": [
       [
         "Kew Science · Plants of the World Online",
-        "https://powo.science.kew.org/taxon/206509-2/general-information"
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:206509-2/general-information"
       ],
       [
         "UICN",

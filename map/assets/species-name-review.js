@@ -5,7 +5,7 @@ window.BIOSIG_NAME_REVIEW = {
     "note": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas.",
     "source": [
       "Kew Science · Plants of the World Online",
-      "https://powo.science.kew.org/taxon/51087-2/general-information"
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:51087-2/general-information"
     ]
   },
   "23:fauna:0": {
@@ -31,7 +31,7 @@ window.BIOSIG_NAME_REVIEW = {
     "note": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen.",
     "source": [
       "Kew Science · Plants of the World Online",
-      "https://powo.science.kew.org/taxon/91189-1/general-information"
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:91189-1/general-information"
     ]
   },
   "27:flora:0": {
@@ -47,7 +47,7 @@ window.BIOSIG_NAME_REVIEW = {
     "taxon": "Polylepis pauta",
     "source": [
       "Kew Science · Plants of the World Online",
-      "https://powo.science.kew.org/taxon/206509-2/general-information"
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:206509-2/general-information"
     ],
     "provisional": true,
     "note": "El binomio aparece en el campo de nombre común del Atlas. Se documenta por separado; no se altera el original ni se confirma la fotografía."
@@ -57,7 +57,7 @@ window.BIOSIG_NAME_REVIEW = {
     "note": "Correspondencia bibliográfica probable con la subespecie aceptada por Kew; verificar el ejemplar del Atlas.",
     "source": [
       "Kew Science · Plants of the World Online",
-      "https://powo.science.kew.org/taxon/97760-2/general-information"
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:97760-2/general-information"
     ],
     "provisional": true
   },
@@ -119,7 +119,7 @@ window.BIOSIG_NAME_REVIEW = {
     "taxon": "Monopyle paniculata",
     "source": [
       "Kew Science · Plants of the World Online",
-      "https://powo.science.kew.org/taxon/381830-1/general-information"
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:381830-1/general-information"
     ],
     "provisional": true,
     "note": "El binomio aparece en el campo de nombre común del Atlas. Se documenta por separado; no se altera el original ni se confirma la fotografía."
@@ -128,7 +128,7 @@ window.BIOSIG_NAME_REVIEW = {
     "taxon": "Phragmotheca centinelensis",
     "source": [
       "Kew Science · Plants of the World Online",
-      "https://powo.science.kew.org/taxon/77359001-1/general-information"
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77359001-1/general-information"
     ],
     "provisional": true,
     "note": "El binomio aparece en el campo de nombre común del Atlas. Se documenta por separado; no se altera el original ni se confirma la fotografía."
@@ -146,7 +146,7 @@ window.BIOSIG_NAME_REVIEW = {
     "note": "Kew acepta Buddleja coriacea, nativa de Perú y Bolivia. No se asigna automáticamente esa especie a un registro ecuatoriano: requiere contraste de procedencia e identidad.",
     "source": [
       "Kew Science · Plants of the World Online",
-      "https://powo.science.kew.org/taxon/545725-1/general-information"
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:545725-1/general-information"
     ]
   },
   "46:fauna:0": {
@@ -191,7 +191,7 @@ window.BIOSIG_NAME_REVIEW = {
     "note": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen.",
     "source": [
       "Kew Science · Plants of the World Online",
-      "https://powo.science.kew.org/taxon/91189-1/general-information"
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:91189-1/general-information"
     ]
   },
   "57:fauna:1": {
@@ -208,7 +208,7 @@ window.BIOSIG_NAME_REVIEW = {
     "note": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas.",
     "source": [
       "Kew Science · Plants of the World Online",
-      "https://powo.science.kew.org/taxon/51087-2/general-information"
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:51087-2/general-information"
     ]
   },
   "58:fauna:1": {
@@ -351,7 +351,7 @@ window.BIOSIG_NAME_REVIEW = {
     "note": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas.",
     "source": [
       "Kew Science · Plants of the World Online",
-      "https://powo.science.kew.org/taxon/51087-2/general-information"
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:51087-2/general-information"
     ]
   },
   "74:fauna:0": {
@@ -368,7 +368,7 @@ window.BIOSIG_NAME_REVIEW = {
     "note": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas.",
     "source": [
       "Kew Science · Plants of the World Online",
-      "https://powo.science.kew.org/taxon/51087-2/general-information"
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:51087-2/general-information"
     ]
   },
   "76:fauna:0": {
@@ -383,7 +383,7 @@ window.BIOSIG_NAME_REVIEW = {
     "note": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen.",
     "source": [
       "Kew Science · Plants of the World Online",
-      "https://powo.science.kew.org/taxon/91189-1/general-information"
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:91189-1/general-information"
     ]
   },
   "86:flora:1": {
@@ -391,7 +391,7 @@ window.BIOSIG_NAME_REVIEW = {
     "note": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen.",
     "source": [
       "Kew Science · Plants of the World Online",
-      "https://powo.science.kew.org/taxon/91189-1/general-information"
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:91189-1/general-information"
     ]
   },
   "91:flora:0": {
@@ -399,7 +399,7 @@ window.BIOSIG_NAME_REVIEW = {
     "note": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen.",
     "source": [
       "Kew Science · Plants of the World Online",
-      "https://powo.science.kew.org/taxon/91189-1/general-information"
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:91189-1/general-information"
     ]
   },
   "95:flora:1": {
@@ -407,7 +407,7 @@ window.BIOSIG_NAME_REVIEW = {
     "note": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen.",
     "source": [
       "Kew Science · Plants of the World Online",
-      "https://powo.science.kew.org/taxon/91189-1/general-information"
+      "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:91189-1/general-information"
     ]
   },
   "98:fauna:1": {
