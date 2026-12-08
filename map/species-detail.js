@@ -37,6 +37,21 @@ function openPhoto(t){
 
 function highResolution(width,height){return Number.isFinite(width)&&Number.isFinite(height)&&Math.max(width,height)>=800&&Math.min(width,height)>=450;}
 function referenceAllowed(rec){return !rec.nameReview&&rec.photo?.status!=='withheld'&&isBinomial(rec.species.scientific);}
+ // Keep the existing Atlas asset available even when external services are down.
+ // Do not revive images withheld after the earlier identification audit.
+ function localPhoto(rec){
+  const p=rec.photo;
+  if(!p||rec.nameReview||p.status==='withheld'||[1668,4586,4729].includes(p.sourceXref)||!/^assets\/atlas-images\/[A-Za-z0-9][A-Za-z0-9_-]{0,190}\.webp$/.test(p.src||''))return null;
+  if(p.kind!==rec.kind||p.common!==rec.species.common||norm(p.scientific)!==norm(rec.species.scientific))return null;
+  return p;
+ }
+ function localPhotoFigure(rec,p){
+  const external=p.sourceType==='reference'||!!p.source;
+  const caption=external?[p.author||p.credit,p.license,p.sourceNote].filter(Boolean).join(' · '):'Imagen original del Atlas SNAP 2026, página '+rec.page+' · Resolución original: '+p.width+' × '+p.height+' px.';
+  const links=external?[['Fuente de la imagen',p.source],['Licencia',p.licenseUrl]].filter(([,url])=>url):[['Atlas SNAP 2026',ATLAS]];
+  return figure(p.src,p.alt||rec.species.common,caption,links,true);
+ }
+
 function observationPhotos(results,taxon,local){
  if(!Array.isArray(results)||!taxon)return [];
  const out=[],seen=new Set();
@@ -70,7 +85,7 @@ async function showReference(host,record,img,name){
  const caption=record.credit+' · '+record.context;
  const links=[['Fuente de la fotografía',record.source],[record.license,record.licenseURL]];
  if(record.observation)links.push(['Observación original',record.observation]);
- host.replaceChildren(el('h2','Fotografía de la especie'),figure(record.url,name+' — fotografía de referencia',caption,links,false,img),el('p','Resolución de la imagen cargada: '+img.naturalWidth+' × '+img.naturalHeight+' px.','sp-note'));
+ host.replaceChildren(el('h3','Fotografía de referencia'),figure(record.url,name+' — fotografía de referencia',caption,links,false,img),el('p','Resolución de la imagen cargada: '+img.naturalWidth+' × '+img.naturalHeight+' px.','sp-note'));
 }
 // A visual check is distinct from taxon, license and resolution checks.
 const VISUALLY_REVIEWED_PHOTOS=Object.freeze({
@@ -93,6 +108,25 @@ function reviewedPhoto(rec){
  return Object.hasOwn(VISUALLY_REVIEWED_PHOTOS,rec.species.scientific)?VISUALLY_REVIEWED_PHOTOS[rec.species.scientific]:null;
 }
 const PUBLISHED_SPECIES_PHOTOS=Object.freeze({
+"Lycalopex culpaeus": {
+  "scientific": "Lycalopex culpaeus",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/The_Culpeo_or_Andean_Fox_%28Lycalopex_culpaeus%29_14%2C000_ft_up_on_Mt._Cotopaxi%2C_Ecuador.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Culpeo_or_Andean_Fox_(Lycalopex_culpaeus)_14,000_ft_up_on_Mt._Cotopaxi,_Ecuador.jpg",
+  "credit": "Dallas Krentzel",
+  "license": "CC BY 2.0",
+  "licenseURL": "https://creativecommons.org/licenses/by/2.0/",
+  "context": "Fotografía de referencia del zorro andino, tomada en el Cotopaxi el 8 de junio de 2011 según Wikimedia Commons. Sin modificaciones."
+},
+"Ucides occidentalis": {
+  "scientific": "Ucides occidentalis",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Cangrejo_rojo_%28Ucides_occidentalis%29.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Cangrejo_rojo_(Ucides_occidentalis).jpg",
+  "credit": "Aaronmormot",
+  "license": "CC BY-SA 4.0",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "context": "Fotografía de referencia de Wikimedia Commons; no documenta presencia en el área protegida. Sin modificaciones."
+},
+
   "Hyloscirtus tolkieni": {
     "scientific": "Hyloscirtus tolkieni",
     "url": "https://binary.pensoft.net/fig/797467",
@@ -178,25 +212,26 @@ function catalogPhoto(rec,data){
 async function loadReference(rec,host){
  if(!referenceAllowed(rec))return;
  try{
-  const reviewed=reviewedPhoto(rec)||publishedPhoto(rec);
+  const manuallyReviewed=reviewedPhoto(rec),reviewed=manuallyReviewed||publishedPhoto(rec);
   if(reviewed){
    for(const candidate of [reviewed,...(reviewed.alternatives||[])]){
     if(candidate.scientific!==rec.species.scientific)continue;
     const img=await probePhoto(candidate.url);
     if(img){await showReference(host,candidate,img,rec.species.scientific);return;}
    }
-   // Never fall back to the previously reported image.
-   host.replaceChildren(el('h2','Fotografía de la especie'),el('p','La fotografía revisada no pudo cargarse.','sp-unavailable'),link('Consultar fuente de la fotografía',reviewed.source));photoSourceNote(host,rec);return;
+   // Never fall back to the previously reported jaguar image.
+   if(manuallyReviewed){host.replaceChildren(el('p','La fotografía de referencia adicional no pudo cargarse.','sp-note'),link('Consultar fuente de la fotografía',reviewed.source));photoSourceNote(host,rec);return;}
+   // Other published alternatives may fall back to the licensed exact-taxon catalog.
   }
   const data=await json('assets/inaturalist-photos.json?v=1'),p=catalogPhoto(rec,data);
   if(p){const img=await probePhoto(p.url);if(img){await showReference(host,{...p,context:p.context+' Selección por taxón, licencia y resolución; revisión visual individual pendiente.'},img,rec.species.scientific);return;}
-   host.replaceChildren(el('h2','Fotografía de la especie'),el('p','La imagen seleccionada no pudo cargarse en este momento.','sp-unavailable'),link('Consultar observación original',p.observation));return;
+   host.replaceChildren(el('p','La fotografía externa adicional no pudo cargarse en este momento.','sp-note'),link('Consultar observación original',p.observation));return;
   }
   const status=data.entries?.find(e=>e.key===rec.page+':'+rec.kind+':'+rec.index)?.status;
   const message=status==='no_exact_active_taxon'?'Fotografía no disponible: no se obtuvo una coincidencia taxonómica activa exacta.':status==='request_failed'?'Fotografía no disponible: la consulta de este taxón no pudo completarse.':'No se encontró una fotografía de alta resolución que cumpla los criterios. No se muestra una ilustración ni una miniatura como sustituto.';
-  host.replaceChildren(el('h2','Fotografía de la especie'),el('p',message,'sp-unavailable'));photoSourceNote(host,rec); 
+  host.replaceChildren(el('p',localPhoto(rec)?'No hay una fotografía adicional de alta resolución disponible. Se conserva la imagen original.':message,'sp-note'));photoSourceNote(host,rec); 
  }catch{
-  host.replaceChildren(el('h2','Fotografía de la especie'),el('p','No se pudo cargar el catálogo fotográfico. Fotografía no disponible.','sp-unavailable'));photoSourceNote(host,rec);
+  host.replaceChildren(el('p',localPhoto(rec)?'No se pudo consultar el catálogo externo. La imagen original permanece disponible.':'No se pudo consultar el catálogo externo.','sp-note'));photoSourceNote(host,rec);
  }
 }
 
@@ -300,9 +335,16 @@ function start(){
  const loc=el('p','Especie o grupo destacado en: ');loc.append(link(area,areaLink,false),document.createTextNode(' · '),link('Atlas SNAP 2026, página '+rec.page,ATLAS));intro.append(loc);
  const layout=el('div',null,'sp-grid');
  const extra=box('Fotografía de la especie','sp-reference');
- if(referenceAllowed(rec)){extra.append(el('p','Cargando fotografía de referencia…','sp-status'));}
- // The Atlas citation remains above. Do not display its thumbnails as photographs.
- if(!referenceAllowed(rec)){
+ const original=localPhoto(rec),remote=el('div',null,'sp-remote-photo');
+ if(original){
+  const local=el('div',null,'sp-atlas-photo');
+  local.append(el('h3',original.source?'Imagen de referencia del catálogo':'Imagen original del Atlas'),localPhotoFigure(rec,original));
+  extra.append(local);
+ }
+ if(referenceAllowed(rec)){
+  remote.append(el('p','Cargando fotografía de referencia adicional…','sp-status'));
+  extra.append(remote);
+ }else if(!original){
   const note=photo?.status==='withheld'?'Fotografía en revisión. No se muestra una imagen con identificación no confirmada.':'Fotografía no disponible. El nombre del Atlas no permite seleccionar una imagen de una especie concreta con seguridad.';
   extra.append(el('p',note,'sp-unavailable'));if(photo?.status==='withheld'&&photo.reviewNote)extra.append(el('p',photo.reviewNote,'sp-note'));
  }
@@ -317,9 +359,9 @@ function start(){
  const wiki=box('Descripción general complementaria');wiki.hidden=true;layout.append(wiki);
  const activity=box('Aprende con esta ficha','sp-activity');activity.append(el('p',rec.kind==='flora'?'Observa las características de la planta. ¿Qué relación puedes proponer entre su forma y el ambiente? Contrasta tu explicación con una fuente.':'Observa los rasgos del animal. ¿Qué relación puede existir entre ellos, su alimentación y el ambiente? Contrasta tu explicación con una fuente.'),el('p','Registra nombre, área, fuente y fecha. Distingue la observación de la imagen, el dato documentado y tu hipótesis.'));layout.append(activity);
  main.replaceChildren(intro,extra,layout);
- if(referenceAllowed(rec))loadReference(rec,extra);
+ if(referenceAllowed(rec))loadReference(rec,remote);
  enrich(rec,{status,taxonomy,refs,wiki,family,description,habitat,distribution,role,conservation},curated).catch(()=>{status.textContent='No fue posible consultar información externa. La ficha original y sus fuentes permanecen disponibles.';});
 }
-if(typeof module==='object'&&module.exports)module.exports={recordFor,isBinomial,exactTaxon,gbifMatch,openPhoto,wikiPage,highResolution,referenceAllowed,observationPhotos,catalogPhoto,reviewedPhoto,publishedPhoto};
+if(typeof module==='object'&&module.exports)module.exports={recordFor,isBinomial,exactTaxon,gbifMatch,openPhoto,wikiPage,highResolution,referenceAllowed,observationPhotos,catalogPhoto,reviewedPhoto,publishedPhoto,localPhoto};
 if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();}
 })();

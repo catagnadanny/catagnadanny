@@ -32,3 +32,6 @@ h1,h2,h3{line-height:1.22;color:var(--dark);margin:0 0 .65rem}h1{font-size:clamp
 
 /* La foto principal ocupa el ancho de la ficha y conserva toda la imagen. */
 .sp-reference .sp-photo-stage img{max-height:780px;object-fit:contain}
+
+/* Keep the local catalog image at its actual resolution; the external photo is independent. */
+.sp-atlas-photo{margin-bottom:1rem}.sp-atlas-photo h3,.sp-remote-photo h3{margin:.65rem 0;font-size:1rem}.sp-atlas-photo .sp-photo-stage.sp-original img{width:auto;max-width:100%;height:auto;max-height:300px;object-fit:contain}.sp-remote-photo:empty{display:none}

@@ -10,7 +10,7 @@ vm.runInContext(read('assets/atlas-conservation.js'),ctx);
 vm.runInContext(read('assets/atlas-images.js'),ctx);
 vm.runInContext(read('assets/species-study.js'),ctx);
 vm.runInContext(read('species-detail.js'),ctx);
-const {recordFor,exactTaxon,gbifMatch,openPhoto,wikiPage,highResolution,referenceAllowed,observationPhotos,catalogPhoto,reviewedPhoto,publishedPhoto}=ctx.module.exports;
+const {recordFor,exactTaxon,gbifMatch,openPhoto,wikiPage,highResolution,referenceAllowed,observationPhotos,catalogPhoto,reviewedPhoto,publishedPhoto,localPhoto}=ctx.module.exports;
 const [catalog,images,profiles]=vm.runInContext('[ATLAS_CONSERVATION,window.ATLAS_IMAGES,ATLAS_PROFILES]',ctx);
 test('Cada una de las 468 entradas abre su ficha individual, con el área y página correctas',()=>{
  let n=0,held=0;
@@ -65,12 +65,12 @@ test('Las fichas individuales no repiten la descripción del área protegida',()
 });
 
 
-test('La fotografía principal se valida por resolución y las miniaturas no se estiran',()=>{
+test('La fotografía externa se valida por resolución y las miniaturas originales no se estiran',()=>{
  assert.equal(highResolution(64,64),false);assert.equal(highResolution(800,300),false);
  assert.equal(highResolution(960,640),true);assert.equal(highResolution(600,1000),true);
  const s=read('species-detail.js'),css=read('species-detail.css');
  assert.ok(s.includes("const extra=box('Fotografía de la especie'"));
- assert.doesNotMatch(s,/figure\(photo\.src/,'No se muestran miniaturas del Atlas en las fichas individuales');
+ assert.match(s,/localPhotoFigure\(rec,original\)/,'La imagen del catálogo se conserva localmente');
  assert.match(s,/highResolution\(img\.naturalWidth,img\.naturalHeight\)/);
  assert.match(css,/sp-original img\{width:auto;max-width:100%;height:auto/);
  assert.match(s,/No se encontró una fotografía de alta resolución/);
@@ -100,7 +100,7 @@ test('El jaguar utiliza una referencia fotográfica revisada, sin recurrir a la 
  }
  assert.equal(n,11);
  const s=read('species-detail.js');assert.match(s,/main\.replaceChildren\(intro,extra,layout\)/);
- assert.doesNotMatch(s,/figure\(photo\.src/);
+ assert.match(s,/\[1668,4586,4729\]\.includes\(p\.sourceXref\)/);
  assert.match(s,/No se muestra una ilustración ni una miniatura/);
 });
 
@@ -112,8 +112,8 @@ test('Los bloques de estudio ocupan todo el ancho sin una columna vacía',()=>{
  for(const section of ['learning','taxonomyBox','wiki','activity'])assert.ok(s.includes('layout.append('+section+');'));
  assert.match(css,/\.sp-grid\{display:grid;grid-template-columns:minmax\(0,1fr\);/);
  assert.match(css,/\.sp-grid>\.sp-box\{width:100%;margin-bottom:0\}/);
- assert.match(h,/species-detail\.css\?v=6/);
- assert.match(h,/species-detail\.js\?v=7/);
+ assert.match(h,/species-detail\.css\?v=7/);
+ assert.match(h,/species-detail\.js\?v=8/);
  assert.match(s,/main\.replaceChildren\(intro,extra,layout\)/);
 });
 
@@ -156,4 +156,20 @@ test('Referencias fotográficas adicionales conservan taxón, autor y licencia',
  assert.equal(publishedPhoto({species:{scientific:'Magnolia mashpi'}}),null);
  assert.equal(publishedPhoto({species:{scientific:'Atelopus bomolochos'}}).license,'CC BY-NC-ND 4.0');
  assert.equal(publishedPhoto({species:{scientific:'Chaetocercus berlepschi'}}).alternatives[0].license,'CC BY 4.0');
+});
+
+test('Las imágenes locales se recuperan en las fichas sin volver a publicar las cinco retenidas',()=>{
+ let restored=0,excluded=0;
+ for(const [page,entry] of Object.entries(catalog))for(const kind of ['flora','fauna'])for(const [index,v] of entry[kind].entries()){
+  const rec=recordFor(new URLSearchParams({page,kind,index}),catalog,images,profiles);
+  const p=localPhoto(rec);
+  if(rec.photo.status==='withheld'||[1668,4586,4729].includes(rec.photo.sourceXref)){assert.equal(p,null);excluded++;continue;}
+  assert.ok(p,rec.species.common+' '+page);assert.ok(fs.existsSync(new URL(p.src,dir)),p.src);restored++;
+ }
+ assert.equal(restored,463);assert.equal(excluded,5);
+ const fox=recordFor(new URLSearchParams('page=21&kind=fauna&index=0'),catalog,images,profiles);
+ assert.equal(localPhoto(fox).src,'assets/atlas-images/p21-species-3.webp');
+ assert.equal(publishedPhoto(fox).credit,'Dallas Krentzel');
+ assert.equal(publishedPhoto({species:{scientific:'Ucides occidentalis'}}).license,'CC BY-SA 4.0');
+ const s=read('species-detail.js');assert.match(s,/loadReference\(rec,remote\)/);assert.match(s,/extra\.append\(local\)/);
 });
