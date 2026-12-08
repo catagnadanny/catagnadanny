@@ -103,3 +103,16 @@ test('El jaguar utiliza una referencia fotográfica revisada, sin recurrir a la 
  assert.doesNotMatch(s,/figure\(photo\.src/);
  assert.match(s,/No se muestra una ilustración ni una miniatura/);
 });
+
+
+test('Los bloques de estudio ocupan todo el ancho sin una columna vacía',()=>{
+ const s=read('species-detail.js'),css=read('species-detail.css'),h=read('especie.html');
+ assert.match(s,/const layout=el\('div',null,'sp-grid'\);/);
+ assert.doesNotMatch(s,/layout\.append\(left,right\)|right\.append\(/);
+ for(const section of ['learning','taxonomyBox','wiki','activity'])assert.ok(s.includes('layout.append('+section+');'));
+ assert.match(css,/\.sp-grid\{display:grid;grid-template-columns:minmax\(0,1fr\);/);
+ assert.match(css,/\.sp-grid>\.sp-box\{width:100%;margin-bottom:0\}/);
+ assert.match(h,/species-detail\.css\?v=5/);
+ assert.match(h,/species-detail\.js\?v=5/);
+ assert.match(s,/main\.replaceChildren\(intro,extra,layout\)/);
+});

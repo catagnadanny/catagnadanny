@@ -224,7 +224,7 @@ function start(){
  const intro=el('section',null,'sp-intro');
  intro.append(el('p','BIOSIG · '+(rec.kind==='flora'?'FLORA':'FAUNA')+' DEL ECUADOR','sp-kicker'),el('h1',v.common),el('p',name?(rec.nameReview?'Nombre del Atlas en revisión: ':'')+name:'Nombre científico no documentado en el Atlas','sp-scientific'));
  const loc=el('p','Especie o grupo destacado en: ');loc.append(link(area,areaLink,false),document.createTextNode(' · '),link('Atlas SNAP 2026, página '+rec.page,ATLAS));intro.append(loc);
- const layout=el('div',null,'sp-grid'),left=el('div'),right=el('div');layout.append(left,right);
+ const layout=el('div',null,'sp-grid');
  const extra=box('Fotografía de la especie','sp-reference');
  if(referenceAllowed(rec)){extra.append(el('p','Cargando fotografía de referencia…','sp-status'));}
  // The Atlas citation remains above. Do not display its thumbnails as photographs.
@@ -236,12 +236,12 @@ function start(){
  const learning=box('Información biológica');const dl=el('dl',null,'sp-info-list');
  const family=addField(dl,'Familia',curated?.family),description=addField(dl,'Descripción e identificación',curated?.description),habitat=addField(dl,'Hábitat',curated?.habitat),distribution=addField(dl,'Distribución',curated?.distribution),role=addField(dl,'Función ecológica',curated?.role),conservation=addField(dl,'Conservación y amenazas',curated?.conservation);
  learning.append(dl);if(curated?.sources){learning.append(el('h3','Fuentes de esta síntesis'));appendSources(learning,curated.sources);}
- right.append(learning);
+ layout.append(learning);
  const taxonomyBox=box('Clasificación taxonómica y fuentes externas'),status=el('p','Consultando…','sp-status'),taxonomy=el('div',UNAVAILABLE,'sp-note'),refs=el('div');
  status.setAttribute('role','status');status.setAttribute('aria-live','polite');
- taxonomyBox.append(status,taxonomy,refs);right.append(taxonomyBox);
- const wiki=box('Descripción general complementaria');wiki.hidden=true;right.append(wiki);
- const activity=box('Aprende con esta ficha','sp-activity');activity.append(el('p',rec.kind==='flora'?'Observa las características de la planta. ¿Qué relación puedes proponer entre su forma y el ambiente? Contrasta tu explicación con una fuente.':'Observa los rasgos del animal. ¿Qué relación puede existir entre ellos, su alimentación y el ambiente? Contrasta tu explicación con una fuente.'),el('p','Registra nombre, área, fuente y fecha. Distingue la observación de la imagen, el dato documentado y tu hipótesis.'));right.append(activity);
+ taxonomyBox.append(status,taxonomy,refs);layout.append(taxonomyBox);
+ const wiki=box('Descripción general complementaria');wiki.hidden=true;layout.append(wiki);
+ const activity=box('Aprende con esta ficha','sp-activity');activity.append(el('p',rec.kind==='flora'?'Observa las características de la planta. ¿Qué relación puedes proponer entre su forma y el ambiente? Contrasta tu explicación con una fuente.':'Observa los rasgos del animal. ¿Qué relación puede existir entre ellos, su alimentación y el ambiente? Contrasta tu explicación con una fuente.'),el('p','Registra nombre, área, fuente y fecha. Distingue la observación de la imagen, el dato documentado y tu hipótesis.'));layout.append(activity);
  main.replaceChildren(intro,extra,layout);
  if(referenceAllowed(rec))loadReference(rec,extra);
  enrich(rec,{status,taxonomy,refs,wiki,family,description,habitat,distribution,role,conservation},curated).catch(()=>{status.textContent='No fue posible consultar información externa. La ficha original y sus fuentes permanecen disponibles.';});
