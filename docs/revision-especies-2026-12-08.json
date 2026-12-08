@@ -2,11 +2,13 @@
   "date": "2026-12-08",
   "summary": {
     "total": 468,
-    "exact": 228,
-    "reference": 44,
-    "pending": 196,
-    "curatedTaxa": 54,
-    "sourceNameNotes": 49
+    "exact": 295,
+    "reference": 46,
+    "pending": 127,
+    "curatedTaxa": 93,
+    "sourceNameNotes": 55,
+    "additionalPublishedVisuals": 4,
+    "recordsWithNewPublishedVisuals": 5
   },
   "records": [
     {
@@ -17,7 +19,8 @@
       "original": "Ateles fusciceps",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "19:fauna:1",
@@ -27,7 +30,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "19:fauna:2",
@@ -37,7 +41,8 @@
       "original": "Odocoileus virginianus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "19:fauna:3",
@@ -47,7 +52,8 @@
       "original": "Puma concolor",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "19:fauna:4",
@@ -57,7 +63,8 @@
       "original": "Panthera onca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "19:fauna:5",
@@ -67,7 +74,8 @@
       "original": "Eriocnemis nigrivestis",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "20:flora:0",
@@ -77,7 +85,8 @@
       "original": "",
       "status": "identificacion_pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "20:flora:1",
@@ -87,7 +96,8 @@
       "original": "Polylepis incana",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "20:fauna:0",
@@ -97,7 +107,8 @@
       "original": "Tapirus pinchaque",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "20:fauna:1",
@@ -107,7 +118,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "20:fauna:2",
@@ -117,7 +129,8 @@
       "original": "Puma concolor",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "20:fauna:3",
@@ -127,7 +140,8 @@
       "original": "Vultur gryphus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "21:flora:0",
@@ -137,7 +151,8 @@
       "original": "Chuquiraga jussieui",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "21:flora:1",
@@ -147,7 +162,8 @@
       "original": "Polylepis incana",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "21:fauna:0",
@@ -157,7 +173,8 @@
       "original": "Lycalopex culpaeus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "21:fauna:1",
@@ -167,7 +184,8 @@
       "original": "Odocoileus virginianus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "21:fauna:2",
@@ -177,7 +195,8 @@
       "original": "Puma concolor",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "21:fauna:3",
@@ -187,7 +206,8 @@
       "original": "Vultur gryphus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "22:flora:0",
@@ -195,9 +215,10 @@
       "kind": "flora",
       "common": "Sunfo",
       "original": "Clinopodium nubigenum",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "22:flora:1",
@@ -207,7 +228,8 @@
       "original": "Polylepis reticulata",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "22:fauna:0",
@@ -217,7 +239,8 @@
       "original": "Lycalopex culpaeus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "22:fauna:1",
@@ -227,7 +250,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "22:fauna:2",
@@ -237,7 +261,8 @@
       "original": "Odocoileus virginianus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "22:fauna:3",
@@ -247,7 +272,8 @@
       "original": "Atelopus nanay",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "23:flora:0",
@@ -257,7 +283,8 @@
       "original": "Ceiba trichistandra",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Ceiba trischistandra",
-      "nota": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas."
+      "nota": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "23:flora:1",
@@ -267,7 +294,8 @@
       "original": "Handroanthus chrysanthus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "23:fauna:0",
@@ -277,7 +305,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Alouatta palliata",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "23:fauna:1",
@@ -287,7 +316,8 @@
       "original": "Megaptera novaeangliae",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "23:fauna:2",
@@ -297,7 +327,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Leopardus pardalis",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "23:fauna:3",
@@ -307,7 +338,8 @@
       "original": "Antipatharia",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "24:flora:0",
@@ -317,7 +349,8 @@
       "original": "Chuquiraga jussieui",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "24:fauna:0",
@@ -325,9 +358,11 @@
       "kind": "fauna",
       "common": "Puercoespín de Sangay",
       "original": "Coendou sangay",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": true,
+      "fuenteFoto": "https://commons.wikimedia.org/wiki/File:Coendou_sangay.jpg"
     },
     {
       "key": "24:fauna:1",
@@ -337,7 +372,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "24:fauna:2",
@@ -347,7 +383,8 @@
       "original": "Vultur gryphus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "24:fauna:3",
@@ -357,7 +394,8 @@
       "original": "Bartramia longicauda",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "24:fauna:4",
@@ -367,7 +405,8 @@
       "original": "Pristimantis petersioides",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "25:flora:0",
@@ -377,7 +416,8 @@
       "original": "Ceiba pentandra",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "25:fauna:0",
@@ -387,7 +427,8 @@
       "original": "Ateles belzebuth",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "25:fauna:1",
@@ -395,9 +436,10 @@
       "kind": "fauna",
       "common": "Delfín amazónico",
       "original": "Inia geoffrensis",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "25:fauna:2",
@@ -407,7 +449,8 @@
       "original": "Tayassu pecari",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "25:fauna:3",
@@ -417,7 +460,8 @@
       "original": "Panthera onca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "25:fauna:4",
@@ -427,7 +471,8 @@
       "original": "Harpia harpyja",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "26:flora:0",
@@ -437,7 +482,8 @@
       "original": "Podocarpus oleifolius",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "26:flora:1",
@@ -445,9 +491,10 @@
       "kind": "flora",
       "common": "Cucharilla",
       "original": "Oreocallis grandiflora",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "26:flora:2",
@@ -457,7 +504,8 @@
       "original": "Oreopanax ecuadorensis",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Oreopanax ecuadoriensis",
-      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen."
+      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "26:fauna:0",
@@ -467,7 +515,8 @@
       "original": "Tapirus pinchaque",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "26:fauna:1",
@@ -477,7 +526,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "26:fauna:2",
@@ -487,7 +537,8 @@
       "original": "Panthera onca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "27:flora:0",
@@ -497,7 +548,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Polylepis incana",
-      "nota": "El binomio aparece en el campo de nombre común del Atlas. Se documenta por separado; no se altera el original ni se confirma la fotografía."
+      "nota": "El binomio aparece en el campo de nombre común del Atlas. Se documenta por separado; no se altera el original ni se confirma la fotografía.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "27:flora:1",
@@ -507,7 +559,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Polylepis pauta",
-      "nota": "El binomio aparece en el campo de nombre común del Atlas. Se documenta por separado; no se altera el original ni se confirma la fotografía."
+      "nota": "El binomio aparece en el campo de nombre común del Atlas. Se documenta por separado; no se altera el original ni se confirma la fotografía.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "27:fauna:0",
@@ -517,7 +570,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "27:fauna:1",
@@ -527,7 +581,8 @@
       "original": "Puma concolor",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "27:fauna:2",
@@ -537,7 +592,8 @@
       "original": "Panthera onca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "27:fauna:3",
@@ -547,7 +603,8 @@
       "original": "Vultur gryphus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "28:fauna:0",
@@ -555,9 +612,10 @@
       "kind": "fauna",
       "common": "Osornosapo Sumaco",
       "original": "Osornophryne sumacoensis",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "28:fauna:1",
@@ -567,7 +625,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "28:fauna:2",
@@ -575,9 +634,10 @@
       "kind": "fauna",
       "common": "Cutín de Sumaco",
       "original": "Pristimantis ernesti",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "28:fauna:3",
@@ -587,7 +647,8 @@
       "original": "Ateuchus aeneomicans",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "28:fauna:4",
@@ -597,7 +658,8 @@
       "original": "Ara militaris",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "28:fauna:5",
@@ -605,9 +667,10 @@
       "kind": "fauna",
       "common": "Paujil pavón carunculado",
       "original": "Crax globulosa",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "29:flora:0",
@@ -617,7 +680,8 @@
       "original": "Espeletia llanganatensis",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Espeletia pycnophylla subsp. llanaganatensis",
-      "nota": "Correspondencia bibliográfica probable con la subespecie aceptada por Kew; verificar el ejemplar del Atlas."
+      "nota": "Correspondencia bibliográfica probable con la subespecie aceptada por Kew; verificar el ejemplar del Atlas.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "29:flora:1",
@@ -625,9 +689,10 @@
       "kind": "flora",
       "common": "Chachakuma",
       "original": "Escallonia myrtilloides",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "29:flora:2",
@@ -637,7 +702,8 @@
       "original": "Gynoxys fuliginosa",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "29:fauna:0",
@@ -647,7 +713,8 @@
       "original": "Tapirus pinchaque",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "29:fauna:1",
@@ -657,7 +724,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "29:fauna:2",
@@ -667,7 +735,8 @@
       "original": "Vultur gryphus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "30:flora:0",
@@ -677,7 +746,8 @@
       "original": "Puya lanata",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "30:fauna:0",
@@ -687,7 +757,8 @@
       "original": "Tapirus pinchaque",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "30:fauna:1",
@@ -697,7 +768,8 @@
       "original": "Spizaetus isidori",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "30:fauna:2",
@@ -707,7 +779,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "30:fauna:3",
@@ -715,9 +788,10 @@
       "kind": "fauna",
       "common": "Rana marsupial de Yacuri",
       "original": "Gastrotheca yacuri",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "30:fauna:4",
@@ -727,7 +801,8 @@
       "original": "Centrolenidae",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "31:fauna:0",
@@ -737,7 +812,8 @@
       "original": "Hyloscirtus tolkieni",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "31:fauna:1",
@@ -747,7 +823,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "31:fauna:2",
@@ -757,7 +834,8 @@
       "original": "Puma concolor",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "31:fauna:3",
@@ -767,7 +845,8 @@
       "original": "Panthera onca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "31:fauna:4",
@@ -777,7 +856,8 @@
       "original": "Spizaetus isidori",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "31:fauna:5",
@@ -787,7 +867,8 @@
       "original": "Anolis soinii",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "32:flora:0",
@@ -797,7 +878,8 @@
       "original": "",
       "status": "identificacion_pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "32:fauna:0",
@@ -807,7 +889,8 @@
       "original": "Lesbia victoriae",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "32:fauna:1",
@@ -817,7 +900,8 @@
       "original": "Mazama rufina",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "32:fauna:2",
@@ -827,7 +911,8 @@
       "original": "Lycalopex culpaeus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "32:fauna:3",
@@ -837,7 +922,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "32:fauna:4",
@@ -847,7 +933,8 @@
       "original": "Vultur gryphus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "33:flora:0",
@@ -857,7 +944,8 @@
       "original": "Rhizophora mangle",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "33:flora:1",
@@ -867,7 +955,8 @@
       "original": "Avicennia germinans",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "33:flora:2",
@@ -875,9 +964,10 @@
       "kind": "flora",
       "common": "Mangle blanco",
       "original": "Laguncularia racemosa",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "33:fauna:0",
@@ -887,7 +977,8 @@
       "original": "Fregata magnificens",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "33:fauna:1",
@@ -897,7 +988,8 @@
       "original": "Charadrius semipalmatus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "33:fauna:2",
@@ -907,7 +999,8 @@
       "original": "Numenius phaeopus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "34:flora:0",
@@ -917,7 +1010,8 @@
       "original": "Handroanthus chrysanthus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "34:fauna:0",
@@ -927,7 +1021,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Alouatta palliata",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "34:fauna:1",
@@ -937,7 +1032,8 @@
       "original": "Oophaga sylvatica",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "34:fauna:2",
@@ -947,7 +1043,8 @@
       "original": "Ateles fusciceps",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "34:fauna:3",
@@ -957,7 +1054,8 @@
       "original": "Bradypus variegatus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "34:fauna:4",
@@ -967,7 +1065,8 @@
       "original": "Lophostrix cristata",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "35:flora:0",
@@ -977,7 +1076,8 @@
       "original": "Avicennia germinans",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "35:flora:1",
@@ -987,7 +1087,8 @@
       "original": "Rhizophora mangle",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "35:fauna:0",
@@ -995,9 +1096,10 @@
       "kind": "fauna",
       "common": "Águila pescadora",
       "original": "Pandion haliaetus",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "35:fauna:1",
@@ -1007,7 +1109,8 @@
       "original": "Chloroceryle americana",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "35:fauna:2",
@@ -1017,7 +1120,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Lepidochelys olivacea",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "35:fauna:3",
@@ -1025,9 +1129,10 @@
       "kind": "fauna",
       "common": "Cangrejo azul",
       "original": "Cardisoma crassum",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "36:flora:0",
@@ -1037,7 +1142,8 @@
       "original": "Cyathea spp. / Alsophila spp.",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "36:flora:1",
@@ -1047,7 +1153,8 @@
       "original": "Guzmania dalstroemii",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "36:fauna:0",
@@ -1057,7 +1164,8 @@
       "original": "Tapirus pinchaque",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "36:fauna:1",
@@ -1067,7 +1175,8 @@
       "original": "Panthera onca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "36:fauna:2",
@@ -1075,9 +1184,11 @@
       "kind": "fauna",
       "common": "Rana de cristal del Zarza",
       "original": "Centrolene zarza",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": true,
+      "fuenteFoto": "https://doi.org/10.3897/zookeys.1149.96134"
     },
     {
       "key": "36:fauna:3",
@@ -1087,7 +1198,8 @@
       "original": "Boana cinerascens",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "37:flora:0",
@@ -1097,7 +1209,8 @@
       "original": "Avicennia germinans",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "37:fauna:0",
@@ -1107,7 +1220,8 @@
       "original": "Tursiops truncatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "37:fauna:1",
@@ -1117,7 +1231,8 @@
       "original": "Fregata magnificens",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "37:fauna:2",
@@ -1127,7 +1242,8 @@
       "original": "Sula nebouxii",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "37:fauna:3",
@@ -1137,7 +1253,8 @@
       "original": "Ucides occidentalis",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "37:fauna:4",
@@ -1147,7 +1264,8 @@
       "original": "Anadara tuberculosa",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "38:flora:0",
@@ -1155,9 +1273,10 @@
       "kind": "flora",
       "common": "Mangle piñuelo",
       "original": "Pelliciera rhizophorae",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "38:flora:1",
@@ -1167,7 +1286,8 @@
       "original": "Rhizophora mangle",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "38:fauna:0",
@@ -1177,7 +1297,8 @@
       "original": "Egretta thula",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "38:fauna:1",
@@ -1185,9 +1306,10 @@
       "kind": "fauna",
       "common": "Águila pescadora",
       "original": "Pandion haliaetus",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "38:fauna:2",
@@ -1197,7 +1319,8 @@
       "original": "Eretmochelys imbricata",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "38:fauna:3",
@@ -1207,7 +1330,8 @@
       "original": "Dermochelys coriacea",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "39:flora:0",
@@ -1217,7 +1341,8 @@
       "original": "Ficus insipida",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "39:flora:1",
@@ -1225,9 +1350,10 @@
       "kind": "flora",
       "common": "Paja toquilla",
       "original": "Carludovica palmata",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "39:fauna:0",
@@ -1237,7 +1363,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Alouatta palliata",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "39:fauna:1",
@@ -1245,9 +1372,10 @@
       "kind": "fauna",
       "common": "Jaguarundi",
       "original": "Herpailurus yagouaroundi",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "39:fauna:2",
@@ -1257,7 +1385,8 @@
       "original": "Cebus aequatorialis",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "39:fauna:3",
@@ -1267,7 +1396,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Lepidochelys olivacea",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "40:flora:0",
@@ -1277,7 +1407,8 @@
       "original": "Iriartea deltoidea",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "40:flora:1",
@@ -1285,9 +1416,10 @@
       "kind": "flora",
       "common": "Palma real",
       "original": "Attalea colenda",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "40:flora:2",
@@ -1297,7 +1429,8 @@
       "original": "Humiriastrum procerum",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "40:fauna:0",
@@ -1307,7 +1440,8 @@
       "original": "Ateles fusciceps",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "40:fauna:1",
@@ -1317,7 +1451,8 @@
       "original": "Tayassu pecari",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "40:fauna:2",
@@ -1325,9 +1460,10 @@
       "kind": "fauna",
       "common": "Pava crestada",
       "original": "Penelope purpurascens",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "41:flora:0",
@@ -1335,9 +1471,10 @@
       "kind": "flora",
       "common": "Fernansánchez",
       "original": "Triplaris cumingiana",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "41:flora:1",
@@ -1347,7 +1484,8 @@
       "original": "Ocotea pacifica",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "41:flora:2",
@@ -1355,9 +1493,10 @@
       "kind": "flora",
       "common": "Palma mocora",
       "original": "Astrocaryum standleyanum",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "41:fauna:0",
@@ -1367,7 +1506,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Alouatta palliata",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "41:fauna:1",
@@ -1375,9 +1515,10 @@
       "kind": "fauna",
       "common": "Osito lavador",
       "original": "Procyon cancrivorus",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "41:fauna:2",
@@ -1387,7 +1528,8 @@
       "original": "",
       "status": "identificacion_pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "42:flora:0",
@@ -1397,7 +1539,8 @@
       "original": "",
       "status": "identificacion_pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "42:fauna:0",
@@ -1405,9 +1548,10 @@
       "kind": "fauna",
       "common": "Olinguito",
       "original": "Bassaricyon neblina",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "42:fauna:1",
@@ -1417,7 +1561,8 @@
       "original": "Heliangelus exortis",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "42:fauna:2",
@@ -1427,7 +1572,8 @@
       "original": "Andigena laminirostris",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "42:fauna:3",
@@ -1437,7 +1583,8 @@
       "original": "Pharomachrus auriceps",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "42:fauna:4",
@@ -1445,9 +1592,10 @@
       "kind": "fauna",
       "common": "Pava moñuda",
       "original": "Penelope purpurascens",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "43:flora:0",
@@ -1457,7 +1605,8 @@
       "original": "Polylepis incana",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "43:fauna:0",
@@ -1467,7 +1616,8 @@
       "original": "Tapirus pinchaque",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "43:fauna:1",
@@ -1477,7 +1627,8 @@
       "original": "Lycalopex culpaeus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "43:fauna:2",
@@ -1487,7 +1638,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Odocoileus virginianus",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "43:fauna:3",
@@ -1497,7 +1649,8 @@
       "original": "Puma concolor",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "43:fauna:4",
@@ -1507,7 +1660,8 @@
       "original": "Vultur gryphus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "44:flora:0",
@@ -1517,7 +1671,8 @@
       "original": "Geranium laxicaule",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "44:flora:1",
@@ -1527,7 +1682,8 @@
       "original": "Brachionidium zunagense",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "44:flora:2",
@@ -1537,7 +1693,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Monopyle paniculata",
-      "nota": "El binomio aparece en el campo de nombre común del Atlas. Se documenta por separado; no se altera el original ni se confirma la fotografía."
+      "nota": "El binomio aparece en el campo de nombre común del Atlas. Se documenta por separado; no se altera el original ni se confirma la fotografía.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "44:fauna:0",
@@ -1547,7 +1704,8 @@
       "original": "Pristimantis mallii",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "44:fauna:1",
@@ -1557,7 +1715,8 @@
       "original": "Nymphargus siren",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "44:fauna:2",
@@ -1567,7 +1726,8 @@
       "original": "Tayassu pecari",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "45:flora:0",
@@ -1577,7 +1737,8 @@
       "original": "Magnolia mashpi",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "45:flora:1",
@@ -1587,7 +1748,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Phragmotheca centinelensis",
-      "nota": "El binomio aparece en el campo de nombre común del Atlas. Se documenta por separado; no se altera el original ni se confirma la fotografía."
+      "nota": "El binomio aparece en el campo de nombre común del Atlas. Se documenta por separado; no se altera el original ni se confirma la fotografía.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "45:fauna:0",
@@ -1595,9 +1757,10 @@
       "kind": "fauna",
       "common": "Tayra",
       "original": "Eira barbara",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "45:fauna:1",
@@ -1607,7 +1770,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Alouatta palliata",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "45:fauna:2",
@@ -1615,9 +1779,10 @@
       "kind": "fauna",
       "common": "Cuchucho",
       "original": "Nasua nasua",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "45:fauna:3",
@@ -1627,7 +1792,8 @@
       "original": "Hyalinobatrachium mashpi",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "46:flora:0",
@@ -1637,7 +1803,8 @@
       "original": "Buddleja coriaceae",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": "Kew acepta Buddleja coriacea, nativa de Perú y Bolivia. No se asigna automáticamente esa especie a un registro ecuatoriano: requiere contraste de procedencia e identidad."
+      "nota": "Kew acepta Buddleja coriacea, nativa de Perú y Bolivia. No se asigna automáticamente esa especie a un registro ecuatoriano: requiere contraste de procedencia e identidad.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "46:flora:1",
@@ -1645,9 +1812,10 @@
       "kind": "flora",
       "common": "Chilca",
       "original": "Baccharis latifolia",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "46:fauna:0",
@@ -1657,7 +1825,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Odocoileus virginianus",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "46:fauna:1",
@@ -1667,7 +1836,8 @@
       "original": "Lycalopex culpaeus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "46:fauna:2",
@@ -1677,7 +1847,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "46:fauna:3",
@@ -1687,7 +1858,8 @@
       "original": "Gastrotheca orophylax",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "47:flora:0",
@@ -1695,9 +1867,10 @@
       "kind": "flora",
       "common": "Achupalla",
       "original": "Puya hamata",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "47:flora:1",
@@ -1707,7 +1880,8 @@
       "original": "Pleurothallis spp.",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "47:flora:2",
@@ -1717,7 +1891,8 @@
       "original": "Alnus acuminata",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "47:fauna:0",
@@ -1727,7 +1902,8 @@
       "original": "Vultur gryphus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "47:fauna:1",
@@ -1735,9 +1911,10 @@
       "kind": "fauna",
       "common": "Conejo andino",
       "original": "Sylvilagus brasiliensis",
-      "status": "pendiente",
-      "taxonReferencia": null,
-      "nota": null
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Sylvilagus andinus",
+      "nota": "BIOWEB reconoce el conejo andino como Sylvilagus andinus. El complejo histórico S. brasiliensis exige revisar la identificación original. Se ofrece la ficha de referencia sin reasignar ejemplares ni fotos.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "47:fauna:2",
@@ -1747,7 +1924,8 @@
       "original": "Lycalopex culpaeus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "48:flora:0",
@@ -1757,7 +1935,8 @@
       "original": "Polylepis incana",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "48:flora:1",
@@ -1767,7 +1946,8 @@
       "original": "Pleurothallis excelsa",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": "Identificación pendiente: no se obtuvo una fuente taxonómica concluyente para esta denominación en el contexto de la ficha. Se mantiene retirada la fotografía dudosa."
+      "nota": "Identificación pendiente: no se obtuvo una fuente taxonómica concluyente para esta denominación en el contexto de la ficha. Se mantiene retirada la fotografía dudosa.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "48:fauna:0",
@@ -1777,7 +1957,8 @@
       "original": "Metallura baroni",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "48:fauna:1",
@@ -1787,7 +1968,8 @@
       "original": "Vultur gryphus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "48:fauna:2",
@@ -1797,7 +1979,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "48:fauna:3",
@@ -1805,9 +1988,11 @@
       "kind": "fauna",
       "common": "Rana cutín de Cuenca",
       "original": "Pristimantis erythros",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": true,
+      "fuenteFoto": "https://commons.wikimedia.org/wiki/File:Pristimantis_erythros_-_2.jpg"
     },
     {
       "key": "49:fauna:0",
@@ -1817,7 +2002,8 @@
       "original": "Ateles fusciceps",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "49:fauna:1",
@@ -1827,7 +2013,8 @@
       "original": "Myrmecophaga tridactyla",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "49:fauna:2",
@@ -1837,7 +2024,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "49:fauna:3",
@@ -1847,7 +2035,8 @@
       "original": "Harpia harpyja",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "49:fauna:4",
@@ -1855,9 +2044,11 @@
       "kind": "fauna",
       "common": "Cuco hormiguero bandeado",
       "original": "Neomorphus radiolosus",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": true,
+      "fuenteFoto": "https://commons.wikimedia.org/wiki/File:At_eye_level_with_the_Banded_Ground-Cuckoo_-_Un_poco_del_Choc%C3%B3.webm"
     },
     {
       "key": "49:fauna:5",
@@ -1867,7 +2058,8 @@
       "original": "Crax globulosa",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": "Crax globulosa es un taxón amazónico. La asociación con Canandé (Chocó) requiere comprobar la página original y la identificación, sin sustituirla por otro pavón.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "50:flora:0",
@@ -1877,7 +2069,8 @@
       "original": "Miconia spp.",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "50:fauna:0",
@@ -1887,7 +2080,8 @@
       "original": "Osornophryne simpsoni",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "50:fauna:1",
@@ -1897,7 +2091,8 @@
       "original": "Colibri cyanotus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "50:fauna:2",
@@ -1907,7 +2102,8 @@
       "original": "Myioborus melanocephalus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "50:fauna:3",
@@ -1915,9 +2111,10 @@
       "kind": "fauna",
       "common": "Cabeza de mate",
       "original": "Eira barbara",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "50:fauna:4",
@@ -1927,7 +2124,8 @@
       "original": "Nasuella olivacea",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "51:fauna:0",
@@ -1937,7 +2135,8 @@
       "original": "Ateles fusciceps",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "51:fauna:1",
@@ -1947,7 +2146,8 @@
       "original": "Puma concolor",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "51:fauna:2",
@@ -1955,9 +2155,10 @@
       "kind": "fauna",
       "common": "Jaguarundi",
       "original": "Herpailurus yagouaroundi",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "51:fauna:3",
@@ -1965,9 +2166,11 @@
       "kind": "fauna",
       "common": "Cuco hormiguero bandeado",
       "original": "Neomorphus radiolosus",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": true,
+      "fuenteFoto": "https://commons.wikimedia.org/wiki/File:At_eye_level_with_the_Banded_Ground-Cuckoo_-_Un_poco_del_Choc%C3%B3.webm"
     },
     {
       "key": "51:fauna:4",
@@ -1977,7 +2180,8 @@
       "original": "Nymphargus manduriacu",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "51:fauna:5",
@@ -1987,7 +2191,8 @@
       "original": "Rhaebo olallai",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "52:flora:0",
@@ -1997,7 +2202,8 @@
       "original": "Lepanthes juntanensis",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "52:fauna:0",
@@ -2007,7 +2213,8 @@
       "original": "Eriocnemis godini",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "52:fauna:1",
@@ -2015,9 +2222,10 @@
       "kind": "fauna",
       "common": "Rana marsupial del Azuay",
       "original": "Gastrotheca litonedis",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "52:fauna:2",
@@ -2027,7 +2235,8 @@
       "original": "Grallaria squint",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": "No se confirmó el nombre. BioWeb reconoce Grallaria squamigera como tororoi ondulado, pero no coincide con el rótulo común del Atlas; no se sustituye."
+      "nota": "No se confirmó el nombre. BioWeb reconoce Grallaria squamigera como tororoi ondulado, pero no coincide con el rótulo común del Atlas; no se sustituye.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "52:fauna:3",
@@ -2035,9 +2244,10 @@
       "kind": "fauna",
       "common": "Zorrillo andino",
       "original": "Conepatus semistriatus",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "52:fauna:4",
@@ -2047,7 +2257,8 @@
       "original": "Caenolestes caniventer",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "53:flora:0",
@@ -2057,7 +2268,8 @@
       "original": "Macrolobium spp.",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "53:fauna:0",
@@ -2067,7 +2279,8 @@
       "original": "",
       "status": "identificacion_pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "53:fauna:1",
@@ -2077,7 +2290,8 @@
       "original": "Tayassu pecari",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "53:fauna:2",
@@ -2085,9 +2299,10 @@
       "kind": "fauna",
       "common": "Delfín rosado",
       "original": "Inia geoffrensis",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "53:fauna:3",
@@ -2097,7 +2312,8 @@
       "original": "",
       "status": "identificacion_pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "53:fauna:4",
@@ -2107,7 +2323,8 @@
       "original": "Panthera onca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "54:flora:0",
@@ -2117,7 +2334,8 @@
       "original": "Buddleja incana",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "54:fauna:0",
@@ -2127,7 +2345,8 @@
       "original": "Lama vicugna",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "54:fauna:1",
@@ -2137,7 +2356,8 @@
       "original": "Lycalopex culpaeus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "54:fauna:2",
@@ -2147,7 +2367,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Odocoileus virginianus",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "54:fauna:3",
@@ -2157,7 +2378,8 @@
       "original": "Vultur gryphus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "54:fauna:4",
@@ -2167,7 +2389,8 @@
       "original": "Oreotrochilus chimborazo",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "55:flora:0",
@@ -2175,9 +2398,10 @@
       "kind": "flora",
       "common": "Mangle blanco",
       "original": "Laguncularia racemosa",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "55:flora:1",
@@ -2187,7 +2411,8 @@
       "original": "Avicennia germinans",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "55:flora:2",
@@ -2197,7 +2422,8 @@
       "original": "Rhizophora mangle",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "55:fauna:0",
@@ -2207,7 +2433,8 @@
       "original": "Lontra longicaudis",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "55:fauna:1",
@@ -2217,7 +2444,8 @@
       "original": "Cerdocyon thous",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "55:fauna:2",
@@ -2227,7 +2455,8 @@
       "original": "Ardea alba",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "56:fauna:0",
@@ -2237,7 +2466,8 @@
       "original": "Pocillopora spp.",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "56:fauna:1",
@@ -2247,7 +2477,8 @@
       "original": "Megaptera novaeangliae",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "56:fauna:2",
@@ -2255,9 +2486,10 @@
       "kind": "fauna",
       "common": "Lobos marinos",
       "original": "Otaria flavescens",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "56:fauna:3",
@@ -2267,7 +2499,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Lepidochelys olivacea",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "56:fauna:4",
@@ -2277,7 +2510,8 @@
       "original": "Octopus vulgaris",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": "La revisión molecular publicada en Journal of Molluscan Studies (2021) indica que antiguos registros ecuatorianos atribuidos a O. vulgaris se han reidentificado como O. mimus. No se confirma este ejemplar ni se sustituye automáticamente por otra especie. La imagen original se conserva como documento de la fuente, no como identificación.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "56:fauna:5",
@@ -2287,7 +2521,8 @@
       "original": "Chelonia mydas",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "57:flora:0",
@@ -2297,7 +2532,8 @@
       "original": "Vaccinium floribundum",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "57:flora:1",
@@ -2307,7 +2543,8 @@
       "original": "Oreopanax ecuadorensis",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Oreopanax ecuadoriensis",
-      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen."
+      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "57:flora:2",
@@ -2317,7 +2554,8 @@
       "original": "Lupinus pubescens",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "57:fauna:0",
@@ -2327,7 +2565,8 @@
       "original": "Mazama rufina",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "57:fauna:1",
@@ -2337,7 +2576,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Odocoileus virginianus",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "57:fauna:2",
@@ -2345,9 +2585,10 @@
       "kind": "fauna",
       "common": "Conejo andino",
       "original": "Sylvilagus brasiliensis",
-      "status": "pendiente",
-      "taxonReferencia": null,
-      "nota": null
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Sylvilagus andinus",
+      "nota": "BIOWEB reconoce el conejo andino como Sylvilagus andinus. El complejo histórico S. brasiliensis exige revisar la identificación original. Se ofrece la ficha de referencia sin reasignar ejemplares ni fotos.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "58:flora:0",
@@ -2357,7 +2598,8 @@
       "original": "Ceiba trichistandra",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Ceiba trischistandra",
-      "nota": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas."
+      "nota": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "58:flora:1",
@@ -2365,9 +2607,10 @@
       "kind": "flora",
       "common": "Samán",
       "original": "Samanea saman",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "58:fauna:0",
@@ -2377,7 +2620,8 @@
       "original": "Lontra longicaudis",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "58:fauna:1",
@@ -2387,7 +2631,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Odocoileus virginianus",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "58:fauna:2",
@@ -2395,9 +2640,10 @@
       "kind": "fauna",
       "common": "Águila pescadora",
       "original": "Pandion haliaetus",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "58:fauna:3",
@@ -2407,7 +2653,8 @@
       "original": "Caiman crocodilus fuscus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "59:flora:0",
@@ -2417,7 +2664,8 @@
       "original": "Rhizophora mangle",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "59:fauna:0",
@@ -2427,7 +2675,8 @@
       "original": "Lontra longicaudis",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "59:fauna:1",
@@ -2437,7 +2686,8 @@
       "original": "Leopardus pardalis",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "59:fauna:2",
@@ -2447,7 +2697,8 @@
       "original": "",
       "status": "identificacion_pendiente",
       "taxonReferencia": "Psittacara erythrogenys",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "59:fauna:3",
@@ -2457,7 +2708,8 @@
       "original": "Dendrocygna autumnalis",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "59:fauna:4",
@@ -2465,9 +2717,10 @@
       "kind": "fauna",
       "common": "Cocodrilo de la Costa",
       "original": "Crocodylus acutus",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "60:flora:0",
@@ -2475,9 +2728,10 @@
       "kind": "flora",
       "common": "Samán",
       "original": "Samanea saman",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "60:flora:1",
@@ -2487,7 +2741,8 @@
       "original": "Cydonia oblonga",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "60:flora:2",
@@ -2497,7 +2752,8 @@
       "original": "Handroanthus chrysanthus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "60:fauna:0",
@@ -2507,7 +2763,8 @@
       "original": "Ortalis erythroptera",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "60:fauna:1",
@@ -2517,7 +2774,8 @@
       "original": "Crypturellus transfasciatus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "60:fauna:2",
@@ -2527,7 +2785,8 @@
       "original": "Colaptes rubiginosus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "61:flora:0",
@@ -2537,7 +2796,8 @@
       "original": "",
       "status": "identificacion_pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "61:flora:1",
@@ -2547,7 +2807,8 @@
       "original": "Rhizophora mangle",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "61:fauna:0",
@@ -2557,7 +2818,8 @@
       "original": "Megaptera novaeangliae",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "61:fauna:1",
@@ -2567,7 +2829,8 @@
       "original": "Pelecanus occidentalis",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "61:fauna:2",
@@ -2577,7 +2840,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Lepidochelys olivacea",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "61:fauna:3",
@@ -2585,9 +2849,10 @@
       "kind": "fauna",
       "common": "Lobo marino",
       "original": "Otaria flavescens",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "62:fauna:0",
@@ -2597,7 +2862,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Odocoileus virginianus",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "62:fauna:1",
@@ -2607,7 +2873,8 @@
       "original": "Lycalopex culpaeus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "62:fauna:2",
@@ -2617,7 +2884,8 @@
       "original": "Phalcoboenus carunculatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "62:fauna:3",
@@ -2627,7 +2895,8 @@
       "original": "Atelopus bomolochos",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "62:fauna:4",
@@ -2635,9 +2904,10 @@
       "kind": "fauna",
       "common": "Puercoespín quichua",
       "original": "Coendou quichua",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "62:fauna:5",
@@ -2647,7 +2917,8 @@
       "original": "Lycalopex culpaeus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "64:fauna:0",
@@ -2655,9 +2926,10 @@
       "kind": "fauna",
       "common": "Concha Spondylus",
       "original": "Spondylus crassisquama",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "64:fauna:1",
@@ -2665,9 +2937,10 @@
       "kind": "fauna",
       "common": "Lobo marino",
       "original": "Otaria flavescens",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "64:fauna:2",
@@ -2675,9 +2948,10 @@
       "kind": "fauna",
       "common": "Tiburón ballena",
       "original": "Rhincodon typus",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "64:fauna:3",
@@ -2687,7 +2961,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Megaptera novaeangliae",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "64:fauna:4",
@@ -2697,7 +2972,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Tursiops truncatus",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "64:fauna:5",
@@ -2707,7 +2983,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Fregata magnificens",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "65:fauna:0",
@@ -2715,9 +2992,10 @@
       "kind": "fauna",
       "common": "Concha Spondylus",
       "original": "Spondylus crassisquama",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "65:fauna:1",
@@ -2727,7 +3005,8 @@
       "original": "Megaptera novaeangliae",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "65:fauna:2",
@@ -2737,7 +3016,8 @@
       "original": "Dermochelys coriacea",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "65:fauna:3",
@@ -2747,7 +3027,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Lepidochelys olivacea",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "65:fauna:4",
@@ -2757,7 +3038,8 @@
       "original": "Chelonia mydas",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "65:fauna:5",
@@ -2767,7 +3049,8 @@
       "original": "Eretmochelys imbricata",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "66:fauna:0",
@@ -2777,7 +3060,8 @@
       "original": "Mobula birostris",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "66:fauna:1",
@@ -2787,7 +3071,8 @@
       "original": "Megaptera novaeangliae",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "66:fauna:2",
@@ -2797,7 +3082,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Lepidochelys olivacea",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "66:fauna:3",
@@ -2807,7 +3093,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Sula nebouxii",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "66:fauna:4",
@@ -2817,7 +3104,8 @@
       "original": "Octopus vulgaris",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": "La revisión molecular publicada en Journal of Molluscan Studies (2021) indica que antiguos registros ecuatorianos atribuidos a O. vulgaris se han reidentificado como O. mimus. No se confirma este ejemplar ni se sustituye automáticamente por otra especie. La imagen original se conserva como documento de la fuente, no como identificación.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "66:fauna:5",
@@ -2827,7 +3115,8 @@
       "original": "Eretmochelys imbricata",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "67:fauna:0",
@@ -2837,7 +3126,8 @@
       "original": "Mobula birostris",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "67:fauna:1",
@@ -2847,7 +3137,8 @@
       "original": "Megaptera novaeangliae",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "67:fauna:2",
@@ -2857,7 +3148,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Sula nebouxii",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "67:fauna:3",
@@ -2867,7 +3159,8 @@
       "original": "Sula granti",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "67:fauna:4",
@@ -2877,7 +3170,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Lepidochelys olivacea",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "67:fauna:5",
@@ -2887,7 +3181,8 @@
       "original": "Eretmochelys imbricata",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "68:fauna:0",
@@ -2897,7 +3192,8 @@
       "original": "Octopus vulgaris",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": "La revisión molecular publicada en Journal of Molluscan Studies (2021) indica que antiguos registros ecuatorianos atribuidos a O. vulgaris se han reidentificado como O. mimus. No se confirma este ejemplar ni se sustituye automáticamente por otra especie. La imagen original se conserva como documento de la fuente, no como identificación.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "68:fauna:1",
@@ -2907,7 +3203,8 @@
       "original": "Mobula birostris",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "68:fauna:2",
@@ -2917,7 +3214,8 @@
       "original": "Tursiops truncatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "68:fauna:3",
@@ -2927,7 +3225,8 @@
       "original": "Megaptera novaeangliae",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "68:fauna:4",
@@ -2935,9 +3234,10 @@
       "kind": "fauna",
       "common": "Tiburón ballena",
       "original": "Rhincodon typus",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "68:fauna:5",
@@ -2947,7 +3247,8 @@
       "original": "Chelonia mydas",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "69:fauna:0",
@@ -2957,7 +3258,8 @@
       "original": "Galeocerdo cuvier",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "69:fauna:1",
@@ -2967,7 +3269,8 @@
       "original": "Sphyrna lewini",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "69:fauna:2",
@@ -2977,7 +3280,8 @@
       "original": "Megaptera novaeangliae",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "69:fauna:3",
@@ -2985,9 +3289,10 @@
       "kind": "fauna",
       "common": "Tiburón ballena",
       "original": "Rhincodon typus",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "69:fauna:4",
@@ -2997,7 +3302,8 @@
       "original": "Dermochelys coriacea",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "69:fauna:5",
@@ -3007,7 +3313,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Lepidochelys olivacea",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "71:flora:0",
@@ -3017,7 +3324,8 @@
       "original": "Rhizophora mangle",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "71:fauna:0",
@@ -3027,7 +3335,8 @@
       "original": "Anhima cornuta",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "71:fauna:1",
@@ -3037,7 +3346,8 @@
       "original": "Artibeus fraterculus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "71:fauna:2",
@@ -3047,7 +3357,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Alouatta palliata",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "71:fauna:3",
@@ -3055,9 +3366,10 @@
       "kind": "fauna",
       "common": "Cuchucho",
       "original": "Nasua nasua",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "71:fauna:4",
@@ -3065,9 +3377,10 @@
       "kind": "fauna",
       "common": "Osito lavador",
       "original": "Procyon cancrivorus",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "72:flora:0",
@@ -3077,7 +3390,8 @@
       "original": "Espeletia pycnophylla",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "72:flora:1",
@@ -3087,7 +3401,8 @@
       "original": "Polylepis incana",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "72:fauna:0",
@@ -3097,7 +3412,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Odocoileus virginianus",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "72:fauna:1",
@@ -3107,7 +3423,8 @@
       "original": "Puma concolor",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "72:fauna:2",
@@ -3117,7 +3434,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "72:fauna:3",
@@ -3127,7 +3445,8 @@
       "original": "Phalcoboenus carunculatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "73:flora:0",
@@ -3137,7 +3456,8 @@
       "original": "Cedrela montana",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "73:fauna:0",
@@ -3147,7 +3467,8 @@
       "original": "Odocoileus virginianus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "73:fauna:1",
@@ -3157,7 +3478,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "73:fauna:2",
@@ -3167,7 +3489,8 @@
       "original": "Lycalopex culpaeus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "73:fauna:3",
@@ -3177,7 +3500,8 @@
       "original": "Mazama rufina",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "73:fauna:4",
@@ -3187,7 +3511,8 @@
       "original": "Vultur gryphus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "74:flora:0",
@@ -3197,7 +3522,8 @@
       "original": "Handroanthus chrysanthus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "74:flora:1",
@@ -3207,7 +3533,8 @@
       "original": "Cedrela odorata",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "74:flora:2",
@@ -3217,7 +3544,8 @@
       "original": "Ceiba trichistandra",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Ceiba trischistandra",
-      "nota": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas."
+      "nota": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "74:fauna:0",
@@ -3227,7 +3555,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Alouatta palliata",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "74:fauna:1",
@@ -3237,7 +3566,8 @@
       "original": "Ateles fusciceps",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "74:fauna:2",
@@ -3247,7 +3577,8 @@
       "original": "Cephalopterus penduliger",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "75:flora:0",
@@ -3257,7 +3588,8 @@
       "original": "Brosimum utile",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "75:flora:1",
@@ -3267,7 +3599,8 @@
       "original": "Rhizophora mangle",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "75:flora:2",
@@ -3277,7 +3610,8 @@
       "original": "Avicennia germinans",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "75:fauna:0",
@@ -3287,7 +3621,8 @@
       "original": "Leopardus pardalis",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "75:fauna:1",
@@ -3297,7 +3632,8 @@
       "original": "Lontra longicaudis",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "75:fauna:2",
@@ -3305,9 +3641,10 @@
       "kind": "fauna",
       "common": "Cangrejo azul",
       "original": "Cardisoma crassum",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "76:flora:0",
@@ -3315,9 +3652,10 @@
       "kind": "flora",
       "common": "Fernansánchez",
       "original": "Triplaris cumingiana",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "76:flora:1",
@@ -3325,9 +3663,10 @@
       "kind": "flora",
       "common": "Palo santo",
       "original": "Bursera graveolens",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "76:flora:2",
@@ -3337,7 +3676,8 @@
       "original": "Ceiba trichistandra",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Ceiba trischistandra",
-      "nota": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas."
+      "nota": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "76:fauna:0",
@@ -3347,7 +3687,8 @@
       "original": "Pyrrhura albifrons",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": "No se confirmó este nombre para Arenillas. La lista de aves de la KBA identifica Brotogeris pyrrhoptera entre sus especies relevantes; esto no permite reidentificar el registro original."
+      "nota": "No se confirmó este nombre para Arenillas. La lista de aves de la KBA identifica Brotogeris pyrrhoptera entre sus especies relevantes; esto no permite reidentificar el registro original.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "76:fauna:1",
@@ -3357,7 +3698,8 @@
       "original": "Parabuteo unicinctus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "76:fauna:2",
@@ -3367,7 +3709,8 @@
       "original": "Leopardus pardalis",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "77:flora:0",
@@ -3377,7 +3720,8 @@
       "original": "Iriartea deltoidea",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "77:flora:1",
@@ -3387,7 +3731,8 @@
       "original": "Cedrelinga cateniformis",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "77:flora:2",
@@ -3397,7 +3742,8 @@
       "original": "Protium",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "77:fauna:0",
@@ -3407,7 +3753,8 @@
       "original": "Tapirus pinchaque",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "77:fauna:1",
@@ -3417,7 +3764,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "77:fauna:2",
@@ -3427,7 +3775,8 @@
       "original": "Panthera onca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "78:flora:0",
@@ -3437,7 +3786,8 @@
       "original": "Ceiba pentandra",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "78:fauna:0",
@@ -3447,7 +3797,8 @@
       "original": "Saimiri sciureus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "78:fauna:1",
@@ -3457,7 +3808,8 @@
       "original": "Podocnemis unifilis",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "78:fauna:2",
@@ -3467,7 +3819,8 @@
       "original": "Melanosuchus niger",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "78:fauna:3",
@@ -3477,7 +3830,8 @@
       "original": "Opisthocomus hoazin",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "78:fauna:4",
@@ -3487,7 +3841,8 @@
       "original": "Harpia harpyja",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "79:flora:0",
@@ -3497,7 +3852,8 @@
       "original": "Drosera spp.",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "79:fauna:0",
@@ -3507,7 +3863,8 @@
       "original": "Hyloxalus jacobuspetersi",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "79:fauna:1",
@@ -3517,7 +3874,8 @@
       "original": "Pyrrhura albipectus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "79:fauna:2",
@@ -3527,7 +3885,8 @@
       "original": "Desmodus rotundus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "79:fauna:3",
@@ -3537,7 +3896,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "79:fauna:4",
@@ -3547,7 +3907,8 @@
       "original": "Panthera onca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "80:flora:0",
@@ -3557,7 +3918,8 @@
       "original": "",
       "status": "identificacion_pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "80:flora:1",
@@ -3567,7 +3929,8 @@
       "original": "Podocarpus oleifolius",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "80:fauna:0",
@@ -3577,7 +3940,8 @@
       "original": "Artibeus glaucus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "80:fauna:1",
@@ -3587,7 +3951,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "80:fauna:2",
@@ -3597,7 +3962,8 @@
       "original": "Panthera onca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "80:fauna:3",
@@ -3607,7 +3973,8 @@
       "original": "Puma concolor",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "81:flora:0",
@@ -3617,7 +3984,8 @@
       "original": "Neurolepis asymmetrica",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "81:fauna:0",
@@ -3627,7 +3995,8 @@
       "original": "Heliangelus regalis",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "81:fauna:1",
@@ -3637,7 +4006,8 @@
       "original": "Heliangelus micraster",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "81:fauna:2",
@@ -3647,7 +4017,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "81:fauna:3",
@@ -3657,7 +4028,8 @@
       "original": "Panthera onca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "81:fauna:4",
@@ -3667,7 +4039,8 @@
       "original": "Hyloscirtus condor",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "82:flora:0",
@@ -3677,7 +4050,8 @@
       "original": "Iriartea deltoidea",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "82:flora:1",
@@ -3687,7 +4061,8 @@
       "original": "Ocotea floribunda",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "82:flora:2",
@@ -3697,7 +4072,8 @@
       "original": "Ceiba pentandra",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "82:fauna:0",
@@ -3707,7 +4083,8 @@
       "original": "Lagothrix lagothricha",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "82:fauna:1",
@@ -3717,7 +4094,8 @@
       "original": "Harpia harpyja",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "82:fauna:2",
@@ -3727,7 +4105,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "83:flora:0",
@@ -3737,7 +4116,8 @@
       "original": "Pleurothallis truncata",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "83:flora:1",
@@ -3747,7 +4127,8 @@
       "original": "Alnus acuminata",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "83:flora:2",
@@ -3757,7 +4138,8 @@
       "original": "Oreopanax ecuadorensis",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Oreopanax ecuadoriensis",
-      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen."
+      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "83:fauna:0",
@@ -3767,7 +4149,8 @@
       "original": "Mazama rufina",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "83:fauna:1",
@@ -3777,7 +4160,8 @@
       "original": "Lycalopex culpaeus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "83:fauna:2",
@@ -3787,7 +4171,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "84:flora:0",
@@ -3797,7 +4182,8 @@
       "original": "Espeletia pycnophylla",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "84:flora:1",
@@ -3807,7 +4193,8 @@
       "original": "Chuquiraga jussieui",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "84:flora:2",
@@ -3817,7 +4204,8 @@
       "original": "Clusia flavoflora",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "84:fauna:0",
@@ -3827,7 +4215,8 @@
       "original": "Tapirus pinchaque",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "84:fauna:1",
@@ -3837,7 +4226,8 @@
       "original": "Lycalopex culpaeus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "84:fauna:2",
@@ -3847,7 +4237,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "85:flora:0",
@@ -3857,7 +4248,8 @@
       "original": "Podocarpus oleifolius",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "85:flora:1",
@@ -3867,7 +4259,8 @@
       "original": "Tococa guianensis",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "85:fauna:0",
@@ -3877,7 +4270,8 @@
       "original": "Pristimantis phoxocephalus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "85:fauna:1",
@@ -3887,7 +4281,8 @@
       "original": "Tapirus pinchaque",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "85:fauna:2",
@@ -3897,7 +4292,8 @@
       "original": "Andigena hypoglauca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "85:fauna:3",
@@ -3907,7 +4303,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "86:flora:0",
@@ -3917,7 +4314,8 @@
       "original": "Weinmannia fagaroides",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "86:flora:1",
@@ -3927,7 +4325,8 @@
       "original": "Oreopanax ecuadorensis",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Oreopanax ecuadoriensis",
-      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen."
+      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "86:flora:2",
@@ -3937,7 +4336,8 @@
       "original": "Chuquiraga jussieui",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "86:fauna:0",
@@ -3947,7 +4347,8 @@
       "original": "Phalcoboenus carunculatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "86:fauna:1",
@@ -3957,7 +4358,8 @@
       "original": "Lycalopex culpaeus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "86:fauna:2",
@@ -3967,7 +4369,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "87:flora:0",
@@ -3977,7 +4380,8 @@
       "original": "Polylepis reticulata",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "87:flora:1",
@@ -3985,9 +4389,10 @@
       "kind": "flora",
       "common": "Achupalla",
       "original": "Puya hamata",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "87:flora:2",
@@ -3995,9 +4400,10 @@
       "kind": "flora",
       "common": "Chilca",
       "original": "Baccharis latifolia",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "87:fauna:0",
@@ -4007,7 +4413,8 @@
       "original": "Vultur gryphus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "87:fauna:1",
@@ -4017,7 +4424,8 @@
       "original": "Pristimantis imbaburae",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "87:fauna:2",
@@ -4027,7 +4435,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "88:flora:0",
@@ -4037,7 +4446,8 @@
       "original": "Polylepis reticulata",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "88:flora:1",
@@ -4047,7 +4457,8 @@
       "original": "Chuquiraga jussieui",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "88:fauna:0",
@@ -4057,7 +4468,8 @@
       "original": "Andigena hypoglauca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "88:fauna:1",
@@ -4065,9 +4477,10 @@
       "kind": "fauna",
       "common": "Puercoespín quichua",
       "original": "Coendou quichua",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "88:fauna:2",
@@ -4077,7 +4490,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "88:fauna:3",
@@ -4087,7 +4501,8 @@
       "original": "Puma concolor",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "89:flora:0",
@@ -4097,7 +4512,8 @@
       "original": "Cedrela montana",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "89:fauna:0",
@@ -4107,7 +4523,8 @@
       "original": "Rupicola peruvianus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "89:fauna:1",
@@ -4117,7 +4534,8 @@
       "original": "Tapirus pinchaque",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "89:fauna:2",
@@ -4125,9 +4543,10 @@
       "kind": "fauna",
       "common": "Colibrí pico de espada",
       "original": "Ensifera ensifera",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "89:fauna:3",
@@ -4135,9 +4554,10 @@
       "kind": "fauna",
       "common": "Puercoespín quichua",
       "original": "Coendou quichua",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "89:fauna:4",
@@ -4147,7 +4567,8 @@
       "original": "Spizaetus isidori",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "90:flora:0",
@@ -4157,7 +4578,8 @@
       "original": "Cedrela montana",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "90:fauna:0",
@@ -4167,7 +4589,8 @@
       "original": "Eriocnemis alinae",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "90:fauna:1",
@@ -4177,7 +4600,8 @@
       "original": "Chalcostigma herrani",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "90:fauna:2",
@@ -4187,7 +4611,8 @@
       "original": "Buthraupis eximia",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "90:fauna:3",
@@ -4197,7 +4622,8 @@
       "original": "Puma concolor",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "90:fauna:4",
@@ -4207,7 +4633,8 @@
       "original": "Lontra longicaudis",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "91:flora:0",
@@ -4217,7 +4644,8 @@
       "original": "Oreopanax ecuadorensis",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Oreopanax ecuadoriensis",
-      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen."
+      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "91:flora:1",
@@ -4227,7 +4655,8 @@
       "original": "Polylepis reticulata",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "91:flora:2",
@@ -4237,7 +4666,8 @@
       "original": "Pleurothallis",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "91:fauna:0",
@@ -4247,7 +4677,8 @@
       "original": "Tapirus pinchaque",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "91:fauna:1",
@@ -4255,9 +4686,10 @@
       "kind": "fauna",
       "common": "Colibrí picoespada",
       "original": "Ensifera ensifera",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "91:fauna:2",
@@ -4267,7 +4699,8 @@
       "original": "Phalcoboenus carunculatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "92:fauna:0",
@@ -4277,7 +4710,8 @@
       "original": "Pristimantis tikbit",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "92:fauna:1",
@@ -4285,9 +4719,10 @@
       "kind": "fauna",
       "common": "Rana marsupial del Azuay",
       "original": "Gastrotheca litonedis",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "92:fauna:2",
@@ -4297,7 +4732,8 @@
       "original": "Penelope montagnii",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "92:fauna:3",
@@ -4305,9 +4741,10 @@
       "kind": "fauna",
       "common": "Colibrí pico de espada",
       "original": "Ensifera ensifera",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "92:fauna:4",
@@ -4315,9 +4752,10 @@
       "kind": "fauna",
       "common": "Zorrillo andino",
       "original": "Conepatus semistriatus",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "92:fauna:5",
@@ -4327,7 +4765,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "93:flora:0",
@@ -4337,7 +4776,8 @@
       "original": "Bactris gasipaes",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "93:fauna:0",
@@ -4347,7 +4787,8 @@
       "original": "Chimerella mariaelenae",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "93:fauna:1",
@@ -4357,7 +4798,8 @@
       "original": "Tapirus terrestris",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "93:fauna:2",
@@ -4365,9 +4807,10 @@
       "kind": "fauna",
       "common": "Cuchucho",
       "original": "Nasua nasua",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "93:fauna:3",
@@ -4377,7 +4820,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "93:fauna:4",
@@ -4387,7 +4831,8 @@
       "original": "Puma concolor",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "94:fauna:0",
@@ -4395,9 +4840,10 @@
       "kind": "fauna",
       "common": "Olinguito",
       "original": "Bassaricyon neblina",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "94:fauna:1",
@@ -4407,7 +4853,8 @@
       "original": "Spizaetus isidori",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "94:fauna:2",
@@ -4417,7 +4864,8 @@
       "original": "Chaetocercus berlepschi",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "94:fauna:3",
@@ -4427,7 +4875,8 @@
       "original": "Leopardus pardalis",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "94:fauna:4",
@@ -4437,7 +4886,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "94:fauna:5",
@@ -4447,7 +4897,8 @@
       "original": "Andigena hypoglauca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "95:flora:0",
@@ -4457,7 +4908,8 @@
       "original": "Alnus acuminata",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "95:flora:1",
@@ -4467,7 +4919,8 @@
       "original": "Oreopanax ecuadorensis",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Oreopanax ecuadoriensis",
-      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen."
+      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "95:fauna:0",
@@ -4477,7 +4930,8 @@
       "original": "Leopardus pardalis",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "95:fauna:1",
@@ -4487,7 +4941,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "95:fauna:2",
@@ -4497,7 +4952,8 @@
       "original": "Andigena hypoglauca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "95:fauna:3",
@@ -4507,7 +4963,8 @@
       "original": "Spizaetus isidori",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "96:flora:0",
@@ -4517,7 +4974,8 @@
       "original": "Teagueya spp.",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "96:flora:1",
@@ -4527,7 +4985,8 @@
       "original": "Croton lechleri",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "96:fauna:0",
@@ -4537,7 +4996,8 @@
       "original": "Spizaetus isidori",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "96:fauna:1",
@@ -4547,7 +5007,8 @@
       "original": "Oreotrochilus cyanolaemus",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "96:fauna:2",
@@ -4557,7 +5018,8 @@
       "original": "Puma concolor",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "96:fauna:3",
@@ -4567,7 +5029,8 @@
       "original": "Pristimantis bellae",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "97:fauna:0",
@@ -4577,7 +5040,8 @@
       "original": "Tremarctos ornatus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "97:fauna:1",
@@ -4587,7 +5051,8 @@
       "original": "Vultur gryphus",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "97:fauna:2",
@@ -4597,7 +5062,8 @@
       "original": "Spizaetus isidori",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "97:fauna:3",
@@ -4607,7 +5073,8 @@
       "original": "Leopardus pardalis",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "97:fauna:4",
@@ -4617,7 +5084,8 @@
       "original": "Andigena hypoglauca",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "97:fauna:5",
@@ -4627,7 +5095,8 @@
       "original": "Tapirus pinchaque",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "98:flora:0",
@@ -4637,7 +5106,8 @@
       "original": "Tabebuia billbergii",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "98:fauna:0",
@@ -4647,7 +5117,8 @@
       "original": "Psittacara erythrogenys",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "98:fauna:1",
@@ -4657,7 +5128,8 @@
       "original": "",
       "status": "referencia_bibliografica",
       "taxonReferencia": "Alouatta palliata",
-      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área.",
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "98:fauna:2",
@@ -4667,7 +5139,8 @@
       "original": "Brotogeris pyrrhoptera",
       "status": "pendiente",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "98:fauna:3",
@@ -4675,9 +5148,10 @@
       "kind": "fauna",
       "common": "Cocodrilo de la Costa",
       "original": "Crocodylus acutus",
-      "status": "pendiente",
+      "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     },
     {
       "key": "98:fauna:4",
@@ -4687,7 +5161,9 @@
       "original": "Leopardus pardalis",
       "status": "sintesis_local",
       "taxonReferencia": null,
-      "nota": null
+      "nota": null,
+      "fotoReferenciaPublicada": false
     }
-  ]
+  ],
+  "updateNotes": "Ampliación 2: fuentes científicas y visuales publicadas; se distinguen referencias provisionales de identificación. No se han alterado los catálogos originales."
 }

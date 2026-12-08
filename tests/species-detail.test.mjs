@@ -50,7 +50,7 @@ test('La ficha conserva fuentes, foto en revisión, datos no disponibles y naveg
  for(const name of ['Descripción e identificación','Hábitat','Distribución','Función ecológica','Conservación y amenazas','Clasificación taxonómica y fuentes externas'])assert.ok(s.includes(name));
  assert.ok(s.includes("photo?.status==='withheld'"));assert.ok(s.includes('Información específica no disponible'));assert.ok(s.includes('textContent'));assert.doesNotMatch(s,/innerHTML/);
  assert.ok(!bridge.includes('mapbiomas-entry'));assert.ok(bridge.includes('window.location.replace'));
- const curated=ctx.window.BIOSIG_SPECIES_STUDY;assert.equal(Object.keys(curated).length,54);
+ const curated=ctx.window.BIOSIG_SPECIES_STUDY;assert.equal(Object.keys(curated).length,93);
  for(const p of Object.values(curated))assert.ok(p.sources.length>=1&&p.description&&p.habitat&&p.distribution&&p.family);
 });
 
@@ -113,7 +113,7 @@ test('Los bloques de estudio ocupan todo el ancho sin una columna vacía',()=>{
  assert.match(css,/\.sp-grid\{display:grid;grid-template-columns:minmax\(0,1fr\);/);
  assert.match(css,/\.sp-grid>\.sp-box\{width:100%;margin-bottom:0\}/);
  assert.match(h,/species-detail\.css\?v=7/);
- assert.match(h,/species-detail\.js\?v=11/);
+ assert.match(h,/species-detail\.js\?v=12/);
  assert.match(s,/main\.replaceChildren\(intro,extra,layout\)/);
 });
 

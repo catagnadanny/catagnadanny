@@ -36,7 +36,8 @@ function openPhoto(t){
 }
 
 function highResolution(width,height){return Number.isFinite(width)&&Number.isFinite(height)&&Math.max(width,height)>=800&&Math.min(width,height)>=450;}
-function referenceAllowed(rec){return !rec.nameReview&&rec.photo?.status!=='withheld'&&isBinomial(rec.species.scientific);}
+function reviewFor(rec){return typeof window==='undefined'?null:window.BIOSIG_NAME_REVIEW?.[rec.page+':'+rec.kind+':'+rec.index];}
+function referenceAllowed(rec){return !rec.nameReview&&!reviewFor(rec)?.blockReference&&rec.photo?.status!=='withheld'&&isBinomial(rec.species.scientific);}
  // Keep the existing Atlas asset available even when external services are down.
  // Do not revive images withheld after the earlier identification audit.
  function localPhoto(rec){
@@ -71,26 +72,28 @@ function observationPhotos(results,taxon,local){
 function getTaxon(name){
  return json(endpoint('https://api.inaturalist.org/v1/taxa',{q:name,locale:'es',is_active:true,per_page:15})).then(d=>exactTaxon(d.results,name));
 }
-function probePhoto(url){
+function moderateResolution(width,height){return Number.isFinite(width)&&Number.isFinite(height)&&Math.max(width,height)>=700&&Math.min(width,height)>=450;}
+function probePhoto(url,allowModerate=false){
  return new Promise(resolve=>{
   const img=new Image();img.referrerPolicy='no-referrer';img.decoding='async';
   let done=false;
   const finish=value=>{if(done)return;done=true;clearTimeout(timer);img.onload=null;img.onerror=null;resolve(value);};
   const timer=setTimeout(()=>finish(null),15000);
-  img.onload=()=>finish(highResolution(img.naturalWidth,img.naturalHeight)?img:null);
+  img.onload=()=>finish((highResolution(img.naturalWidth,img.naturalHeight)||(allowModerate&&moderateResolution(img.naturalWidth,img.naturalHeight)))?img:null);
   img.onerror=()=>finish(null);img.src=url;
  });
 }
 async function probeCachedPhoto(record){
  const local=window.BIOSIG_PHOTO_CACHE?.[record.url];
- if(typeof local==='string'&&/^assets\/reference-photos\/[a-f0-9]{24}\.(?:jpg|png|webp)$/.test(local)){const img=await probePhoto(local);if(img)return img;}
- return probePhoto(record.url);
+ if(typeof local==='string'&&/^assets\/reference-photos\/[a-f0-9]{24}\.(?:jpg|png|webp)$/.test(local)){const img=await probePhoto(local,record.moderateResolution===true);if(img)return img;}
+ return record.moderateResolution===true?probePhoto(record.url,true):probePhoto(record.url);
 }
 async function showReference(host,record,img,name){
  const caption=record.credit+' · '+record.context;
  const links=[['Fuente de la fotografía',record.source],[record.license,record.licenseURL]];
  if(record.observation)links.push(['Observación original',record.observation]);
- host.replaceChildren(el('h3','Fotografía de referencia'),figure(record.url,name+' — fotografía de referencia',caption,links,false,img),el('p','Resolución de la imagen cargada: '+img.naturalWidth+' × '+img.naturalHeight+' px.','sp-note'));
+ const label=record.mediaKind==='fotograma'?'Fotograma de referencia':'Fotografía de referencia';
+ host.replaceChildren(el('h3',label),figure(record.url,name+' — '+label.toLowerCase(),caption,links,false,img),el('p','Resolución de la imagen cargada: '+img.naturalWidth+' × '+img.naturalHeight+' px.','sp-note'));
 }
 // A visual check is distinct from taxon, license and resolution checks.
 const VISUALLY_REVIEWED_PHOTOS=Object.freeze({
@@ -113,6 +116,49 @@ function reviewedPhoto(rec){
  return Object.hasOwn(VISUALLY_REVIEWED_PHOTOS,rec.species.scientific)?VISUALLY_REVIEWED_PHOTOS[rec.species.scientific]:null;
 }
 const PUBLISHED_SPECIES_PHOTOS=Object.freeze({
+"Centrolene zarza": {
+    "scientific": "Centrolene zarza",
+    "url": "https://binary.pensoft.net/fig/814297/oo/file.jpg",
+    "source": "https://doi.org/10.3897/zookeys.1149.96134",
+    "credit": "Paul Székely, María Córdova-Díaz, Daniel Hualpa-Vega, Santiago Hualpa-Vega y Diana Székely · ZooKeys (2023)",
+    "license": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "context": "Lámina fotográfica original de la descripción científica; vistas de ejemplares vivos, sin modificaciones. No representa todos los registros del área."
+  },
+  "Coendou sangay": {
+    "scientific": "Coendou sangay",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Coendou_sangay.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Coendou_sangay.jpg",
+    "credit": "Brito et al. (2026), PeerJ 14:e21382, fotografías de J. Brito en la publicación original; Wikimedia Commons no individualiza el autor de este archivo.",
+    "license": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "context": "Referencia derivada de la publicación original (DOI 10.7717/peerj.21382), con resolución moderada de 727 × 621 px. BioSIG conserva el archivo sin ampliarlo ni modificarlo.",
+    "moderateResolution": true,
+    "width": 727,
+    "height": 621
+  },
+  "Pristimantis erythros": {
+    "scientific": "Pristimantis erythros",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pristimantis_erythros_-_2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pristimantis_erythros_-_2.jpg",
+    "credit": "Juan C. Sánchez-Nivicela, Elvis Celi-Piedra, Valentina Posse-Sarmiento, Verónica L. Urgilés, Mario Yánez-Muñoz y Diego F. Cisneros-Heredia · ZooKeys (2018)",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "context": "Fotografía de referencia publicada en Wikimedia Commons a partir del artículo 10.3897/zookeys.751.20541. Resolución moderada (730 × 522 px); sin modificaciones de BioSIG.",
+    "moderateResolution": true,
+    "width": 730,
+    "height": 522
+  },
+  "Neomorphus radiolosus": {
+    "scientific": "Neomorphus radiolosus",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/At_eye_level_with_the_Banded_Ground-Cuckoo_-_Un_poco_del_Choc%C3%B3.webm/960px-At_eye_level_with_the_Banded_Ground-Cuckoo_-_Un_poco_del_Choc%C3%B3.webm.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:At_eye_level_with_the_Banded_Ground-Cuckoo_-_Un_poco_del_Choc%C3%B3.webm",
+    "credit": "Un poco del Chocó (2013)",
+    "license": "CC BY 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+    "context": "Fotograma de vista previa generado por Wikimedia del video de alimentación. No es una fotografía de campo independiente. Enlace al video original en la fuente.",
+    "mediaKind": "fotograma"
+  },
 "Lycalopex culpaeus": {
   "scientific": "Lycalopex culpaeus",
   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/The_Culpeo_or_Andean_Fox_%28Lycalopex_culpaeus%29_14%2C000_ft_up_on_Mt._Cotopaxi%2C_Ecuador.jpg",
@@ -232,6 +278,7 @@ async function loadReference(rec,host){
   if(p){const img=await probeCachedPhoto(p);if(img){await showReference(host,{...p,context:p.context+' Selección por taxón, licencia y resolución; revisión visual individual pendiente.'},img,rec.species.scientific);return;}
    host.replaceChildren(el('p','La fotografía externa adicional no pudo cargarse en este momento.','sp-note'),link('Consultar observación original',p.observation));return;
   }
+  if(reviewed){host.replaceChildren(el('p','La referencia visual publicada no pudo cargarse. Puedes consultarla directamente en la fuente.','sp-note'),link('Consultar referencia visual original',reviewed.source));photoSourceNote(host,rec);return;}
   const status=data.entries?.find(e=>e.key===rec.page+':'+rec.kind+':'+rec.index)?.status;
   const message=status==='no_exact_active_taxon'?'Fotografía no disponible: no se obtuvo una coincidencia taxonómica activa exacta.':status==='request_failed'?'Fotografía no disponible: la consulta de este taxón no pudo completarse.':'No se encontró una fotografía de alta resolución que cumpla los criterios. No se muestra una ilustración ni una miniatura como sustituto.';
   host.replaceChildren(el('p',localPhoto(rec)?'No hay una fotografía adicional de alta resolución disponible. Se conserva la imagen original.':message,'sp-note'));photoSourceNote(host,rec); 
@@ -275,8 +322,8 @@ function json(url){
 function endpoint(base,params){const u=new URL(base);for(const [k,v] of Object.entries(params))u.searchParams.set(k,String(v));return u.href;}
 async function enrich(rec,ui,curated){
  const name=rec.species.scientific;
- if(rec.nameReview||!isBinomial(name)){
-  ui.status.textContent=rec.nameReview?'Nombre del Atlas en revisión. No se realizan coincidencias automáticas.':'El Atlas no aporta un nombre científico específico verificable. No se deduce una especie a partir del nombre común.';
+ if(rec.nameReview||reviewFor(rec)?.blockReference||!isBinomial(name)){
+  ui.status.textContent=(rec.nameReview||reviewFor(rec)?.blockReference)?'Nombre del Atlas en revisión. No se realizan coincidencias automáticas.':'El Atlas no aporta un nombre científico específico verificable. No se deduce una especie a partir del nombre común.';
   return;
  }
  ui.status.textContent='Consultando información externa del nombre científico…';
@@ -354,11 +401,12 @@ function start(){
   const note=photo?.status==='withheld'?'Fotografía en revisión. No se muestra una imagen con identificación no confirmada.':'Fotografía no disponible. El nombre del Atlas no permite seleccionar una imagen de una especie concreta con seguridad.';
   extra.append(el('p',note,'sp-unavailable'));if(photo?.status==='withheld'&&photo.reviewNote)extra.append(el('p',photo.reviewNote,'sp-note'));
  }
- const nameReview=window.BIOSIG_NAME_REVIEW?.[rec.page+':'+rec.kind+':'+rec.index];
+ const nameReview=reviewFor(rec);
  if(nameReview){const note=el('div',null,'sp-note');note.append(el('p',nameReview.taxon?'Referencia taxonómica contrastada: '+nameReview.taxon:'Identificación pendiente de contraste'),el('p',nameReview.note));if(nameReview.source)appendSources(note,[nameReview.source]);intro.append(note);}
- const direct=!rec.nameReview?window.BIOSIG_SPECIES_STUDY?.[name]:null;
+ const direct=!rec.nameReview&&!nameReview?.blockReference?window.BIOSIG_SPECIES_STUDY?.[name]:null;
  const related=!rec.nameReview&&nameReview?.taxon?window.BIOSIG_SPECIES_STUDY?.[nameReview.taxon]:null;
  const curated=direct||related||null;
+ if(!referenceAllowed(rec)&&curated?.photoSources){extra.append(el('p',curated.photoNote||'Consultar referencias visuales externas.','sp-note'));appendSources(extra,curated.photoSources);}
  const learning=box('Información biológica');const dl=el('dl',null,'sp-info-list');
  const family=addField(dl,'Familia',curated?.family),description=addField(dl,'Descripción e identificación',curated?.description),habitat=addField(dl,'Hábitat',curated?.habitat),distribution=addField(dl,'Distribución',curated?.distribution),role=addField(dl,'Función ecológica',curated?.role),conservation=addField(dl,'Conservación y amenazas',curated?.conservation);
  if(!direct&&related)learning.append(el('p','Síntesis del taxón de referencia, no una identificación confirmada del ejemplar original.','sp-note'));

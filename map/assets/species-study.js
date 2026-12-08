@@ -1080,5 +1080,663 @@ window.BIOSIG_SPECIES_STUDY = {
       ]
     ],
     "reviewedAt": "2026-12-08"
+  },
+  "Pandion haliaetus": {
+    "family": "Pandionidae",
+    "description": "Rapaz de alas largas, cabeza clara con franja ocular oscura y garras adaptadas a capturar peces.",
+    "habitat": "Riberas, lagunas, estuarios y costas con peces accesibles.",
+    "distribution": "Distribución amplia en varios continentes. BIOWEB documenta registros ecuatorianos.",
+    "role": "Depredador piscívoro que se lanza al agua; permite relacionar humedales con disponibilidad de presas.",
+    "conservation": "Cornell documenta recuperación de poblaciones norteamericanas después de la prohibición del DDT; ese resultado no representa una evaluación de Ecuador.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Pandion+haliaetus&rank=species"
+      ],
+      [
+        "Cornell Lab · Osprey",
+        "https://www.allaboutbirds.org/guide/Osprey/lifehistory/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Nasua nasua": {
+    "family": "Procyonidae",
+    "description": "Coatí de hocico móvil y alargado, orejas redondeadas y pelaje pardo.",
+    "habitat": "Bosques y otros ambientes arbolados; las localidades ecuatorianas pueden consultarse en BIOWEB.",
+    "distribution": "Sudamérica; BIOWEB reúne registros de Ecuador.",
+    "role": "Omnívoro que explora el suelo y la vegetación en busca de alimento. Su dieta y dispersión deben contrastarse a escala local.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Nasua+nasua&rank=species"
+      ],
+      [
+        "BIOWEB · mapa de distribución",
+        "https://bioweb.bio/mammalia/taxa/maps?name=Nasua+nasua&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Otaria flavescens": {
+    "family": "Otariidae",
+    "description": "Pinnípedo robusto, con orejas externas pequeñas; los machos adultos desarrollan melena.",
+    "habitat": "Costas rocosas y aguas de la plataforma continental; puede desplazarse mar adentro.",
+    "distribution": "Costas de la mitad austral de Sudamérica. BIOWEB informa registros ocasionales en Ecuador, sin poblaciones residentes documentadas en su ficha.",
+    "role": "Depredador de peces, cefalópodos y otros organismos marinos; su alimentación responde a cambios de disponibilidad de recursos.",
+    "conservation": "BIOWEB (actualización 2022) cita preocupación menor global y en el Libro Rojo de 2011. Verificar evaluaciones posteriores. La ficha también trata la denominación Otaria byronia.",
+    "sources": [
+      [
+        "BIOWEB · Vallejo 2022",
+        "https://biowebecuador.azurewebsites.net/faunaweb/mammaliaweb/FichaEspecie/Otaria%20flavescens"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Coendou quichua": {
+    "family": "Erethizontidae",
+    "description": "Puercoespín mediano, con púas dorsales visibles y pelaje sin largos pelos sobresalientes.",
+    "habitat": "Ambientes forestales de Ecuador; la revisión taxonómica reciente delimita la especie frente a otros miembros del complejo.",
+    "distribution": "BIOWEB, citando una revisión de 2025, reconoce a C. quichua como endémica ecuatoriana. Los registros históricos requieren reevaluación.",
+    "role": "Roedor asociado a vegetación arbórea; no se dispone aquí de una fuente suficiente para cuantificar su función ecológica.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "BIOWEB · revisión taxonómica de Coendou quichua",
+        "https://bioweb.bio/faunaweb/mammaliaweb/FichaEspecie/Coendou%20quichua"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Rhincodon typus": {
+    "family": "Rhincodontidae",
+    "description": "Tiburón de gran tamaño, cabeza aplanada, boca amplia y patrón de manchas y líneas claras sobre el dorso.",
+    "habitat": "Aguas pelágicas tropicales y subtropicales; también utiliza zonas costeras.",
+    "distribution": "Distribución circuntropical, con desplazamientos de larga distancia.",
+    "role": "Filtra plancton y pequeños organismos marinos; vincula su alimentación con la productividad oceánica.",
+    "conservation": "La ficha de CMS indica en peligro (EN) y su inclusión en apéndices I y II. La pesca y la mortalidad asociada a actividades humanas son amenazas relevantes.",
+    "sources": [
+      [
+        "Convención sobre Especies Migratorias",
+        "https://www.cms.int/species/rhincodon-typus"
+      ],
+      [
+        "NOAA Fisheries · identificación",
+        "https://www.fisheries.noaa.gov/new-england-mid-atlantic/atlantic-highly-migratory-species/shark-identification-cooperative-shark-0"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Ensifera ensifera": {
+    "family": "Trochilidae",
+    "description": "Colibrí de plumaje verdoso y pico extraordinariamente largo, ligeramente curvado hacia arriba.",
+    "habitat": "Ambientes de montaña y bordes de bosque andino.",
+    "distribution": "Andes tropicales; BIOWEB documenta la especie en Ecuador.",
+    "role": "Nectarívoro cuyo pico permite investigar la relación entre la forma de las flores y sus visitantes.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Ensifera+ensifera&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Inia geoffrensis": {
+    "family": "Iniidae",
+    "description": "Delfín fluvial de cuerpo robusto y cuello muy móvil; la coloración puede variar entre individuos.",
+    "habitat": "Ríos y sistemas acuáticos de la Amazonía tropical.",
+    "distribution": "BIOWEB documenta Yasuní y Cuyabeno y registros en tierras bajas amazónicas de Ecuador.",
+    "role": "Depredador acuático; integra las redes tróficas fluviales y permite estudiar conectividad de hábitats.",
+    "conservation": "La ficha de BIOWEB presenta información de amenaza; contrastar el ámbito y la fecha antes de asignar una categoría nacional o global.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Inia+geoffrensis&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Crax globulosa": {
+    "family": "Cracidae",
+    "description": "Ave grande de plumaje oscuro, con carúnculas rojas desarrolladas en los machos.",
+    "habitat": "Bosques amazónicos inundables, en particular asociados a cursos de agua.",
+    "distribution": "Amazonía occidental. La presencia actual en Ecuador y especialmente en el Chocó debe contrastarse; no se confirma cada rótulo del Atlas.",
+    "role": "Consume frutos y otros recursos; los crácidos participan en interacciones entre plantas y fauna.",
+    "conservation": "Su dependencia del bosque inundable y la caza requieren atención. No se interpreta una ficha del Atlas como confirmación de población actual.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Crax+globulosa&rank=species"
+      ],
+      [
+        "BIOWEB · distribución",
+        "https://bioweb.bio/aves/taxa/maps?name=Crax+globulosa&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Cardisoma crassum": {
+    "family": "Gecarcinidae",
+    "description": "Cangrejo terrestre o semiterrestre asociado al litoral, conocido como cangrejo azul.",
+    "habitat": "Madrigueras y sustratos húmedos en manglares, esteros y lagunas salobres.",
+    "distribution": "Costa pacífica americana, desde Baja California hasta Perú, según la Fundación Charles Darwin. No se extrapola el estado de introducción insular al continente.",
+    "role": "Consume hojarasca y restos orgánicos; participa en el reciclaje de materia en el ecosistema.",
+    "conservation": "Su aprovechamiento está sujeto a regulaciones; no se atribuye una estimación de abundancia ni una categoría de amenaza.",
+    "sources": [
+      [
+        "Fundación Charles Darwin · DataZone",
+        "https://datazone.darwinfoundation.org/es/checklist/?species=8541"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Herpailurus yagouaroundi": {
+    "family": "Felidae",
+    "description": "Felino alargado de orejas redondeadas, cola larga y pelaje uniforme que presenta fases de color.",
+    "habitat": "Bosques tropicales y subtropicales de la Costa, Amazonía y estribaciones andinas.",
+    "distribution": "BIOWEB documenta una amplia distribución americana y registros en Ecuador hasta unos 1800 m.",
+    "role": "Depredador de vertebrados; su presencia permite estudiar relaciones entre cobertura vegetal, presas y conectividad.",
+    "conservation": "La ficha de BIOWEB de 2026 lo presenta como casi amenazado; verificar ámbito y evaluación antes de comparar con la Lista Roja global.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Herpailurus+yagouaroundi&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Penelope purpurascens": {
+    "family": "Cracidae",
+    "description": "Pava grande con cresta, plumaje pardo oliváceo, estrías claras y carúncula roja en la garganta.",
+    "habitat": "Bosques húmedos del occidente ecuatoriano, incluidos bordes y bosques secundarios.",
+    "distribution": "Desde México hasta el suroccidente de Ecuador; BIOWEB documenta principalmente estribaciones occidentales.",
+    "role": "Ave que se alimenta en el bosque; los crácidos son pertinentes para estudiar interacciones con frutos y semillas.",
+    "conservation": "BIOWEB cita categoría nacional vulnerable (VU) y CITES III; describe pérdidas históricas asociadas al avance agrícola.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Penelope+purpurascens&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Procyon cancrivorus": {
+    "family": "Procyonidae",
+    "description": "Mapache de talla mediana, pelo grueso grisáceo y máscara oscura alrededor de los ojos.",
+    "habitat": "Ambientes terrestres y riberas; consultar los registros ecuatorianos de BIOWEB.",
+    "distribution": "América tropical y subtropical, incluida la distribución documentada en Ecuador.",
+    "role": "Omnívoro asociado a recursos terrestres y acuáticos; la composición de su dieta varía entre localidades.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Procyon+cancrivorus&rank=species"
+      ],
+      [
+        "BIOWEB · ejemplares",
+        "https://bioweb.bio/mammalia/taxa/organisms?name=Procyon+cancrivorus&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Bassaricyon neblina": {
+    "family": "Procyonidae",
+    "description": "Pequeño prociónido arbóreo, de hábitos principalmente nocturnos; descrito científicamente en 2013.",
+    "habitat": "Bosques montanos nublados.",
+    "distribution": "Andes de Colombia y Ecuador; el Atlas no equivale a un censo de su distribución.",
+    "role": "Su dieta incluye principalmente frutos, de modo que es útil estudiar la interacción entre mamíferos arbóreos y plantas.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Bassaricyon+neblina&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Eira barbara": {
+    "family": "Mustelidae",
+    "description": "Mustélido de cuerpo y extremidades alargados, orejas pequeñas y garras fuertes.",
+    "habitat": "Ambientes forestales neotropicales y bordes con vegetación.",
+    "distribution": "América tropical, incluido Ecuador según BIOWEB.",
+    "role": "Omnívoro que aprovecha recursos vegetales y animales; la función específica en cada territorio requiere observaciones.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Eira+barbara&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Conepatus semistriatus": {
+    "family": "Mephitidae",
+    "description": "Zorrillo de patas cortas y hocico desnudo, robusto y móvil.",
+    "habitat": "Ambientes terrestres con suelo donde busca alimento; BIOWEB ofrece registros de Ecuador.",
+    "distribution": "América tropical; consultar el mapa nacional para localidades documentadas.",
+    "role": "Busca invertebrados del suelo, una interacción útil para estudiar las redes tróficas terrestres.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Conepatus+semistriatus&rank=species"
+      ],
+      [
+        "BIOWEB · distribución",
+        "https://bioweb.bio/mammalia/taxa/maps?name=Conepatus+semistriatus&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Neomorphus radiolosus": {
+    "family": "Cuculidae",
+    "description": "Cuco terrestre del Chocó con plumaje barrado y patas adaptadas al desplazamiento en el suelo.",
+    "habitat": "Bosques húmedos del Chocó; su conservación depende de hábitats forestales.",
+    "distribution": "Colombia y Ecuador, según BirdLife. La ficha identifica Canandé y Manduriacu entre sitios de importancia.",
+    "role": "Se documentan individuos asociados a hormigas guerreras y captura de invertebrados. El video muestra alimentación en una estación, no una observación independiente de caza natural.",
+    "conservation": "BirdLife identifica conversión agrícola, tala, minería y caminos como amenazas. Consultar la evaluación fechada de Lista Roja.",
+    "sources": [
+      [
+        "BirdLife DataZone",
+        "https://datazone.birdlife.org/species/factsheet/banded-ground-cuckoo-neomorphus-radiolosus"
+      ],
+      [
+        "Un poco del Chocó · video de 2013",
+        "https://commons.wikimedia.org/wiki/File:At_eye_level_with_the_Banded_Ground-Cuckoo_-_Un_poco_del_Choc%C3%B3.webm"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Gastrotheca litonedis": {
+    "family": "Hemiphractidae",
+    "description": "Rana marsupial mediana, de dorso verde o pardo y vientre claro; posee discos digitales relativamente grandes.",
+    "habitat": "Ambientes andinos, incluidos páramos, matorrales y bosques montanos; los registros conocidos se sitúan alrededor de 2750–2854 m.",
+    "distribution": "Endémica de Ecuador. ASW documenta localidades de Azuay, entre ellas el entorno de Girón y laguna de Busa.",
+    "role": "Las ranas marsupiales constituyen un ejemplo de cuidado reproductivo en anfibios; no se atribuye dieta específica sin fuente adicional.",
+    "conservation": "Distribución conocida restringida; requiere protección de ambientes montanos. Consultar evaluación vigente.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/amphibia/taxa/card?name=Gastrotheca+litonedis&rank=species"
+      ],
+      [
+        "American Museum of Natural History · Amphibian Species of the World",
+        "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Hemiphractidae/Gastrotheca/Gastrotheca-litonedis"
+      ]
+    ],
+    "reviewedAt": "2026-12-08",
+    "photoNote": "Hay fotografías en la galería institucional de BIOWEB. No se incorpora una copia hasta comprobar la atribución y las condiciones del archivo concreto.",
+    "photoSources": [
+      [
+        "BIOWEB · fotografías de la rana marsupial azuaya",
+        "https://bioweb.bio/amphibia/taxa/photos?name=Gastrotheca+litonedis&rank=species"
+      ]
+    ]
+  },
+  "Crocodylus acutus": {
+    "family": "Crocodylidae",
+    "description": "Cocodrilo de hocico estrecho hacia la punta y dientes visibles cuando cierra la boca.",
+    "habitat": "Humedales, estuarios, ríos y ambientes costeros.",
+    "distribution": "Regiones tropicales y subtropicales americanas, incluido el Pacífico ecuatoriano.",
+    "role": "Depredador de peces, crustáceos y otros animales; los juveniles consumen presas acuáticas de menor tamaño.",
+    "conservation": "La protección de humedales es importante. Las categorías legales estadounidenses de FWS no representan la evaluación ecuatoriana.",
+    "sources": [
+      [
+        "U.S. Fish & Wildlife Service",
+        "https://www.fws.gov/species/american-crocodile-crocodylus-acutus"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Spondylus crassisquama": {
+    "family": "Spondylidae",
+    "description": "Molusco bivalvo marino de concha gruesa con proyecciones espinosas.",
+    "habitat": "Fondos costeros; se han registrado ejemplares en fondos arenosos, fangosos y rocosos.",
+    "distribution": "Pacífico oriental, de Baja California al noroccidente de Perú; existen estudios de la costa de Esmeraldas.",
+    "role": "Bivalvo filtrador, pertinente para estudiar el intercambio entre organismos bentónicos y la columna de agua.",
+    "conservation": "La extracción y la conservación del hábitat deben contrastarse con estudios pesqueros y normas vigentes.",
+    "sources": [
+      [
+        "Guía ORKA · bibliografía y distribución",
+        "https://guia.orkadive.com/especies/spondylus-crassisquama"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Coendou sangay": {
+    "family": "Erethizontidae",
+    "description": "Puercoespín descrito en 2026. El holotipo presenta cola muy corta no prensil y púas tricolores de tonos amarillos, negros y rojizos.",
+    "habitat": "Bosque nublado primario montano, con musgos y epífitas.",
+    "distribution": "La publicación original documenta la localidad de Guabisai, Parque Nacional Sangay, Morona Santiago, a 2400 m.",
+    "role": "La descripción registra conducta defensiva mediante elevación de púas y vocalizaciones; dieta y función ecológica permanecen poco documentadas.",
+    "conservation": "No se estima población ni categoría de amenaza a partir de un único ejemplar tipo. La distribución conocida requiere más investigación.",
+    "sources": [
+      [
+        "Brito et al. (2026) · PeerJ 14:e21382",
+        "https://doi.org/10.7717/peerj.21382"
+      ],
+      [
+        "INABIO · descripción de la especie",
+        "https://inabio.biodiversidad.gob.ec/2026/06/08/se-describe-nueva-especie-de-puercoespin-en-el-parque-nacional-sangay/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Centrolene zarza": {
+    "family": "Centrolenidae",
+    "description": "Rana de cristal descrita en 2023, de dorso granular con puntos blanquecinos y tímpano visible.",
+    "habitat": "Bosques montanos y quebradas en las vertientes orientales y cordilleras subandinas.",
+    "distribution": "Endémica de Ecuador, con registros en Zamora Chinchipe y Morona Santiago entre aproximadamente 1430 y 1905 m, incluida El Zarza.",
+    "role": "La publicación describe renacuajos y vocalizaciones; permite estudiar reproducción y dependencia de microhábitats acuáticos.",
+    "conservation": "Los autores identifican pérdida del hábitat y contaminación minera como amenazas; BIOWEB recoge una evaluación de peligro crítico propuesta en 2023.",
+    "sources": [
+      [
+        "Székely et al. (2023) · ZooKeys 1149",
+        "https://doi.org/10.3897/zookeys.1149.96134"
+      ],
+      [
+        "American Museum of Natural History · Amphibian Species of the World",
+        "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Centrolenidae/Centroleninae/Centrolene/Centrolene-zarza"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Gastrotheca yacuri": {
+    "family": "Hemiphractidae",
+    "description": "Rana marsupial descrita formalmente en 2019; pertenece al grupo Gastrotheca marsupiata.",
+    "habitat": "Ambientes montanos de la cordillera Oriental del sur de Ecuador, entre 2712 y 3492 m según ASW.",
+    "distribution": "Endémica de Ecuador. Tres localidades cercanas en Loja, incluida una dentro del Parque Nacional Yacuri.",
+    "role": "La historia natural se resume en el tratamiento de Coloma y Duellman de 2025 citado por ASW; función específica pendiente de fuente accesible.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "American Museum of Natural History · Amphibian Species of the World",
+        "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Hemiphractidae/Gastrotheca/Gastrotheca-yacuri"
+      ],
+      [
+        "BIOWEB · género Gastrotheca",
+        "https://bioweb.bio/amphibia/taxa?name=Gastrotheca&rank=genus"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Pristimantis erythros": {
+    "family": "Strabomantidae",
+    "description": "Rana terrestre de color rojizo distintivo y glándulas cutáneas desarrolladas en regiones del cuerpo y extremidades.",
+    "habitat": "Páramos de altura del macizo de Cajas, con registros iniciales alrededor de 3400 m.",
+    "distribution": "Sur de Ecuador, provincia de Azuay; su descripción original se publicó en 2018.",
+    "role": "Anfibio terrestre útil para estudiar microhábitats de páramo y adaptaciones morfológicas; no se dispone aquí de un estudio específico de dieta.",
+    "conservation": "Su distribución conocida reducida exige atención; consultar la evaluación de conservación vigente.",
+    "sources": [
+      [
+        "Sánchez-Nivicela et al. (2018) · ZooKeys 751",
+        "https://doi.org/10.3897/zookeys.751.20541"
+      ],
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/amphibia/taxa/card?name=Pristimantis+erythros&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Pristimantis ernesti": {
+    "family": "Strabomantidae",
+    "description": "Rana pequeña parda, con crestas craneales y dorsolaterales y marca supraescapular en W.",
+    "habitat": "Bosque montano oriental andino.",
+    "distribution": "Endémica de Ecuador; BIOWEB documenta registros de Napo y Parque Nacional Sumaco Napo-Galeras.",
+    "role": "Forma parte de la comunidad de anfibios de montaña. No se asignan interacciones específicas sin evidencia.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "BIOWEB · ficha de Pristimantis ernesti",
+        "https://biowebecuador.azurewebsites.net/faunaweb/amphibiaweb/FichaEspecie/Pristimantis%20ernesti"
+      ]
+    ],
+    "reviewedAt": "2026-12-08",
+    "photoNote": "BIOWEB muestra material de la descripción original en el álbum de figuras. Se enlaza la fuente; no se reproduce sin autorización o licencia específica.",
+    "photoSources": [
+      [
+        "BIOWEB · galería",
+        "https://bioweb.bio/amphibia/taxa/photos?name=Pristimantis+ernesti&rank=species"
+      ]
+    ]
+  },
+  "Osornophryne sumacoensis": {
+    "family": "Bufonidae",
+    "description": "Sapo pequeño de piel tuberculada y coloración dorsal oscura; machos y hembras pueden diferir en el color ventral.",
+    "habitat": "Bosques húmedos con bambú y epífitas; se ha encontrado en la hojarasca.",
+    "distribution": "Endémico de Ecuador; pocas localidades de las estribaciones orientales del volcán Sumaco, aproximadamente 2500–2800 m.",
+    "role": "Organismo terrestre asociado a la hojarasca; dieta específica no documentada en la fuente revisada.",
+    "conservation": "BIOWEB cita en peligro (EN) en la Lista Roja nacional de 2021 y vulnerable (VU) global en su ficha; las evaluaciones deben actualizarse por separado.",
+    "sources": [
+      [
+        "BIOWEB · ficha y referencias",
+        "https://bioweb.bio/faunaweb/amphibiaweb/FichaEspecie/Osornophryne%20sumacoensis"
+      ]
+    ],
+    "reviewedAt": "2026-12-08",
+    "photoSources": [
+      [
+        "BIOWEB · galería",
+        "https://bioweb.bio/amphibia/taxa/photos?name=Osornophryne+sumacoensis&rank=species"
+      ]
+    ],
+    "photoNote": "Consultar la galería de BIOWEB; no se copia una fotografía sin licencia individual."
+  },
+  "Sylvilagus andinus": {
+    "family": "Leporidae",
+    "description": "Conejo andino reconocido por BIOWEB como Sylvilagus andinus. Su delimitación debe distinguirse de S. brasiliensis.",
+    "habitat": "Ambientes terrestres andinos de altura.",
+    "distribution": "BIOWEB reúne ejemplares de Ecuador, incluidos registros de Chimborazo, Antisana, El Ángel y otras localidades altoandinas.",
+    "role": "Herbívoro; sus interacciones específicas requieren contraste documental.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "BIOWEB · ejemplares de Sylvilagus andinus",
+        "https://biowebecuador.azurewebsites.net/faunaweb/mammaliaweb/QCAZ/Especimenes/Especie/Sylvilagus%20andinus"
+      ],
+      [
+        "BIOWEB · mapa",
+        "https://bioweb.bio/mammalia/taxa/maps?name=Sylvilagus+andinus&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Laguncularia racemosa": {
+    "family": "Combretaceae",
+    "description": "Árbol o arbusto de manglar de hojas opuestas.",
+    "habitat": "Humedales costeros intermareales; Kew lo asocia al bioma tropical estacionalmente seco.",
+    "distribution": "América tropical y subtropical y costa occidental africana hasta Angola.",
+    "role": "Componente de los manglares; aporta estructura y materia orgánica al ecosistema.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:170672-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Triplaris cumingiana": {
+    "family": "Polygonaceae",
+    "description": "Árbol denominado fernansánchez en el catálogo.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "Desde Panamá hasta Perú, además de Trinidad y Tobago.",
+    "role": "Componente arbóreo del bosque; no se atribuye una interacción específica sin fuente.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:697802-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Baccharis latifolia": {
+    "family": "Asteraceae",
+    "description": "Planta arbustiva conocida como chilca.",
+    "habitat": "Bioma tropical húmedo, con distribución andina.",
+    "distribution": "Venezuela noroccidental, Colombia, Ecuador, Perú, Bolivia y noroeste argentino.",
+    "role": "Kew documenta usos ambientales y medicinales; las interacciones con fauna deben contrastarse.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:183399-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Puya hamata": {
+    "family": "Bromeliaceae",
+    "description": "Bromelia perenne conocida como achupalla.",
+    "habitat": "Bioma tropical montano.",
+    "distribution": "Colombia, Ecuador y Perú.",
+    "role": "Componente de la vegetación de alta montaña; función específica pendiente de fuente.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:214597-2"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Samanea saman": {
+    "family": "Fabaceae",
+    "description": "Árbol de copa amplia conocido como samán.",
+    "habitat": "Bioma tropical estacionalmente seco.",
+    "distribution": "Centroamérica, Colombia, Venezuela y Ecuador; introducido en otras regiones.",
+    "role": "Kew documenta usos como alimento animal y ambientales.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:227126-2"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Clinopodium nubigenum": {
+    "family": "Lamiaceae",
+    "description": "Subarbusto conocido como sunfo; también ha sido denominado Satureja nubigena.",
+    "habitat": "Bioma tropical montano.",
+    "distribution": "Colombia, Ecuador, Perú y Venezuela.",
+    "role": "Componente de la vegetación montana; Kew registra uso medicinal, no una función ecológica cuantificada.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:61198-2"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Oreocallis grandiflora": {
+    "family": "Proteaceae",
+    "description": "Árbol denominado cucharilla en BioSIG.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "Ecuador y Perú.",
+    "role": "Componente de la vegetación leñosa; las relaciones con polinizadores requieren referencia específica.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:705290-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Escallonia myrtilloides": {
+    "family": "Escalloniaceae",
+    "description": "Arbusto o árbol andino denominado chachakuma.",
+    "habitat": "Bioma subalpino, según Kew.",
+    "distribution": "Desde el noroeste de Venezuela hasta el noroeste argentino.",
+    "role": "Componente leñoso de ambientes de altura.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:791067-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Carludovica palmata": {
+    "family": "Cyclanthaceae",
+    "description": "Planta perenne de hojas palmadas, conocida como paja toquilla; no pertenece a la familia de las palmeras.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "Desde el sur de México hasta Bolivia, incluido Ecuador.",
+    "role": "Kew registra usos ambientales y sociales; la planta permite relacionar biodiversidad y aprovechamiento tradicional.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:297578-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Attalea colenda": {
+    "family": "Arecaceae",
+    "description": "Palmera arborescente denominada palma real.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "Suroccidente de Colombia y occidente de Ecuador.",
+    "role": "Kew documenta usos como alimento animal; las interacciones de dispersión específicas requieren evidencia.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:272952-2"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Astrocaryum standleyanum": {
+    "family": "Arecaceae",
+    "description": "Palmera arborescente conocida como mocora.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "Costa Rica, Panamá, Colombia y Ecuador.",
+    "role": "Kew documenta usos ambientales y como alimento animal.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:25887-2"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Pelliciera rhizophorae": {
+    "family": "Tetrameristaceae",
+    "description": "Árbol conocido como mangle piñuelo.",
+    "habitat": "Bioma tropical húmedo y ecosistemas de manglar.",
+    "distribution": "Centroamérica hasta Ecuador.",
+    "role": "Componente arbóreo del ecosistema de manglar; función específica pendiente de contraste.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:829218-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Bursera graveolens": {
+    "family": "Burseraceae",
+    "description": "Árbol o arbusto aromático llamado palo santo.",
+    "habitat": "Bioma tropical estacionalmente seco.",
+    "distribution": "Desde México hasta Perú y el noroeste de Venezuela, incluido Ecuador.",
+    "role": "Componente leñoso de bosques secos; Kew documenta usos tradicionales.",
+    "conservation": "La fuente consultada no permite asignar una categoría actual ni estimar la población dentro del área. Consultar una evaluación fechada de la Lista Roja.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:127138-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
   }
 };

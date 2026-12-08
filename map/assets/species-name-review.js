@@ -418,5 +418,57 @@ window.BIOSIG_NAME_REVIEW = {
     ],
     "provisional": true,
     "note": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+  },
+  "47:fauna:1": {
+    "taxon": "Sylvilagus andinus",
+    "provisional": true,
+    "blockReference": true,
+    "note": "BIOWEB reconoce el conejo andino como Sylvilagus andinus. El complejo histórico S. brasiliensis exige revisar la identificación original. Se ofrece la ficha de referencia sin reasignar ejemplares ni fotos.",
+    "source": [
+      "BIOWEB · distribución de Sylvilagus andinus",
+      "https://bioweb.bio/mammalia/taxa/maps?name=Sylvilagus+andinus&rank=species"
+    ]
+  },
+  "49:fauna:5": {
+    "blockReference": true,
+    "note": "Crax globulosa es un taxón amazónico. La asociación con Canandé (Chocó) requiere comprobar la página original y la identificación, sin sustituirla por otro pavón.",
+    "source": [
+      "BIOWEB Ecuador · PUCE",
+      "https://bioweb.bio/aves/taxa/card?name=Crax+globulosa&rank=species"
+    ]
+  },
+  "56:fauna:4": {
+    "blockReference": true,
+    "note": "La revisión molecular publicada en Journal of Molluscan Studies (2021) indica que antiguos registros ecuatorianos atribuidos a O. vulgaris se han reidentificado como O. mimus. No se confirma este ejemplar ni se sustituye automáticamente por otra especie. La imagen original se conserva como documento de la fuente, no como identificación.",
+    "source": [
+      "Journal of Molluscan Studies · 2021",
+      "https://academic.oup.com/mollus/article/87/4/eyab039/6470382"
+    ]
+  },
+  "57:fauna:2": {
+    "taxon": "Sylvilagus andinus",
+    "provisional": true,
+    "blockReference": true,
+    "note": "BIOWEB reconoce el conejo andino como Sylvilagus andinus. El complejo histórico S. brasiliensis exige revisar la identificación original. Se ofrece la ficha de referencia sin reasignar ejemplares ni fotos.",
+    "source": [
+      "BIOWEB · distribución de Sylvilagus andinus",
+      "https://bioweb.bio/mammalia/taxa/maps?name=Sylvilagus+andinus&rank=species"
+    ]
+  },
+  "66:fauna:4": {
+    "blockReference": true,
+    "note": "La revisión molecular publicada en Journal of Molluscan Studies (2021) indica que antiguos registros ecuatorianos atribuidos a O. vulgaris se han reidentificado como O. mimus. No se confirma este ejemplar ni se sustituye automáticamente por otra especie. La imagen original se conserva como documento de la fuente, no como identificación.",
+    "source": [
+      "Journal of Molluscan Studies · 2021",
+      "https://academic.oup.com/mollus/article/87/4/eyab039/6470382"
+    ]
+  },
+  "68:fauna:0": {
+    "blockReference": true,
+    "note": "La revisión molecular publicada en Journal of Molluscan Studies (2021) indica que antiguos registros ecuatorianos atribuidos a O. vulgaris se han reidentificado como O. mimus. No se confirma este ejemplar ni se sustituye automáticamente por otra especie. La imagen original se conserva como documento de la fuente, no como identificación.",
+    "source": [
+      "Journal of Molluscan Studies · 2021",
+      "https://academic.oup.com/mollus/article/87/4/eyab039/6470382"
+    ]
   }
 };
