@@ -3394,5 +3394,245 @@ window.BIOSIG_SPECIES_STUDY = {
       ]
     ],
     "reviewedAt": "2026-12-08"
+  },
+  "Dasypus fenestratus": {
+    "family": "Dasypodidae",
+    "description": "Armadillo mediano de hocico largo, caparazón con bandas móviles y cola protegida por anillos óseos. La revisión de Barthe et al. (2024) lo diferencia del complejo D. novemcinctus.",
+    "habitat": "BIOWEB reúne registros del bosque piemontano occidental, matorral seco y bosque deciduo costero.",
+    "distribution": "Vertientes occidentales de Ecuador, Colombia y Venezuela hasta Costa Rica. BIOWEB incluye registros de Los Ríos y otras provincias occidentales.",
+    "role": "En el complejo se documenta alimentación de insectos y otros invertebrados excavados del suelo; la historia natural específica de D. fenestratus es todavía poco conocida.",
+    "conservation": "BIOWEB indica que la lista nacional de 2021 no lo evaluó por separado. No se trasladan automáticamente categorías históricas del complejo.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Dasypus+fenestratus&rank=species"
+      ],
+      [
+        "Barthe et al. (2024) · Systematic Biology",
+        "https://doi.org/10.1093/sysbio/syae027"
+      ]
+    ],
+    "reviewedAt": "2026-12-08",
+    "photoNote": "La galería institucional corresponde al taxón de referencia del occidente andino. No se reutiliza una fotografía sin verificar su licencia individual.",
+    "photoSources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Dasypus+fenestratus&rank=species"
+      ]
+    ]
+  },
+  "Geranium laxicaule": {
+    "family": "Geraniaceae",
+    "description": "Hierba perenne del género Geranium; Kew reconoce el nombre publicado en 1912.",
+    "habitat": "Bioma tropical montano.",
+    "distribution": "Según Kew, su distribución nativa conocida es el occidente de Perú. No se confirma el registro de Río Zuñag (Ecuador).",
+    "role": "Información específica no documentada en las fuentes consultadas; no se infiere un dato local.",
+    "conservation": "Kew recoge una predicción de riesgo de 2024 de confianza baja; no constituye una evaluación de la Lista Roja ni evidencia de conservación local.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:109183-2"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Buddleja coriacea": {
+    "family": "Scrophulariaceae",
+    "description": "Arbusto o árbol andino, cuyo nombre aceptado según Kew es Buddleja coriacea J.Rémy.",
+    "habitat": "Bioma tropical montano.",
+    "distribution": "Kew documenta su rango nativo desde Perú central hasta Bolivia. El rótulo ecuatoriano del Atlas requiere identificación adicional.",
+    "role": "Información específica no documentada en las fuentes consultadas; no se infiere un dato local.",
+    "conservation": "Kew enlaza una evaluación global LC; no se extrapola al ejemplar de Ponce Paluguillo ni se afirma que esté presente allí.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:545725-1"
+      ],
+      [
+        "UICN · evaluación enlazada por Kew",
+        "https://www.iucnredlist.org/species/42533109/208223302"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Stelis excelsa": {
+    "family": "Orchidaceae",
+    "description": "Orquídea epífita de hojas gruesas y tallos florales alargados. Kew acepta Stelis excelsa y reconoce Pleurothallis excelsa y Elongatia excelsa como sinónimos.",
+    "habitat": "Bosques tropicales húmedos; la ficha especializada documenta ejemplares de bosque entre aproximadamente 1600 y 1900 m.",
+    "distribution": "Nativa de Colombia y Ecuador. El Herbario Nacional del Ecuador registra un ejemplar de Tungurahua recolectado por Lou Jost en 1998; no valida el registro de Tomebamba.",
+    "role": "Información específica no documentada en las fuentes consultadas; no se infiere un dato local.",
+    "conservation": "Información específica no documentada en las fuentes consultadas; no se infiere un dato local.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1009449-2"
+      ],
+      [
+        "INABIO · colección QCNE, búsqueda de Tungurahua",
+        "https://bndb.sisbioecuador.bio/bndb/collections/list.php?country=Ecuador&db=1&page=7&state=Tungurahua"
+      ],
+      [
+        "IOSPE · descripción y fotografías de la orquídea",
+        "https://iospe.ja.bz/pleurexcelsa.htm"
+      ]
+    ],
+    "reviewedAt": "2026-12-08",
+    "photoNote": "La identificación de la imagen original sigue sin confirmarse. Consulta las fotografías de la fuente especializada sin confundirlas con un ejemplar de Tomebamba.",
+    "photoSources": [
+      [
+        "IOSPE · fotografías de la especie",
+        "https://iospe.ja.bz/pleurexcelsa.htm"
+      ],
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1009449-2"
+      ]
+    ]
+  },
+  "Grallaria quitensis": {
+    "family": "Grallariidae",
+    "description": "Ave terrestre de unos 16–17 cm, dorso oliváceo, vientre ocráceo y cola corta. BIOWEB la denomina gralaria o tororoi leonado.",
+    "habitat": "Ambientes altoandinos abiertos, especialmente páramos y sus bordes.",
+    "distribution": "BIOWEB documenta registros ecuatorianos. No se confirma la identidad de la entrada de Virgen del Rosario a partir del rótulo común.",
+    "role": "Información específica no documentada en las fuentes consultadas; no se infiere un dato local.",
+    "conservation": "Información específica no documentada en las fuentes consultadas; no se infiere un dato local.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Grallaria+quitensis&rank=species"
+      ],
+      [
+        "BIOWEB · ejemplares de museo",
+        "https://bioweb.bio/aves/taxa/organisms?name=Grallaria+quitensis&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08",
+    "photoNote": "La galería de BIOWEB corresponde al taxón de referencia; no valida la fotografía original.",
+    "photoSources": [
+      [
+        "BIOWEB · galería",
+        "https://bioweb.bio/aves/taxa/photos?name=Grallaria+quitensis&rank=species"
+      ]
+    ]
+  },
+  "Boa constrictor": {
+    "family": "Boidae",
+    "description": "Serpiente robusta con marcas dorsales pardas y manchas rojizas en la cola; pupila vertical y escamas pequeñas sobre el hocico.",
+    "habitat": "Bosques tropicales amazónicos, principalmente en el suelo, aunque también utiliza árboles y cavidades.",
+    "distribution": "Sudamérica; Reptiles of Ecuador (2024) reúne registros en Ecuador, incluidos Cuyabeno y río Aguarico.",
+    "role": "Depredador de vertebrados que captura y somete a sus presas por constricción; forma parte de las redes tróficas.",
+    "conservation": "Preocupación menor (LC) en la evaluación global de 2021; la fuente documenta presiones por comercio y captura.",
+    "sources": [
+      [
+        "Duque-Torres et al. (2024) · Reptiles of Ecuador",
+        "https://www.reptilesofecuador.com/boa_constrictor.html"
+      ],
+      [
+        "UICN · evaluación 2021",
+        "https://doi.org/10.2305/IUCN.UK.2021-2.RLTS.T197462A2486405.en"
+      ]
+    ],
+    "reviewedAt": "2026-12-08",
+    "photoNote": "Consulta las fotografías de la publicación especializada, con sus créditos originales.",
+    "photoSources": [
+      [
+        "Reptiles of Ecuador · fotografías",
+        "https://www.reptilesofecuador.com/boa_constrictor.html"
+      ]
+    ]
+  },
+  "Octopus mimus": {
+    "family": "Octopodidae",
+    "description": "Pulpo marino reconocido como especie aceptada por WoRMS. Se distingue de otros miembros del complejo de pulpos comunes mediante caracteres diagnósticos y análisis genéticos.",
+    "habitat": "Ambientes marinos del Pacífico oriental; los estudios ecuatorianos incluyen ejemplares de pesquerías artesanales.",
+    "distribution": "Un estudio molecular confirma O. mimus en la Reserva de Producción Faunística Marino-Costera Puntilla de Santa Elena. La evidencia no reidentifica las fotografías del Atlas ni confirma automáticamente El Pelado o Bajo Copé.",
+    "role": "Cefalópodo consumidor de presas bentónicas y recurso pesquero artesanal; no se atribuye una dieta cuantificada a una localidad sin estudio.",
+    "conservation": "WoRMS enlaza una evaluación LC. Las revisiones de identidad y el manejo pesquero requieren distinguir cada especie y población.",
+    "sources": [
+      [
+        "WoRMS · AphiaID 342001",
+        "https://www.marinespecies.org/aphia.php?id=342001&p=taxdetails"
+      ],
+      [
+        "Evidencia genética en Santa Elena · REDI CEDIA",
+        "https://redi.cedia.edu.ec/document/255185"
+      ],
+      [
+        "Journal of Molluscan Studies · revisión 2021",
+        "https://academic.oup.com/mollus/article/87/4/eyab039/6470382"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Ipomoea pes-caprae": {
+    "family": "Convolvulaceae",
+    "description": "Planta rastrera de playa de hojas bilobadas y flores acampanadas; también llamada campanilla de playa o pata de cabra.",
+    "habitat": "Arenas litorales y dunas, con tolerancia al ambiente salino.",
+    "distribution": "Nativa de costas tropicales y subtropicales de varios continentes, incluido Ecuador según Kew.",
+    "role": "Sus tallos rastreros favorecen la estabilización de arena y sus semillas pueden dispersarse por corrientes marinas.",
+    "conservation": "Información específica no documentada en las fuentes consultadas; no se infiere un dato local.",
+    "sources": [
+      [
+        "Kew · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77514082-1"
+      ],
+      [
+        "Viking EcoTours · biología y adaptación costera",
+        "https://www.vikingecotours.com/es/plants/bayhops"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Hyloxalus jacobuspetersi": {
+    "family": "Dendrobatidae",
+    "description": "Rana pequeña de dorso pardo verdoso, línea lateral blanquecina y vientre de tonos anaranjados; BIOWEB la denomina rana cohete de Quito.",
+    "habitat": "Bosque montano occidental, páramo y matorral interandino según BIOWEB.",
+    "distribution": "Endémica de Ecuador. Las fuentes consultadas no respaldan de manera suficiente su asociación con El Cóndor.",
+    "role": "Información específica no documentada en las fuentes consultadas; no se infiere un dato local.",
+    "conservation": "Información específica no documentada en las fuentes consultadas; no se infiere un dato local.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/amphibia/taxa/card?name=Hyloxalus+jacobuspetersi&rank=species"
+      ],
+      [
+        "BIOWEB · mapa de distribución",
+        "https://bioweb.bio/amphibia/taxa/maps?name=Hyloxalus+jacobuspetersi&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08",
+    "photoNote": "Galería del taxón científico citado; no confirma su presencia en El Cóndor.",
+    "photoSources": [
+      [
+        "BIOWEB · galería",
+        "https://bioweb.bio/amphibia/taxa/photos?name=Hyloxalus+jacobuspetersi&rank=species"
+      ]
+    ]
+  },
+  "Pristimantis buckleyi": {
+    "family": "Strabomantidae",
+    "description": "Rana pequeña o mediana de color amarillo, pardo o gris, crestas craneales bajas y discos digitales ensanchados. BIOWEB utiliza el nombre común cutín de Imbabura.",
+    "habitat": "Ambientes andinos; los registros y su distribución pueden consultarse en BIOWEB.",
+    "distribution": "BIOWEB documenta localidades en Ecuador. El nombre Pristimantis imbaburae del Atlas no se ha confirmado como nombre aceptado; la correspondencia se basa en el nombre común.",
+    "role": "Información específica no documentada en las fuentes consultadas; no se infiere un dato local.",
+    "conservation": "Información específica no documentada en las fuentes consultadas; no se infiere un dato local.",
+    "sources": [
+      [
+        "BIOWEB Ecuador · PUCE",
+        "https://bioweb.bio/amphibia/taxa/card?name=Pristimantis+buckleyi&rank=species"
+      ],
+      [
+        "BIOWEB · mapa de distribución",
+        "https://bioweb.bio/amphibia/taxa/maps?name=Pristimantis+buckleyi&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08",
+    "photoNote": "Galería del taxón de referencia, no del ejemplar original.",
+    "photoSources": [
+      [
+        "BIOWEB · galería",
+        "https://bioweb.bio/amphibia/taxa/photos?name=Pristimantis+buckleyi&rank=species"
+      ]
+    ]
   }
 };

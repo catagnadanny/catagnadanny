@@ -333,7 +333,7 @@ function endpoint(base,params){const u=new URL(base);for(const [k,v] of Object.e
 async function enrich(rec,ui,curated){
  const name=rec.species.scientific;
  if(rec.nameReview||reviewFor(rec)?.blockReference||!isBinomial(name)){
-  ui.status.textContent=(rec.nameReview||reviewFor(rec)?.blockReference)?'Nombre del Atlas en revisión. No se realizan coincidencias automáticas.':'El Atlas no aporta un nombre científico específico verificable. No se deduce una especie a partir del nombre común.';
+  ui.status.textContent=reviewFor(rec)?.group?'Información de grupo documentada. No se realizan coincidencias automáticas de especie.':reviewFor(rec)?.taxon?'Referencia bibliográfica documentada; la identidad del registro original no se confirma automáticamente.':(rec.nameReview||reviewFor(rec)?.blockReference)?'Identificación no resuelta. Se conserva el nombre del Atlas y se explican las fuentes consultadas.':'El Atlas no aporta un nombre científico específico verificable. No se deduce una especie a partir del nombre común.';
   return;
  }
  ui.status.textContent='Consultando información externa del nombre científico…';
@@ -354,9 +354,8 @@ async function enrich(rec,ui,curated){
   if(g.status)addField(dl,'Estado del nombre en la taxonomía de GBIF',g.status==='ACCEPTED'?'Aceptado':g.status==='SYNONYM'?'Sinónimo':g.status);
   ui.taxonomy.replaceChildren(dl);ui.refs.append(link('Ficha taxonómica GBIF','https://www.gbif.org/species/'+key),document.createTextNode(' · '),link('Registros en Ecuador (GBIF)','https://www.gbif.org/occurrence/search?taxon_key='+key+'&country=EC'),el('p','Los registros de ocurrencia no constituyen un inventario exhaustivo ni demuestran presencia actual dentro de un área protegida.','sp-note'));
   if(!curated?.family&&g.family)ui.family.textContent=g.family;
-  const [pr,dist,red]=await Promise.allSettled([
+  const [pr,red]=await Promise.allSettled([
    json('https://api.gbif.org/v1/species/'+key+'/speciesProfiles?limit=20'),
-   json('https://api.gbif.org/v1/species/'+key+'/distributions?limit=30'),
    json('https://api.gbif.org/v1/species/'+key+'/iucnRedListCategory')
   ]);
   const rows=x=>Array.isArray(x)?x:Array.isArray(x?.results)?x.results:[];
@@ -365,10 +364,7 @@ async function enrich(rec,ui,curated){
    for(const v of rows(pr.value)){if(v.terrestrial===true)habitats.add('Terrestre');if(v.freshwater===true)habitats.add('Agua dulce');if(v.marine===true)habitats.add('Marino');}
    if(habitats.size){ui.habitat.textContent=[...habitats].join(', ')+' (clasificación general de GBIF).';}
   }
-  if(!curated?.distribution&&dist.status==='fulfilled'){
-   const places=[...new Set(rows(dist.value).map(v=>v.country||v.locality).filter(v=>typeof v==='string'&&v.length<100))].slice(0,8);
-   if(places.length){ui.distribution.textContent='Localidades o países incluidos en registros de distribución de GBIF: '+places.join('; ')+'. Lista parcial; no representa toda la distribución natural.';}
-  }
+  // GBIF distribution lists can mix localities, countries and dataset-wide labels. Keep this field undetermined rather than treating that list as a species range.
   if(red.status==='fulfilled'){
    const labels={LC:'Preocupación menor',NT:'Casi amenazada',VU:'Vulnerable',EN:'En peligro',CR:'En peligro crítico',EW:'Extinta en estado silvestre',EX:'Extinta',DD:'Datos insuficientes',NE:'No evaluada'};
    const code=typeof red.value==='string'?red.value:red.value?.category||red.value?.iucnRedListCategory;
@@ -412,7 +408,7 @@ function start(){
   extra.append(el('p',note,'sp-unavailable'));if(photo?.status==='withheld'&&photo.reviewNote)extra.append(el('p',photo.reviewNote,'sp-note'));
  }
  const nameReview=reviewFor(rec);
- if(nameReview){const note=el('div',null,'sp-note');note.append(el('p',nameReview.taxon?'Referencia taxonómica contrastada: '+nameReview.taxon:'Identificación pendiente de contraste'),el('p',nameReview.note));if(nameReview.source)appendSources(note,[nameReview.source]);intro.append(note);}
+ if(nameReview){const note=el('div',null,'sp-note');note.append(el('p',nameReview.group?'Grupo biológico documentado: '+nameReview.group.rank:nameReview.taxon?'Taxón de referencia bibliográfica: '+nameReview.taxon:'Identificación pendiente de contraste'),el('p',nameReview.note));if(nameReview.source)appendSources(note,[nameReview.source]);if(nameReview.sources?.length)appendSources(note,nameReview.sources);intro.append(note);if(original&&nameReview.blockReference)extra.append(el('p','Imagen conservada del catálogo original. No constituye confirmación de la identidad ni de la presencia local del taxón de referencia.','sp-note'));}
  const direct=!rec.nameReview&&!nameReview?.blockReference?window.BIOSIG_SPECIES_STUDY?.[name]:null;
  const related=!rec.nameReview&&nameReview?.taxon?window.BIOSIG_SPECIES_STUDY?.[nameReview.taxon]:null;
  const curated=direct||related||null;
@@ -420,8 +416,8 @@ function start(){
  const group=nameReview?.group;
  if(!referenceAllowed(rec)&&curated?.photoSources){extra.append(el('p',curated.photoNote||'Consultar referencias visuales externas.','sp-note'));appendSources(extra,curated.photoSources);}
  const learning=box('Información biológica');const dl=el('dl',null,'sp-info-list');
- const family=addField(dl,'Familia',curated?.family||gbifOffline?.family),description=addField(dl,'Descripción e identificación',curated?.description||group?.description),habitat=addField(dl,'Hábitat',curated?.habitat||(gbifOffline?.habitats?.length?gbifOffline.habitats.join(', ')+' (clasificación general de GBIF, consultada el 8 de diciembre de 2026).':null)),distribution=addField(dl,'Distribución',curated?.distribution||group?.distribution),role=addField(dl,'Función ecológica',curated?.role),conservation=addField(dl,'Conservación y amenazas',curated?.conservation);
- if(group){learning.append(el('p','Nivel de identificación del Atlas: '+group.rank+'. La información corresponde al grupo, no a una especie determinada.','sp-note'));appendSources(learning,[group.source]);}
+ const family=addField(dl,'Familia',curated?.family||group?.family||gbifOffline?.family),description=addField(dl,'Descripción e identificación',curated?.description||group?.description),habitat=addField(dl,'Hábitat',curated?.habitat||group?.habitat||(gbifOffline?.habitats?.length?gbifOffline.habitats.join(', ')+' (clasificación general de GBIF, consultada el 8 de diciembre de 2026).':null)),distribution=addField(dl,'Distribución',curated?.distribution||group?.distribution),role=addField(dl,'Función ecológica',curated?.role||group?.role),conservation=addField(dl,'Conservación y amenazas',curated?.conservation||group?.conservation);
+ if(group){learning.append(el('p','Nivel de identificación del Atlas: '+group.rank+'. La información corresponde al grupo, no a una especie determinada.','sp-note'));appendSources(learning,group.sources?.length?group.sources:[group.source]);}
  if(!curated&&gbifOffline)learning.append(el('p','Ficha parcial: metadatos taxonómicos almacenados localmente. La descripción, distribución, función ecológica y amenazas específicas aún necesitan fuentes.','sp-note'));
  if(!direct&&related)learning.append(el('p','Síntesis del taxón de referencia, no una identificación confirmada del ejemplar original.','sp-note'));
  learning.append(dl);if(curated?.sources){learning.append(el('h3','Fuentes de esta síntesis'));appendSources(learning,curated.sources);}
@@ -429,7 +425,7 @@ function start(){
  const taxonomyBox=box('Clasificación taxonómica y fuentes externas'),status=el('p','Consultando…','sp-status'),taxonomy=el('div',UNAVAILABLE,'sp-note'),refs=el('div');
  status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  const snapshot=window.BIOSIG_SPECIES_REFERENCE_INDEX?.[name];
- if(!curated&&name&&!rec.nameReview&&isBinomial(name)){const pending=el('p','Síntesis local pendiente de revisión editorial. Consulta el nombre en las fuentes taxonómicas; sus resultados no demuestran presencia en el área.','sp-note');pending.append(document.createTextNode(' '),link('Buscar en GBIF','https://www.gbif.org/species/search?q='+encodeURIComponent(name)));if(rec.kind==='flora')pending.append(document.createTextNode(' · '),link('Buscar en Kew POWO','https://powo.science.kew.org/results?q='+encodeURIComponent(name)));taxonomyBox.append(pending);}
+ if(!curated&&!group&&name&&!rec.nameReview&&isBinomial(name)){const pending=el('p','Síntesis local pendiente de revisión editorial. Consulta el nombre en las fuentes taxonómicas; sus resultados no demuestran presencia en el área.','sp-note');pending.append(document.createTextNode(' '),link('Buscar en GBIF','https://www.gbif.org/species/search?q='+encodeURIComponent(name)));if(rec.kind==='flora')pending.append(document.createTextNode(' · '),link('Buscar en Kew POWO','https://powo.science.kew.org/results?q='+encodeURIComponent(name)));taxonomyBox.append(pending);}
  if(snapshot&&!rec.nameReview){const offline=el('p','Referencia taxonómica del catálogo local, verificada el '+snapshot.date+': ','sp-note');offline.append(link('iNaturalist · '+name,'https://www.inaturalist.org/taxa/'+snapshot.id));taxonomyBox.append(offline);}
  if(gbifOffline){
  const local=el('dl',null,'sp-info-list');
@@ -442,6 +438,7 @@ function start(){
  const red={LEAST_CONCERN:'LC · Preocupación menor',NEAR_THREATENED:'NT · Casi amenazada',VULNERABLE:'VU · Vulnerable',ENDANGERED:'EN · En peligro',CRITICALLY_ENDANGERED:'CR · En peligro crítico',DATA_DEFICIENT:'DD · Datos insuficientes'};
  if(gbifOffline.status==='ACCEPTED'&&Object.hasOwn(red,gbifOffline.category)){conservation.append(el('p','Categoría global referida por el servicio GBIF: '+red[gbifOffline.category]+'. Fecha de evaluación no disponible en la respuesta; contrasta la evaluación original.','sp-note'),link('Consultar evaluación de la UICN','https://www.iucnredlist.org/search?query='+encodeURIComponent(name)));}
  }
+ if(group||related){const local=el('dl',null,'sp-info-list');addField(local,'Nivel de referencia',group?group.rank:'Taxón bibliográfico (no identificación del ejemplar)');addField(local,'Familia',group?.family||related?.family);if(related)addField(local,'Nombre de referencia',nameReview.taxon);taxonomy.replaceChildren(local);}
  taxonomyBox.append(status,taxonomy,refs);layout.append(taxonomyBox);
  const wiki=box('Descripción general complementaria');wiki.hidden=true;layout.append(wiki);
  const activity=box('Aprende con esta ficha','sp-activity');activity.append(el('p',rec.kind==='flora'?'Observa las características de la planta. ¿Qué relación puedes proponer entre su forma y el ambiente? Contrasta tu explicación con una fuente.':'Observa los rasgos del animal. ¿Qué relación puede existir entre ellos, su alimentación y el ambiente? Contrasta tu explicación con una fuente.'),el('p','Registra nombre, área, fuente y fecha. Distingue la observación de la imagen, el dato documentado y tu hipótesis.'));layout.append(activity);

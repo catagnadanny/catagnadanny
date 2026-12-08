@@ -3,15 +3,17 @@
   "summary": {
     "total": 468,
     "exact": 376,
-    "reference": 60,
-    "pending": 32,
-    "curatedTaxa": 187,
-    "sourceNameNotes": 83,
+    "reference": 74,
+    "pending": 18,
+    "curatedTaxa": 197,
+    "sourceNameNotes": 92,
     "additionalPublishedVisuals": 5,
     "recordsWithNewPublishedVisuals": 6,
-    "group": 12,
+    "group": 17,
     "taxonomicMetadata": 0,
-    "unresolved": 20
+    "unresolved": 1,
+    "editorialReviewed": 468,
+    "editorialUnreviewed": 0
   },
   "records": [
     {
@@ -86,10 +88,12 @@
       "kind": "flora",
       "common": "Cedro",
       "original": "",
-      "status": "identificacion_pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
-      "fotoReferenciaPublicada": false
+      "nota": "El nombre común no permite asignar una especie concreta. Se documenta el género Cedrela como referencia y se conservan los datos originales.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "20:flora:1",
@@ -342,7 +346,9 @@
       "status": "grupo_documentado",
       "taxonReferencia": null,
       "nota": "Orden de corales negros, no especie determinada. No se atribuye distribución, amenaza ni fotografía de una especie a todo el grupo.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "24:flora:0",
@@ -809,7 +815,9 @@
       "status": "grupo_documentado",
       "taxonReferencia": null,
       "nota": "Ranas de cristal: familia de anfibios del orden Anura, no una especie determinada.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "31:fauna:0",
@@ -884,10 +892,12 @@
       "kind": "flora",
       "common": "Pumamaqui",
       "original": "",
-      "status": "identificacion_pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
-      "fotoReferenciaPublicada": false
+      "nota": "No se identifica una especie particular por el nombre común; se presenta el género de referencia.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "32:fauna:0",
@@ -1158,7 +1168,9 @@
       "status": "grupo_documentado",
       "taxonReferencia": null,
       "nota": "Dos géneros de helechos arborescentes. El rótulo no permite determinar qué género o especie corresponde al ejemplar.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "36:flora:1",
@@ -1546,10 +1558,12 @@
       "kind": "fauna",
       "common": "Armadillo de nueve bandas",
       "original": "",
-      "status": "identificacion_pendiente",
-      "taxonReferencia": null,
-      "nota": null,
-      "fotoReferenciaPublicada": false
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Dasypus fenestratus",
+      "nota": "El nombre común armadillo de nueve bandas era utilizado para un complejo de especies. La revisión de 2024 y BIOWEB reconocen D. fenestratus en el occidente ecuatoriano. Se ofrece como referencia regional, sin identificar el ejemplar ni su fotografía.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "42:flora:0",
@@ -1557,10 +1571,12 @@
       "kind": "flora",
       "common": "Platanillos",
       "original": "",
-      "status": "identificacion_pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
-      "fotoReferenciaPublicada": false
+      "nota": "Se documenta el género Heliconia como referencia a partir del nombre común. No se determina la especie.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "42:fauna:0",
@@ -1691,10 +1707,12 @@
       "kind": "flora",
       "common": "Geranio",
       "original": "Geranium laxicaule",
-      "status": "pendiente",
-      "taxonReferencia": null,
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Geranium laxicaule",
       "nota": "Kew reconoce Geranium laxicaule como especie nativa del occidente de Perú, no de Ecuador. El registro de Río Zuñag exige comprobar el ejemplar y la fuente; no se sustituye por otra especie.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "44:flora:1",
@@ -1824,10 +1842,12 @@
       "kind": "flora",
       "common": "Quishuar",
       "original": "Buddleja coriaceae",
-      "status": "pendiente",
-      "taxonReferencia": null,
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Buddleja coriacea",
       "nota": "Kew acepta Buddleja coriacea, nativa de Perú y Bolivia. No se asigna automáticamente esa especie a un registro ecuatoriano: requiere contraste de procedencia e identidad.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "46:flora:1",
@@ -1904,7 +1924,9 @@
       "status": "grupo_documentado",
       "taxonReferencia": null,
       "nota": "El catálogo identifica un género de orquídeas, no una especie determinada. Sus especies se deben estudiar y fotografiar por separado.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "47:flora:2",
@@ -1967,10 +1989,12 @@
       "kind": "flora",
       "common": "Mini-orquídea del Tomebamba",
       "original": "Pleurothallis excelsa",
-      "status": "pendiente",
-      "taxonReferencia": null,
-      "nota": "Identificación pendiente: no se obtuvo una fuente taxonómica concluyente para esta denominación en el contexto de la ficha. Se mantiene retirada la fotografía dudosa.",
-      "fotoReferenciaPublicada": false
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Stelis excelsa",
+      "nota": "Kew confirma que Pleurothallis excelsa Garay es un sinónimo de Stelis excelsa. La especie está documentada en Ecuador; no se confirma que la miniatura original ni el ejemplar de Tomebamba correspondan a ella. La fotografía retenida permanece retirada.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "48:fauna:0",
@@ -2080,10 +2104,12 @@
       "kind": "fauna",
       "common": "Paujil pavón carunculado",
       "original": "Crax globulosa",
-      "status": "pendiente",
-      "taxonReferencia": null,
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Crax globulosa",
       "nota": "Crax globulosa es un taxón amazónico. La asociación con Canandé (Chocó) requiere comprobar la página original y la identificación, sin sustituirla por otro pavón.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "50:flora:0",
@@ -2094,7 +2120,9 @@
       "status": "grupo_documentado",
       "taxonReferencia": null,
       "nota": "El rótulo corresponde a varias especies del género Miconia. No permite escoger una especie concreta ni asignarle una categoría UICN.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "50:fauna:0",
@@ -2228,10 +2256,12 @@
       "kind": "flora",
       "common": "Mini-orquídea de Jima",
       "original": "Lepanthes juntanensis",
-      "status": "pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": null,
-      "fotoReferenciaPublicada": false
+      "nota": "No se encontró evidencia taxonómica concluyente de Lepanthes juntanensis. Se documenta el género, sin sustituir la especie.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "52:fauna:0",
@@ -2261,10 +2291,12 @@
       "kind": "fauna",
       "common": "Tororoi leonado",
       "original": "Grallaria squint",
-      "status": "pendiente",
-      "taxonReferencia": null,
-      "nota": "No se confirmó el nombre. BioWeb reconoce Grallaria squamigera como tororoi ondulado, pero no coincide con el rótulo común del Atlas; no se sustituye.",
-      "fotoReferenciaPublicada": false
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Grallaria quitensis",
+      "nota": "BIOWEB identifica el nombre común tororoi leonado con Grallaria quitensis. La cadena Grallaria squint no se confirmó como nombre científico. Se ofrece una referencia por nombre común sin reidentificar el ejemplar.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "52:fauna:3",
@@ -2298,7 +2330,9 @@
       "status": "grupo_documentado",
       "taxonReferencia": null,
       "nota": "Varias especies de Macrolobium, género de Fabaceae. No se puede inferir cuál corresponde al registro.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "53:fauna:0",
@@ -2306,10 +2340,12 @@
       "kind": "fauna",
       "common": "Mono chorongo",
       "original": "",
-      "status": "identificacion_pendiente",
-      "taxonReferencia": null,
-      "nota": null,
-      "fotoReferenciaPublicada": false
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Lagothrix lagothricha",
+      "nota": "WCS Ecuador utiliza chorongo para Lagothrix poeppigii; distintas clasificaciones lo incluyen en Lagothrix lagothricha. Se ofrece una síntesis de este complejo, sin asignar subespecie ni reidentificar la fotografía.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "53:fauna:1",
@@ -2339,10 +2375,12 @@
       "kind": "fauna",
       "common": "Boa de la Amazonía",
       "original": "",
-      "status": "identificacion_pendiente",
-      "taxonReferencia": null,
-      "nota": null,
-      "fotoReferenciaPublicada": false
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Boa constrictor",
+      "nota": "Reptiles of Ecuador registra Boa constrictor en Cuyabeno. El nombre común del Atlas permite presentar esta referencia regional, pero no verifica la identidad del ejemplar.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "53:fauna:4",
@@ -2500,7 +2538,9 @@
       "status": "grupo_documentado",
       "taxonReferencia": null,
       "nota": "Varias especies del género de corales Pocillopora. La identificación a especie requiere evidencia morfológica y, en algunos casos, genética.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "56:fauna:1",
@@ -2541,10 +2581,12 @@
       "kind": "fauna",
       "common": "Pulpo",
       "original": "Octopus vulgaris",
-      "status": "pendiente",
-      "taxonReferencia": null,
-      "nota": "La revisión molecular publicada en Journal of Molluscan Studies (2021) indica que antiguos registros ecuatorianos atribuidos a O. vulgaris se han reidentificado como O. mimus. No se confirma este ejemplar ni se sustituye automáticamente por otra especie. La imagen original se conserva como documento de la fuente, no como identificación.",
-      "fotoReferenciaPublicada": false
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Octopus mimus",
+      "nota": "La revisión molecular publicada en Journal of Molluscan Studies (2021) indica que antiguos registros ecuatorianos atribuidos a O. vulgaris se han reidentificado como O. mimus. No se confirma este ejemplar ni se sustituye automáticamente por otra especie. La imagen original se conserva como documento de la fuente, no como identificación. Una investigación molecular confirma O. mimus en Puntilla de Santa Elena. Se muestra la síntesis del taxón de referencia; para El Pelado y Bajo Copé no se ha demostrado la correspondencia del registro original.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "56:fauna:5",
@@ -2832,10 +2874,12 @@
       "kind": "flora",
       "common": "Pata de cabra",
       "original": "",
-      "status": "identificacion_pendiente",
-      "taxonReferencia": null,
-      "nota": null,
-      "fotoReferenciaPublicada": false
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Ipomoea pes-caprae",
+      "nota": "El nombre pata de cabra es utilizado para Ipomoea pes-caprae, planta de playa nativa de Ecuador según Kew. Correspondencia probable por nombre común y ambiente; no se confirma el ejemplar.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "61:flora:1",
@@ -3141,10 +3185,12 @@
       "kind": "fauna",
       "common": "Pulpo",
       "original": "Octopus vulgaris",
-      "status": "pendiente",
-      "taxonReferencia": null,
-      "nota": "La revisión molecular publicada en Journal of Molluscan Studies (2021) indica que antiguos registros ecuatorianos atribuidos a O. vulgaris se han reidentificado como O. mimus. No se confirma este ejemplar ni se sustituye automáticamente por otra especie. La imagen original se conserva como documento de la fuente, no como identificación.",
-      "fotoReferenciaPublicada": false
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Octopus mimus",
+      "nota": "La revisión molecular publicada en Journal of Molluscan Studies (2021) indica que antiguos registros ecuatorianos atribuidos a O. vulgaris se han reidentificado como O. mimus. No se confirma este ejemplar ni se sustituye automáticamente por otra especie. La imagen original se conserva como documento de la fuente, no como identificación. Una investigación molecular confirma O. mimus en Puntilla de Santa Elena. Se muestra la síntesis del taxón de referencia; para El Pelado y Bajo Copé no se ha demostrado la correspondencia del registro original.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "66:fauna:5",
@@ -3230,10 +3276,12 @@
       "kind": "fauna",
       "common": "Pulpo",
       "original": "Octopus vulgaris",
-      "status": "pendiente",
-      "taxonReferencia": null,
-      "nota": "La revisión molecular publicada en Journal of Molluscan Studies (2021) indica que antiguos registros ecuatorianos atribuidos a O. vulgaris se han reidentificado como O. mimus. No se confirma este ejemplar ni se sustituye automáticamente por otra especie. La imagen original se conserva como documento de la fuente, no como identificación.",
-      "fotoReferenciaPublicada": false
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Octopus mimus",
+      "nota": "La revisión molecular publicada en Journal of Molluscan Studies (2021) indica que antiguos registros ecuatorianos atribuidos a O. vulgaris se han reidentificado como O. mimus. No se confirma este ejemplar ni se sustituye automáticamente por otra especie. La imagen original se conserva como documento de la fuente, no como identificación. Una investigación molecular confirma O. mimus en Puntilla de Santa Elena. Se muestra la síntesis del taxón de referencia; para El Pelado y Bajo Copé no se ha demostrado la correspondencia del registro original.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "68:fauna:1",
@@ -3729,10 +3777,12 @@
       "kind": "fauna",
       "common": "Orito de mejillas rojas",
       "original": "Pyrrhura albifrons",
-      "status": "pendiente",
+      "status": "identificacion_pendiente",
       "taxonReferencia": null,
-      "nota": "No se confirmó este nombre para Arenillas. La lista de aves de la KBA identifica Brotogeris pyrrhoptera entre sus especies relevantes; esto no permite reidentificar el registro original.",
-      "fotoReferenciaPublicada": false
+      "nota": "El nombre Pyrrhura albifrons no se confirmó en las fuentes consultadas. Avibase e INABIO enumeran otros taxones ecuatorianos del género, pero esto no permite identificar el ejemplar de Arenillas. La fotografía original permanece retenida. Se requiere un ejemplar, registro fotográfico diagnóstico o confirmación del autor del Atlas.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "76:fauna:1",
@@ -3788,7 +3838,9 @@
       "status": "grupo_documentado",
       "taxonReferencia": null,
       "nota": "Género botánico Protium; el rótulo de copal no permite una determinación a nivel de especie.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "77:fauna:0",
@@ -3902,7 +3954,9 @@
       "status": "grupo_documentado",
       "taxonReferencia": null,
       "nota": "Género de plantas carnívoras. El rótulo no identifica una especie concreta; no se asigna categoría de amenaza ni fotografía específica.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "79:fauna:0",
@@ -3910,10 +3964,12 @@
       "kind": "fauna",
       "common": "Rana nodriza del Cóndor",
       "original": "Hyloxalus jacobuspetersi",
-      "status": "pendiente",
-      "taxonReferencia": null,
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Hyloxalus jacobuspetersi",
       "nota": "BIOWEB denomina a este taxón rana cohete de Quito, no rana nodriza del Cóndor. GBIF registra otra combinación taxonómica. Es necesario confirmar el ejemplar asociado a El Cóndor antes de utilizar imágenes o inferir presencia.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "79:fauna:1",
@@ -3970,7 +4026,9 @@
       "status": "grupo_documentado",
       "taxonReferencia": null,
       "nota": "Referencia a plantas carnívoras del género Drosera, sin epíteto específico confirmado. Se mantiene la incertidumbre del rótulo.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "80:flora:1",
@@ -4258,10 +4316,12 @@
       "kind": "flora",
       "common": "Guandera",
       "original": "Clusia flavoflora",
-      "status": "pendiente",
+      "status": "grupo_documentado",
       "taxonReferencia": null,
-      "nota": "La Prefectura del Carchi documenta este nombre vernáculo y científico en su consulta de 2016; no se ha confirmado su nombre aceptado en una fuente taxonómica. Se conserva la denominación original.",
-      "fotoReferenciaPublicada": false
+      "nota": "La denominación Clusia flavoflora no pudo confirmarse como nombre aceptado. Se documenta el género sin atribuir una especie concreta.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "84:fauna:0",
@@ -4479,10 +4539,12 @@
       "kind": "fauna",
       "common": "Rana cutín del Imbabura",
       "original": "Pristimantis imbaburae",
-      "status": "pendiente",
-      "taxonReferencia": null,
-      "nota": null,
-      "fotoReferenciaPublicada": false
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Pristimantis buckleyi",
+      "nota": "BIOWEB utiliza el nombre común cutín de Imbabura para Pristimantis buckleyi. No se confirmó la denominación Pristimantis imbaburae. Se ofrece la referencia bibliográfica sin sustituir el ejemplar.",
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "87:fauna:2",
@@ -4728,7 +4790,9 @@
       "status": "grupo_documentado",
       "taxonReferencia": null,
       "nota": "El nombre corresponde a un género de orquídeas. No se puede identificar una especie por el rótulo.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "91:fauna:0",
@@ -5039,7 +5103,9 @@
       "status": "grupo_documentado",
       "taxonReferencia": null,
       "nota": "Género de orquídeas Teagueya, sin identificación a especie. Consultar el catálogo botánico; no se asigna distribución específica.",
-      "fotoReferenciaPublicada": false
+      "fotoReferenciaPublicada": false,
+      "revisionEditorial": "realizada",
+      "fechaRevision": "2026-12-08"
     },
     {
       "key": "96:flora:1",
@@ -5233,5 +5299,5 @@
       "fotoReferenciaPublicada": false
     }
   ],
-  "updateNotes": "Ampliación 3: síntesis de fuentes consultadas, metadatos taxonómicos GBIF obtenidos el 8 de diciembre de 2026 y referencias a grupos sin determinación específica. Los metadatos y grupos no cuentan como síntesis biológicas completas. Se excluyen las listas de localidades devueltas por la API por contener valores incoherentes. No se sustituyen las identificaciones originales. Ampliación 4: 22 síntesis adicionales de Cornell, Kew, Animal Diversity Web, NOAA y estudios ecuatorianos; se indican los cambios de clasificación ornitológica de 2025–2026 y las limitaciones de presencia local. No se añaden imágenes no verificadas. Ampliación 5: 24 síntesis específicas adicionales con BIOWEB, BirdLife, INABIO, publicaciones científicas y otras fuentes identificadas. Se conservan explícitamente los campos no documentados; no se imputan datos ni se asignan fotografías dudosas. Ampliación 6: 18 síntesis adicionales; se documentan los tratamientos de Saimiri macrodon, Eriocnemis aline y Cnemathraupis eximia, sin modificar el catálogo ni dar por comprobados los registros locales. Se mantienen expresamente los grupos y las identidades sin resolver."
+  "updateNotes": "Ampliación 3: síntesis de fuentes consultadas, metadatos taxonómicos GBIF obtenidos el 8 de diciembre de 2026 y referencias a grupos sin determinación específica. Los metadatos y grupos no cuentan como síntesis biológicas completas. Se excluyen las listas de localidades devueltas por la API por contener valores incoherentes. No se sustituyen las identificaciones originales. Ampliación 4: 22 síntesis adicionales de Cornell, Kew, Animal Diversity Web, NOAA y estudios ecuatorianos; se indican los cambios de clasificación ornitológica de 2025–2026 y las limitaciones de presencia local. No se añaden imágenes no verificadas. Ampliación 5: 24 síntesis específicas adicionales con BIOWEB, BirdLife, INABIO, publicaciones científicas y otras fuentes identificadas. Se conservan explícitamente los campos no documentados; no se imputan datos ni se asignan fotografías dudosas. Ampliación 6: 18 síntesis adicionales; se documentan los tratamientos de Saimiri macrodon, Eriocnemis aline y Cnemathraupis eximia, sin modificar el catálogo ni dar por comprobados los registros locales. Se mantienen expresamente los grupos y las identidades sin resolver. Cierre de revisión editorial: se documentan los 32 registros restantes con síntesis de referencia, información de grupos o una nota de identificación no resuelta. La revisión de literatura no equivale a una identificación confirmada de ejemplares, a un inventario de ocurrencias o a una verificación individual de todas las fotografías. Se mantienen los datos originales y las imágenes retenidas."
 }
