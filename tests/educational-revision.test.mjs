@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('Servicios ecosistémicos y mapa de los cuatro subsistemas',()=>{const m=read('recursos/ecuador-megadiverso/index.html'),c=read('recursos/conservacion-biodiversidad/index.html'),s=read('recursos/conservacion-biodiversidad/app.js');for(const x of ['Provisión o abastecimiento','Regulación','Culturales','Soporte o apoyo'])assert.ok(m.includes(x));for(const x of ['HB01001','HB01051','HB01056','HB01059'])assert.ok(s.includes(x));assert.match(c,/id="case-map"/);assert.doesNotMatch(c,/Ubicaciones orientativas|data-marker=/);assert.doesNotMatch(m,/no indica cuántos individuos quedan actualmente/);});
+test('Guías 2A y 2B reflejan el SIG actual',()=>{const a=read('map/assets/guides/guia-2A.md'),b=read('map/assets/guides/guia-2B.md');assert.doesNotMatch(a,/Machalilla|tres territorios|tres parejas/i);assert.match(a,/Relacionar las características ambientales de dos áreas/);assert.match(b,/cualquiera de las 78 áreas/);for(const x of ['Ver ficha de especie','Superficies por área protegida','Control de coberturas','2000–2025'])assert.ok(b.includes(x));for(const id of ['2A','2B','3A','3B'])assert.doesNotMatch(read('map/assets/guides/guia-'+id+'.md'),/[«»]/);});

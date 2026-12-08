@@ -1,18 +1,18 @@
-# Guía 2A · Tres territorios, distintas formas de vida
+# Guía 2A · Dos territorios, distintas formas de vida
 
 Unidad 2 · 120 min · Parejas o equipos pequeños · dos sesiones sugeridas
 
 ## Objetivo
 
-Comparar Cotopaxi, Yasuní y Machalilla mediante sus polígonos, atributos e imágenes; relacionar sus ambientes con fauna documentada y justificar la selección de dos áreas para una secuencia de enseñanza.
+Relacionar las características ambientales de dos áreas protegidas con su fauna representativa mediante evidencias cartográficas y fichas de especies de BioSIG.
 
 ## Pregunta de investigación
 
-¿Qué dos áreas elegirías para enseñar la relación entre ambiente y fauna, y qué evidencias territoriales respaldan tu elección?
+¿Cómo se relacionan los ambientes de las dos áreas seleccionadas con las características de su fauna representativa?
 
 ## Situación
 
-Un equipo docente dispone de dos sesiones virtuales para enseñar la megadiversidad. Debe elegir dos áreas contrastantes sin confundir tamaño, apariencia del paisaje y riqueza de especies. La selección es didáctica: no es una recomendación de visita ni una jerarquía del valor de conservación.
+Un equipo docente dispone de dos sesiones virtuales para estudiar la megadiversidad mediante la relación entre dos territorios y su fauna representativa. La pareja seleccionada será la misma durante toda la actividad.
 
 ## Preparación
 
@@ -20,7 +20,7 @@ Revisa las lecciones 2.1 y 2.2. Reconoce la diferencia entre región, ecosistema
 
 ## Territorio
 
-Cotopaxi (HB01002), Yasuní (HB01009) y Machalilla (HB01005).
+Cotopaxi (HB01002) y Yasuní (HB01009) son el ejemplo inicial. Puedes elegir otras dos áreas del catálogo de BioSIG; trabaja con esa pareja durante toda la guía.
 
 ## Contenidos del sílabo
 
@@ -36,7 +36,7 @@ Cotopaxi (HB01002), Yasuní (HB01009) y Machalilla (HB01005).
 
 ## Recursos
 
-- Explorador BIOSIG con los tres polígonos y sus fichas.
+- Explorador BioSIG con los dos polígonos, sus fichas territoriales y las fichas individuales de flora y fauna.
 
 - Fotografías y mosaicos satelitales; si no hay conexión, usar imágenes consultadas previamente con sus créditos.
 
@@ -44,21 +44,21 @@ Cotopaxi (HB01002), Yasuní (HB01009) y Machalilla (HB01005).
 
 ## Ruta de trabajo en BioSIG · Unidad 2
 
-1. Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01002,HB01009). Se cargarán Cotopaxi (HB01002) y Yasuní (HB01009) en **Comparar áreas protegidas**. Busca Machalilla (HB01005) para la tercera observación.
-2. Contrasta los polígonos, el tipo de ambiente y las fichas del Atlas SNAP 2026: Cotopaxi (p. 21), Yasuní (p. 25) y Machalilla (p. 23). Distingue la superficie de la capa IDE de los registros biológicos publicados.
+1. Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01002,HB01009). Se cargarán Cotopaxi (HB01002) y Yasuní (HB01009) en **Comparar áreas protegidas**. Si prefieres otras dos áreas, limpia la comparación y añade la pareja elegida mediante **+ Comparar**.
+2. Contrasta los polígonos, el tipo de ambiente y las fichas del Atlas SNAP 2026 de las dos áreas elegidas (Cotopaxi p. 21 y Yasuní p. 25 en el ejemplo). Distingue la superficie de la capa IDE de los registros biológicos publicados.
 3. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025** y revisa los registros con sus fechas reales. Distingue los muestreos de fauna del sector de la vía Maxus del Yasuní de la síntesis científica publicada en 2010. La reducción de biomasa de primates publicada en 2026 corresponde solo al sector de muestreo; los antecedentes no forman una serie anual completa.
 4. Anota en la matriz los nombres de las especies, el año y la fuente; explica si existe evidencia suficiente para comparar su presencia, abundancia o hábitat entre áreas. Usa fotografías y vistas satelitales sin atribuirles censos de especies.
-5. Si vas a trabajar en QGIS, abre **Fuente, cobertura y límites de uso de esta cartografía** y pulsa **Descargar capa con metadatos**; selecciona después los tres territorios en QGIS. La opción **Descargar áreas visibles**, dentro de **Datos y descargas para QGIS**, exporta los filtros del visor, no la pareja de comparación. Entrega una matriz de los tres territorios con dos comparaciones y una secuencia de enseñanza.
+5. Si vas a trabajar en QGIS, abre **Fuente, cobertura y límites de uso de esta cartografía** y pulsa **Descargar capa con metadatos**; selecciona después los dos territorios en QGIS. La opción **Descargar áreas visibles**, dentro de **Datos y descargas para QGIS**, exporta los filtros del visor, no la pareja de comparación. Entrega una matriz comparativa de los dos territorios y una secuencia de enseñanza.
 
 **Criterio fundamental:** las descripciones del Atlas y las publicaciones aisladas no representan una serie de biodiversidad por quinquenios. No inventes cambios para completar celdas vacías.
 
-**Fuentes:** Atlas SNAP 2026, pp. 21, 23 y 25; [WCS Ecuador, monitoreo 2005–2025](https://ecuador.wcs.org/Recursos/Noticias/articleType/ArticleView/articleId/26800/categoryId/558/Veinte-anos-de-monitoreo-revelan-cambios-en-la-fauna-silvestre-de-la-via-Maxus-en-el-Parque-Nacional-Yasuni.aspx).
+**Fuentes:** Atlas SNAP 2026, páginas de las áreas elegidas (21 y 25 en el ejemplo); [WCS Ecuador, monitoreo 2005–2025](https://ecuador.wcs.org/Recursos/Noticias/articleType/ArticleView/articleId/26800/categoryId/558/Veinte-anos-de-monitoreo-revelan-cambios-en-la-fauna-silvestre-de-la-via-Maxus-en-el-Parque-Nacional-Yasuni.aspx).
 
 ## Itinerario
 
 ### 1. Plantea una hipótesis · 10 min
 
-- En parejas, escribe qué áreas esperas que contrasten más y por qué. Separa conocimiento previo de suposición.
+- En parejas, escribe qué diferencias esperas entre tus dos áreas y por qué. Separa conocimiento previo de suposición.
 
 - Asigna los roles de navegante SIG y relator; intercámbialos después de estudiar la segunda área.
 
@@ -66,43 +66,43 @@ Cotopaxi (HB01002), Yasuní (HB01009) y Machalilla (HB01005).
 
 ### 2. Localiza y audita los datos · 20 min
 
-- En el SIG, pulsa **Ver continente** y localiza Cotopaxi, Yasuní y Machalilla con **Buscar área** y **Áreas disponibles**. Limpia la búsqueda entre consultas.
+- En el SIG, pulsa **Ver continente** y localiza las dos áreas seleccionadas con **Buscar área** y **Áreas disponibles**. Limpia la búsqueda entre consultas.
 
-- Activa **Mostrar delimitaciones**. Lee el nombre y el código del área; abre **Datos cartográficos y referencia legal** para consultar categoría IDE, subsistema IDE, superficie y estado del límite. Consulta **Fuente, cobertura y límites de uso de esta cartografía** y revisa el atributo **scale** en el GeoJSON descargado para la escala de origen; si no lo consultaste, anota «no verificada».
+- Activa **Mostrar delimitaciones**. Lee el nombre y el código del área; abre **Datos cartográficos y referencia legal** para consultar categoría IDE, subsistema IDE, superficie y estado del límite. Consulta **Fuente, cobertura y límites de uso de esta cartografía** y revisa el atributo **scale** en el GeoJSON descargado para la escala de origen; si no lo consultaste, anota "no verificada".
 
-- Registra fuente, fecha de consulta y fecha de actualización si existe; escribe “no informada” cuando corresponda. La categoría de la capa debe contrastarse con las fuentes normativas si su vigencia es relevante.
+- Registra fuente, fecha de consulta y fecha de actualización si existe; escribe "no informada" cuando corresponda. La categoría de la capa debe contrastarse con las fuentes normativas si su vigencia es relevante.
 
-**Comprobación:** Tres filas de atributos con procedencia y limitaciones, no solo nombres.
+**Comprobación:** Dos filas de atributos con procedencia y limitaciones, no solo nombres.
 
 ### 3. Compara territorios con WebGIS · 25 min
 
-- Revisa la pareja Cotopaxi–Yasuní preparada al abrir **Trabajar en el SIG** y transcribe los atributos relevantes. Para cambiarla, pulsa **Limpiar comparación** en **Comparar áreas protegidas**; selecciona Machalilla y pulsa **+ Comparar** en su ficha. Agrega del mismo modo una de las áreas anteriores.
+- Revisa la pareja Cotopaxi–Yasuní preparada al abrir **Trabajar en el SIG** y transcribe los atributos relevantes. Para cambiarla, pulsa **Limpiar comparación** en **Comparar áreas protegidas**; selecciona la primera área y pulsa **+ Comparar** en su ficha; repite con la segunda.
 
-- Pulsa **Acercar al área en el mapa**. En **Mapa de fondo** elige **Satélite · en línea** y activa o desactiva **Mostrar delimitaciones**. Describe dos rasgos visibles por área y la localización relativa respecto al litoral y a las otras áreas. Usa la barra de escala como referencia, sin calcular riqueza a partir de superficie.
+- Pulsa **Acercar al área en el mapa**. En **Mapa de fondo** elige **Satélite · en línea** y activa o desactiva **Mostrar delimitaciones**. Describe dos rasgos visibles por área y la localización relativa respecto al litoral y a la otra área. Usa la barra de escala como referencia, sin calcular riqueza a partir de superficie.
 
 - Distingue fotografía de campo y vista satelital: anota qué evidencia aporta cada una y qué no permite afirmar. Registra tu observación en la matriz de la guía, fuera del visor.
 
-**Comprobación:** Matriz de tres áreas y dos comparaciones identificadas con fecha.
+**Comprobación:** Matriz de dos áreas y una comparación identificada con fecha.
 
 ### 4. Contrasta fauna y ambiente · 25 min
 
-- Consulta una especie documentada para cada área o su entorno en una fuente científica o institucional. Registra nombre científico, hábitat, referencia y alcance geográfico del registro.
+- Abre **Ampliar ficha** de cada área y pulsa **Ver ficha de especie** en **Fauna destacada**. Selecciona una especie por territorio, consulta su descripción, hábitat, distribución y función ecológica y registra el nombre científico y las fuentes disponibles.
 
-- Si la fuente solo informa una región o provincia, escribe “presencia dentro del área no verificada”. No inventes coordenadas ni completes la fila por intuición.
+- Si la fuente solo informa una región o provincia, escribe "presencia dentro del área no verificada". No inventes coordenadas ni completes la fila por intuición.
 
 - Relaciona los rasgos del paisaje con el hábitat descrito. Responde las preguntas de análisis; diferencia observación, explicación y dato faltante.
 
-**Comprobación:** Tres fichas de fauna con nivel de certeza y al menos dos fuentes distintas.
+**Comprobación:** Dos fichas de fauna con nivel de certeza y al menos dos fuentes distintas.
 
 ### 5. Decide y argumenta · 25 min
 
-- Evalúa las tres parejas posibles: Cotopaxi–Yasuní, Cotopaxi–Machalilla y Yasuní–Machalilla. Usa la matriz de decisión indicada abajo.
+- Contrasta las dos áreas elegidas con los criterios de ambiente, hábitat y fauna representativa. Usa la matriz de síntesis indicada abajo.
 
-- Elige una pareja con dos evidencias espaciales y una evidencia biológica citada. Explica por qué descartas otra pareja y qué dato podría cambiar tu decisión.
+- Sustenta la relación entre ambiente y fauna con dos evidencias espaciales y una evidencia biológica por área. Explica qué dato adicional ayudaría a comprobarla.
 
 - Diseña una pregunta para que tus futuros estudiantes comparen ambas áreas en el mapa.
 
-**Comprobación:** Una selección argumentada, con alternativa descartada y condición de revisión.
+**Comprobación:** Una relación argumentada entre los dos territorios y una condición de verificación.
 
 ### 6. Comparte y revisa · 15 min
 
@@ -114,7 +114,7 @@ Cotopaxi (HB01002), Yasuní (HB01009) y Machalilla (HB01005).
 
 ## Preguntas de análisis espacial
 
-1. ¿Cómo cambia la ubicación relativa de las tres áreas respecto al litoral y qué información adicional necesitas para explicar su clima?
+1. ¿Cómo cambia la ubicación relativa de las dos áreas respecto al litoral y qué información adicional necesitas para explicar su clima?
 
 2. ¿Qué rasgos observas dentro y fuera de cada polígono? ¿Cuáles son visibles y cuáles solo hipótesis?
 
@@ -143,11 +143,11 @@ Añade filas según el itinerario. Indica no verificado/no observable donde corr
 
 ## Cierre: decisión
 
-Compara las tres parejas con estos criterios: contraste ambiental documentado, evidencia biológica disponible y claridad para enseñar con el mapa. Para cada criterio escribe favorable, intermedio o insuficiente y justifica con una evidencia; no conviertas esos juicios en un ranking de conservación. Elige una pareja, rechaza otra y define qué información te haría reconsiderar.
+Sintetiza las semejanzas y diferencias de los dos territorios: ambiente, cobertura, hábitat y fauna. Sustenta cada relación con una fuente y señala qué información permitiría profundizarla. Explica su utilidad para una microclase.
 
 ## Producto de entrega
 
-Dossier de tres áreas: matriz territorial, tres fichas de fauna, dos vistas del mapa con créditos y una decisión didáctica de 200–300 palabras. Incluye una pregunta espacial para una microclase.
+Dossier de dos áreas: matriz territorial, dos fichas de fauna, dos vistas del mapa con créditos y una explicación comparativa de 200–300 palabras. Incluye una pregunta espacial para una microclase.
 
 ## Pregunta de salida
 
@@ -163,7 +163,7 @@ Cada criterio: 2 = cumple lo descrito; 1 = parcial o insuficientemente justifica
 
 - **Análisis espacial:** Responde las cuatro preguntas con relaciones territoriales y distingue observación, inferencia y limitación.
 
-- **Decisión sustentada:** Compara las alternativas solicitadas, usa criterios, cita evidencias y explica qué dato cambiaría la elección.
+- **Decisión sustentada:** Relaciona los dos territorios mediante criterios y evidencias; indica qué dato permitiría profundizar la explicación.
 
 - **Participación y comunicación:** Entrega el producto completo, registra retroalimentación de pares y una mejora; comunica con claridad y créditos.
 
@@ -177,7 +177,7 @@ Antes: comprueba que los estudiantes distinguen observación de inferencia. Dura
 
 1. Abre **Fuente, cobertura y límites de uso de esta cartografía** y pulsa **Descargar capa con metadatos**. Arrastra protected-areas.geojson a QGIS y revisa la tabla de atributos.
 
-2. Selecciona por expresión: "id" IN ('HB01002','HB01009','HB01005'). Exporta las entidades seleccionadas como un GeoPackage; conserva el original.
+2. Selecciona por expresión: "id" IN ('HB01002','HB01009'). Exporta las entidades seleccionadas como un GeoPackage; conserva el original.
 
 3. Etiqueta por name y representa category con símbolos categorizados. Prepara una vista general y una de detalle; registra la escala de cada una. Exporta un PDF con título, leyenda, escala, fuente y fecha.
 
@@ -209,7 +209,7 @@ Entrada WGS84 EPSG:4326. No se calculan superficies ni distancias en estas prác
 
 [Completar]
 
-### Decisión y alternativas
+### Síntesis comparativa
 
 [Completar]
 
@@ -245,7 +245,7 @@ La megadiversidad se estudia relacionando ambientes, especies y escalas. Un ecos
 
 3. **Encontrar el área.** Escribe el nombre en Buscar área y selecciona el resultado en Áreas disponibles. También puedes pulsar su polígono. Comprobación: La ficha muestra el nombre elegido; compruébalo antes de copiar datos.
 
-4. **Revisar los atributos.** En la ficha abre **Datos cartográficos y referencia legal** y anota categoría IDE, subsistema IDE, superficie de la capa IDE y estado del límite. Para consultar la escala de origen, revisa el atributo **scale** del GeoJSON descargado; si todavía no lo consultaste, anota «no verificada». Abre **Fuente, cobertura y límites de uso de esta cartografía** para registrar la procedencia. Comprobación: Obtienes un registro con fuente y limitaciones; no confundes escala de origen con zoom.
+4. **Revisar los atributos.** En la ficha abre **Datos cartográficos y referencia legal** y anota categoría IDE, subsistema IDE, superficie de la capa IDE y estado del límite. Para consultar la escala de origen, revisa el atributo **scale** del GeoJSON descargado; si todavía no lo consultaste, anota "no verificada". Abre **Fuente, cobertura y límites de uso de esta cartografía** para registrar la procedencia. Comprobación: Obtienes un registro con fuente y limitaciones; no confundes escala de origen con zoom.
 
 5. **Leer el entorno.** Pulsa **Acercar al área en el mapa**. En **Mapa de fondo** selecciona **Satélite · en línea**. Activa y desactiva **Mostrar delimitaciones** sin cambiar de sector. Comprobación: Distingues el borde de la capa y los rasgos de la imagen. Si la imagen no carga, anota no observable.
 
@@ -271,13 +271,13 @@ Revisión orientativa: 0, confunde el concepto; 1, reconoce el límite; 2, recon
 
 ### Modelo de razonamiento
 
-No basta decir “elijo Yasuní porque se ve más verde”. Una respuesta mejor identifica el código del área, cita la fuente de la imagen, describe un rasgo observable y lo contrasta con una fuente de hábitat. Después explica por qué ese contraste sirve para enseñar y qué dato de fauna sigue sin verificarse. Este ejemplo muestra la forma de razonar; no proporciona una selección correcta única.
+No basta decir "elijo Yasuní porque se ve más verde". Una respuesta mejor identifica el código del área, cita la fuente de la imagen, describe un rasgo observable y lo contrasta con una fuente de hábitat. Después explica por qué ese contraste sirve para enseñar y qué dato de fauna sigue sin verificarse. Este ejemplo muestra la forma de razonar; no proporciona una selección correcta única.
 
 ### Paquete de evidencias
 
-- Mapa comparativo de tres áreas con título, nombres, fuente, fecha de consulta y escala visible.
-- Tres fichas de fauna y una lámina comparativa para explicar ambiente y hábitat.
-- Matriz de tres parejas candidatas y decisión de 200 a 300 palabras.
+- Mapa comparativo de dos áreas con título, nombres, fuente, fecha de consulta y escala visible.
+- Dos fichas de fauna y una lámina comparativa para explicar ambiente y hábitat.
+- Matriz de la pareja estudiada y explicación de 200 a 300 palabras.
 
 ### Ampliación opcional en QGIS: acciones y comprobaciones
 
@@ -287,7 +287,7 @@ No basta decir “elijo Yasuní porque se ve más verde”. Una respuesta mejor 
 
 3. **Revisar atributos y referencia.** Abre la tabla de atributos con clic derecho sobre la capa. Localiza id, name, category, subsystem, hectares y scale. Revisa la referencia espacial en las propiedades de la capa. Comprobación: Los nombres coinciden con BIOSIG. La entrada está en WGS84 EPSG:4326. No reasignes otro sistema para intentar moverla.
 
-4. **Seleccionar el caso.** En la tabla usa Seleccionar por expresión. Para 2A escribe: "id" IN ('HB01002','HB01009','HB01005'). Para 2B elige el código de Cotopaxi o Cajas; para 3A y 3B usa los códigos verificados de tu caso. Comprobación: La selección contiene exactamente las áreas previstas. Usa los códigos, no supongas que los nombres llevan la misma tilde en todas las fuentes.
+4. **Seleccionar el caso.** En la tabla usa Seleccionar por expresión. Para 2A escribe: "id" IN ('HB01002','HB01009') si trabajas con el ejemplo; sustituye los códigos por los de tu pareja si es diferente. Para 2B elige el código del área seleccionada; para 3A y 3B usa los códigos verificados de tu caso. Comprobación: La selección contiene exactamente las áreas previstas. Usa los códigos, no supongas que los nombres llevan la misma tilde en todas las fuentes.
 
 5. **Guardar una copia del caso.** Con la selección activa, utiliza Exportar > Guardar objetos seleccionados como y elige GeoPackage. Guarda caso.gpkg y añade la capa resultante. Comprobación: La nueva capa solo contiene el caso. Si exportaste todo, repite marcando que se guarden únicamente los seleccionados.
 
@@ -312,7 +312,7 @@ Valorar cada criterio de 0 a 2; máximo sugerido 10. La guía web y el cuaderno 
 | Comprensión | Explica los conceptos del caso sin confundirlos. | Explicación parcial o confusión conceptual. | No explica o confunde conceptos centrales. |
 | Operación SIG | Localiza y documenta las operaciones y comparaciones del caso. | Falta una operación o registro reproducible. | No localiza ni documenta. |
 | Evidencia y análisis | Cuatro respuestas con fuente, relación espacial y límites. | Respuesta parcial o confusión dato/inferencia. | Sin evidencia ni relación espacial. |
-| Decisión | Contrasta alternativas, aplica criterios y declara condiciones de cambio. | Omite alternativa o condición. | Sin justificación. |
+| Decisión | Relaciona los dos territorios, aplica criterios y señala evidencia adicional. | Omite una relación o su evidencia. | Sin justificación. |
 | Comunicación y revisión | Entrega el producto y documenta una mejora. | Entrega incompleta o corrección sin explicar. | Sin producto evaluable ni revisión. |
 
 La puntuación orienta la retroalimentación; no es una escala validada ni asignación automática de nota.

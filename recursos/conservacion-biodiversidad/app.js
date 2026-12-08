@@ -1,9 +1,50 @@
 'use strict';
 // Lecturas y actividades locales: no requieren cuenta ni servicios externos.
 const CASES={
- cajas:{eyebrow:'Azuay · conservación in situ',title:'Parque Nacional Cajas: cuidar una cuenca',description:'ETAPA vincula el manejo del parque con los bosques, páramos y recursos hídricos que abastecen al cantón Cuenca. El caso permite relacionar conservación de hábitats, gestión del agua y responsabilidades compartidas.',question:'¿Qué indicadores permitirían evaluar una acción de restauración en una microcuenca?',task:'Combina cobertura vegetal y estado de la ribera con mediciones repetidas de agua. Explica por qué una visita aislada no permite atribuir resultados al manejo.',source:'https://www.etapa.net.ec/gestion-ambiental/parque-nacional-cajas/',sourceLabel:'Fuente: ETAPA EP',map:'../../map/index.html?area=HB01001',mapLabel:'Localizar Cajas en BioSIG'},
- iniap:{eyebrow:'Pichincha · conservación genética',title:'Santa Catalina: respaldo y diversidad cultivada',description:'El Banco de Germoplasma del INIAP se encuentra en la Estación Experimental Santa Catalina, en el cantón Mejía. Sus métodos de conservación incluyen semillas, colecciones de campo, cultivo in vitro y crioconservación; el método se ajusta al material biológico.',question:'¿Por qué guardar todas las especies de la misma manera sería una mala decisión?',task:'Identifica qué material se conserva, cómo se documenta su procedencia y qué prueba permitiría evaluar su viabilidad. Relaciona este respaldo con las variedades que siguen cultivándose en las fincas.',source:'https://bancogermoplasma.iniap.gob.ec/procesos/conservacion-ex-situ/',sourceLabel:'Fuente: Banco de Germoplasma del INIAP',map:null,mapLabel:null},
- manglar:{eyebrow:'Guayas y litoral · custodia comunitaria',title:'Manglar: acuerdos para conservar y usar',description:'El Ministerio de Ambiente y Energía documentó en mayo de 2026 la entrega de acuerdos de custodia a organizaciones de pesca y recolección de cangrejo y concha. Estos compromisos relacionan vigilancia, conservación y aprovechamiento sostenible.',question:'¿Qué información mostraría tanto el estado del ecosistema como la calidad de la participación?',task:'Propón un indicador ecológico y otro sobre decisiones compartidas. Distingue el acuerdo de custodia de una declaratoria SNAP. El punto del mapa orienta hacia Guayas y no representa el límite de ningún acuerdo.',source:'https://www.ambienteyenergia.gob.ec/gobierno-nacional-entrega-tres-acuerdos-para-la-conservacion-y-uso-sostenible-de-1-377-hectareas-de-manglar/',sourceLabel:'Fuente: Ministerio de Ambiente y Energía',map:'../../map/index.html?area=HB01036',mapLabel:'Comparar con Manglares el Morro en el SIG'}
+  "cajas": {
+    "eyebrow": "Estatal · Atlas, p. 22",
+    "title": "Parque Nacional Cajas",
+    "description": "Protege páramos, lagunas y bosques altoandinos vinculados con la regulación del agua y el abastecimiento de Cuenca. La gestión local participa mediante acuerdos institucionales.",
+    "question": "¿Qué relación encuentras entre los ecosistemas del parque y el abastecimiento de agua?",
+    "task": "Consulta las fichas de especies, el límite y las coberturas del suelo. Propón un indicador de conservación de humedales.",
+    "source": "https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/",
+    "sourceLabel": "Atlas SNAP 2026 · p. 22",
+    "map": "../../map/index.html?area=HB01001",
+    "mapLabel": "Abrir Parque Nacional Cajas en BioSIG"
+  },
+  "siete": {
+    "eyebrow": "Autónomo descentralizado · Atlas, p. 89",
+    "title": "Siete Iglesias",
+    "description": "Conserva una transición entre páramos y bosques de montaña y nacientes asociadas al abastecimiento de agua. Es un ejemplo de gestión territorial por un GAD.",
+    "question": "¿Qué responsabilidades tiene un gobierno local en la protección de las nacientes?",
+    "task": "Consulta categoría, subsistema, ecosistemas y especies. Propón una medida de manejo.",
+    "source": "https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/",
+    "sourceLabel": "Atlas SNAP 2026 · p. 89",
+    "map": "../../map/index.html?area=HB01051",
+    "mapLabel": "Abrir Siete Iglesias en BioSIG"
+  },
+  "tambillo": {
+    "eyebrow": "Comunitario · Atlas, p. 91",
+    "title": "Tambillo",
+    "description": "Sus bosques nublados y nacientes sustentan recursos hídricos y hábitats de especies andinas. El Atlas destaca la participación de la comunidad en su conservación.",
+    "question": "¿Cómo pueden los acuerdos comunitarios contribuir al mantenimiento del bosque y del agua?",
+    "task": "Examina el límite y las fichas de especies. Propón un indicador ecológico y uno de participación.",
+    "source": "https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/",
+    "sourceLabel": "Atlas SNAP 2026 · p. 91",
+    "map": "../../map/index.html?area=HB01056",
+    "mapLabel": "Abrir Tambillo en BioSIG"
+  },
+  "bellavista": {
+    "eyebrow": "Privado · Atlas, p. 42",
+    "title": "Bellavista–Tandayapa",
+    "description": "Protege bosque nublado del Chocó Andino, epífitas, aves y mamíferos de montaña. La conservación privada aporta a la investigación y protección de hábitats.",
+    "question": "¿Cómo contribuye una iniciativa privada a los objetivos nacionales de conservación?",
+    "task": "Compara sus ecosistemas, coberturas y especies con otro subsistema. Identifica una acción de seguimiento.",
+    "source": "https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/",
+    "sourceLabel": "Atlas SNAP 2026 · p. 42",
+    "map": "../../map/index.html?area=HB01059",
+    "mapLabel": "Abrir Bellavista–Tandayapa en BioSIG"
+  }
 };
 const QUIZ=[
  {id:'q1',prompt:'Antes de diseñar una práctica de campo en un área protegida, ¿qué lectura está mejor fundamentada?',options:['Usar solo una noticia reciente: resume todos los requisitos del lugar.','Relacionar el marco normativo con la declaratoria, el plan de manejo y los requisitos de la actividad.','Suponer que el polígono del mapa autoriza cualquier práctica educativa.'],answer:1,explanation:'Las fuentes resuelven preguntas diferentes: los derechos y responsabilidades, el régimen del área y las condiciones de una actividad. Un mapa localiza; una noticia informa. Ninguno reemplaza por sí solo los instrumentos aplicables.',source:'#tema-31'},
@@ -65,11 +106,11 @@ else showStep(0,{focus:false,updateHash:false});
 function renderCase(id){
  const item=CASES[id];if(!item)return;
  $$('[data-case]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.case===id)));
- $$('[data-marker]').forEach(marker=>marker.classList.toggle('active',marker.dataset.marker===id));
+ const map=$('#case-map');if(map&&map.getAttribute('src')!==item.map)map.setAttribute('src',item.map);
  $('#case-detail').innerHTML='<span class="eyebrow">'+safe(item.eyebrow)+'</span><h4>'+safe(item.title)+'</h4><p>'+safe(item.description)+'</p><p><strong>Pregunta para investigar:</strong> '+safe(item.question)+'</p><p><strong>Tu propuesta:</strong> '+safe(item.task)+'</p><div class="case-links">'+(item.map?'<a class="action action-outline" href="'+safe(item.map)+'">'+safe(item.mapLabel)+'</a>':'')+'<a href="'+safe(item.source)+'" target="_blank" rel="noopener">'+safe(item.sourceLabel)+'</a></div>';
 }
 $$('[data-case]').forEach(button=>button.addEventListener('click',()=>renderCase(button.dataset.case)));
-$$('[data-marker]').forEach(marker=>marker.classList.toggle('active',marker.dataset.marker==='cajas'));
+
 
 function wireDecision(formId,field,feedbackId){
  const form=document.getElementById(formId),feedback=document.getElementById(feedbackId);

@@ -10,16 +10,16 @@ const GUIDE_CASES=[
   {
     "id": "2A",
     "unit": 2,
-    "title": "Tres territorios, distintas formas de vida",
+    "title": "Dos territorios, distintas formas de vida",
     "duration": "120 min",
     "subtitle": "Ambientes y fauna del Ecuador continental",
-    "focus": "Contrasta Cotopaxi y Yasuní y después revisa Machalilla. Justifica diferencias de ecosistemas y registros de fauna.",
+    "focus": "Relaciona dos territorios y su fauna representativa; Cotopaxi y Yasuní son el ejemplo inicial.",
     "areas": [
       "HB01002",
       "HB01009"
     ],
-    "extra": "Machalilla es el tercer caso; cámbialo manualmente después de la primera comparación.",
-    "product": "Matriz de tres territorios, evidencias y elección didáctica."
+    "extra": "Puedes elegir otras dos áreas y mantener esa pareja durante toda la actividad.",
+    "product": "Matriz de dos territorios y evidencias de fauna y hábitat."
   },
   {
     "id": "2B",
@@ -27,12 +27,12 @@ const GUIDE_CASES=[
     "title": "Flora, agua y señales de presión territorial",
     "duration": "120 min",
     "subtitle": "Ambientes, vegetación y agua",
-    "focus": "Explora Cajas o Cotopaxi, identifica tres sectores y distingue observación satelital, flora documentada y posibles presiones.",
+    "focus": "Explora cualquier área, consulta fichas de flora y fauna y compara coberturas MapBiomas.",
     "areas": [
       "HB01001"
     ],
-    "extra": "Para estudiar la alternativa, busca Cotopaxi en el mapa.",
-    "product": "Croquis de sectores A–C, dos fichas botánicas y plan de verificación."
+    "extra": "Cajas es un ejemplo inicial; selecciona otra área del catálogo si lo deseas.",
+    "product": "Croquis A–C, registros de flora y fauna, serie temporal y plan de verificación."
   },
   {
     "id": "3A",
@@ -66,7 +66,7 @@ const GUIDE_CASES=[
 
 function guideHubMarkup(){
  return '<section class="guide-hub" id="guias-sig" aria-labelledby="guide-hub-title">'
- +'<header class="guide-hub-header"><span class="atlas-eyebrow">Secuencias didácticas de BioSIG</span><h4 id="guide-hub-title">Cuatro guías para explorar, investigar y conservar</h4><p>Dos guías de la Unidad 2 y dos de la Unidad 3. Usa «Preparar en el SIG» para cargar las áreas de cada actividad; abre la guía completa para leer e imprimir sus pasos, matrices y rúbrica.</p></header>'
+ +'<header class="guide-hub-header"><span class="atlas-eyebrow">Secuencias didácticas de BioSIG</span><h4 id="guide-hub-title">Cuatro guías para explorar, investigar y conservar</h4><p>Dos guías de la Unidad 2 y dos de la Unidad 3. Usa &quot;Preparar en el SIG&quot; para cargar las áreas de cada actividad; abre la guía completa para leer e imprimir sus pasos, matrices y rúbrica.</p></header>'
  +'<div class="guide-hub-grid">'+GUIDE_CASES.map(g=>'<article class="guide-course-card"><div class="guide-card-meta"><span>Unidad '+g.unit+' · Guía '+esc(g.id)+'</span><span>'+esc(g.duration)+'</span></div><h5>'+esc(g.title)+'</h5><p class="guide-card-subtitle">'+esc(g.subtitle)+'</p><p>'+esc(g.focus)+'</p><p class="guide-card-product"><strong>Producto:</strong> '+esc(g.product)+'</p><p class="guide-card-extra">'+esc(g.extra)+'</p><div class="guide-card-actions"><button type="button" class="btn small" data-guide-start="'+esc(g.id)+'">Preparar en el SIG</button><a href="guias/guia-'+esc(g.id)+'.html">Leer e imprimir guía '+esc(g.id)+'</a></div></article>').join('')+'</div>'
  +'<p class="small-text">El mapa permite consultar polígonos SNAP y fichas del Atlas 2026, comparar dos áreas y descargar GeoJSON. Las guías distinguen hechos respaldados por las fuentes de hipótesis estudiantiles.</p>'
  +'</section>';
@@ -378,6 +378,6 @@ function renderCompare(){
  const subtitle=arr.length?'<p class="small-text atlas-coverage-message">Fichas del Atlas disponibles: <strong>'+atlasCoverage+' de '+arr.length+'</strong> áreas seleccionadas.'+(arr.length===1?' Agrega una segunda área para compararlas.':' Explora ambas fichas por sus apartados de conservación.')+'</p>':'';
  $('#comparison').innerHTML=arr.length
   ?subtitle+'<div class="atlas-compare-grid'+(arr.length===1?' atlas-single':'')+'" aria-label="Fichas comparativas del Atlas SNAP 2026">'+arr.map(atlasCompareCard).join('')+'</div>'+supplementalResearchMarkup(arr)+history+note
-  :'<p class="empty">Selecciona un área desde su ficha y pulsa «+ Comparar». Puedes contrastar dos de las 78 fichas del Atlas, con su flora, fauna, ecosistemas y superficies.</p>'+note;
+  :'<p class="empty">Selecciona un área desde su ficha y pulsa &quot;+ Comparar&quot;. Puedes contrastar dos de las 78 fichas del Atlas, con su flora, fauna, ecosistemas y superficies.</p>'+note;
  const comparison=$('#comparison');if(comparison.querySelectorAll)wireAtlasImages(comparison);
 }

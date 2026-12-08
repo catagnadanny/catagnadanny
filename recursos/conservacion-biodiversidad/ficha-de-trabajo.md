@@ -7,7 +7,7 @@
 
 ## 1. Antes de decidir: delimita el caso
 
-Escoge uno: Parque Nacional Cajas, banco de germoplasma del INIAP en Santa Catalina o acuerdos de custodia comunitaria del manglar.
+Escoge uno: Cajas, Siete Iglesias, Tambillo o Bellavista–Tandayapa; consulta su subsistema y ficha en BioSIG.
 
 - Caso y lugar:
 - Fuente, institución y fecha:

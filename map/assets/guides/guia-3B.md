@@ -4,7 +4,7 @@ Unidad 3 · 140 min · Parejas o equipos pequeños · dos sesiones sugeridas
 
 ## Objetivo
 
-Diseñar una propuesta de conservación para una especie documentada en un área o su entorno, comparando medidas in situ y ex situ, localizando necesidades de información y construyendo un plan de participación y seguimiento.
+Diseñar una propuesta de conservación de una especie representativa de un área protegida mediante medidas in situ y ex situ, participación comunitaria y seguimiento.
 
 ## Pregunta de investigación
 
@@ -258,7 +258,7 @@ La conservación in situ se desarrolla en los ambientes donde viven las poblacio
 
 3. **Encontrar el área.** Escribe el nombre en Buscar área y selecciona el resultado en Áreas disponibles. También puedes pulsar su polígono. Comprobación: La ficha muestra el nombre elegido; compruébalo antes de copiar datos.
 
-4. **Revisar los atributos.** En la ficha abre **Datos cartográficos y referencia legal** y anota categoría IDE, subsistema IDE, superficie de la capa IDE y estado del límite. Para consultar la escala de origen, revisa el atributo **scale** del GeoJSON descargado; si todavía no lo consultaste, anota «no verificada». Abre **Fuente, cobertura y límites de uso de esta cartografía** para registrar la procedencia. Comprobación: Obtienes un registro con fuente y limitaciones; no confundes escala de origen con zoom.
+4. **Revisar los atributos.** En la ficha abre **Datos cartográficos y referencia legal** y anota categoría IDE, subsistema IDE, superficie de la capa IDE y estado del límite. Para consultar la escala de origen, revisa el atributo **scale** del GeoJSON descargado; si todavía no lo consultaste, anota "no verificada". Abre **Fuente, cobertura y límites de uso de esta cartografía** para registrar la procedencia. Comprobación: Obtienes un registro con fuente y limitaciones; no confundes escala de origen con zoom.
 
 5. **Leer el entorno.** Pulsa **Acercar al área en el mapa**. En **Mapa de fondo** selecciona **Satélite · en línea**. Activa y desactiva **Mostrar delimitaciones** sin cambiar de sector. Comprobación: Distingues el borde de la capa y los rasgos de la imagen. Si la imagen no carga, anota no observable.
 
@@ -284,7 +284,7 @@ Revisión orientativa: 0, confunde el concepto; 1, reconoce el límite; 2, recon
 
 ### Modelo de razonamiento
 
-“Proponemos investigar primero la condición del hábitat y la evidencia de la amenaza. Consideramos una medida ex situ solo como complemento condicionado a evaluación especializada. La localización y las responsabilidades requieren consulta real; la objeción de nuestro rol comunitario es una simulación, no un acuerdo”. No existe una solución universal para todas las especies.
+"Proponemos investigar primero la condición del hábitat y la evidencia de la amenaza. Consideramos una medida ex situ solo como complemento condicionado a evaluación especializada. La localización y las responsabilidades requieren consulta real; la objeción de nuestro rol comunitario es una simulación, no un acuerdo". No existe una solución universal para todas las especies.
 
 ### Paquete de evidencias
 
@@ -300,7 +300,7 @@ Revisión orientativa: 0, confunde el concepto; 1, reconoce el límite; 2, recon
 
 3. **Revisar atributos y referencia.** Abre la tabla de atributos con clic derecho sobre la capa. Localiza id, name, category, subsystem, hectares y scale. Revisa la referencia espacial en las propiedades de la capa. Comprobación: Los nombres coinciden con BIOSIG. La entrada está en WGS84 EPSG:4326. No reasignes otro sistema para intentar moverla.
 
-4. **Seleccionar el caso.** En la tabla usa Seleccionar por expresión. Para 2A escribe: "id" IN ('HB01002','HB01009','HB01005'). Para 2B elige el código de Cotopaxi o Cajas; para 3A y 3B usa los códigos verificados de tu caso. Comprobación: La selección contiene exactamente las áreas previstas. Usa los códigos, no supongas que los nombres llevan la misma tilde en todas las fuentes.
+4. **Seleccionar el caso.** En la tabla usa Seleccionar por expresión. Para 2A escribe: "id" IN ('HB01002','HB01009') si trabajas con el ejemplo; sustituye los códigos por los de tu pareja si es diferente. Para 2B elige el código del área seleccionada; para 3A y 3B usa los códigos verificados de tu caso. Comprobación: La selección contiene exactamente las áreas previstas. Usa los códigos, no supongas que los nombres llevan la misma tilde en todas las fuentes.
 
 5. **Guardar una copia del caso.** Con la selección activa, utiliza Exportar > Guardar objetos seleccionados como y elige GeoPackage. Guarda caso.gpkg y añade la capa resultante. Comprobación: La nueva capa solo contiene el caso. Si exportaste todo, repite marcando que se guarden únicamente los seleccionados.
 

@@ -27,15 +27,15 @@ function catalog(){return `<section class="wrap learning-hub" aria-labelledby="l
  </section>`}
 
 function learningGuides(unitId){
- const list=unitId===1?[['2A','Tres territorios, distintas formas de vida'],['2B','Flora, agua y señales de presión territorial']]:[['3A','Ordenar el territorio con evidencia y normas'],['3B','Conservar con el territorio y sus comunidades']];
+ const list=unitId===1?[['2A','Dos territorios, distintas formas de vida'],['2B','Flora, agua y señales de presión territorial']]:[['3A','Ordenar el territorio con evidencia y normas'],['3B','Conservar con el territorio y sus comunidades']];
  return '<aside class="map-callout"><div><h3>Guías didácticas de esta unidad</h3><p>Estas actividades utilizan el SIG de BioSIG: mapas, fichas del Atlas, comparación y registros históricos documentados.</p><div class="actions">'+list.map(([code,label])=>'<a class="button secondary" href="map/guias/guia-'+code+'.html">Guía '+code+': '+esc(label)+'</a>').join('')+'</div></div></aside>';
 }
 
 function unit(id){const u=units.find(u=>u.id===Number(id));if(!u)return missing();return `<section class="wrap supplementary-page"><a class="back-link" href="#unidades">Volver a los temas de estudio</a>${heading('Materiales complementarios',u.title,'Recursos adicionales publicados por el docente para ampliar o adaptar tus clases.')}<div class="supplementary-lesson"><div><h2>La lección está lista para estudiar</h2><p>Consulta las explicaciones, las actividades y la autoevaluación de este tema.</p></div><a class="button" href="${esc(u.resource)}">Estudiar este tema</a></div><div class="section-heading resource-heading"><h2>Materiales del docente</h2><a class="text-link" href="admin.html?unit=unidad-${u.id}">Administrar materiales</a></div><div id="resources" aria-live="polite" aria-busy="true"><p class="loading">Consultando materiales complementarios…</p></div>${learningGuides(u.id)}</section>`}
 
 const EDUCATIONAL_GUIDES=[
- {id:'2A',unit:2,title:'Tres territorios, distintas formas de vida',subtitle:'Ambientes y fauna del Ecuador',duration:'120 min',desc:'Compara Cotopaxi y Yasuní y después analiza Machalilla, distinguiendo datos biológicos de interpretaciones.',url:'map/index.html?compare=HB01002,HB01009'},
- {id:'2B',unit:2,title:'Flora, agua y señales de presión territorial',subtitle:'Vegetación, cuencas y cobertura del suelo',duration:'120 min',desc:'Investiga Cajas o Cotopaxi, identifica sectores y contrasta vegetación y coberturas MapBiomas 2000–2024.',url:'map/index.html?compare=HB01001'},
+ {id:'2A',unit:2,title:'Dos territorios, distintas formas de vida',subtitle:'Ambientes y fauna del Ecuador',duration:'120 min',desc:'Relaciona dos áreas protegidas con su fauna representativa mediante las fichas de especies y el SIG.',url:'map/index.html?compare=HB01002,HB01009'},
+ {id:'2B',unit:2,title:'Flora, agua y señales de presión territorial',subtitle:'Vegetación, cuencas y cobertura del suelo',duration:'120 min',desc:'Investiga un área a elección, consulta las fichas de flora y fauna y compara coberturas MapBiomas 2000–2025.',url:'map/index.html?compare=HB01001'},
  {id:'3A',unit:3,title:'Ordenar el territorio con evidencia y normas',subtitle:'Historia, gobernanza y cambios territoriales',duration:'140 min',desc:'Contrasta Podocarpus y Yacuri, los límites SNAP, las normas y cambios documentados, sin inventar censos de fauna.',url:'map/index.html?compare=HB01006,HB01041'},
  {id:'3B',unit:3,title:'Conservar con el territorio y sus comunidades',subtitle:'Conservación in situ y ex situ',duration:'140 min',desc:'Compara Machalilla y Yasuní y elabora una propuesta fundamentada de seguimiento y participación.',url:'map/index.html?compare=HB01005,HB01009'}
 ];

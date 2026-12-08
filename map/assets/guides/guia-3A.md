@@ -4,7 +4,7 @@ Unidad 3 · 140 min · Parejas o equipos pequeños · dos sesiones sugeridas
 
 ## Objetivo
 
-Analizar dos áreas protegidas mediante atributos y localización; contrastar su documentación normativa y justificar una prioridad educativa de planificación o seguimiento, con criterios y límites explícitos.
+Analizar la relación entre territorio, normativa y prioridades de conservación de dos áreas protegidas mediante evidencias cartográficas y documentales.
 
 ## Pregunta de investigación
 
@@ -20,7 +20,7 @@ Revisa 3.1 y 3.2. Recupera las matrices de 2A o 2B. Distingue categoría de mane
 
 ## Territorio
 
-Para el caso normativo inicial compara Cotopaxi (HB01002) y Machalilla (HB01005). Para la actividad «Antes y después» compara Podocarpus (HB01006) y Yacuri (HB01041); el docente puede aprobar otro par con fuentes suficientes.
+Para el caso normativo inicial compara Cotopaxi (HB01002) y Machalilla (HB01005). Para la actividad "Antes y después" compara Podocarpus (HB01006) y Yacuri (HB01041); el docente puede aprobar otro par con fuentes suficientes.
 
 ## Contenidos del sílabo
 
@@ -42,19 +42,19 @@ Para el caso normativo inicial compara Cotopaxi (HB01002) y Machalilla (HB01005)
 
 - Constitución, Convenio sobre la Diversidad Biológica y lecturas de estructura del SNAP; un plan de manejo o instrumento territorial pertinente si se localiza.
 
-## Actividad complementaria MapBiomas 2000–2024 · Antes y después
-1. Abre el [visor MapBiomas con Podocarpus](../../mapbiomas.html?mapbiomas=compare&area=HB01006). En **Visualización**, selecciona **Comparar 2000 y 2024** y usa **Desliza la división entre los años** para observar la misma localización en ambos años. En **Localizar área protegida**, alterna Podocarpus (HB01006) y Yacuri (HB01041) para comparar su contexto.
-2. Prepara una tabla de **cobertura observada en 2000 / cobertura observada en 2024 / cambio aparente / fuente / limitaciones**. Reconoce el tipo de clase mediante la leyenda de MapBiomas; no lo confundas con una categoría jurídica de manejo.
+## Actividad complementaria MapBiomas 2000–2025 · Antes y después
+1. Abre el [visor MapBiomas con Podocarpus](../../mapbiomas.html?mode=compare&from=2000&to=2025&area=HB01006). En **Visualización**, selecciona **Comparar dos años**, **Año inicial / único** 2000 y **Año final** 2025 y usa **Desliza la división entre los años** para observar la misma localización en ambos años. En **Localizar área protegida**, alterna Podocarpus (HB01006) y Yacuri (HB01041) para comparar su contexto.
+2. Prepara una tabla de **cobertura observada en 2000 / cobertura observada en 2025 / cambio aparente / fuente / limitaciones**. Reconoce el tipo de clase mediante la leyenda de MapBiomas; no lo confundas con una categoría jurídica de manejo.
 3. Separa tres tipos de información: cambio visual de cobertura del suelo (MapBiomas), ampliación de límites o reconocimiento de corredores (normativa 2025–2026) e inventarios de flora/fauna (fuentes biológicas fechadas). **Son indicadores distintos**.
 4. Las vistas web generalizadas (~850 m/píxel) no sirven para cuantificar hectáreas ni tasas. Para cálculos exactos requiere los GeoTIFF originales a 30 m, la máscara territorial apropiada y clases/escala compatibles. La delimitación SNAP actual no representa necesariamente el límite legal vigente de 2000.
 
-**Fuente:** [MapBiomas Ecuador, Colección 4](https://ecuador.mapbiomas.org/iniciativas-y-productos/cobertura-y-uso-del-suelo/cobertura-30m/), mapas 2000 y 2024. Consulta fuentes jurídicas y biológicas por separado.
+**Fuente:** [MapBiomas Ecuador, Colección 4](https://ecuador.mapbiomas.org/iniciativas-y-productos/cobertura-y-uso-del-suelo/cobertura-30m/), mapas 2000 y 2025. Consulta fuentes jurídicas y biológicas por separado.
 
 ## Ruta de trabajo en BioSIG · Unidad 3
 
 1. Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01006,HB01041). Compara Podocarpus (HB01006) y Yacuri (HB01041) en **Comparar áreas protegidas**, Atlas SNAP 2026 pp. 26 y 30.
 2. Examina categorías y superficies de la capa IDE. Contrasta el atributo de Podocarpus (138.492,58 ha) con la nueva superficie oficial publicada tras la ampliación de 2026 (153.600,856 ha). Explica por qué un nuevo límite no prueba por sí solo recuperación de biodiversidad.
-3. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025**. Registra los años reales y distingue un muestreo de campo de un inventario acumulado o divulgado. Si un área no tiene antecedentes incorporados, aparecerá **«Información no disponible»**. Consulta el reconocimiento del corredor Podocarpus–Yacuri en 2025 en las investigaciones adicionales: es una medida de gestión, no un conteo de poblaciones.
+3. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025**. Registra los años reales y distingue un muestreo de campo de un inventario acumulado o divulgado. Si un área no tiene antecedentes incorporados, aparecerá **"Información no disponible"**. Consulta el reconocimiento del corredor Podocarpus–Yacuri en 2025 en las investigaciones adicionales: es una medida de gestión, no un conteo de poblaciones.
 4. Comprueba las fuentes jurídicas, plantea un indicador de fauna o flora para monitorear cada cinco años con un método consistente y explica qué datos de base harían falta.
 5. Completa la matriz histórica, calcula los cambios de superficie y redacta una decisión de manejo con fuente, fecha, limitaciones y condición para revisar la propuesta.
 
@@ -88,7 +88,7 @@ Para el caso normativo inicial compara Cotopaxi (HB01002) y Machalilla (HB01005)
 
 - Relaciona un principio de conservación constitucional y un instrumento internacional con el problema. Explica su pertinencia sin inventar prohibiciones concretas.
 
-- Contrasta categoría y límites de la capa con documentación posterior. Si no puedes verificar vigencia, escribe “pendiente de verificación”; no uses una noticia como texto normativo ni la capa histórica como prueba de un permiso.
+- Contrasta categoría y límites de la capa con documentación posterior. Si no puedes verificar vigencia, escribe "pendiente de verificación"; no uses una noticia como texto normativo ni la capa histórica como prueba de un permiso.
 
 **Comprobación:** Matriz norma/documento–principio–relación territorial–verificación pendiente.
 
@@ -122,7 +122,7 @@ Para el caso normativo inicial compara Cotopaxi (HB01002) y Machalilla (HB01005)
 
 ## Actividad integrada · Antes y después: Podocarpus y Yacuri
 
-**Tiempo:** 25 minutos, dentro de la etapa 4. **Objetivo:** interpretar los cambios territoriales y distinguir la ampliación administrativa de una mejora biológica.
+**Tiempo:** 25 minutos, dentro de la etapa 4. **Objetivo:** interpretar los cambios territoriales mediante la distinción entre ampliación administrativa y mejora biológica.
 
 1. Revisa Podocarpus y Yacuri en **Comparar áreas protegidas**. Si no están preparados, pulsa **Limpiar comparación**, selecciona cada área y pulsa **+ Comparar** en su ficha. Registra categoría, ecosistemas, superficies, flora y fauna con fecha y fuente.
 2. Contrasta las 138.492,58 ha de Podocarpus en la capa IDE con las 153.600,856 ha publicadas por el MAE tras el acuerdo del 30/10/2026. Calcula la diferencia y el porcentaje respecto de la superficie anterior. Explica por qué el polígono del visor aún no representa los límites nuevos.
@@ -209,7 +209,7 @@ Comprueba que consulten el documento y no solo su título. Pide distinguir selec
 
 2. Aplica simbología categorizada por subsystem y etiquetas por name. Observa cómo cambia el mensaje al representar subsistema en lugar de categoría.
 
-3. Selecciona las dos áreas del caso en la capa completa y prepara un mapa comparativo con título, leyenda, fuente, fecha y escalas. Incluye “capa histórica de consulta educativa” en el pie.
+3. Selecciona las dos áreas del caso en la capa completa y prepara un mapa comparativo con título, leyenda, fuente, fecha y escalas. Incluye "capa histórica de consulta educativa" en el pie.
 
 Entrada WGS84 EPSG:4326. No se calculan superficies ni distancias en estas prácticas. Conserva proyecto y capas juntos.
 
@@ -277,7 +277,7 @@ La categoría de manejo y el subsistema son atributos distintos. La primera se r
 
 3. **Encontrar el área.** Escribe el nombre en Buscar área y selecciona el resultado en Áreas disponibles. También puedes pulsar su polígono. Comprobación: La ficha muestra el nombre elegido; compruébalo antes de copiar datos.
 
-4. **Revisar los atributos.** En la ficha abre **Datos cartográficos y referencia legal** y anota categoría IDE, subsistema IDE, superficie de la capa IDE y estado del límite. Para consultar la escala de origen, revisa el atributo **scale** del GeoJSON descargado; si todavía no lo consultaste, anota «no verificada». Abre **Fuente, cobertura y límites de uso de esta cartografía** para registrar la procedencia. Comprobación: Obtienes un registro con fuente y limitaciones; no confundes escala de origen con zoom.
+4. **Revisar los atributos.** En la ficha abre **Datos cartográficos y referencia legal** y anota categoría IDE, subsistema IDE, superficie de la capa IDE y estado del límite. Para consultar la escala de origen, revisa el atributo **scale** del GeoJSON descargado; si todavía no lo consultaste, anota "no verificada". Abre **Fuente, cobertura y límites de uso de esta cartografía** para registrar la procedencia. Comprobación: Obtienes un registro con fuente y limitaciones; no confundes escala de origen con zoom.
 
 5. **Leer el entorno.** Pulsa **Acercar al área en el mapa**. En **Mapa de fondo** selecciona **Satélite · en línea**. Activa y desactiva **Mostrar delimitaciones** sin cambiar de sector. Comprobación: Distingues el borde de la capa y los rasgos de la imagen. Si la imagen no carga, anota no observable.
 
@@ -303,7 +303,7 @@ Revisión orientativa: 0, confunde el concepto; 1, reconoce el límite; 2, recon
 
 ### Modelo de razonamiento
 
-“La capa presenta una categoría, pero la documentación consultada podría corresponder a otra edición. No concluiré que la actividad está permitida. Registraré la discrepancia y solicitaré el documento vigente antes de formular una recomendación específica”. La ausencia de datos puede justificar una decisión de verificación previa.
+"La capa presenta una categoría, pero la documentación consultada podría corresponder a otra edición. No concluiré que la actividad está permitida. Registraré la discrepancia y solicitaré el documento vigente antes de formular una recomendación específica". La ausencia de datos puede justificar una decisión de verificación previa.
 
 ### Paquete de evidencias
 
@@ -319,7 +319,7 @@ Revisión orientativa: 0, confunde el concepto; 1, reconoce el límite; 2, recon
 
 3. **Revisar atributos y referencia.** Abre la tabla de atributos con clic derecho sobre la capa. Localiza id, name, category, subsystem, hectares y scale. Revisa la referencia espacial en las propiedades de la capa. Comprobación: Los nombres coinciden con BIOSIG. La entrada está en WGS84 EPSG:4326. No reasignes otro sistema para intentar moverla.
 
-4. **Seleccionar el caso.** En la tabla usa Seleccionar por expresión. Para 2A escribe: "id" IN ('HB01002','HB01009','HB01005'). Para 2B elige el código de Cotopaxi o Cajas; para 3A y 3B usa los códigos verificados de tu caso. Comprobación: La selección contiene exactamente las áreas previstas. Usa los códigos, no supongas que los nombres llevan la misma tilde en todas las fuentes.
+4. **Seleccionar el caso.** En la tabla usa Seleccionar por expresión. Para 2A escribe: "id" IN ('HB01002','HB01009') si trabajas con el ejemplo; sustituye los códigos por los de tu pareja si es diferente. Para 2B elige el código del área seleccionada; para 3A y 3B usa los códigos verificados de tu caso. Comprobación: La selección contiene exactamente las áreas previstas. Usa los códigos, no supongas que los nombres llevan la misma tilde en todas las fuentes.
 
 5. **Guardar una copia del caso.** Con la selección activa, utiliza Exportar > Guardar objetos seleccionados como y elige GeoPackage. Guarda caso.gpkg y añade la capa resultante. Comprobación: La nueva capa solo contiene el caso. Si exportaste todo, repite marcando que se guarden únicamente los seleccionados.
 

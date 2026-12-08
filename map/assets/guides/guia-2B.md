@@ -4,7 +4,7 @@ Unidad 2 · 120 min · Parejas o equipos pequeños · dos sesiones sugeridas
 
 ## Objetivo
 
-Construir un diagnóstico preliminar de un área continental relacionando flora documentada, agua y posibles presiones; diferenciar observaciones de hipótesis y elegir una prioridad de verificación territorial.
+Analizar las relaciones entre flora, fauna, agua y cambios de cobertura del suelo de un área protegida mediante las fichas y el comparador temporal de BioSIG.
 
 ## Pregunta de investigación
 
@@ -20,7 +20,7 @@ Revisa 2.3 y 2.4; diferencia flora nativa, endémica y amenazada. Haber realizad
 
 ## Territorio
 
-Elige Cotopaxi (HB01002) o Cajas (HB01001). Trabaja solo con esa área y su entorno inmediato.
+Elige cualquiera de las 78 áreas protegidas de BioSIG y trabaja con su entorno inmediato. Para el análisis cuantitativo, prioriza un área con datos MapBiomas disponibles; si la cobertura es parcial o inexistente, documenta esa condición o cambia de área. Cajas es solo el ejemplo inicial.
 
 ## Contenidos del sílabo
 
@@ -36,31 +36,33 @@ Elige Cotopaxi (HB01002) o Cajas (HB01001). Trabaja solo con esa área y su ento
 
 ## Recursos
 
-- Polígono y ficha del área en BIOSIG; fondo satelital y barra de escala.
+- Polígono, ficha territorial y fichas individuales de flora y fauna en BioSIG; fondo satelital, MapBiomas y barra de escala.
 
 - BIOWEB, plan de páramos y lecturas sobre amenazas a la biodiversidad.
 
 - Tres sectores de observación A, B y C definidos por el estudiante sobre una copia del mapa, sin alterar límites oficiales.
 
-## Actividad MapBiomas 2000–2024 · Comparar flora y cobertura
-1. Abre el [visor MapBiomas con la capa 2000 y Cajas](../../mapbiomas.html?mapbiomas=2000&area=HB01001). En **Localizar área protegida**, selecciona Cajas (HB01001) o Cotopaxi (HB01002).
-2. En **Visualización**, selecciona **Año 2000**, luego **Año 2024**. Elige **Comparar 2000 y 2024** y usa **Desliza la división entre los años** para mover el divisor sobre el mismo sector del mapa; los límites SNAP se muestran sobre las imágenes.
-3. Registra las **clases visuales de cobertura** que parecen distintas, el año, la localización, la resolución de visualización y la fuente MapBiomas. Formula una hipótesis sobre vegetación o agua y anota los datos necesarios para comprobarla.
-4. No calcules superficies ni tasas de cambio a partir de los PNG web: están generalizados a ~850 m/píxel. Tampoco infieras presencia, ausencia o extinción de especies por cambios de color. Si el sector es pequeño o marino, escribe **«resolución insuficiente o sin datos»**.
+## Actividad MapBiomas 2000–2025 · Flora, fauna y cobertura
 
-**Fuente:** [MapBiomas Ecuador, Colección 4, cobertura anual](https://ecuador.mapbiomas.org/iniciativas-y-productos/cobertura-y-uso-del-suelo/cobertura-30m/), 2000 y 2024. GeoTIFF originales de 30 m para análisis de área; vistas web solo para observación cualitativa.
+1. Abre el [comparador MapBiomas](../../mapbiomas.html?mode=compare&from=2000&to=2025). En **Localizar área protegida**, selecciona el área que elegiste en BioSIG.
+2. En **Visualización** elige **Comparar dos años**. Usa **Año inicial / único** y **Año final** para comparar 2000 y 2025; revisa también 2005, 2010, 2015 y 2020. Mueve el divisor temporal y conserva **Mostrar delimitaciones SNAP**.
+3. En **Control de coberturas**, activa y desactiva las categorías que se relacionan con el hábitat de las especies y el agua: bosques, formaciones naturales no forestales, usos agropecuarios, áreas sin vegetación, agua, hielo y acuicultura. Aplica los mismos filtros a ambos años.
+4. En **Superficies por área protegida**, registra las hectáreas de dos coberturas relevantes en los seis años; consulta el gráfico y descarga el CSV si está disponible. Calcula la diferencia entre 2025 y 2000 en hectáreas solo cuando ambos valores sean comparables. No uses las imágenes PNG web para medir superficie. Si faltan datos o la cobertura es parcial, registra la advertencia del visor.
+5. Relaciona los cambios de cobertura con las necesidades de hábitat que describen las fichas de las especies. Formula una hipótesis sobre una presión o un servicio ecosistémico y propone una comprobación adicional.
+
+**Fuente:** [MapBiomas Ecuador, cobertura anual a 30 m](https://ecuador.mapbiomas.org/iniciativas-y-productos/cobertura-y-uso-del-suelo/cobertura-30m/). Los mapas de pantalla son generalizados; las estadísticas de BioSIG provienen de los GeoTIFF originales. Las superficies de cobertura no son censos de fauna ni flora.
 
 ## Ruta de trabajo en BioSIG · Unidad 2
 
-1. Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01001). Se preparará Cajas (HB01001) en **Comparar áreas protegidas**; Cotopaxi (HB01002) sigue disponible como alternativa. Para cambiar de caso, pulsa **Limpiar comparación**, busca Cotopaxi y pulsa **+ Comparar** en su ficha.
-2. Para el caso Cajas, revisa su ficha Atlas (p. 22), los ecosistemas de páramo, la flora de Polylepis y la función de las lagunas en el abastecimiento de agua. Contrasta con fuentes de ETAPA EP.
+1. Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01001). Cajas aparece como ejemplo inicial. Para elegir cualquier otra área, pulsa **Limpiar comparación**, usa **Buscar área** y selecciona el resultado en **Áreas disponibles**; pulsa **+ Comparar** en su ficha.
+2. Pulsa **Ampliar ficha** y revisa los ecosistemas y servicios del área. En **Flora destacada** y **Fauna destacada**, abre **Ver ficha de especie**. Selecciona dos plantas y un animal representativo cuando existan registros suficientes; registra nombre científico, hábitat, distribución, función ecológica, conservación y fuentes. Si una categoría no tiene datos, documenta la ausencia de información.
 3. Activa el mapa satelital y delimita en una captura tres sectores A, B y C: interior, borde y exterior. Registra la escala; distingue vegetación observada de una especie verificada científicamente.
-4. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025**. Revisa los registros encontrados, su fecha, ámbito y fuente. Si aparece **«Información no disponible»**, anota esa condición; si hay estudios de fechas o métodos distintos, no los trates como una serie comparable. Una imagen reciente no permite concluir cómo estaba la vegetación en el año 2000.
-5. Completa la tabla de sectores, dos fichas botánicas y un plan de verificación que indique qué datos de cobertura vegetal fechada, precipitación y campo necesitarías.
+4. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025**. Revisa los registros encontrados, su fecha, ámbito y fuente. Si aparece **"Información no disponible"**, anota esa condición; si hay estudios de fechas o métodos distintos, no los trates como una serie comparable. Una imagen reciente no permite concluir cómo estaba la vegetación en el año 2000.
+5. Completa la tabla de sectores, dos registros de flora y uno de fauna, la serie de cobertura y un plan de verificación que indique qué datos de cobertura vegetal fechada, precipitación y campo necesitarías.
 
 **Producto:** mapa A–C, matriz de flora y agua, hipótesis diferenciadas de hechos y propuesta de muestreo repetible. No atribuyas variación de especies a años sin inventario.
 
-**Fuentes:** Atlas SNAP 2026, pp. 21–22; [ETAPA EP, flora y zonas de vida del Parque Nacional Cajas](https://www.etapa.net.ec/gestion-ambiental/parque-nacional-cajas/biofisico-cultural/flora-zonas-de-vida-vivero/).
+**Fuentes:** [Atlas SNAP 2026](https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/), página del área elegida; fichas de especies de BioSIG y sus referencias; MapBiomas Ecuador.
 
 ## Itinerario
 
@@ -78,25 +80,25 @@ Elige Cotopaxi (HB01002) o Cajas (HB01001). Trabaja solo con esa área y su ento
 
 - En una copia o captura del mapa rotula A, B y C: un sector interior, uno próximo al borde y otro exterior. Describe su ubicación relativa y añade una referencia visible para poder encontrarlos nuevamente. Mantén una escala comparable.
 
-- Describe cobertura aparente, agua visible y posibles huellas de uso del suelo. Si la imagen no permite distinguirlas, registra “no observable”. No deduzcas especies, calidad del agua o deforestación reciente por el color.
+- Describe cobertura aparente, agua visible y posibles huellas de uso del suelo. Si la imagen no permite distinguirlas, registra "no observable". No deduzcas especies, calidad del agua o deforestación reciente por el color.
 
 **Comprobación:** Tres sectores reproducibles con rótulos, leyenda y registro de observaciones.
 
 ### 3. Relaciona flora, agua y amenazas · 25 min
 
-- Documenta dos plantas: verifica nombre científico, hábitat y si la fuente respalda que sean nativas o endémicas. Un endemismo regional no prueba presencia en tu sector.
+- Documenta dos plantas y un animal mediante las fichas individuales de BioSIG: fotografía y crédito si están disponibles, nombre científico, hábitat, distribución, función ecológica, estado de conservación y fuentes. Identifica su relación con las coberturas y el agua; no completes campos no documentados por intuición.
 
 - Explica un mecanismo posible entre cobertura vegetal, suelo y agua utilizando las lecturas y el modelo conceptual de la lección 2.3. El modelo no calcula condiciones reales del área.
 
 - Contrasta una posible presión con una fuente. Distingue pérdida de hábitat, amenaza y extinción; no declares extinción local sin evidencia específica.
 
-**Comprobación:** Dos fichas botánicas y una cadena causal marcada como documentada o hipotética.
+**Comprobación:** Dos registros de flora, uno de fauna y una relación ecológica sustentada o identificada como hipótesis.
 
 ### 4. Interroga el mapa · 20 min
 
 - Responde las cuatro preguntas espaciales y completa la tabla observación–hipótesis–verificación.
 
-- Propón las capas faltantes: modelo de elevación, red hídrica, cobertura del suelo fechada y registros de flora. Explica para qué serviría cada una.
+- Consulta las coberturas fechadas y estadísticas de MapBiomas. Propón los datos adicionales necesarios, como elevación, red hídrica o mediciones de campo, y explica su utilidad.
 
 - Reconoce que el límite del área protegida no es el de una cuenca. Sin elevación y drenaje adecuados no determines dirección de flujo ni conexión aguas arriba/abajo.
 
@@ -143,11 +145,20 @@ Añade filas según el itinerario. Indica no verificado/no observable donde corr
 | Completar | Completar | Completar | Completar | Completar | Completar |
 
 
-| Planta | nombre científico | condición nativa/endémica según fuente | alcance espacial | referencia |
+| Flora o fauna | nombre científico | hábitat / función ecológica | conservación / alcance | referencia |
 | --- | --- | --- | --- | --- |
 | Completar | Completar | Completar | Completar | Completar |
 
 
+
+| Año | Cobertura 1 (ha) | Cobertura 2 (ha) | Cobertura parcial o sin datos | Fuente |
+| --- | --- | --- | --- | --- |
+| 2000 | | | | |
+| 2005 | | | | |
+| 2010 | | | | |
+| 2015 | | | | |
+| 2020 | | | | |
+| 2025 | | | | |
 
 ## Cierre: decisión
 
@@ -155,7 +166,7 @@ Valora A, B y C por relevancia de la relación flora–agua, indicios observable
 
 ## Producto de entrega
 
-Mapa interpretativo con sectores A–C, dos fichas botánicas, tabla de observaciones e hipótesis y plan de verificación de 200–300 palabras. Añade datos faltantes, posible refutación y fuentes.
+Mapa interpretativo con sectores A–C, dos registros de flora y uno de fauna, matriz temporal MapBiomas, tabla de observaciones e hipótesis y plan de verificación de 200–300 palabras. Añade datos faltantes, posible refutación y fuentes.
 
 ## Pregunta de salida
 
@@ -247,13 +258,13 @@ Una especie nativa pertenece naturalmente a una región; una endémica tiene una
 
 ### Tutorial operativo de BIOSIG
 
-1. **Entrar al explorador.** Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01001). El visor prepara Cajas en **Comparar áreas protegidas**. Para observar el contexto general, pulsa **Ver continente**. Comprobación: Las fichas corresponden al caso de esta guía y el listado permite seleccionar otras áreas.
+1. **Entrar al explorador.** Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01001). El visor prepara Cajas como ejemplo; puedes sustituirlo por cualquier área con información pertinente. Para observar el contexto general, pulsa **Ver continente**. Comprobación: Las fichas corresponden al caso de esta guía y el listado permite seleccionar otras áreas.
 
 2. **Preparar la consulta.** En **Categoría en la fuente** selecciona **Todas las categorías** y en **Subsistema**, **Todos los subsistemas**. Borra el texto de **Buscar área**. Comprobación: **Áreas disponibles** vuelve a mostrar la selección completa de la capa.
 
 3. **Encontrar el área.** Escribe el nombre en Buscar área y selecciona el resultado en Áreas disponibles. También puedes pulsar su polígono. Comprobación: La ficha muestra el nombre elegido; compruébalo antes de copiar datos.
 
-4. **Revisar los atributos.** En la ficha abre **Datos cartográficos y referencia legal** y anota categoría IDE, subsistema IDE, superficie de la capa IDE y estado del límite. Para consultar la escala de origen, revisa el atributo **scale** del GeoJSON descargado; si todavía no lo consultaste, anota «no verificada». Abre **Fuente, cobertura y límites de uso de esta cartografía** para registrar la procedencia. Comprobación: Obtienes un registro con fuente y limitaciones; no confundes escala de origen con zoom.
+4. **Revisar los atributos.** En la ficha abre **Datos cartográficos y referencia legal** y anota categoría IDE, subsistema IDE, superficie de la capa IDE y estado del límite. Para consultar la escala de origen, revisa el atributo **scale** del GeoJSON descargado; si todavía no lo consultaste, anota "no verificada". Abre **Fuente, cobertura y límites de uso de esta cartografía** para registrar la procedencia. Comprobación: Obtienes un registro con fuente y limitaciones; no confundes escala de origen con zoom.
 
 5. **Leer el entorno.** Pulsa **Acercar al área en el mapa**. En **Mapa de fondo** selecciona **Satélite · en línea**. Activa y desactiva **Mostrar delimitaciones** sin cambiar de sector. Comprobación: Distingues el borde de la capa y los rasgos de la imagen. Si la imagen no carga, anota no observable.
 
@@ -279,11 +290,11 @@ Revisión orientativa: 0, confunde el concepto; 1, reconoce el límite; 2, recon
 
 ### Modelo de razonamiento
 
-“Observo un parche de tonalidad diferente en el sector B. La imagen no permite afirmar pérdida reciente de bosque. Mi hipótesis es un cambio de cobertura; necesito imágenes fechadas comparables y verificación de uso del suelo. Priorizaré recopilar esos datos antes de proponer restauración”. Es un modelo de respuesta hipotética, no un diagnóstico de Cotopaxi o Cajas.
+"Observo un parche de tonalidad diferente en el sector B. La imagen no permite afirmar pérdida reciente de bosque. Mi hipótesis es un cambio de cobertura; necesito imágenes fechadas comparables y verificación de uso del suelo. Priorizaré recopilar esos datos antes de proponer restauración". Es un modelo de respuesta hipotética, no un diagnóstico de un área concreta.
 
 ### Paquete de evidencias
 
-- Mapa de sectores A, B y C y una lámina con dos fichas de flora.
+- Mapa de sectores A, B y C y una lámina con dos registros de flora y uno de fauna y una tabla temporal de coberturas.
 - Cuaderno breve con observaciones, amenaza o hipótesis, mecanismo causal, evidencia y dato faltante.
 - Plan de verificación de un sector y decisión de 200 a 300 palabras.
 
@@ -295,7 +306,7 @@ Revisión orientativa: 0, confunde el concepto; 1, reconoce el límite; 2, recon
 
 3. **Revisar atributos y referencia.** Abre la tabla de atributos con clic derecho sobre la capa. Localiza id, name, category, subsystem, hectares y scale. Revisa la referencia espacial en las propiedades de la capa. Comprobación: Los nombres coinciden con BIOSIG. La entrada está en WGS84 EPSG:4326. No reasignes otro sistema para intentar moverla.
 
-4. **Seleccionar el caso.** En la tabla usa Seleccionar por expresión. Para 2A escribe: "id" IN ('HB01002','HB01009','HB01005'). Para 2B elige el código de Cotopaxi o Cajas; para 3A y 3B usa los códigos verificados de tu caso. Comprobación: La selección contiene exactamente las áreas previstas. Usa los códigos, no supongas que los nombres llevan la misma tilde en todas las fuentes.
+4. **Seleccionar el caso.** En la tabla usa Seleccionar por expresión. Para 2A escribe: "id" IN ('HB01002','HB01009') si trabajas con el ejemplo; sustituye los códigos por los de tu pareja si es diferente. Para 2B elige el código del área seleccionada; para 3A y 3B usa los códigos verificados de tu caso. Comprobación: La selección contiene exactamente las áreas previstas. Usa los códigos, no supongas que los nombres llevan la misma tilde en todas las fuentes.
 
 5. **Guardar una copia del caso.** Con la selección activa, utiliza Exportar > Guardar objetos seleccionados como y elige GeoPackage. Guarda caso.gpkg y añade la capa resultante. Comprobación: La nueva capa solo contiene el caso. Si exportaste todo, repite marcando que se guarden únicamente los seleccionados.
 

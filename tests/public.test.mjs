@@ -239,7 +239,7 @@ test('MapBiomas multitemporal conserva el piloto y seis capas filtrables',()=>{
  }
  for(const guide of ['2B','3A']){
   const md=fs.readFileSync(path.join(root,'map/assets/guides/guia-'+guide+'.md'),'utf8');
-  assert.ok(md.includes('MapBiomas 2000–2024'));
+  assert.ok(md.includes('MapBiomas 2000–2025'));
   assert.ok(md.includes('GeoTIFF'));
  }
  const geo=JSON.parse(fs.readFileSync(path.join(root,'map/assets/protected-areas.geojson'),'utf8'));
