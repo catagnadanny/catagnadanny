@@ -20,7 +20,7 @@ Revisa 3.1 y 3.2. Recupera las matrices de 2A o 2B. Distingue categoría de mane
 
 ## Territorio
 
-Para el caso normativo inicial compara Cotopaxi (HB01002) y Machalilla (HB01005). Para la actividad "Antes y después" compara Podocarpus (HB01006) y Yacuri (HB01041); el docente puede aprobar otro par con fuentes suficientes.
+Para el caso normativo inicial compara [Cotopaxi y Machalilla](/map/index.html?compare=HB01002,HB01005). Para la actividad "Antes y después" compara [Podocarpus y Yacuri](/map/index.html?compare=HB01006,HB01041); el docente puede aprobar otro par con fuentes suficientes.
 
 ## Contenidos del sílabo
 
@@ -46,7 +46,7 @@ Para el caso normativo inicial compara Cotopaxi (HB01002) y Machalilla (HB01005)
 1. Abre el [visor MapBiomas con Podocarpus](../../mapbiomas.html?mode=compare&from=2000&to=2025&area=HB01006). En **Visualización**, selecciona **Comparar dos años**, **Año inicial / único** 2000 y **Año final** 2025 y usa **Desliza la división entre los años** para observar la misma localización en ambos años. En **Localizar área protegida**, alterna Podocarpus (HB01006) y Yacuri (HB01041) para comparar su contexto.
 2. Prepara una tabla de **cobertura observada en 2000 / cobertura observada en 2025 / cambio aparente / fuente / limitaciones**. Reconoce el tipo de clase mediante la leyenda de MapBiomas; no lo confundas con una categoría jurídica de manejo.
 3. Separa tres tipos de información: cambio visual de cobertura del suelo (MapBiomas), ampliación de límites o reconocimiento de corredores (normativa 2025–2026) e inventarios de flora/fauna (fuentes biológicas fechadas). **Son indicadores distintos**.
-4. Las vistas web generalizadas (~850 m/píxel) no sirven para cuantificar hectáreas ni tasas. Para cálculos exactos requiere los GeoTIFF originales a 30 m, la máscara territorial apropiada y clases/escala compatibles. La delimitación SNAP actual no representa necesariamente el límite legal vigente de 2000.
+4. Las vistas web generalizadas (~426 m/píxel en Web Mercator) no sirven para cuantificar hectáreas ni tasas. Para cálculos exactos requiere los GeoTIFF originales a 30 m, la máscara territorial apropiada y clases/escala compatibles. La delimitación SNAP actual no representa necesariamente el límite legal vigente de 2000.
 
 **Fuente:** [MapBiomas Ecuador, Colección 4](https://ecuador.mapbiomas.org/iniciativas-y-productos/cobertura-y-uso-del-suelo/cobertura-30m/), mapas 2000 y 2025. Consulta fuentes jurídicas y biológicas por separado.
 

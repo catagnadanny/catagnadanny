@@ -387,7 +387,7 @@ test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conserva
  assert.equal(values,468);
  assert.ok(numbers>=639,'Se conservan los datos territoriales ya publicados y sus ampliaciones');
  assert.equal(vm.runInContext("atlasMetricIconType('Bosque nativo','coverage')",context),'forest');
- assert.equal(vm.runInContext("atlasMetricIconType('Páramo','coverage')",context),'grass');
+ assert.equal(vm.runInContext("atlasMetricIconType('Páramo','coverage')",context),'paramo');
  assert.equal(vm.runInContext("atlasMetricIconType('Glaciar','coverage')",context),'ice');
  assert.equal(vm.runInContext("atlasMetricIconType('Muy alta','water')",context),'drop');
  assert.equal(vm.runInContext("atlasMetricIconType('Fondo arrecife de coral','marine')",context),'coral');

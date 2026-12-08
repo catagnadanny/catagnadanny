@@ -11,7 +11,7 @@ import {htmlDocument} from './lesson-dom.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const origin='https://biosig.test';
-const cases={'2A':['HB01002','HB01009'],'2B':['HB01001'],'3A':['HB01006','HB01041'],'3B':['HB01005','HB01009']};
+const cases={'2A':['HB01002','HB01009'],'2B':[],'3A':['HB01006','HB01041'],'3B':['HB01005','HB01009']};
 const ids=Object.keys(cases);
 const sourcePath=id=>'map/assets/guides/guia-'+id+'.md';
 const readerPath=id=>'map/guias/guia-'+id+'.html';
@@ -108,7 +108,7 @@ test('Cada lector abre el caso SIG correcto y conserva el Markdown editable de e
   const document=htmlDocument(read(readerPath(id))),base=origin+'/'+readerPath(id);
   const tools=document.querySelector('.guide-tools'),mapLink=tools.querySelectorAll('a').find(link=>new URL(link.href,base).pathname==='/map/index.html');
   assert.ok(mapLink,'Acceso al caso '+id);
-  assert.equal(new URL(mapLink.href,base).searchParams.get('compare'),cases[id].join(','),'El caso corresponde a la guía '+id);
+  assert.equal(new URL(mapLink.href,base).searchParams.get('compare'),cases[id].join(',')||null,'El caso corresponde a la guía '+id);
   const editable=tools.querySelector('a[download]');
   assert.ok(editable);
   assert.equal(new URL(editable.href,base).pathname,'/'+sourcePath(id),'La descarga es el original de la misma guía');
@@ -163,7 +163,7 @@ test('Los catálogos, la lección y MapBiomas utilizan los mismos lectores HTML 
   const card=catalog.getElementById('guia-'+id);assert.ok(card);
   assertReaderLink(card,id,origin+'/');
   const mapLink=card.querySelectorAll('a').find(link=>new URL(link.href,origin+'/').pathname==='/map/index.html');
-  assert.equal(new URL(mapLink.href,origin+'/').searchParams.get('compare'),cases[id].join(','));
+  assert.equal(new URL(mapLink.href,origin+'/').searchParams.get('compare'),cases[id].join(',')||null);
  }
  for(const unit of [1,2]){
   const material=htmlDocument(vm.runInContext('unit('+unit+')',context));

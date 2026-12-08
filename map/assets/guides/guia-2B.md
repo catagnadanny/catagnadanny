@@ -20,7 +20,7 @@ Revisa 2.3 y 2.4; diferencia flora nativa, endémica y amenazada. Haber realizad
 
 ## Territorio
 
-Elige cualquiera de las 78 áreas protegidas de BioSIG y trabaja con su entorno inmediato. No hay áreas obligatorias: comienza con las fichas visuales del territorio elegido. Si MapBiomas presenta cobertura parcial o inexistente, registra esa condición y conserva tu área; utiliza el mapa y las fichas para el análisis principal.
+Elige cualquiera de las 78 áreas protegidas de BioSIG y trabaja con su entorno inmediato. No hay áreas obligatorias: comienza con las fichas visuales del territorio elegido. Si el Atlas no enumera dos plantas, conserva tu área y sustituye cada registro de flora faltante por una evidencia de hábitat, cobertura o función vegetal documentada en la ficha del área. Indica el dato que falta y la fuente que consultarías. Esta alternativa se evalúa con los mismos criterios; no se inventan especies ni se exige cambiar de territorio. Si MapBiomas presenta cobertura parcial o inexistente, registra esa condición y conserva tu área; utiliza el mapa y las fichas para el análisis principal.
 
 ## Contenidos del sílabo
 
@@ -48,7 +48,7 @@ Elige cualquiera de las 78 áreas protegidas de BioSIG y trabaja con su entorno 
 2. Pulsa **Ampliar ficha** y revisa los ecosistemas y servicios del área. En **Flora destacada** y **Fauna destacada**, abre **Ver ficha de especie**. Selecciona dos plantas y dos animales representativos, según la información disponible. Registra nombre común y científico, fotografía y crédito (si existen), hábitat, distribución, función ecológica, estado de conservación y fuentes. Relaciona cada especie con un ecosistema y un servicio ecosistémico cuando corresponda. Si faltan especies, imágenes o datos, señala qué información no está disponible sin sustituirla por supuestos.
 3. Activa el mapa satelital y delimita en una captura tres sectores A, B y C: interior, borde y exterior. Registra la escala; distingue vegetación observada de una especie verificada científicamente.
 4. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025**. Revisa los registros encontrados, su fecha, ámbito y fuente. Si aparece **"Información no disponible"**, anota esa condición; si hay estudios de fechas o métodos distintos, no los trates como una serie comparable. Una imagen reciente no permite concluir cómo estaba la vegetación en el año 2000.
-5. Completa la tabla de sectores, dos registros de flora y dos de fauna (según la información disponible), la serie de cobertura y un plan de verificación que indique qué datos de cobertura vegetal fechada, precipitación y campo necesitarías.
+5. Completa la tabla de sectores, dos registros de flora y dos de fauna (según la información disponible), la serie de cobertura si realizas el complemento MapBiomas, y un plan de verificación que indique qué datos de cobertura vegetal fechada, precipitación y campo necesitarías.
 
 **Producto:** mapa A–C, matriz de flora, fauna y servicios ecosistémicos, hipótesis diferenciadas de hechos y propuesta de muestreo repetible. No atribuyas variación de especies a años sin inventario.
 
@@ -56,7 +56,7 @@ Elige cualquiera de las 78 áreas protegidas de BioSIG y trabaja con su entorno 
 
 ## Complemento MapBiomas 2000–2025 · Flora, fauna y cobertura
 
-Este complemento se realiza después de consultar las fichas visuales. Si no hay cobertura suficiente para el área, conserva la selección y registra la limitación; no es obligatorio cambiar de territorio.
+Este complemento es opcional y se realiza después de consultar las fichas visuales. Si no hay cobertura suficiente para el área, conserva la selección y registra la limitación; no es obligatorio cambiar de territorio.
 
 1. Abre el [comparador MapBiomas](../../mapbiomas.html?mode=compare&from=2000&to=2025). En **Localizar área protegida**, selecciona el área que elegiste en BioSIG.
 2. En **Visualización** elige **Comparar dos años**. Usa **Año inicial / único** y **Año final** para comparar 2000 y 2025; revisa también 2005, 2010, 2015 y 2020. Mueve el divisor temporal y conserva **Mostrar delimitaciones SNAP**.
@@ -88,7 +88,7 @@ Este complemento se realiza después de consultar las fichas visuales. Si no hay
 
 ### 3. Relaciona flora, agua y amenazas · 25 min
 
-- Documenta dos plantas y dos animales mediante las fichas individuales de BioSIG: fotografía y crédito si están disponibles, nombre científico, hábitat, distribución, función ecológica, estado de conservación y fuentes. Identifica su relación con las coberturas y el agua; no completes campos no documentados por intuición.
+- Documenta dos plantas y dos animales mediante las fichas individuales de BioSIG, o aplica la alternativa de hábitat cuando falten plantas: fotografía y crédito si están disponibles, nombre científico, hábitat, distribución, función ecológica, estado de conservación y fuentes. Identifica su relación con las coberturas y el agua; no completes campos no documentados por intuición.
 
 - Explica un mecanismo posible entre cobertura vegetal, suelo y agua utilizando las lecturas y el modelo conceptual de la lección 2.3. El modelo no calcula condiciones reales del área.
 
@@ -100,7 +100,7 @@ Este complemento se realiza después de consultar las fichas visuales. Si no hay
 
 - Responde las cuatro preguntas espaciales y completa la tabla observación–hipótesis–verificación.
 
-- Consulta las coberturas fechadas y estadísticas de MapBiomas. Propón los datos adicionales necesarios, como elevación, red hídrica o mediciones de campo, y explica su utilidad.
+- Si realizas el complemento opcional, consulta las coberturas fechadas y estadísticas de MapBiomas; en caso contrario, utiliza las evidencias del mapa y de la ficha territorial. Propón los datos adicionales necesarios, como elevación, red hídrica o mediciones de campo, y explica su utilidad.
 
 - Reconoce que el límite del área protegida no es el de una cuenca. Sin elevación y drenaje adecuados no determines dirección de flujo ni conexión aguas arriba/abajo.
 
@@ -171,7 +171,7 @@ Valora A, B y C por relevancia de la relación flora–agua, indicios observable
 
 ## Producto de entrega
 
-Mapa interpretativo con sectores A–C, dos registros de flora y dos de fauna (según la información disponible), matriz temporal MapBiomas, tabla de observaciones e hipótesis y plan de verificación de 200–300 palabras. Añade datos faltantes, posible refutación y fuentes.
+Mapa interpretativo con sectores A–C, dos registros de flora y dos de fauna (según la información disponible), matriz temporal MapBiomas solo si realizaste el complemento, tabla de observaciones e hipótesis y plan de verificación de 200–300 palabras. Añade datos faltantes, posible refutación y fuentes.
 
 ## Pregunta de salida
 
@@ -299,7 +299,7 @@ Revisión orientativa: 0, confunde el concepto; 1, reconoce el límite; 2, recon
 
 ### Paquete de evidencias
 
-- Mapa de sectores A, B y C y una lámina con dos registros de flora y dos de fauna (según la información disponible) y una tabla temporal de coberturas.
+- Mapa de sectores A, B y C y una lámina con dos registros de flora y dos de fauna (según la información disponible) y, si se realiza el complemento, una tabla temporal de coberturas.
 - Cuaderno breve con observaciones, amenaza o hipótesis, mecanismo causal, evidencia y dato faltante.
 - Plan de verificación de un sector y decisión de 200 a 300 palabras.
 

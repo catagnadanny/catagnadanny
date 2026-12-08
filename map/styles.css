@@ -852,3 +852,5 @@
 .atlas-species-name-link:hover{text-decoration:underline}
 .atlas-species-detail-link{display:block;width:fit-content;max-width:100%;margin:6px 0 2px;color:#23634c;font-size:11px;font-weight:750;text-decoration:underline;text-underline-offset:2px;line-height:1.4;overflow-wrap:anywhere}
 .atlas-dossier .atlas-species-detail-link{margin:7px auto 2px;font-size:12px}
+
+.compare-actions{display:flex;flex-wrap:wrap;gap:.5rem}.compare-actions button,.compare-remove{min-height:44px}.compare-remove{margin:.5rem}.atlas-icon-flooded-forest,.atlas-icon-flooded-palms,.atlas-icon-seasonal-flooded,.atlas-icon-flooded-choco{color:#236e78;background:#e0f0ed}.atlas-icon-paramo{color:#6b7440;background:#edf0dc}.atlas-icon-pasture,.atlas-icon-shrub{color:#53713b;background:#e9f2de}

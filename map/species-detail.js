@@ -119,8 +119,8 @@ const PUBLISHED_SPECIES_PHOTOS=Object.freeze({
 },
 "Ucides occidentalis": {
   "scientific": "Ucides occidentalis",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Cangrejo_rojo_%28Ucides_occidentalis%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Cangrejo_rojo_(Ucides_occidentalis).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Ucides_occidentalis.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ucides_occidentalis.jpg",
   "credit": "Aaronmormot",
   "license": "CC BY-SA 4.0",
   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -255,11 +255,11 @@ function addField(dl,label,value){const row=el('div');row.append(el('dt',label),
 function appendSources(host,sources){const ul=el('ul',null,'sp-refs');for(const [name,url] of sources){const li=el('li');li.append(link(name,url));ul.append(li);}host.append(ul);}
 function figure(src,alt,caption,links,original=false,loadedImage=null){
  const f=el('figure',null,'sp-figure'),stage=el('div',null,'sp-photo-stage'+(original?' sp-original':''));
- const a=link('',src),img=loadedImage||el('img');img.alt=alt;img.decoding='async';img.referrerPolicy='no-referrer';if(!loadedImage)img.src=src;
+ const a=link('',src),img=loadedImage||el('img');img.alt=alt;img.decoding='async';img.referrerPolicy='no-referrer';
  img.addEventListener('error',()=>{stage.replaceChildren(el('p','Fotografía no disponible. Consulta su fuente.','sp-unavailable'));},{once:true});
  a.append(img);stage.append(a);const cap=el('figcaption',caption,'sp-caption');
  for(const [label,url] of links){cap.append(document.createTextNode(' · '),link(label,url));}
- f.append(stage,cap);return f;
+ f.append(stage,cap);if(!loadedImage)img.src=src;return f;
 }
 const requestCache=new Map();
 function json(url){
@@ -326,9 +326,10 @@ function start(){
  const main=$('contenido');const params=new URLSearchParams(location.search),rec=recordFor(params,ATLAS_CONSERVATION,window.ATLAS_IMAGES,ATLAS_PROFILES);
  if(!rec){main.replaceChildren(el('h1','Ficha de especie no disponible'),el('p','El enlace no identifica un registro válido del catálogo.'),link('Volver al mapa SIG','index.html',false));return;}
  const {species:v,photo,catalog}=rec;const name=v.scientific||'',area=catalog.areaName||catalog.areaId;
- const areaLink='index.html?area='+encodeURIComponent(catalog.areaId)+'&view=ficha';
+ const preserved=(params.get('compare')||'').split(',').filter((id,i,arr)=>Object.hasOwn(ATLAS_PROFILES,id)&&arr.indexOf(id)===i).slice(0,2);
+ const areaLink='index.html?area='+encodeURIComponent(catalog.areaId)+'&view=ficha'+(preserved.length?'&compare='+encodeURIComponent(preserved.join(',')):'');
  $('sp-back').href=areaLink;
- $('sp-back').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch{}});
+ 
  document.title=v.common+' · BioSIG';
  const intro=el('section',null,'sp-intro');
  intro.append(el('p','BIOSIG · '+(rec.kind==='flora'?'FLORA':'FAUNA')+' DEL ECUADOR','sp-kicker'),el('h1',v.common),el('p',name?(rec.nameReview?'Nombre del Atlas en revisión: ':'')+name:'Nombre científico no documentado en el Atlas','sp-scientific'));
@@ -355,6 +356,8 @@ function start(){
  layout.append(learning);
  const taxonomyBox=box('Clasificación taxonómica y fuentes externas'),status=el('p','Consultando…','sp-status'),taxonomy=el('div',UNAVAILABLE,'sp-note'),refs=el('div');
  status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ const snapshot=window.BIOSIG_SPECIES_REFERENCE_INDEX?.[name];
+ if(snapshot&&!rec.nameReview){const offline=el('p','Referencia taxonómica del catálogo local, verificada el '+snapshot.date+': ','sp-note');offline.append(link('iNaturalist · '+name,'https://www.inaturalist.org/taxa/'+snapshot.id));taxonomyBox.append(offline);}
  taxonomyBox.append(status,taxonomy,refs);layout.append(taxonomyBox);
  const wiki=box('Descripción general complementaria');wiki.hidden=true;layout.append(wiki);
  const activity=box('Aprende con esta ficha','sp-activity');activity.append(el('p',rec.kind==='flora'?'Observa las características de la planta. ¿Qué relación puedes proponer entre su forma y el ambiente? Contrasta tu explicación con una fuente.':'Observa los rasgos del animal. ¿Qué relación puede existir entre ellos, su alimentación y el ambiente? Contrasta tu explicación con una fuente.'),el('p','Registra nombre, área, fuente y fecha. Distingue la observación de la imagen, el dato documentado y tu hipótesis.'));layout.append(activity);

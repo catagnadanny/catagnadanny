@@ -54,6 +54,7 @@ function start(){
  for(const [name,z] of [['mb-base-land',250],['mb-left-pane',350],['mb-right-pane',351],['mb-snap-borders',450]]){const p=map.createPane(name);p.style.zIndex=String(z);if(name!=='mb-snap-borders')p.style.pointerEvents='none';}
  const local=L.geoJSON(GEOGRAPHY,{pane:'mb-base-land',style:{weight:1,color:'#aec4b0',fillColor:'#e1edda',fillOpacity:1},interactive:false}).addTo(map);
  const bases={local:null,satellite:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri',maxZoom:18}),osm:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19})};
+ for(const layer of Object.values(bases)){if(!layer)continue;layer.on('tileerror',()=>{if(!map.hasLayer(layer))return;map.removeLayer(layer);if(!map.hasLayer(local))local.addTo(map);$('mb-basemap').value='local';$('mb-basemap-status').textContent='El fondo externo no está disponible. Se recuperó la cartografía local.';});}
  const outlines=L.featureGroup().addTo(map), outlineLayers=new Map(), areaById=new Map(PROTECTED_AREAS.features.map(f=>[f.properties.id,f]));
  const displayName=f=>f.properties.name.replace('Yasuni','Yasuní').replace('Rio ','Río ');
  for(const f of [...areaById.values()].sort((a,b)=>displayName(a).localeCompare(displayName(b),'es'))){
@@ -65,10 +66,10 @@ function start(){
  const mode=$('mb-mode'),from=$('mb-from'),to=$('mb-to'),opacity=$('mb-opacity'),split=$('mb-split'),swipe=$('mb-swipe'),play=$('mb-play');
  for(const select of [from,to]){
   for(const y of years){const o=document.createElement('option');o.value=y;o.textContent=y;select.append(o);}
-  const extra=document.createElement('optgroup');extra.label='Piloto anterior';for(const y of S.legacyYears){const o=document.createElement('option');o.value=String(y);o.textContent=y+' (piloto)';extra.append(o);}select.append(extra);
+  if(S.legacyYears.map(String).some(y=>[requested,params.get('from'),params.get('to')].includes(y))){const extra=document.createElement('optgroup');extra.label='Piloto visual anterior (sin estadísticas)';for(const y of S.legacyYears){const o=document.createElement('option');o.value=String(y);o.textContent=y+' (piloto)';extra.append(o);}select.append(extra);}
  }
  from.value=available.includes(params.get('from'))?params.get('from'):'2000';to.value=available.includes(params.get('to'))?params.get('to'):'2025';
- if(available.includes(requested)){mode.value='single';from.value=requested;}else if(requested==='compare'&&!params.has('to'))to.value='2024';
+ if(available.includes(requested)){mode.value='single';from.value=requested;}else if(requested==='compare'&&!params.has('to'))to.value='2025';
  if(params.get('mode')==='none'||params.get('mode')==='single')mode.value=params.get('mode');
  const line=document.createElement('div');line.className='mb-map-divider';line.hidden=true;line.setAttribute('aria-hidden','true');container.append(line);
  const cache=new Map();let current=[],generation=0,focused='',playing=false,timer=null,stats=null,statsLoaded=false,trendCode=3;
@@ -107,7 +108,7 @@ function start(){
  function stop(){playing=false;if(timer!==null)clearTimeout(timer);timer=null;play.textContent='▶ Reproducir serie';play.setAttribute('aria-pressed','false');}
  async function next(){if(!playing)return;const i=years.indexOf(from.value);from.value=years[(i+1)%years.length];await render();if(playing)timer=setTimeout(next,1600);}
  play.addEventListener('click',async()=>{if(playing){stop();return;}playing=true;play.textContent='⏸ Pausar';play.setAttribute('aria-pressed','true');mode.value='single';from.value=years[0];await render();if(playing)timer=setTimeout(next,1600);});
- for(const el of [mode,from,to])el.addEventListener('change',()=>{stop();render();});$('mb-switch').addEventListener('click',()=>{stop();mode.value=mode.value==='compare'?'single':'compare';render();});opacity.addEventListener('input',()=>{$('mb-opacity-value').value=opacity.value+' %';for(const i of current)i.layer.setOpacity(Number(opacity.value)/100);});split.addEventListener('input',updateClip);$('mb-area').addEventListener('change',()=>focusArea($('mb-area').value));$('mb-boundaries').addEventListener('change',()=>{$('mb-boundaries').checked?outlines.addTo(map):map.removeLayer(outlines);});$('mb-basemap').addEventListener('change',()=>{for(const b of Object.values(bases))if(b&&map.hasLayer(b))map.removeLayer(b);const b=bases[$('mb-basemap').value];if(b){if(map.hasLayer(local))map.removeLayer(local);b.addTo(map);}else if(!map.hasLayer(local))local.addTo(map);});map.on('zoomend moveend resize viewreset',updateClip);window.addEventListener('pagehide',()=>{stop();clear();});
+ for(const el of [mode,from,to])el.addEventListener('change',()=>{stop();render();});$('mb-switch').addEventListener('click',()=>{stop();mode.value=mode.value==='compare'?'single':'compare';render();});opacity.addEventListener('input',()=>{$('mb-opacity-value').value=opacity.value+' %';for(const i of current)i.layer.setOpacity(Number(opacity.value)/100);});split.addEventListener('input',updateClip);$('mb-area').addEventListener('change',()=>focusArea($('mb-area').value));$('mb-boundaries').addEventListener('change',()=>{$('mb-boundaries').checked?outlines.addTo(map):map.removeLayer(outlines);});$('mb-basemap').addEventListener('change',()=>{for(const b of Object.values(bases))if(b&&map.hasLayer(b))map.removeLayer(b);const b=bases[$('mb-basemap').value];$('mb-basemap-status').textContent='';if(b){if(map.hasLayer(local))map.removeLayer(local);b.addTo(map);}else if(!map.hasLayer(local))local.addTo(map);});map.on('zoomend moveend resize viewreset',updateClip);window.addEventListener('pagehide',()=>{stop();clear();});
  function coverageFraction(d){const total=d.classifiedHa+d.unclassifiedWithinRasterHa+(d.outsideRasterGeometryHa||0);return total?d.classifiedHa/total:null;}
  function renderTrend(host,data){
   const choices=items.filter(i=>enabled.has(i.code));if(!choices.length)return;
@@ -141,12 +142,13 @@ function start(){
   if(ys.some(y=>!data.years[y])){note('El año 2024 es un piloto visual y no dispone de estadísticas de origen. Selecciona uno de los seis cortes principales para comparar superficies.');renderTrend(host,data);return;}
   for(const y of ys){const d=data.years[y];const fraction=coverageFraction(d);note(y+': '+nf.format(d.classifiedHa)+' ha clasificadas'+(fraction===null?'':' ('+nf.format(fraction*100)+' % de la superficie evaluada)')+'; '+nf.format(d.unclassifiedWithinRasterHa)+' ha sin clasificación dentro del ráster; '+nf.format(d.outsideRasterGeometryHa??0)+' ha fuera de su extensión.');}
   if(ys.some(y=>data.years[y].classifiedHa<=0)){note('Información de cobertura no disponible para esta área en al menos un año seleccionado. No se muestran ceros como si fueran mediciones.','mb-stats-warning');return;}
-  if(ys.some(y=>coverageFraction(data.years[y])<.98))note('Cobertura parcial: las cifras solo describen la porción clasificada. Las zonas sin datos, incluidas las superficies marinas, no equivalen a pérdida de vegetación.','mb-stats-warning');
+  const partial=ys.some(y=>coverageFraction(data.years[y])<.98);
+ if(partial)note('Cobertura parcial: las cifras solo describen la porción clasificada. Las zonas sin datos, incluidas las superficies marinas, no equivalen a pérdida de vegetación.','mb-stats-warning');
   if(!enabled.size){note('Activa al menos una categoría para ver su superficie.');return;}
   const wrapper=document.createElement('div');wrapper.className='mb-stats-scroll';const table=document.createElement('table');table.className='mb-stats-table';
   const row=(tag,cells)=>{const tr=document.createElement('tr');for(const cell of cells){const td=document.createElement(tag);td.textContent=cell;if(tag==='th')td.scope='col';tr.append(td);}return tr;};
-  const head=document.createElement('thead');head.append(row('th',['Cobertura',...ys.map(y=>y+' (ha)'),...(ys.length===2?['Cambio (ha)']:[])]));table.append(head);const body=document.createElement('tbody');
-  for(const item of items.filter(i=>enabled.has(i.code))){const vals=ys.map(y=>data.years[y].classes[String(item.code)]);body.append(row('td',[item.label,...vals.map(v=>nf.format(v)),...(vals.length===2?[nf.format(vals[1]-vals[0])]:[])]));}table.append(body);wrapper.append(table);host.append(wrapper);
+  const head=document.createElement('thead');head.append(row('th',['Cobertura',...ys.map(y=>y+' (ha)'),...(ys.length===2?['Cambio (ha)','Cambio (%)']:[])]));table.append(head);const body=document.createElement('tbody');
+  for(const item of items.filter(i=>enabled.has(i.code))){const vals=ys.map(y=>data.years[y].classes[String(item.code)]);body.append(row('td',[item.label,...vals.map(v=>nf.format(v)),...(vals.length===2?[nf.format(vals[1]-vals[0]),!partial&&vals[0]>0?nf.format((vals[1]-vals[0])/vals[0]*100)+' %':'No comparable']:[])]));}table.append(body);wrapper.append(table);host.append(wrapper);
   renderTrend(host,data);
  }
  fetch('assets/mapbiomas/area-stats.json').then(r=>{if(!r.ok)throw Error('No disponible');return r.json();}).then(d=>{stats=d;}).catch(()=>{}).finally(()=>{statsLoaded=true;renderStats();});

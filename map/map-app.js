@@ -5,6 +5,9 @@ const validAreaIds=new Set(PROTECTED_AREAS.features.map(f=>f.properties.id));
 const initialCompare=(linkedParams.get('compare')||'').split(',').filter((id,i,list)=>validAreaIds.has(id)&&list.indexOf(id)===i).slice(0,2);
 const requestedArea=linkedParams.get('area');
 let map=null,selectedArea=validAreaIds.has(requestedArea)?requestedArea:(initialCompare[0]||'HB01002'),compareIds=initialCompare;
+function syncStudyState(){
+ try{const u=new URL(window.location.href);if(validAreaIds.has(selectedArea))u.searchParams.set('area',selectedArea);if(compareIds.length)u.searchParams.set('compare',compareIds.join(','));else u.searchParams.delete('compare');if(u.href!==window.location.href)history.replaceState(history.state,'',u.href);}catch{}
+}
 function title(){return ''}
 function download(name,text,type='text/plain;charset=utf-8'){const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),3000)}
@@ -16,7 +19,13 @@ if(validAreaIds.has(requestedArea)||initialCompare.length){
 }
 // Enlaces compartibles que abren directamente la ficha visual de cada área.
 if(linkedParams.get('view')==='ficha')openAtlasProfile(selectedArea);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-compare]');if(b){if(compareIds.includes(b.dataset.compare))return toast('Esta área ya está seleccionada.');if(compareIds.length===2)return toast('Limpia la comparación para cambiar las áreas.');compareIds.push(b.dataset.compare);const panel=document.getElementById('comparacion-sig');if(panel)panel.open=true;renderCompare()}if(e.target.closest('#clear-compare')){compareIds=[];renderCompare()}});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-compare]');
+ if(b){if(compareIds.includes(b.dataset.compare))return toast('Esta área ya está seleccionada.');if(compareIds.length===2)return toast('Quita una de las dos áreas para agregar otra.');if(!validAreaIds.has(b.dataset.compare))return;compareIds.push(b.dataset.compare);const panel=document.getElementById('comparacion-sig');if(panel)panel.open=true;renderCompare();return;}
+ const remove=e.target.closest('[data-remove-compare]');if(remove){compareIds=compareIds.filter(id=>id!==remove.dataset.removeCompare);renderCompare();return;}
+ if(e.target.closest('#clear-compare')){compareIds=[];renderCompare();return;}
+ if(e.target.closest('#share-compare')){if(!compareIds.length)return toast('Selecciona al menos un área.');const u=new URL(window.location.href);u.searchParams.delete('view');u.hash='comparacion-sig';try{await navigator.clipboard.writeText(u.href);toast('Enlace copiado.');}catch{window.prompt('Copia el enlace de tu comparación:',u.href);}}
+});
 
 // Preparar el caso de la guía en el propio visor, sin descartar ni alterar datos SIG.
 function startGuideCase(code){
