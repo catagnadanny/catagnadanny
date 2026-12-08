@@ -4,11 +4,11 @@ Unidad 2 · 120 min · Parejas o equipos pequeños · dos sesiones sugeridas
 
 ## Objetivo
 
-Analizar las relaciones entre flora, fauna, agua y cambios de cobertura del suelo de un área protegida mediante las fichas y el comparador temporal de BioSIG.
+Analizar la biodiversidad representativa de un área protegida mediante las fichas visuales de flora y fauna, sus ecosistemas, servicios ecosistémicos y evidencias cartográficas de BioSIG.
 
 ## Pregunta de investigación
 
-¿Qué sector investigarías primero para comprender una posible presión sobre la flora y el agua, y por qué?
+¿Qué relación existe entre la flora y fauna representativas, los ecosistemas y la conservación del área protegida elegida?
 
 ## Situación
 
@@ -20,7 +20,7 @@ Revisa 2.3 y 2.4; diferencia flora nativa, endémica y amenazada. Haber realizad
 
 ## Territorio
 
-Elige cualquiera de las 78 áreas protegidas de BioSIG y trabaja con su entorno inmediato. Para el análisis cuantitativo, prioriza un área con datos MapBiomas disponibles; si la cobertura es parcial o inexistente, documenta esa condición o cambia de área. Cajas es solo el ejemplo inicial.
+Elige cualquiera de las 78 áreas protegidas de BioSIG y trabaja con su entorno inmediato. No hay áreas obligatorias: comienza con las fichas visuales del territorio elegido. Si MapBiomas presenta cobertura parcial o inexistente, registra esa condición y conserva tu área; utiliza el mapa y las fichas para el análisis principal.
 
 ## Contenidos del sílabo
 
@@ -42,7 +42,21 @@ Elige cualquiera de las 78 áreas protegidas de BioSIG y trabaja con su entorno 
 
 - Tres sectores de observación A, B y C definidos por el estudiante sobre una copia del mapa, sin alterar límites oficiales.
 
-## Actividad MapBiomas 2000–2025 · Flora, fauna y cobertura
+## Ruta de trabajo en BioSIG · Unidad 2
+
+1. Desde esta guía abre [Trabajar en el SIG](../../index.html). Pulsa **Limpiar comparación** si hay áreas seleccionadas, usa **Buscar área** y elige el resultado en **Áreas disponibles**; pulsa **+ Comparar** en su ficha. Anota el nombre, código, categoría, subsistema, superficie y ecosistemas del área elegida.
+2. Pulsa **Ampliar ficha** y revisa los ecosistemas y servicios del área. En **Flora destacada** y **Fauna destacada**, abre **Ver ficha de especie**. Selecciona dos plantas y dos animales representativos, según la información disponible. Registra nombre común y científico, fotografía y crédito (si existen), hábitat, distribución, función ecológica, estado de conservación y fuentes. Relaciona cada especie con un ecosistema y un servicio ecosistémico cuando corresponda. Si faltan especies, imágenes o datos, señala qué información no está disponible sin sustituirla por supuestos.
+3. Activa el mapa satelital y delimita en una captura tres sectores A, B y C: interior, borde y exterior. Registra la escala; distingue vegetación observada de una especie verificada científicamente.
+4. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025**. Revisa los registros encontrados, su fecha, ámbito y fuente. Si aparece **"Información no disponible"**, anota esa condición; si hay estudios de fechas o métodos distintos, no los trates como una serie comparable. Una imagen reciente no permite concluir cómo estaba la vegetación en el año 2000.
+5. Completa la tabla de sectores, dos registros de flora y dos de fauna (según la información disponible), la serie de cobertura y un plan de verificación que indique qué datos de cobertura vegetal fechada, precipitación y campo necesitarías.
+
+**Producto:** mapa A–C, matriz de flora, fauna y servicios ecosistémicos, hipótesis diferenciadas de hechos y propuesta de muestreo repetible. No atribuyas variación de especies a años sin inventario.
+
+**Fuentes:** [Atlas SNAP 2026](https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/), página del área elegida; fichas de especies de BioSIG y sus referencias; MapBiomas Ecuador.
+
+## Complemento MapBiomas 2000–2025 · Flora, fauna y cobertura
+
+Este complemento se realiza después de consultar las fichas visuales. Si no hay cobertura suficiente para el área, conserva la selección y registra la limitación; no es obligatorio cambiar de territorio.
 
 1. Abre el [comparador MapBiomas](../../mapbiomas.html?mode=compare&from=2000&to=2025). En **Localizar área protegida**, selecciona el área que elegiste en BioSIG.
 2. En **Visualización** elige **Comparar dos años**. Usa **Año inicial / único** y **Año final** para comparar 2000 y 2025; revisa también 2005, 2010, 2015 y 2020. Mueve el divisor temporal y conserva **Mostrar delimitaciones SNAP**.
@@ -51,18 +65,6 @@ Elige cualquiera de las 78 áreas protegidas de BioSIG y trabaja con su entorno 
 5. Relaciona los cambios de cobertura con las necesidades de hábitat que describen las fichas de las especies. Formula una hipótesis sobre una presión o un servicio ecosistémico y propone una comprobación adicional.
 
 **Fuente:** [MapBiomas Ecuador, cobertura anual a 30 m](https://ecuador.mapbiomas.org/iniciativas-y-productos/cobertura-y-uso-del-suelo/cobertura-30m/). Los mapas de pantalla son generalizados; las estadísticas de BioSIG provienen de los GeoTIFF originales. Las superficies de cobertura no son censos de fauna ni flora.
-
-## Ruta de trabajo en BioSIG · Unidad 2
-
-1. Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01001). Cajas aparece como ejemplo inicial. Para elegir cualquier otra área, pulsa **Limpiar comparación**, usa **Buscar área** y selecciona el resultado en **Áreas disponibles**; pulsa **+ Comparar** en su ficha.
-2. Pulsa **Ampliar ficha** y revisa los ecosistemas y servicios del área. En **Flora destacada** y **Fauna destacada**, abre **Ver ficha de especie**. Selecciona dos plantas y un animal representativo cuando existan registros suficientes; registra nombre científico, hábitat, distribución, función ecológica, conservación y fuentes. Si una categoría no tiene datos, documenta la ausencia de información.
-3. Activa el mapa satelital y delimita en una captura tres sectores A, B y C: interior, borde y exterior. Registra la escala; distingue vegetación observada de una especie verificada científicamente.
-4. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025**. Revisa los registros encontrados, su fecha, ámbito y fuente. Si aparece **"Información no disponible"**, anota esa condición; si hay estudios de fechas o métodos distintos, no los trates como una serie comparable. Una imagen reciente no permite concluir cómo estaba la vegetación en el año 2000.
-5. Completa la tabla de sectores, dos registros de flora y uno de fauna, la serie de cobertura y un plan de verificación que indique qué datos de cobertura vegetal fechada, precipitación y campo necesitarías.
-
-**Producto:** mapa A–C, matriz de flora y agua, hipótesis diferenciadas de hechos y propuesta de muestreo repetible. No atribuyas variación de especies a años sin inventario.
-
-**Fuentes:** [Atlas SNAP 2026](https://www.ambienteyenergia.gob.ec/atlas-del-sistema-nacional-de-areas-protegidas-del-ecuador/), página del área elegida; fichas de especies de BioSIG y sus referencias; MapBiomas Ecuador.
 
 ## Itinerario
 
@@ -86,13 +88,13 @@ Elige cualquiera de las 78 áreas protegidas de BioSIG y trabaja con su entorno 
 
 ### 3. Relaciona flora, agua y amenazas · 25 min
 
-- Documenta dos plantas y un animal mediante las fichas individuales de BioSIG: fotografía y crédito si están disponibles, nombre científico, hábitat, distribución, función ecológica, estado de conservación y fuentes. Identifica su relación con las coberturas y el agua; no completes campos no documentados por intuición.
+- Documenta dos plantas y dos animales mediante las fichas individuales de BioSIG: fotografía y crédito si están disponibles, nombre científico, hábitat, distribución, función ecológica, estado de conservación y fuentes. Identifica su relación con las coberturas y el agua; no completes campos no documentados por intuición.
 
 - Explica un mecanismo posible entre cobertura vegetal, suelo y agua utilizando las lecturas y el modelo conceptual de la lección 2.3. El modelo no calcula condiciones reales del área.
 
 - Contrasta una posible presión con una fuente. Distingue pérdida de hábitat, amenaza y extinción; no declares extinción local sin evidencia específica.
 
-**Comprobación:** Dos registros de flora, uno de fauna y una relación ecológica sustentada o identificada como hipótesis.
+**Comprobación:** Dos registros de flora y dos de fauna (según la información disponible) y una relación ecológica sustentada o identificada como hipótesis.
 
 ### 4. Interroga el mapa · 20 min
 
@@ -145,9 +147,12 @@ Añade filas según el itinerario. Indica no verificado/no observable donde corr
 | Completar | Completar | Completar | Completar | Completar | Completar |
 
 
-| Flora o fauna | nombre científico | hábitat / función ecológica | conservación / alcance | referencia |
+| Flora o fauna | nombre común y científico | ecosistema / hábitat / función ecológica | conservación / servicio ecosistémico | fuente y crédito de imagen |
 | --- | --- | --- | --- | --- |
-| Completar | Completar | Completar | Completar | Completar |
+| Flora 1 | | | | |
+| Flora 2 | | | | |
+| Fauna 1 | | | | |
+| Fauna 2 | | | | |
 
 
 
@@ -166,7 +171,7 @@ Valora A, B y C por relevancia de la relación flora–agua, indicios observable
 
 ## Producto de entrega
 
-Mapa interpretativo con sectores A–C, dos registros de flora y uno de fauna, matriz temporal MapBiomas, tabla de observaciones e hipótesis y plan de verificación de 200–300 palabras. Añade datos faltantes, posible refutación y fuentes.
+Mapa interpretativo con sectores A–C, dos registros de flora y dos de fauna (según la información disponible), matriz temporal MapBiomas, tabla de observaciones e hipótesis y plan de verificación de 200–300 palabras. Añade datos faltantes, posible refutación y fuentes.
 
 ## Pregunta de salida
 
@@ -258,7 +263,7 @@ Una especie nativa pertenece naturalmente a una región; una endémica tiene una
 
 ### Tutorial operativo de BIOSIG
 
-1. **Entrar al explorador.** Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01001). El visor prepara Cajas como ejemplo; puedes sustituirlo por cualquier área con información pertinente. Para observar el contexto general, pulsa **Ver continente**. Comprobación: Las fichas corresponden al caso de esta guía y el listado permite seleccionar otras áreas.
+1. **Entrar al explorador.** Desde esta guía abre [Trabajar en el SIG](../../index.html). Elige libremente un área protegida del catálogo. Para observar el contexto general, pulsa **Ver continente**. Comprobación: Las fichas corresponden al caso de esta guía y el listado permite seleccionar otras áreas.
 
 2. **Preparar la consulta.** En **Categoría en la fuente** selecciona **Todas las categorías** y en **Subsistema**, **Todos los subsistemas**. Borra el texto de **Buscar área**. Comprobación: **Áreas disponibles** vuelve a mostrar la selección completa de la capa.
 
@@ -294,7 +299,7 @@ Revisión orientativa: 0, confunde el concepto; 1, reconoce el límite; 2, recon
 
 ### Paquete de evidencias
 
-- Mapa de sectores A, B y C y una lámina con dos registros de flora y uno de fauna y una tabla temporal de coberturas.
+- Mapa de sectores A, B y C y una lámina con dos registros de flora y dos de fauna (según la información disponible) y una tabla temporal de coberturas.
 - Cuaderno breve con observaciones, amenaza o hipótesis, mecanismo causal, evidencia y dato faltante.
 - Plan de verificación de un sector y decisión de 200 a 300 palabras.
 

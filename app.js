@@ -35,7 +35,7 @@ function unit(id){const u=units.find(u=>u.id===Number(id));if(!u)return missing(
 
 const EDUCATIONAL_GUIDES=[
  {id:'2A',unit:2,title:'Dos territorios, distintas formas de vida',subtitle:'Ambientes y fauna del Ecuador',duration:'120 min',desc:'Relaciona dos áreas protegidas con su fauna representativa mediante las fichas de especies y el SIG.',url:'map/index.html?compare=HB01002,HB01009'},
- {id:'2B',unit:2,title:'Flora, agua y señales de presión territorial',subtitle:'Vegetación, cuencas y cobertura del suelo',duration:'120 min',desc:'Investiga un área a elección, consulta las fichas de flora y fauna y compara coberturas MapBiomas 2000–2025.',url:'map/index.html?compare=HB01001'},
+ {id:'2B',unit:2,title:'Flora, agua y señales de presión territorial',subtitle:'Vegetación, cuencas y cobertura del suelo',duration:'120 min',desc:'Elige un área protegida, estudia sus fichas visuales de flora y fauna y relaciona sus ecosistemas con la conservación. Complementa con MapBiomas 2000–2025 cuando haya datos.',url:'map/index.html'},
  {id:'3A',unit:3,title:'Ordenar el territorio con evidencia y normas',subtitle:'Historia, gobernanza y cambios territoriales',duration:'140 min',desc:'Contrasta Podocarpus y Yacuri, los límites SNAP, las normas y cambios documentados, sin inventar censos de fauna.',url:'map/index.html?compare=HB01006,HB01041'},
  {id:'3B',unit:3,title:'Conservar con el territorio y sus comunidades',subtitle:'Conservación in situ y ex situ',duration:'140 min',desc:'Compara Machalilla y Yasuní y elabora una propuesta fundamentada de seguimiento y participación.',url:'map/index.html?compare=HB01005,HB01009'}
 ];
