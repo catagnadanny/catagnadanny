@@ -1,0 +1,878 @@
+{
+  "schemaVersion": 1,
+  "scope": "Fichas individuales de flora y fauna; las fuentes del Atlas se conservan en el catálogo sin mostrarlas como fotografías en las fichas individuales.",
+  "atlasReview": {
+    "source": "Atlas SNAP 2026, imágenes originales extraídas del PDF",
+    "reviewedXrefs": 410,
+    "flaggedXrefs": [
+      4586,
+      4729,
+      1668
+    ],
+    "note": "Las tres imágenes se ocultan por apariencia ilustrada o por imposibilidad de confirmar su naturaleza a partir de la miniatura. No se afirma que todas las otras miniaturas sean fotografías."
+  },
+  "replacements": {
+    "Panthera onca": {
+      "scientific": "Panthera onca",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Jaguar_%28Panthera_onca_palustris%29_male_Three_Brothers_River_2_%28cropped%29.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jaguar_(Panthera_onca_palustris)_male_Three_Brothers_River_2_(cropped).jpg",
+      "credit": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 3217,
+      "height": 1934,
+      "context": "Fotografía de referencia de un jaguar silvestre en el Pantanal, Brasil, 10 de septiembre de 2015. Versión recortada publicada en Wikimedia Commons; no acredita presencia en esta área. Fotografía comprobada visualmente.",
+      "visualStatus": "photograph",
+      "replacesPhotoId": 53458442
+    }
+  },
+  "inaturalistReview": [
+    {
+      "scientific": "Alnus acuminata",
+      "photoId": 179080912,
+      "observationId": 106587003,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Anadara tuberculosa",
+      "photoId": 543702130,
+      "observationId": 301716520,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Andigena hypoglauca",
+      "photoId": 746535505,
+      "observationId": 406342252,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Andigena laminirostris",
+      "photoId": 107993458,
+      "observationId": 66920697,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Anhima cornuta",
+      "photoId": 115628379,
+      "observationId": 71058081,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Ara militaris",
+      "photoId": 617925936,
+      "observationId": 339655799,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Ardea alba",
+      "photoId": 172101914,
+      "observationId": 102896714,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Astrocaryum standleyanum",
+      "photoId": 75032114,
+      "observationId": 47311387,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Ateles belzebuth",
+      "photoId": 168575706,
+      "observationId": 100969772,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Ateles fusciceps",
+      "photoId": 628307910,
+      "observationId": 344815645,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Attalea colenda",
+      "photoId": 74950973,
+      "observationId": 47258543,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Avicennia germinans",
+      "photoId": 220819130,
+      "observationId": 129898402,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Bactris gasipaes",
+      "photoId": 482540440,
+      "observationId": 285287529,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Bassaricyon neblina",
+      "photoId": 188939156,
+      "observationId": 111889909,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Boana cinerascens",
+      "photoId": 164852201,
+      "observationId": 98946359,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Bradypus variegatus",
+      "photoId": 248756742,
+      "observationId": 144877921,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Brosimum utile",
+      "photoId": 13032988,
+      "observationId": 9551920,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Brotogeris pyrrhoptera",
+      "photoId": 231211789,
+      "observationId": 135552980,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Buddleja incana",
+      "photoId": 641749663,
+      "observationId": 351651047,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Bursera graveolens",
+      "photoId": 281518806,
+      "observationId": 162796379,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Caenolestes caniventer",
+      "photoId": 50842799,
+      "observationId": 32418113,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Baccharis latifolia",
+      "photoId": 502555099,
+      "observationId": 279843177,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Caiman crocodilus fuscus",
+      "photoId": 172622275,
+      "observationId": 103183103,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Carludovica palmata",
+      "photoId": 362034409,
+      "observationId": 204800729,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Cardisoma crassum",
+      "photoId": 30853859,
+      "observationId": 19990926,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Cedrela odorata",
+      "photoId": 585399920,
+      "observationId": 323528221,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Cebus aequatorialis",
+      "photoId": 459715263,
+      "observationId": 256407042,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Bartramia longicauda",
+      "photoId": 134723640,
+      "observationId": 82103157,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Cedrelinga cateniformis",
+      "photoId": 73992678,
+      "observationId": 46653614,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Cedrela montana",
+      "photoId": 390089860,
+      "observationId": 220335902,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Ceiba pentandra",
+      "photoId": 60027597,
+      "observationId": 37816581,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Cephalopterus penduliger",
+      "photoId": 58437401,
+      "observationId": 36919170,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Chalcostigma herrani",
+      "photoId": 163587544,
+      "observationId": 98281800,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Charadrius semipalmatus",
+      "photoId": 12871270,
+      "observationId": 9462682,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Chelonia mydas",
+      "photoId": 391376563,
+      "observationId": 221021786,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Chimerella mariaelenae",
+      "photoId": 164852436,
+      "observationId": 98946468,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Chloroceryle americana",
+      "photoId": 113493491,
+      "observationId": 69879459,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Clinopodium nubigenum",
+      "photoId": 701184456,
+      "observationId": 383123170,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Coendou quichua",
+      "photoId": 610883820,
+      "observationId": 336304546,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Colibri cyanotus",
+      "photoId": 709719506,
+      "observationId": 387573090,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Colaptes rubiginosus",
+      "photoId": 171982108,
+      "observationId": 102833127,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Conepatus semistriatus",
+      "photoId": 260459434,
+      "observationId": 150993678,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Chuquiraga jussieui",
+      "photoId": 462963789,
+      "observationId": 258069387,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Crax globulosa",
+      "photoId": 592398305,
+      "observationId": 327031020,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Crocodylus acutus",
+      "photoId": 583060220,
+      "observationId": 322320217,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Croton lechleri",
+      "photoId": 260794687,
+      "observationId": 151174535,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Crypturellus transfasciatus",
+      "photoId": 558213092,
+      "observationId": 309349019,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Cydonia oblonga",
+      "photoId": 295595401,
+      "observationId": 170429056,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Dendrocygna autumnalis",
+      "photoId": 323090355,
+      "observationId": 185038530,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Cerdocyon thous",
+      "photoId": 208379476,
+      "observationId": 123031051,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Desmodus rotundus",
+      "photoId": 110756392,
+      "observationId": 68405558,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Egretta thula",
+      "photoId": 100762548,
+      "observationId": 62845818,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Ensifera ensifera",
+      "photoId": 106017594,
+      "observationId": 65827949,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Eira barbara",
+      "photoId": 166195001,
+      "observationId": 99666839,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Eriocnemis nigrivestis",
+      "photoId": 611148176,
+      "observationId": 336322965,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Escallonia myrtilloides",
+      "photoId": 468984165,
+      "observationId": 261077766,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Espeletia pycnophylla",
+      "photoId": 246729152,
+      "observationId": 143824426,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Fregata magnificens",
+      "photoId": 219570529,
+      "observationId": 129220812,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Ficus insipida",
+      "photoId": 309473165,
+      "observationId": 177901946,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Galeocerdo cuvier",
+      "photoId": 587546933,
+      "observationId": 324601662,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Handroanthus chrysanthus",
+      "photoId": 333230273,
+      "observationId": 190128250,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Harpia harpyja",
+      "photoId": 32328359,
+      "observationId": 20942578,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Heliangelus micraster",
+      "photoId": 26691059,
+      "observationId": 17534626,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Dermochelys coriacea",
+      "photoId": 23833432,
+      "observationId": 15930749,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Heliangelus regalis",
+      "photoId": 114445072,
+      "observationId": 70403269,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Herpailurus yagouaroundi",
+      "photoId": 477610478,
+      "observationId": 265859810,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Heliangelus exortis",
+      "photoId": 31460349,
+      "observationId": 20373241,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Eretmochelys imbricata",
+      "photoId": 44653,
+      "observationId": 24641,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Inia geoffrensis",
+      "photoId": 11791048,
+      "observationId": 8786153,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Iriartea deltoidea",
+      "photoId": 467748695,
+      "observationId": 260458722,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Laguncularia racemosa",
+      "photoId": 220819003,
+      "observationId": 129898349,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Leopardus pardalis",
+      "photoId": 190486074,
+      "observationId": 112763009,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Lontra longicaudis",
+      "photoId": 342890129,
+      "observationId": 189012592,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Lophostrix cristata",
+      "photoId": 360657080,
+      "observationId": 204074230,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Lesbia victoriae",
+      "photoId": 161388079,
+      "observationId": 97086791,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Lupinus pubescens",
+      "photoId": 362610491,
+      "observationId": 205105149,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Lama vicugna",
+      "photoId": 111511596,
+      "observationId": 68809821,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Lycalopex culpaeus",
+      "photoId": 529605974,
+      "observationId": 294241712,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Melanosuchus niger",
+      "photoId": 161537323,
+      "observationId": 97165840,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Metallura baroni",
+      "photoId": 393786866,
+      "observationId": 222313173,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Mobula birostris",
+      "photoId": 594917798,
+      "observationId": 328321068,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Megaptera novaeangliae",
+      "photoId": 532660920,
+      "observationId": 295861206,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Lagothrix lagothricha",
+      "photoId": 41875398,
+      "observationId": 26946878,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Nasua nasua",
+      "photoId": 250479162,
+      "observationId": 145785822,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Myioborus melanocephalus",
+      "photoId": 498069281,
+      "observationId": 277385281,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Nymphargus siren",
+      "photoId": 628747489,
+      "observationId": 345035731,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Ocotea floribunda",
+      "photoId": 199959999,
+      "observationId": 118354845,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Myrmecophaga tridactyla",
+      "photoId": 345917023,
+      "observationId": 196473595,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Oophaga sylvatica",
+      "photoId": 365406577,
+      "observationId": 206630545,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Numenius phaeopus",
+      "photoId": 603050134,
+      "observationId": 332310192,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Octopus vulgaris",
+      "photoId": 540103051,
+      "observationId": 299781028,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Opisthocomus hoazin",
+      "photoId": 172088473,
+      "observationId": 102889188,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Odocoileus virginianus",
+      "photoId": 446198234,
+      "observationId": 249591599,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Oreocallis grandiflora",
+      "photoId": 731596282,
+      "observationId": 398793983,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Ortalis erythroptera",
+      "photoId": 58437412,
+      "observationId": 36919171,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Oreotrochilus chimborazo",
+      "photoId": 141046252,
+      "observationId": 85698754,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Oreotrochilus cyanolaemus",
+      "photoId": 557709787,
+      "observationId": 309086819,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Pandion haliaetus",
+      "photoId": 173093442,
+      "observationId": 103424890,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Panthera onca",
+      "photoId": 53458442,
+      "observationId": 33998744,
+      "status": "superseded_after_user_report"
+    },
+    {
+      "scientific": "Otaria flavescens",
+      "photoId": 59914060,
+      "observationId": 37753694,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Parabuteo unicinctus",
+      "photoId": 561695935,
+      "observationId": 311170522,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Pelecanus occidentalis",
+      "photoId": 57878186,
+      "observationId": 36601552,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Penelope montagnii",
+      "photoId": 114335174,
+      "observationId": 70343837,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Penelope purpurascens",
+      "photoId": 461928705,
+      "observationId": 257495048,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Pelliciera rhizophorae",
+      "photoId": 487594742,
+      "observationId": 271089266,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Pharomachrus auriceps",
+      "photoId": 394843737,
+      "observationId": 222876515,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Pleurothallis truncata",
+      "photoId": 61362782,
+      "observationId": 38596578,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Podocnemis unifilis",
+      "photoId": 178513080,
+      "observationId": 106282531,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Podocarpus oleifolius",
+      "photoId": 304592335,
+      "observationId": 175275553,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Polylepis incana",
+      "photoId": 505027569,
+      "observationId": 281155013,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Polylepis reticulata",
+      "photoId": 56114154,
+      "observationId": 35577732,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Pristimantis mallii",
+      "photoId": 237739481,
+      "observationId": 139042843,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Pristimantis petersioides",
+      "photoId": 467841184,
+      "observationId": 260505399,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Psittacara erythrogenys",
+      "photoId": 243410191,
+      "observationId": 142015503,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Puma concolor",
+      "photoId": 584129929,
+      "observationId": 322859579,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Procyon cancrivorus",
+      "photoId": 140948898,
+      "observationId": 85648069,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Puya hamata",
+      "photoId": 559014477,
+      "observationId": 309766870,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Pyrrhura albipectus",
+      "photoId": 558086630,
+      "observationId": 309284370,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Rhaebo olallai",
+      "photoId": 2563257,
+      "observationId": 2306620,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Rhizophora mangle",
+      "photoId": 177273391,
+      "observationId": 105630394,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Rupicola peruvianus",
+      "photoId": 320818789,
+      "observationId": 183853368,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Rhincodon typus",
+      "photoId": 90242284,
+      "observationId": 56620656,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Saimiri sciureus",
+      "photoId": 412859639,
+      "observationId": 232393496,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Samanea saman",
+      "photoId": 589220396,
+      "observationId": 325441293,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Spizaetus isidori",
+      "photoId": 104827790,
+      "observationId": 65156026,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Sphyrna lewini",
+      "photoId": 253901905,
+      "observationId": 147543063,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Sula granti",
+      "photoId": 399110133,
+      "observationId": 225131536,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Spondylus crassisquama",
+      "photoId": 169112336,
+      "observationId": 101271887,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Sula nebouxii",
+      "photoId": 391378098,
+      "observationId": 221022468,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Sylvilagus brasiliensis",
+      "photoId": 764829276,
+      "observationId": 415365736,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Tapirus pinchaque",
+      "photoId": 149154755,
+      "observationId": 90260335,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Tapirus terrestris",
+      "photoId": 112194296,
+      "observationId": 69177737,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Tayassu pecari",
+      "photoId": 29431387,
+      "observationId": 19165899,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Triplaris cumingiana",
+      "photoId": 540493509,
+      "observationId": 300004175,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Tursiops truncatus",
+      "photoId": 64948840,
+      "observationId": 40966601,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Tremarctos ornatus",
+      "photoId": 110501282,
+      "observationId": 68270326,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Ucides occidentalis",
+      "photoId": 177274262,
+      "observationId": 105631162,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Vaccinium floribundum",
+      "photoId": 223115640,
+      "observationId": 131135755,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Vultur gryphus",
+      "photoId": 699674786,
+      "observationId": 382338173,
+      "status": "visual_review_pending"
+    },
+    {
+      "scientific": "Weinmannia fagaroides",
+      "photoId": 33376543,
+      "observationId": 21567733,
+      "status": "visual_review_pending"
+    }
+  ],
+  "coverage": {
+    "entries": 468,
+    "metadataSelected": 347,
+    "entriesWithVisuallyCheckedReplacement": 11,
+    "entriesWithoutSelectedPhoto": 121,
+    "note": "No fue posible descargar las 140 fotografías de iNaturalist para revisar todos sus píxeles en este entorno. Los 139 archivos restantes siguen siendo candidatos seleccionados por metadatos, no fotografías verificadas visualmente."
+  }
+}

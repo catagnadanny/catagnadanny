@@ -10,7 +10,7 @@ vm.runInContext(read('assets/atlas-conservation.js'),ctx);
 vm.runInContext(read('assets/atlas-images.js'),ctx);
 vm.runInContext(read('assets/species-study.js'),ctx);
 vm.runInContext(read('species-detail.js'),ctx);
-const {recordFor,exactTaxon,gbifMatch,openPhoto,wikiPage,highResolution,referenceAllowed,observationPhotos,catalogPhoto}=ctx.module.exports;
+const {recordFor,exactTaxon,gbifMatch,openPhoto,wikiPage,highResolution,referenceAllowed,observationPhotos,catalogPhoto,reviewedPhoto}=ctx.module.exports;
 const [catalog,images,profiles]=vm.runInContext('[ATLAS_CONSERVATION,window.ATLAS_IMAGES,ATLAS_PROFILES]',ctx);
 test('Cada una de las 468 entradas abre su ficha individual, con el área y página correctas',()=>{
  let n=0,held=0;
@@ -61,7 +61,7 @@ test('Las fichas individuales no repiten la descripción del área protegida',()
  assert.match(s,/Especie o grupo destacado en:/);
  assert.match(s,/Atlas SNAP 2026, página/);
  assert.match(s,/Información biológica/);
- assert.match(s,/Fotografía del registro/);
+ assert.doesNotMatch(s,/const photos=box\('Fotografía del registro'/);
 });
 
 
@@ -69,7 +69,8 @@ test('La fotografía principal se valida por resolución y las miniaturas no se 
  assert.equal(highResolution(64,64),false);assert.equal(highResolution(800,300),false);
  assert.equal(highResolution(960,640),true);assert.equal(highResolution(600,1000),true);
  const s=read('species-detail.js'),css=read('species-detail.css');
- assert.ok(s.indexOf("const extra=box('Fotografía de la especie'")<s.indexOf("const photos=box('Fotografía del registro'"));
+ assert.ok(s.includes("const extra=box('Fotografía de la especie'"));
+ assert.doesNotMatch(s,/figure\(photo\.src/,'No se muestran miniaturas del Atlas en las fichas individuales');
  assert.match(s,/highResolution\(img\.naturalWidth,img\.naturalHeight\)/);
  assert.match(css,/sp-original img\{width:auto;max-width:100%;height:auto/);
  assert.match(s,/No se encontró una fotografía de alta resolución/);
@@ -86,4 +87,19 @@ test('Selección fotográfica automática: taxón exacto, observaciones de inves
  assert.equal(referenceAllowed({species:{scientific:taxon.name},nameReview:true}),false);
  assert.equal(referenceAllowed({species:{scientific:''}}),false);
  assert.equal(referenceAllowed({species:{scientific:taxon.name}}),true);
+});
+
+
+test('El jaguar utiliza una referencia fotográfica revisada, sin recurrir a la imagen reportada',()=>{
+ let n=0;
+ for(const [page,entry] of Object.entries(catalog))for(const kind of ['flora','fauna'])for(const [index,v] of entry[kind].entries()){
+  const r=recordFor(new URLSearchParams({page,kind,index}),catalog,images,profiles);
+  const p=reviewedPhoto(r);
+  if(v.scientific==='Panthera onca'&&referenceAllowed(r)){assert.equal(p.visualStatus,'photograph');assert.equal(p.replacesPhotoId,53458442);assert.equal(p.credit,'Charles J. Sharp');assert.ok(highResolution(p.width,p.height));assert.match(p.licenseURL,/by-sa\/4\.0/);n++;}
+  else assert.equal(p,null);
+ }
+ assert.equal(n,11);
+ const s=read('species-detail.js');assert.match(s,/main\.replaceChildren\(intro,extra,layout\)/);
+ assert.doesNotMatch(s,/figure\(photo\.src/);
+ assert.match(s,/No se muestra una ilustración ni una miniatura/);
 });

@@ -358,6 +358,12 @@ test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conserva
    for(const photo of images[p.page].species){
     const card=cards.find(card=>card.includes('<strong>'+escapeHtml(photo.common)+'</strong>'));
     assert.ok(card,'Tarjeta de '+photo.common+' en '+id);
+    if([1668,4586,4729].includes(photo.sourceXref)){
+     assert.doesNotMatch(card,/<img\b/,'Miniatura del Atlas en revisión visual: '+id);
+     assert.ok(card.includes('La imagen original del Atlas se retiró'));
+     assert.ok(!card.includes('src="'+escapeHtml(photo.src)+'"'));
+     continue;
+    }
     if(photo.status==='withheld'){
      assert.ok(!markup.includes(escapeHtml(photo.src)),'La fotografía en revisión no se carga ni se enlaza en ninguna vista: '+id);
      assert.doesNotMatch(card,/<img\b/,'Se conserva el valor de conservación sin ilustrarlo con una foto dudosa: '+id);
