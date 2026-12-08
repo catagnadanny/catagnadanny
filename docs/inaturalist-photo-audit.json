@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-08T01:17:11.784Z",
+  "totalEntries": 468,
+  "eligibleEntries": 413,
+  "searchedTaxa": 190,
+  "selectedTaxa": 140,
+  "coveredEntries": 347,
+  "continentalEntries": 306,
+  "otherEntries": 41,
+  "exceptionEntries": 121,
+  "statusCounts": {
+    "selected": 347,
+    "no_unambiguous_scientific_name": 53,
+    "no_qualifying_photo_in_search": 31,
+    "no_exact_active_taxon": 35,
+    "identification_under_review": 2
+  }
+}

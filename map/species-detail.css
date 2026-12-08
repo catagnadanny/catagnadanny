@@ -29,3 +29,6 @@ h1,h2,h3{line-height:1.22;color:var(--dark);margin:0 0 .65rem}h1{font-size:clamp
 .sp-reference .sp-photo-stage{min-height:0}
 .sp-reference .sp-photo-stage a{display:flex;align-items:center;justify-content:center}
 .sp-reference .sp-photo-stage img{width:auto;max-width:100%;height:auto;max-height:520px;object-fit:contain}
+
+/* La foto principal ocupa el ancho de la ficha y conserva toda la imagen. */
+.sp-reference .sp-photo-stage img{max-height:780px;object-fit:contain}

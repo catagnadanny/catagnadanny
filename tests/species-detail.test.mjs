@@ -10,7 +10,7 @@ vm.runInContext(read('assets/atlas-conservation.js'),ctx);
 vm.runInContext(read('assets/atlas-images.js'),ctx);
 vm.runInContext(read('assets/species-study.js'),ctx);
 vm.runInContext(read('species-detail.js'),ctx);
-const {recordFor,exactTaxon,gbifMatch,openPhoto,wikiPage,highResolution,referenceAllowed,observationPhotos,REFERENCE_PHOTOS}=ctx.module.exports;
+const {recordFor,exactTaxon,gbifMatch,openPhoto,wikiPage,highResolution,referenceAllowed,observationPhotos,catalogPhoto}=ctx.module.exports;
 const [catalog,images,profiles]=vm.runInContext('[ATLAS_CONSERVATION,window.ATLAS_IMAGES,ATLAS_PROFILES]',ctx);
 test('Cada una de las 468 entradas abre su ficha individual, con el área y página correctas',()=>{
  let n=0,held=0;
@@ -68,9 +68,6 @@ test('Las fichas individuales no repiten la descripción del área protegida',()
 test('La fotografía principal se valida por resolución y las miniaturas no se estiran',()=>{
  assert.equal(highResolution(64,64),false);assert.equal(highResolution(800,300),false);
  assert.equal(highResolution(960,640),true);assert.equal(highResolution(600,1000),true);
- const fox=REFERENCE_PHOTOS['Lycalopex culpaeus'];
- assert.equal(fox.credit,'Dallas Krentzel');assert.equal(fox.license,'CC BY 2.0');assert.ok(highResolution(fox.width,fox.height));
- assert.match(fox.source,/commons\.wikimedia\.org\/wiki\/File:/);
  const s=read('species-detail.js'),css=read('species-detail.css');
  assert.ok(s.indexOf("const extra=box('Fotografía de la especie'")<s.indexOf("const photos=box('Fotografía del registro'"));
  assert.match(s,/highResolution\(img\.naturalWidth,img\.naturalHeight\)/);
