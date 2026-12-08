@@ -354,14 +354,20 @@ function start(){
   const note=photo?.status==='withheld'?'Fotografía en revisión. No se muestra una imagen con identificación no confirmada.':'Fotografía no disponible. El nombre del Atlas no permite seleccionar una imagen de una especie concreta con seguridad.';
   extra.append(el('p',note,'sp-unavailable'));if(photo?.status==='withheld'&&photo.reviewNote)extra.append(el('p',photo.reviewNote,'sp-note'));
  }
- const curated=!rec.nameReview?window.BIOSIG_SPECIES_STUDY?.[name]:null;
+ const nameReview=window.BIOSIG_NAME_REVIEW?.[rec.page+':'+rec.kind+':'+rec.index];
+ if(nameReview){const note=el('div',null,'sp-note');note.append(el('p',nameReview.taxon?'Referencia taxonómica contrastada: '+nameReview.taxon:'Identificación pendiente de contraste'),el('p',nameReview.note));if(nameReview.source)appendSources(note,[nameReview.source]);intro.append(note);}
+ const direct=!rec.nameReview?window.BIOSIG_SPECIES_STUDY?.[name]:null;
+ const related=!rec.nameReview&&nameReview?.taxon?window.BIOSIG_SPECIES_STUDY?.[nameReview.taxon]:null;
+ const curated=direct||related||null;
  const learning=box('Información biológica');const dl=el('dl',null,'sp-info-list');
  const family=addField(dl,'Familia',curated?.family),description=addField(dl,'Descripción e identificación',curated?.description),habitat=addField(dl,'Hábitat',curated?.habitat),distribution=addField(dl,'Distribución',curated?.distribution),role=addField(dl,'Función ecológica',curated?.role),conservation=addField(dl,'Conservación y amenazas',curated?.conservation);
+ if(!direct&&related)learning.append(el('p','Síntesis del taxón de referencia, no una identificación confirmada del ejemplar original.','sp-note'));
  learning.append(dl);if(curated?.sources){learning.append(el('h3','Fuentes de esta síntesis'));appendSources(learning,curated.sources);}
  layout.append(learning);
  const taxonomyBox=box('Clasificación taxonómica y fuentes externas'),status=el('p','Consultando…','sp-status'),taxonomy=el('div',UNAVAILABLE,'sp-note'),refs=el('div');
  status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  const snapshot=window.BIOSIG_SPECIES_REFERENCE_INDEX?.[name];
+ if(!curated&&name&&!rec.nameReview&&isBinomial(name)){const pending=el('p','Síntesis local pendiente de revisión editorial. Consulta el nombre en las fuentes taxonómicas; sus resultados no demuestran presencia en el área.','sp-note');pending.append(document.createTextNode(' '),link('Buscar en GBIF','https://www.gbif.org/species/search?q='+encodeURIComponent(name)));if(rec.kind==='flora')pending.append(document.createTextNode(' · '),link('Buscar en Kew POWO','https://powo.science.kew.org/results?q='+encodeURIComponent(name)));taxonomyBox.append(pending);}
  if(snapshot&&!rec.nameReview){const offline=el('p','Referencia taxonómica del catálogo local, verificada el '+snapshot.date+': ','sp-note');offline.append(link('iNaturalist · '+name,'https://www.inaturalist.org/taxa/'+snapshot.id));taxonomyBox.append(offline);}
  taxonomyBox.append(status,taxonomy,refs);layout.append(taxonomyBox);
  const wiki=box('Descripción general complementaria');wiki.hidden=true;layout.append(wiki);

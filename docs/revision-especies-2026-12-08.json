@@ -1,0 +1,4693 @@
+{
+  "date": "2026-12-08",
+  "summary": {
+    "total": 468,
+    "exact": 228,
+    "reference": 44,
+    "pending": 196,
+    "curatedTaxa": 54,
+    "sourceNameNotes": 49
+  },
+  "records": [
+    {
+      "key": "19:fauna:0",
+      "area": "Cotacachi Cayapas",
+      "kind": "fauna",
+      "common": "Mono araña de cabeza marrón",
+      "original": "Ateles fusciceps",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "19:fauna:1",
+      "area": "Cotacachi Cayapas",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "19:fauna:2",
+      "area": "Cotacachi Cayapas",
+      "kind": "fauna",
+      "common": "Ciervo de cola blanca",
+      "original": "Odocoileus virginianus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "19:fauna:3",
+      "area": "Cotacachi Cayapas",
+      "kind": "fauna",
+      "common": "Puma",
+      "original": "Puma concolor",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "19:fauna:4",
+      "area": "Cotacachi Cayapas",
+      "kind": "fauna",
+      "common": "Jaguar",
+      "original": "Panthera onca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "19:fauna:5",
+      "area": "Cotacachi Cayapas",
+      "kind": "fauna",
+      "common": "Zamarrito pechinegro",
+      "original": "Eriocnemis nigrivestis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "20:flora:0",
+      "area": "Cayambe Coca",
+      "kind": "flora",
+      "common": "Cedro",
+      "original": "",
+      "status": "identificacion_pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "20:flora:1",
+      "area": "Cayambe Coca",
+      "kind": "flora",
+      "common": "Polylepis",
+      "original": "Polylepis incana",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "20:fauna:0",
+      "area": "Cayambe Coca",
+      "kind": "fauna",
+      "common": "Tapir andino",
+      "original": "Tapirus pinchaque",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "20:fauna:1",
+      "area": "Cayambe Coca",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "20:fauna:2",
+      "area": "Cayambe Coca",
+      "kind": "fauna",
+      "common": "Puma",
+      "original": "Puma concolor",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "20:fauna:3",
+      "area": "Cayambe Coca",
+      "kind": "fauna",
+      "common": "Cóndor andino",
+      "original": "Vultur gryphus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "21:flora:0",
+      "area": "Cotopaxi",
+      "kind": "flora",
+      "common": "Chuquiragua",
+      "original": "Chuquiraga jussieui",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "21:flora:1",
+      "area": "Cotopaxi",
+      "kind": "flora",
+      "common": "Polylepis",
+      "original": "Polylepis incana",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "21:fauna:0",
+      "area": "Cotopaxi",
+      "kind": "fauna",
+      "common": "Zorro andino",
+      "original": "Lycalopex culpaeus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "21:fauna:1",
+      "area": "Cotopaxi",
+      "kind": "fauna",
+      "common": "Ciervo de cola blanca",
+      "original": "Odocoileus virginianus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "21:fauna:2",
+      "area": "Cotopaxi",
+      "kind": "fauna",
+      "common": "Puma",
+      "original": "Puma concolor",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "21:fauna:3",
+      "area": "Cotopaxi",
+      "kind": "fauna",
+      "common": "Cóndor andino",
+      "original": "Vultur gryphus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "22:flora:0",
+      "area": "Cajas",
+      "kind": "flora",
+      "common": "Sunfo",
+      "original": "Clinopodium nubigenum",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "22:flora:1",
+      "area": "Cajas",
+      "kind": "flora",
+      "common": "Yagual",
+      "original": "Polylepis reticulata",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "22:fauna:0",
+      "area": "Cajas",
+      "kind": "fauna",
+      "common": "Zorro andino",
+      "original": "Lycalopex culpaeus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "22:fauna:1",
+      "area": "Cajas",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "22:fauna:2",
+      "area": "Cajas",
+      "kind": "fauna",
+      "common": "Ciervo de cola blanca",
+      "original": "Odocoileus virginianus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "22:fauna:3",
+      "area": "Cajas",
+      "kind": "fauna",
+      "common": "Jambato de las tres cruces",
+      "original": "Atelopus nanay",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "23:flora:0",
+      "area": "Machalilla",
+      "kind": "flora",
+      "common": "Ceibo",
+      "original": "Ceiba trichistandra",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Ceiba trischistandra",
+      "nota": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas."
+    },
+    {
+      "key": "23:flora:1",
+      "area": "Machalilla",
+      "kind": "flora",
+      "common": "Guayacán",
+      "original": "Handroanthus chrysanthus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "23:fauna:0",
+      "area": "Machalilla",
+      "kind": "fauna",
+      "common": "Mono aullador de manto dorado",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Alouatta palliata",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "23:fauna:1",
+      "area": "Machalilla",
+      "kind": "fauna",
+      "common": "Ballena jorobada",
+      "original": "Megaptera novaeangliae",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "23:fauna:2",
+      "area": "Machalilla",
+      "kind": "fauna",
+      "common": "Ocelote o tigrillo",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Leopardus pardalis",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "23:fauna:3",
+      "area": "Machalilla",
+      "kind": "fauna",
+      "common": "Coral negro",
+      "original": "Antipatharia",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "24:flora:0",
+      "area": "Sangay",
+      "kind": "flora",
+      "common": "Chuquiragua",
+      "original": "Chuquiraga jussieui",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "24:fauna:0",
+      "area": "Sangay",
+      "kind": "fauna",
+      "common": "Puercoespín de Sangay",
+      "original": "Coendou sangay",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "24:fauna:1",
+      "area": "Sangay",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "24:fauna:2",
+      "area": "Sangay",
+      "kind": "fauna",
+      "common": "Cóndor andino",
+      "original": "Vultur gryphus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "24:fauna:3",
+      "area": "Sangay",
+      "kind": "fauna",
+      "common": "Cuvives",
+      "original": "Bartramia longicauda",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "24:fauna:4",
+      "area": "Sangay",
+      "kind": "fauna",
+      "common": "Cutín sardinayacu",
+      "original": "Pristimantis petersioides",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "25:flora:0",
+      "area": "Yasuní",
+      "kind": "flora",
+      "common": "Ceibo",
+      "original": "Ceiba pentandra",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "25:fauna:0",
+      "area": "Yasuní",
+      "kind": "fauna",
+      "common": "Mono araña de vientre amarillo",
+      "original": "Ateles belzebuth",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "25:fauna:1",
+      "area": "Yasuní",
+      "kind": "fauna",
+      "common": "Delfín amazónico",
+      "original": "Inia geoffrensis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "25:fauna:2",
+      "area": "Yasuní",
+      "kind": "fauna",
+      "common": "Pecarí de labio blanco",
+      "original": "Tayassu pecari",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "25:fauna:3",
+      "area": "Yasuní",
+      "kind": "fauna",
+      "common": "Jaguar",
+      "original": "Panthera onca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "25:fauna:4",
+      "area": "Yasuní",
+      "kind": "fauna",
+      "common": "Águila arpía",
+      "original": "Harpia harpyja",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "26:flora:0",
+      "area": "Podocarpus",
+      "kind": "flora",
+      "common": "Romerillo",
+      "original": "Podocarpus oleifolius",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "26:flora:1",
+      "area": "Podocarpus",
+      "kind": "flora",
+      "common": "Cucharilla",
+      "original": "Oreocallis grandiflora",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "26:flora:2",
+      "area": "Podocarpus",
+      "kind": "flora",
+      "common": "Pumamaqui",
+      "original": "Oreopanax ecuadorensis",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Oreopanax ecuadoriensis",
+      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen."
+    },
+    {
+      "key": "26:fauna:0",
+      "area": "Podocarpus",
+      "kind": "fauna",
+      "common": "Tapir andino",
+      "original": "Tapirus pinchaque",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "26:fauna:1",
+      "area": "Podocarpus",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "26:fauna:2",
+      "area": "Podocarpus",
+      "kind": "fauna",
+      "common": "Jaguar",
+      "original": "Panthera onca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "27:flora:0",
+      "area": "Antisana",
+      "kind": "flora",
+      "common": "Polylepis incana",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Polylepis incana",
+      "nota": "El binomio aparece en el campo de nombre común del Atlas. Se documenta por separado; no se altera el original ni se confirma la fotografía."
+    },
+    {
+      "key": "27:flora:1",
+      "area": "Antisana",
+      "kind": "flora",
+      "common": "Polylepis pauta",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Polylepis pauta",
+      "nota": "El binomio aparece en el campo de nombre común del Atlas. Se documenta por separado; no se altera el original ni se confirma la fotografía."
+    },
+    {
+      "key": "27:fauna:0",
+      "area": "Antisana",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "27:fauna:1",
+      "area": "Antisana",
+      "kind": "fauna",
+      "common": "Puma",
+      "original": "Puma concolor",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "27:fauna:2",
+      "area": "Antisana",
+      "kind": "fauna",
+      "common": "Jaguar",
+      "original": "Panthera onca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "27:fauna:3",
+      "area": "Antisana",
+      "kind": "fauna",
+      "common": "Cóndor andino",
+      "original": "Vultur gryphus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "28:fauna:0",
+      "area": "Sumaco Napo-galeras",
+      "kind": "fauna",
+      "common": "Osornosapo Sumaco",
+      "original": "Osornophryne sumacoensis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "28:fauna:1",
+      "area": "Sumaco Napo-galeras",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "28:fauna:2",
+      "area": "Sumaco Napo-galeras",
+      "kind": "fauna",
+      "common": "Cutín de Sumaco",
+      "original": "Pristimantis ernesti",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "28:fauna:3",
+      "area": "Sumaco Napo-galeras",
+      "kind": "fauna",
+      "common": "Escarabajo coprófago",
+      "original": "Ateuchus aeneomicans",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "28:fauna:4",
+      "area": "Sumaco Napo-galeras",
+      "kind": "fauna",
+      "common": "Guacamayo militar",
+      "original": "Ara militaris",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "28:fauna:5",
+      "area": "Sumaco Napo-galeras",
+      "kind": "fauna",
+      "common": "Paujil pavón carunculado",
+      "original": "Crax globulosa",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "29:flora:0",
+      "area": "Llanganates",
+      "kind": "flora",
+      "common": "Frailejones de los Llanganates",
+      "original": "Espeletia llanganatensis",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Espeletia pycnophylla subsp. llanaganatensis",
+      "nota": "Correspondencia bibliográfica probable con la subespecie aceptada por Kew; verificar el ejemplar del Atlas."
+    },
+    {
+      "key": "29:flora:1",
+      "area": "Llanganates",
+      "kind": "flora",
+      "common": "Chachakuma",
+      "original": "Escallonia myrtilloides",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "29:flora:2",
+      "area": "Llanganates",
+      "kind": "flora",
+      "common": "Yawill",
+      "original": "Gynoxys fuliginosa",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "29:fauna:0",
+      "area": "Llanganates",
+      "kind": "fauna",
+      "common": "Tapir andino",
+      "original": "Tapirus pinchaque",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "29:fauna:1",
+      "area": "Llanganates",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "29:fauna:2",
+      "area": "Llanganates",
+      "kind": "fauna",
+      "common": "Cóndor andino",
+      "original": "Vultur gryphus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "30:flora:0",
+      "area": "Yacuri",
+      "kind": "flora",
+      "common": "Achupalla",
+      "original": "Puya lanata",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "30:fauna:0",
+      "area": "Yacuri",
+      "kind": "fauna",
+      "common": "Tapir andino",
+      "original": "Tapirus pinchaque",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "30:fauna:1",
+      "area": "Yacuri",
+      "kind": "fauna",
+      "common": "Águila andina",
+      "original": "Spizaetus isidori",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "30:fauna:2",
+      "area": "Yacuri",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "30:fauna:3",
+      "area": "Yacuri",
+      "kind": "fauna",
+      "common": "Rana marsupial de Yacuri",
+      "original": "Gastrotheca yacuri",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "30:fauna:4",
+      "area": "Yacuri",
+      "kind": "fauna",
+      "common": "Rana de cristal",
+      "original": "Centrolenidae",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "31:fauna:0",
+      "area": "Río Negro Sopladora",
+      "kind": "fauna",
+      "common": "Rana de torrente de Río Negro",
+      "original": "Hyloscirtus tolkieni",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "31:fauna:1",
+      "area": "Río Negro Sopladora",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "31:fauna:2",
+      "area": "Río Negro Sopladora",
+      "kind": "fauna",
+      "common": "Puma",
+      "original": "Puma concolor",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "31:fauna:3",
+      "area": "Río Negro Sopladora",
+      "kind": "fauna",
+      "common": "Jaguar",
+      "original": "Panthera onca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "31:fauna:4",
+      "area": "Río Negro Sopladora",
+      "kind": "fauna",
+      "common": "Águila andina",
+      "original": "Spizaetus isidori",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "31:fauna:5",
+      "area": "Río Negro Sopladora",
+      "kind": "fauna",
+      "common": "Anolis de Soini",
+      "original": "Anolis soinii",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "32:flora:0",
+      "area": "Pasochoa",
+      "kind": "flora",
+      "common": "Pumamaqui",
+      "original": "",
+      "status": "identificacion_pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "32:fauna:0",
+      "area": "Pasochoa",
+      "kind": "fauna",
+      "common": "Colacintillo colinegro",
+      "original": "Lesbia victoriae",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "32:fauna:1",
+      "area": "Pasochoa",
+      "kind": "fauna",
+      "common": "Cervicabra",
+      "original": "Mazama rufina",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "32:fauna:2",
+      "area": "Pasochoa",
+      "kind": "fauna",
+      "common": "Zorro andino",
+      "original": "Lycalopex culpaeus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "32:fauna:3",
+      "area": "Pasochoa",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "32:fauna:4",
+      "area": "Pasochoa",
+      "kind": "fauna",
+      "common": "Cóndor andino",
+      "original": "Vultur gryphus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "33:flora:0",
+      "area": "Islas Corazón y las Islas Fragatas",
+      "kind": "flora",
+      "common": "Mangle rojo",
+      "original": "Rhizophora mangle",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "33:flora:1",
+      "area": "Islas Corazón y las Islas Fragatas",
+      "kind": "flora",
+      "common": "Mangle negro",
+      "original": "Avicennia germinans",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "33:flora:2",
+      "area": "Islas Corazón y las Islas Fragatas",
+      "kind": "flora",
+      "common": "Mangle blanco",
+      "original": "Laguncularia racemosa",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "33:fauna:0",
+      "area": "Islas Corazón y las Islas Fragatas",
+      "kind": "fauna",
+      "common": "Fragata magnífica",
+      "original": "Fregata magnificens",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "33:fauna:1",
+      "area": "Islas Corazón y las Islas Fragatas",
+      "kind": "fauna",
+      "common": "Chorlo semipalmeado",
+      "original": "Charadrius semipalmatus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "33:fauna:2",
+      "area": "Islas Corazón y las Islas Fragatas",
+      "kind": "fauna",
+      "common": "Zarapito trinador",
+      "original": "Numenius phaeopus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "34:flora:0",
+      "area": "La Chiquita",
+      "kind": "flora",
+      "common": "Guayacán",
+      "original": "Handroanthus chrysanthus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "34:fauna:0",
+      "area": "La Chiquita",
+      "kind": "fauna",
+      "common": "Mono aullador de manto dorado",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Alouatta palliata",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "34:fauna:1",
+      "area": "La Chiquita",
+      "kind": "fauna",
+      "common": "Kiki",
+      "original": "Oophaga sylvatica",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "34:fauna:2",
+      "area": "La Chiquita",
+      "kind": "fauna",
+      "common": "Mono araña de cabeza marrón",
+      "original": "Ateles fusciceps",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "34:fauna:3",
+      "area": "La Chiquita",
+      "kind": "fauna",
+      "common": "Perezoso de tres dedos",
+      "original": "Bradypus variegatus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "34:fauna:4",
+      "area": "La Chiquita",
+      "kind": "fauna",
+      "common": "Búho crestado",
+      "original": "Lophostrix cristata",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "35:flora:0",
+      "area": "Manglares Estuario del Río Muisne",
+      "kind": "flora",
+      "common": "Mangle negro",
+      "original": "Avicennia germinans",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "35:flora:1",
+      "area": "Manglares Estuario del Río Muisne",
+      "kind": "flora",
+      "common": "Mangle rojo",
+      "original": "Rhizophora mangle",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "35:fauna:0",
+      "area": "Manglares Estuario del Río Muisne",
+      "kind": "fauna",
+      "common": "Águila pescadora",
+      "original": "Pandion haliaetus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "35:fauna:1",
+      "area": "Manglares Estuario del Río Muisne",
+      "kind": "fauna",
+      "common": "Martín pescador",
+      "original": "Chloroceryle americana",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "35:fauna:2",
+      "area": "Manglares Estuario del Río Muisne",
+      "kind": "fauna",
+      "common": "Tortuga golfina",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Lepidochelys olivacea",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "35:fauna:3",
+      "area": "Manglares Estuario del Río Muisne",
+      "kind": "fauna",
+      "common": "Cangrejo azul",
+      "original": "Cardisoma crassum",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "36:flora:0",
+      "area": "El Zarza",
+      "kind": "flora",
+      "common": "Helecho arborescente",
+      "original": "Cyathea spp. / Alsophila spp.",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "36:flora:1",
+      "area": "El Zarza",
+      "kind": "flora",
+      "common": "Bromelia",
+      "original": "Guzmania dalstroemii",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "36:fauna:0",
+      "area": "El Zarza",
+      "kind": "fauna",
+      "common": "Tapir andino",
+      "original": "Tapirus pinchaque",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "36:fauna:1",
+      "area": "El Zarza",
+      "kind": "fauna",
+      "common": "Jaguar",
+      "original": "Panthera onca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "36:fauna:2",
+      "area": "El Zarza",
+      "kind": "fauna",
+      "common": "Rana de cristal del Zarza",
+      "original": "Centrolene zarza",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "36:fauna:3",
+      "area": "El Zarza",
+      "kind": "fauna",
+      "common": "Rana arborícola",
+      "original": "Boana cinerascens",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "37:flora:0",
+      "area": "Manglares el Morro",
+      "kind": "flora",
+      "common": "Mangle negro",
+      "original": "Avicennia germinans",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "37:fauna:0",
+      "area": "Manglares el Morro",
+      "kind": "fauna",
+      "common": "Delfín nariz de botella",
+      "original": "Tursiops truncatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "37:fauna:1",
+      "area": "Manglares el Morro",
+      "kind": "fauna",
+      "common": "Fragata magnífica",
+      "original": "Fregata magnificens",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "37:fauna:2",
+      "area": "Manglares el Morro",
+      "kind": "fauna",
+      "common": "Piquero de patas azules",
+      "original": "Sula nebouxii",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "37:fauna:3",
+      "area": "Manglares el Morro",
+      "kind": "fauna",
+      "common": "Cangrejo rojo de manglar",
+      "original": "Ucides occidentalis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "37:fauna:4",
+      "area": "Manglares el Morro",
+      "kind": "fauna",
+      "common": "Concha de pata de mula",
+      "original": "Anadara tuberculosa",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "38:flora:0",
+      "area": "Manglares Estuario del Río Esmeraldas",
+      "kind": "flora",
+      "common": "Mangle piñuelo",
+      "original": "Pelliciera rhizophorae",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "38:flora:1",
+      "area": "Manglares Estuario del Río Esmeraldas",
+      "kind": "flora",
+      "common": "Mangle rojo",
+      "original": "Rhizophora mangle",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "38:fauna:0",
+      "area": "Manglares Estuario del Río Esmeraldas",
+      "kind": "fauna",
+      "common": "Garceta blanca",
+      "original": "Egretta thula",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "38:fauna:1",
+      "area": "Manglares Estuario del Río Esmeraldas",
+      "kind": "fauna",
+      "common": "Águila pescadora",
+      "original": "Pandion haliaetus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "38:fauna:2",
+      "area": "Manglares Estuario del Río Esmeraldas",
+      "kind": "fauna",
+      "common": "Tortuga carey",
+      "original": "Eretmochelys imbricata",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "38:fauna:3",
+      "area": "Manglares Estuario del Río Esmeraldas",
+      "kind": "fauna",
+      "common": "Tortuga laúd",
+      "original": "Dermochelys coriacea",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "39:flora:0",
+      "area": "Pacoche",
+      "kind": "flora",
+      "common": "Higuerón",
+      "original": "Ficus insipida",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "39:flora:1",
+      "area": "Pacoche",
+      "kind": "flora",
+      "common": "Paja toquilla",
+      "original": "Carludovica palmata",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "39:fauna:0",
+      "area": "Pacoche",
+      "kind": "fauna",
+      "common": "Mono aullador de manto dorado",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Alouatta palliata",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "39:fauna:1",
+      "area": "Pacoche",
+      "kind": "fauna",
+      "common": "Jaguarundi",
+      "original": "Herpailurus yagouaroundi",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "39:fauna:2",
+      "area": "Pacoche",
+      "kind": "fauna",
+      "common": "Mono capuchino",
+      "original": "Cebus aequatorialis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "39:fauna:3",
+      "area": "Pacoche",
+      "kind": "fauna",
+      "common": "Tortuga golfina",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Lepidochelys olivacea",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "40:flora:0",
+      "area": "El Pambilar",
+      "kind": "flora",
+      "common": "Pambil",
+      "original": "Iriartea deltoidea",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "40:flora:1",
+      "area": "El Pambilar",
+      "kind": "flora",
+      "common": "Palma real",
+      "original": "Attalea colenda",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "40:flora:2",
+      "area": "El Pambilar",
+      "kind": "flora",
+      "common": "Chanul",
+      "original": "Humiriastrum procerum",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "40:fauna:0",
+      "area": "El Pambilar",
+      "kind": "fauna",
+      "common": "Mono araña de cabeza marrón",
+      "original": "Ateles fusciceps",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "40:fauna:1",
+      "area": "El Pambilar",
+      "kind": "fauna",
+      "common": "Pecarí de labio blanco",
+      "original": "Tayassu pecari",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "40:fauna:2",
+      "area": "El Pambilar",
+      "kind": "fauna",
+      "common": "Pava crestada",
+      "original": "Penelope purpurascens",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "41:flora:0",
+      "area": "Samama Mumbes",
+      "kind": "flora",
+      "common": "Fernansánchez",
+      "original": "Triplaris cumingiana",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "41:flora:1",
+      "area": "Samama Mumbes",
+      "kind": "flora",
+      "common": "Jigua",
+      "original": "Ocotea pacifica",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "41:flora:2",
+      "area": "Samama Mumbes",
+      "kind": "flora",
+      "common": "Palma mocora",
+      "original": "Astrocaryum standleyanum",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "41:fauna:0",
+      "area": "Samama Mumbes",
+      "kind": "fauna",
+      "common": "Mono aullador de manto dorado",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Alouatta palliata",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "41:fauna:1",
+      "area": "Samama Mumbes",
+      "kind": "fauna",
+      "common": "Osito lavador",
+      "original": "Procyon cancrivorus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "41:fauna:2",
+      "area": "Samama Mumbes",
+      "kind": "fauna",
+      "common": "Armadillo de nueve bandas",
+      "original": "",
+      "status": "identificacion_pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "42:flora:0",
+      "area": "Bellavista - Tandayapa",
+      "kind": "flora",
+      "common": "Platanillos",
+      "original": "",
+      "status": "identificacion_pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "42:fauna:0",
+      "area": "Bellavista - Tandayapa",
+      "kind": "fauna",
+      "common": "Olinguito",
+      "original": "Bassaricyon neblina",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "42:fauna:1",
+      "area": "Bellavista - Tandayapa",
+      "kind": "fauna",
+      "common": "Solángel de gorguera",
+      "original": "Heliangelus exortis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "42:fauna:2",
+      "area": "Bellavista - Tandayapa",
+      "kind": "fauna",
+      "common": "Tucán andino piquilaminado",
+      "original": "Andigena laminirostris",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "42:fauna:3",
+      "area": "Bellavista - Tandayapa",
+      "kind": "fauna",
+      "common": "Quetzal cabecidorado",
+      "original": "Pharomachrus auriceps",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "42:fauna:4",
+      "area": "Bellavista - Tandayapa",
+      "kind": "fauna",
+      "common": "Pava moñuda",
+      "original": "Penelope purpurascens",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "43:flora:0",
+      "area": "Ichubamba Yasepán",
+      "kind": "flora",
+      "common": "Polylepis",
+      "original": "Polylepis incana",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "43:fauna:0",
+      "area": "Ichubamba Yasepán",
+      "kind": "fauna",
+      "common": "Tapir andino",
+      "original": "Tapirus pinchaque",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "43:fauna:1",
+      "area": "Ichubamba Yasepán",
+      "kind": "fauna",
+      "common": "Zorro andino",
+      "original": "Lycalopex culpaeus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "43:fauna:2",
+      "area": "Ichubamba Yasepán",
+      "kind": "fauna",
+      "common": "Ciervo de cola blanca",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Odocoileus virginianus",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "43:fauna:3",
+      "area": "Ichubamba Yasepán",
+      "kind": "fauna",
+      "common": "Puma",
+      "original": "Puma concolor",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "43:fauna:4",
+      "area": "Ichubamba Yasepán",
+      "kind": "fauna",
+      "common": "Cóndor andino",
+      "original": "Vultur gryphus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "44:flora:0",
+      "area": "Río Zuñag",
+      "kind": "flora",
+      "common": "Geranio",
+      "original": "Geranium laxicaule",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "44:flora:1",
+      "area": "Río Zuñag",
+      "kind": "flora",
+      "common": "Orquídea",
+      "original": "Brachionidium zunagense",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "44:flora:2",
+      "area": "Río Zuñag",
+      "kind": "flora",
+      "common": "Monopyle paniculata",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Monopyle paniculata",
+      "nota": "El binomio aparece en el campo de nombre común del Atlas. Se documenta por separado; no se altera el original ni se confirma la fotografía."
+    },
+    {
+      "key": "44:fauna:0",
+      "area": "Río Zuñag",
+      "kind": "fauna",
+      "common": "Rana cutín de Malli",
+      "original": "Pristimantis mallii",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "44:fauna:1",
+      "area": "Río Zuñag",
+      "kind": "fauna",
+      "common": "Rana de cristal de Sirena",
+      "original": "Nymphargus siren",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "44:fauna:2",
+      "area": "Río Zuñag",
+      "kind": "fauna",
+      "common": "Pecarí de labio blanco",
+      "original": "Tayassu pecari",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "45:flora:0",
+      "area": "Mashpi Tayra",
+      "kind": "flora",
+      "common": "Magnolia",
+      "original": "Magnolia mashpi",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "45:flora:1",
+      "area": "Mashpi Tayra",
+      "kind": "flora",
+      "common": "Phragmotheca centinelensis",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Phragmotheca centinelensis",
+      "nota": "El binomio aparece en el campo de nombre común del Atlas. Se documenta por separado; no se altera el original ni se confirma la fotografía."
+    },
+    {
+      "key": "45:fauna:0",
+      "area": "Mashpi Tayra",
+      "kind": "fauna",
+      "common": "Tayra",
+      "original": "Eira barbara",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "45:fauna:1",
+      "area": "Mashpi Tayra",
+      "kind": "fauna",
+      "common": "Mono aullador de manto dorado",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Alouatta palliata",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "45:fauna:2",
+      "area": "Mashpi Tayra",
+      "kind": "fauna",
+      "common": "Cuchucho",
+      "original": "Nasua nasua",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "45:fauna:3",
+      "area": "Mashpi Tayra",
+      "kind": "fauna",
+      "common": "Rana de cristal de Mashpi",
+      "original": "Hyalinobatrachium mashpi",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "46:flora:0",
+      "area": "Aph Ponce Paluguillo",
+      "kind": "flora",
+      "common": "Quishuar",
+      "original": "Buddleja coriaceae",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": "Kew acepta Buddleja coriacea, nativa de Perú y Bolivia. No se asigna automáticamente esa especie a un registro ecuatoriano: requiere contraste de procedencia e identidad."
+    },
+    {
+      "key": "46:flora:1",
+      "area": "Aph Ponce Paluguillo",
+      "kind": "flora",
+      "common": "Chilca",
+      "original": "Baccharis latifolia",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "46:fauna:0",
+      "area": "Aph Ponce Paluguillo",
+      "kind": "fauna",
+      "common": "Ciervo de cola blanca",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Odocoileus virginianus",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "46:fauna:1",
+      "area": "Aph Ponce Paluguillo",
+      "kind": "fauna",
+      "common": "Zorro andino",
+      "original": "Lycalopex culpaeus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "46:fauna:2",
+      "area": "Aph Ponce Paluguillo",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "46:fauna:3",
+      "area": "Aph Ponce Paluguillo",
+      "kind": "fauna",
+      "common": "Rana marsupial de Papallacta",
+      "original": "Gastrotheca orophylax",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "47:flora:0",
+      "area": "Pimampiro",
+      "kind": "flora",
+      "common": "Achupalla",
+      "original": "Puya hamata",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "47:flora:1",
+      "area": "Pimampiro",
+      "kind": "flora",
+      "common": "Orquídea del bosque nublado",
+      "original": "Pleurothallis spp.",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "47:flora:2",
+      "area": "Pimampiro",
+      "kind": "flora",
+      "common": "Aliso",
+      "original": "Alnus acuminata",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "47:fauna:0",
+      "area": "Pimampiro",
+      "kind": "fauna",
+      "common": "Cóndor andino",
+      "original": "Vultur gryphus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "47:fauna:1",
+      "area": "Pimampiro",
+      "kind": "fauna",
+      "common": "Conejo andino",
+      "original": "Sylvilagus brasiliensis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "47:fauna:2",
+      "area": "Pimampiro",
+      "kind": "fauna",
+      "common": "Lobo de páramo",
+      "original": "Lycalopex culpaeus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "48:flora:0",
+      "area": "Machángara - Tomebamba",
+      "kind": "flora",
+      "common": "Polylepis",
+      "original": "Polylepis incana",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "48:flora:1",
+      "area": "Machángara - Tomebamba",
+      "kind": "flora",
+      "common": "Mini-orquídea del Tomebamba",
+      "original": "Pleurothallis excelsa",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": "Identificación pendiente: no se obtuvo una fuente taxonómica concluyente para esta denominación en el contexto de la ficha. Se mantiene retirada la fotografía dudosa."
+    },
+    {
+      "key": "48:fauna:0",
+      "area": "Machángara - Tomebamba",
+      "kind": "fauna",
+      "common": "Metalura de Azuay",
+      "original": "Metallura baroni",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "48:fauna:1",
+      "area": "Machángara - Tomebamba",
+      "kind": "fauna",
+      "common": "Cóndor andino",
+      "original": "Vultur gryphus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "48:fauna:2",
+      "area": "Machángara - Tomebamba",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "48:fauna:3",
+      "area": "Machángara - Tomebamba",
+      "kind": "fauna",
+      "common": "Rana cutín de Cuenca",
+      "original": "Pristimantis erythros",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "49:fauna:0",
+      "area": "Canandé",
+      "kind": "fauna",
+      "common": "Mono araña de cabeza marrón",
+      "original": "Ateles fusciceps",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "49:fauna:1",
+      "area": "Canandé",
+      "kind": "fauna",
+      "common": "Oso hormiguero gigante",
+      "original": "Myrmecophaga tridactyla",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "49:fauna:2",
+      "area": "Canandé",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "49:fauna:3",
+      "area": "Canandé",
+      "kind": "fauna",
+      "common": "Águila arpía",
+      "original": "Harpia harpyja",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "49:fauna:4",
+      "area": "Canandé",
+      "kind": "fauna",
+      "common": "Cuco hormiguero bandeado",
+      "original": "Neomorphus radiolosus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "49:fauna:5",
+      "area": "Canandé",
+      "kind": "fauna",
+      "common": "Paujil pavón carunculado",
+      "original": "Crax globulosa",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "50:flora:0",
+      "area": "Machay",
+      "kind": "flora",
+      "common": "Colca",
+      "original": "Miconia spp.",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "50:fauna:0",
+      "area": "Machay",
+      "kind": "fauna",
+      "common": "Osornosapo de Simpson",
+      "original": "Osornophryne simpsoni",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "50:fauna:1",
+      "area": "Machay",
+      "kind": "fauna",
+      "common": "Orejivioleta ventriazul",
+      "original": "Colibri cyanotus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "50:fauna:2",
+      "area": "Machay",
+      "kind": "fauna",
+      "common": "Candelita de anteojos",
+      "original": "Myioborus melanocephalus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "50:fauna:3",
+      "area": "Machay",
+      "kind": "fauna",
+      "common": "Cabeza de mate",
+      "original": "Eira barbara",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "50:fauna:4",
+      "area": "Machay",
+      "kind": "fauna",
+      "common": "Cuchuhco",
+      "original": "Nasuella olivacea",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "51:fauna:0",
+      "area": "Río Manduriacu",
+      "kind": "fauna",
+      "common": "Mono araña de cabeza marrón",
+      "original": "Ateles fusciceps",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "51:fauna:1",
+      "area": "Río Manduriacu",
+      "kind": "fauna",
+      "common": "Puma",
+      "original": "Puma concolor",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "51:fauna:2",
+      "area": "Río Manduriacu",
+      "kind": "fauna",
+      "common": "Jaguarundi",
+      "original": "Herpailurus yagouaroundi",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "51:fauna:3",
+      "area": "Río Manduriacu",
+      "kind": "fauna",
+      "common": "Cuco hormiguero bandeado",
+      "original": "Neomorphus radiolosus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "51:fauna:4",
+      "area": "Río Manduriacu",
+      "kind": "fauna",
+      "common": "Rana de cristal de Manduriacu",
+      "original": "Nymphargus manduriacu",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "51:fauna:5",
+      "area": "Río Manduriacu",
+      "kind": "fauna",
+      "common": "Sapo andino de Tandayapa",
+      "original": "Rhaebo olallai",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "52:flora:0",
+      "area": "Vírgen del Rosario",
+      "kind": "flora",
+      "common": "Mini-orquídea de Jima",
+      "original": "Lepanthes juntanensis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "52:fauna:0",
+      "area": "Vírgen del Rosario",
+      "kind": "fauna",
+      "common": "Zamarrito gorgiturquesa",
+      "original": "Eriocnemis godini",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "52:fauna:1",
+      "area": "Vírgen del Rosario",
+      "kind": "fauna",
+      "common": "Rana marsupial del Azuay",
+      "original": "Gastrotheca litonedis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "52:fauna:2",
+      "area": "Vírgen del Rosario",
+      "kind": "fauna",
+      "common": "Tororoi leonado",
+      "original": "Grallaria squint",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": "No se confirmó el nombre. BioWeb reconoce Grallaria squamigera como tororoi ondulado, pero no coincide con el rótulo común del Atlas; no se sustituye."
+    },
+    {
+      "key": "52:fauna:3",
+      "area": "Vírgen del Rosario",
+      "kind": "fauna",
+      "common": "Zorrillo andino",
+      "original": "Conepatus semistriatus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "52:fauna:4",
+      "area": "Vírgen del Rosario",
+      "kind": "fauna",
+      "common": "Musaraña marsupial del Azuay",
+      "original": "Caenolestes caniventer",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "53:flora:0",
+      "area": "Cuyabeno",
+      "kind": "flora",
+      "common": "Guarango de agua",
+      "original": "Macrolobium spp.",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "53:fauna:0",
+      "area": "Cuyabeno",
+      "kind": "fauna",
+      "common": "Mono chorongo",
+      "original": "",
+      "status": "identificacion_pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "53:fauna:1",
+      "area": "Cuyabeno",
+      "kind": "fauna",
+      "common": "Huangana",
+      "original": "Tayassu pecari",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "53:fauna:2",
+      "area": "Cuyabeno",
+      "kind": "fauna",
+      "common": "Delfín rosado",
+      "original": "Inia geoffrensis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "53:fauna:3",
+      "area": "Cuyabeno",
+      "kind": "fauna",
+      "common": "Boa de la Amazonía",
+      "original": "",
+      "status": "identificacion_pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "53:fauna:4",
+      "area": "Cuyabeno",
+      "kind": "fauna",
+      "common": "Jaguar",
+      "original": "Panthera onca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "54:flora:0",
+      "area": "Chimborazo",
+      "kind": "flora",
+      "common": "Quishuar",
+      "original": "Buddleja incana",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "54:fauna:0",
+      "area": "Chimborazo",
+      "kind": "fauna",
+      "common": "Vicuña",
+      "original": "Lama vicugna",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "54:fauna:1",
+      "area": "Chimborazo",
+      "kind": "fauna",
+      "common": "Zorro andino",
+      "original": "Lycalopex culpaeus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "54:fauna:2",
+      "area": "Chimborazo",
+      "kind": "fauna",
+      "common": "Ciervo de cola blanca",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Odocoileus virginianus",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "54:fauna:3",
+      "area": "Chimborazo",
+      "kind": "fauna",
+      "common": "Cóndor andino",
+      "original": "Vultur gryphus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "54:fauna:4",
+      "area": "Chimborazo",
+      "kind": "fauna",
+      "common": "Colibrí del Chimborazo",
+      "original": "Oreotrochilus chimborazo",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "55:flora:0",
+      "area": "Manglares el Salado",
+      "kind": "flora",
+      "common": "Mangle blanco",
+      "original": "Laguncularia racemosa",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "55:flora:1",
+      "area": "Manglares el Salado",
+      "kind": "flora",
+      "common": "Mangle negro",
+      "original": "Avicennia germinans",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "55:flora:2",
+      "area": "Manglares el Salado",
+      "kind": "flora",
+      "common": "Mangle rojo",
+      "original": "Rhizophora mangle",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "55:fauna:0",
+      "area": "Manglares el Salado",
+      "kind": "fauna",
+      "common": "Nutria de río",
+      "original": "Lontra longicaudis",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "55:fauna:1",
+      "area": "Manglares el Salado",
+      "kind": "fauna",
+      "common": "Zorro cangrejero",
+      "original": "Cerdocyon thous",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "55:fauna:2",
+      "area": "Manglares el Salado",
+      "kind": "fauna",
+      "common": "Garza blanca",
+      "original": "Ardea alba",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "56:fauna:0",
+      "area": "Puntilla de Santa Elena",
+      "kind": "fauna",
+      "common": "Corales",
+      "original": "Pocillopora spp.",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "56:fauna:1",
+      "area": "Puntilla de Santa Elena",
+      "kind": "fauna",
+      "common": "Ballena jorobada",
+      "original": "Megaptera novaeangliae",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "56:fauna:2",
+      "area": "Puntilla de Santa Elena",
+      "kind": "fauna",
+      "common": "Lobos marinos",
+      "original": "Otaria flavescens",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "56:fauna:3",
+      "area": "Puntilla de Santa Elena",
+      "kind": "fauna",
+      "common": "Tortuga golfina",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Lepidochelys olivacea",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "56:fauna:4",
+      "area": "Puntilla de Santa Elena",
+      "kind": "fauna",
+      "common": "Pulpo",
+      "original": "Octopus vulgaris",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "56:fauna:5",
+      "area": "Puntilla de Santa Elena",
+      "kind": "fauna",
+      "common": "Tortuga verde",
+      "original": "Chelonia mydas",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "57:flora:0",
+      "area": "El Boliche",
+      "kind": "flora",
+      "common": "Mortiño",
+      "original": "Vaccinium floribundum",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "57:flora:1",
+      "area": "El Boliche",
+      "kind": "flora",
+      "common": "Pumamaqui",
+      "original": "Oreopanax ecuadorensis",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Oreopanax ecuadoriensis",
+      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen."
+    },
+    {
+      "key": "57:flora:2",
+      "area": "El Boliche",
+      "kind": "flora",
+      "common": "Sacha chocho",
+      "original": "Lupinus pubescens",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "57:fauna:0",
+      "area": "El Boliche",
+      "kind": "fauna",
+      "common": "Cervicabra",
+      "original": "Mazama rufina",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "57:fauna:1",
+      "area": "El Boliche",
+      "kind": "fauna",
+      "common": "Ciervo de cola blanca",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Odocoileus virginianus",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "57:fauna:2",
+      "area": "El Boliche",
+      "kind": "fauna",
+      "common": "Conejo andino",
+      "original": "Sylvilagus brasiliensis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "58:flora:0",
+      "area": "Parque Lago",
+      "kind": "flora",
+      "common": "Ceibo",
+      "original": "Ceiba trichistandra",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Ceiba trischistandra",
+      "nota": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas."
+    },
+    {
+      "key": "58:flora:1",
+      "area": "Parque Lago",
+      "kind": "flora",
+      "common": "Samán",
+      "original": "Samanea saman",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "58:fauna:0",
+      "area": "Parque Lago",
+      "kind": "fauna",
+      "common": "Nutria de río",
+      "original": "Lontra longicaudis",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "58:fauna:1",
+      "area": "Parque Lago",
+      "kind": "fauna",
+      "common": "Ciervo de cola blanca",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Odocoileus virginianus",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "58:fauna:2",
+      "area": "Parque Lago",
+      "kind": "fauna",
+      "common": "Águila pescadora",
+      "original": "Pandion haliaetus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "58:fauna:3",
+      "area": "Parque Lago",
+      "kind": "fauna",
+      "common": "Caimán de anteojos",
+      "original": "Caiman crocodilus fuscus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "59:flora:0",
+      "area": "Isla Santay",
+      "kind": "flora",
+      "common": "Mangle rojo",
+      "original": "Rhizophora mangle",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "59:fauna:0",
+      "area": "Isla Santay",
+      "kind": "fauna",
+      "common": "Nutria de río",
+      "original": "Lontra longicaudis",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "59:fauna:1",
+      "area": "Isla Santay",
+      "kind": "fauna",
+      "common": "Tigrillo",
+      "original": "Leopardus pardalis",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "59:fauna:2",
+      "area": "Isla Santay",
+      "kind": "fauna",
+      "common": "Perico caretirojo",
+      "original": "",
+      "status": "identificacion_pendiente",
+      "taxonReferencia": "Psittacara erythrogenys",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "59:fauna:3",
+      "area": "Isla Santay",
+      "kind": "fauna",
+      "common": "Sirirí ventrinegro",
+      "original": "Dendrocygna autumnalis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "59:fauna:4",
+      "area": "Isla Santay",
+      "kind": "fauna",
+      "common": "Cocodrilo de la Costa",
+      "original": "Crocodylus acutus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "60:flora:0",
+      "area": "Los Samanes",
+      "kind": "flora",
+      "common": "Samán",
+      "original": "Samanea saman",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "60:flora:1",
+      "area": "Los Samanes",
+      "kind": "flora",
+      "common": "Membrillo",
+      "original": "Cydonia oblonga",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "60:flora:2",
+      "area": "Los Samanes",
+      "kind": "flora",
+      "common": "Guayacán",
+      "original": "Handroanthus chrysanthus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "60:fauna:0",
+      "area": "Los Samanes",
+      "kind": "fauna",
+      "common": "Chachalaca cabecirrufa",
+      "original": "Ortalis erythroptera",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "60:fauna:1",
+      "area": "Los Samanes",
+      "kind": "fauna",
+      "common": "Tinamú cejiblanco",
+      "original": "Crypturellus transfasciatus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "60:fauna:2",
+      "area": "Los Samanes",
+      "kind": "fauna",
+      "common": "Carpintero olividorado",
+      "original": "Colaptes rubiginosus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "61:flora:0",
+      "area": "Playas de Villamil",
+      "kind": "flora",
+      "common": "Pata de cabra",
+      "original": "",
+      "status": "identificacion_pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "61:flora:1",
+      "area": "Playas de Villamil",
+      "kind": "flora",
+      "common": "Mangle rojo",
+      "original": "Rhizophora mangle",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "61:fauna:0",
+      "area": "Playas de Villamil",
+      "kind": "fauna",
+      "common": "Ballena jorobada",
+      "original": "Megaptera novaeangliae",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "61:fauna:1",
+      "area": "Playas de Villamil",
+      "kind": "fauna",
+      "common": "Pelícano",
+      "original": "Pelecanus occidentalis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "61:fauna:2",
+      "area": "Playas de Villamil",
+      "kind": "fauna",
+      "common": "Tortuga golfina",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Lepidochelys olivacea",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "61:fauna:3",
+      "area": "Playas de Villamil",
+      "kind": "fauna",
+      "common": "Lobo marino",
+      "original": "Otaria flavescens",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "62:fauna:0",
+      "area": "Quimsacocha",
+      "kind": "fauna",
+      "common": "Ciervo de cola blanca",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Odocoileus virginianus",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "62:fauna:1",
+      "area": "Quimsacocha",
+      "kind": "fauna",
+      "common": "Zorro andino",
+      "original": "Lycalopex culpaeus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "62:fauna:2",
+      "area": "Quimsacocha",
+      "kind": "fauna",
+      "common": "Caracara",
+      "original": "Phalcoboenus carunculatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "62:fauna:3",
+      "area": "Quimsacocha",
+      "kind": "fauna",
+      "common": "Jambato verde",
+      "original": "Atelopus bomolochos",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "62:fauna:4",
+      "area": "Quimsacocha",
+      "kind": "fauna",
+      "common": "Puercoespín quichua",
+      "original": "Coendou quichua",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "62:fauna:5",
+      "area": "Quimsacocha",
+      "kind": "fauna",
+      "common": "Lobo de páramo",
+      "original": "Lycalopex culpaeus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "64:fauna:0",
+      "area": "Isla Santa Clara",
+      "kind": "fauna",
+      "common": "Concha Spondylus",
+      "original": "Spondylus crassisquama",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "64:fauna:1",
+      "area": "Isla Santa Clara",
+      "kind": "fauna",
+      "common": "Lobo marino",
+      "original": "Otaria flavescens",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "64:fauna:2",
+      "area": "Isla Santa Clara",
+      "kind": "fauna",
+      "common": "Tiburón ballena",
+      "original": "Rhincodon typus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "64:fauna:3",
+      "area": "Isla Santa Clara",
+      "kind": "fauna",
+      "common": "Ballena jorobada",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Megaptera novaeangliae",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "64:fauna:4",
+      "area": "Isla Santa Clara",
+      "kind": "fauna",
+      "common": "Delfín nariz de botella",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Tursiops truncatus",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "64:fauna:5",
+      "area": "Isla Santa Clara",
+      "kind": "fauna",
+      "common": "Fragata magnífica",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Fregata magnificens",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "65:fauna:0",
+      "area": "Galera San Francisco",
+      "kind": "fauna",
+      "common": "Concha Spondylus",
+      "original": "Spondylus crassisquama",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "65:fauna:1",
+      "area": "Galera San Francisco",
+      "kind": "fauna",
+      "common": "Ballena jorobada",
+      "original": "Megaptera novaeangliae",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "65:fauna:2",
+      "area": "Galera San Francisco",
+      "kind": "fauna",
+      "common": "Tortuga laúd",
+      "original": "Dermochelys coriacea",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "65:fauna:3",
+      "area": "Galera San Francisco",
+      "kind": "fauna",
+      "common": "Tortuga golfina",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Lepidochelys olivacea",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "65:fauna:4",
+      "area": "Galera San Francisco",
+      "kind": "fauna",
+      "common": "Tortuga verde",
+      "original": "Chelonia mydas",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "65:fauna:5",
+      "area": "Galera San Francisco",
+      "kind": "fauna",
+      "common": "Tortuga carey",
+      "original": "Eretmochelys imbricata",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "66:fauna:0",
+      "area": "El Pelado",
+      "kind": "fauna",
+      "common": "Mantaraya oceánica",
+      "original": "Mobula birostris",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "66:fauna:1",
+      "area": "El Pelado",
+      "kind": "fauna",
+      "common": "Ballena jorobada",
+      "original": "Megaptera novaeangliae",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "66:fauna:2",
+      "area": "El Pelado",
+      "kind": "fauna",
+      "common": "Tortuga golfina",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Lepidochelys olivacea",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "66:fauna:3",
+      "area": "El Pelado",
+      "kind": "fauna",
+      "common": "Piquero de patas azules",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Sula nebouxii",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "66:fauna:4",
+      "area": "El Pelado",
+      "kind": "fauna",
+      "common": "Pulpo",
+      "original": "Octopus vulgaris",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "66:fauna:5",
+      "area": "El Pelado",
+      "kind": "fauna",
+      "common": "Tortuga carey",
+      "original": "Eretmochelys imbricata",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "67:fauna:0",
+      "area": "Cantagallo - Machalilla",
+      "kind": "fauna",
+      "common": "Mantaraya oceánica",
+      "original": "Mobula birostris",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "67:fauna:1",
+      "area": "Cantagallo - Machalilla",
+      "kind": "fauna",
+      "common": "Ballena jorobada",
+      "original": "Megaptera novaeangliae",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "67:fauna:2",
+      "area": "Cantagallo - Machalilla",
+      "kind": "fauna",
+      "common": "Piquero de patas azules",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Sula nebouxii",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "67:fauna:3",
+      "area": "Cantagallo - Machalilla",
+      "kind": "fauna",
+      "common": "Piquero de Nazca",
+      "original": "Sula granti",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "67:fauna:4",
+      "area": "Cantagallo - Machalilla",
+      "kind": "fauna",
+      "common": "Tortuga golfina",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Lepidochelys olivacea",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "67:fauna:5",
+      "area": "Cantagallo - Machalilla",
+      "kind": "fauna",
+      "common": "Tortuga carey",
+      "original": "Eretmochelys imbricata",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "68:fauna:0",
+      "area": "Bajo Copé",
+      "kind": "fauna",
+      "common": "Pulpo",
+      "original": "Octopus vulgaris",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "68:fauna:1",
+      "area": "Bajo Copé",
+      "kind": "fauna",
+      "common": "Mantaraya oceánica",
+      "original": "Mobula birostris",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "68:fauna:2",
+      "area": "Bajo Copé",
+      "kind": "fauna",
+      "common": "Delfín nariz de botella",
+      "original": "Tursiops truncatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "68:fauna:3",
+      "area": "Bajo Copé",
+      "kind": "fauna",
+      "common": "Ballena jorobada",
+      "original": "Megaptera novaeangliae",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "68:fauna:4",
+      "area": "Bajo Copé",
+      "kind": "fauna",
+      "common": "Tiburón ballena",
+      "original": "Rhincodon typus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "68:fauna:5",
+      "area": "Bajo Copé",
+      "kind": "fauna",
+      "common": "Tortuga verde",
+      "original": "Chelonia mydas",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "69:fauna:0",
+      "area": "Puerto Cabuyal - Punta San Clemente",
+      "kind": "fauna",
+      "common": "Tiburón tigre",
+      "original": "Galeocerdo cuvier",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "69:fauna:1",
+      "area": "Puerto Cabuyal - Punta San Clemente",
+      "kind": "fauna",
+      "common": "Tiburón martillo festoneado",
+      "original": "Sphyrna lewini",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "69:fauna:2",
+      "area": "Puerto Cabuyal - Punta San Clemente",
+      "kind": "fauna",
+      "common": "Ballena jorobada",
+      "original": "Megaptera novaeangliae",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "69:fauna:3",
+      "area": "Puerto Cabuyal - Punta San Clemente",
+      "kind": "fauna",
+      "common": "Tiburón ballena",
+      "original": "Rhincodon typus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "69:fauna:4",
+      "area": "Puerto Cabuyal - Punta San Clemente",
+      "kind": "fauna",
+      "common": "Tortuga laúd",
+      "original": "Dermochelys coriacea",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "69:fauna:5",
+      "area": "Puerto Cabuyal - Punta San Clemente",
+      "kind": "fauna",
+      "common": "Tortuga golfina",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Lepidochelys olivacea",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "71:flora:0",
+      "area": "Manglares Churute",
+      "kind": "flora",
+      "common": "Mangle rojo",
+      "original": "Rhizophora mangle",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "71:fauna:0",
+      "area": "Manglares Churute",
+      "kind": "fauna",
+      "common": "Canclón",
+      "original": "Anhima cornuta",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "71:fauna:1",
+      "area": "Manglares Churute",
+      "kind": "fauna",
+      "common": "Murciélago fraternal",
+      "original": "Artibeus fraterculus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "71:fauna:2",
+      "area": "Manglares Churute",
+      "kind": "fauna",
+      "common": "Mono aullador de manto dorado",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Alouatta palliata",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "71:fauna:3",
+      "area": "Manglares Churute",
+      "kind": "fauna",
+      "common": "Cuchucho",
+      "original": "Nasua nasua",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "71:fauna:4",
+      "area": "Manglares Churute",
+      "kind": "fauna",
+      "common": "Osito lavador",
+      "original": "Procyon cancrivorus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "72:flora:0",
+      "area": "El Ángel",
+      "kind": "flora",
+      "common": "Frailejones",
+      "original": "Espeletia pycnophylla",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "72:flora:1",
+      "area": "El Ángel",
+      "kind": "flora",
+      "common": "Polylepis",
+      "original": "Polylepis incana",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "72:fauna:0",
+      "area": "El Ángel",
+      "kind": "fauna",
+      "common": "Ciervo de cola blanca",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Odocoileus virginianus",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "72:fauna:1",
+      "area": "El Ángel",
+      "kind": "fauna",
+      "common": "Puma",
+      "original": "Puma concolor",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "72:fauna:2",
+      "area": "El Ángel",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "72:fauna:3",
+      "area": "El Ángel",
+      "kind": "fauna",
+      "common": "Curiquingue",
+      "original": "Phalcoboenus carunculatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "73:flora:0",
+      "area": "Los Ilinizas",
+      "kind": "flora",
+      "common": "Cedro de montaña",
+      "original": "Cedrela montana",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "73:fauna:0",
+      "area": "Los Ilinizas",
+      "kind": "fauna",
+      "common": "Ciervo de cola blanca",
+      "original": "Odocoileus virginianus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "73:fauna:1",
+      "area": "Los Ilinizas",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "73:fauna:2",
+      "area": "Los Ilinizas",
+      "kind": "fauna",
+      "common": "Zorro andino",
+      "original": "Lycalopex culpaeus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "73:fauna:3",
+      "area": "Los Ilinizas",
+      "kind": "fauna",
+      "common": "Cervicabra",
+      "original": "Mazama rufina",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "73:fauna:4",
+      "area": "Los Ilinizas",
+      "kind": "fauna",
+      "common": "Cóndor andino",
+      "original": "Vultur gryphus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "74:flora:0",
+      "area": "Mache Chindul",
+      "kind": "flora",
+      "common": "Guayacán",
+      "original": "Handroanthus chrysanthus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "74:flora:1",
+      "area": "Mache Chindul",
+      "kind": "flora",
+      "common": "Cedro",
+      "original": "Cedrela odorata",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "74:flora:2",
+      "area": "Mache Chindul",
+      "kind": "flora",
+      "common": "Ceibo",
+      "original": "Ceiba trichistandra",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Ceiba trischistandra",
+      "nota": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas."
+    },
+    {
+      "key": "74:fauna:0",
+      "area": "Mache Chindul",
+      "kind": "fauna",
+      "common": "Mono aullador de manto dorado",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Alouatta palliata",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "74:fauna:1",
+      "area": "Mache Chindul",
+      "kind": "fauna",
+      "common": "Mono araña de cabeza marrón",
+      "original": "Ateles fusciceps",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "74:fauna:2",
+      "area": "Mache Chindul",
+      "kind": "fauna",
+      "common": "Pájaro paraguas de barbilla larga",
+      "original": "Cephalopterus penduliger",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "75:flora:0",
+      "area": "Manglares Cayapas Mataje",
+      "kind": "flora",
+      "common": "Sande",
+      "original": "Brosimum utile",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "75:flora:1",
+      "area": "Manglares Cayapas Mataje",
+      "kind": "flora",
+      "common": "Mangle rojo",
+      "original": "Rhizophora mangle",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "75:flora:2",
+      "area": "Manglares Cayapas Mataje",
+      "kind": "flora",
+      "common": "Mangle negro",
+      "original": "Avicennia germinans",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "75:fauna:0",
+      "area": "Manglares Cayapas Mataje",
+      "kind": "fauna",
+      "common": "Tigrillo",
+      "original": "Leopardus pardalis",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "75:fauna:1",
+      "area": "Manglares Cayapas Mataje",
+      "kind": "fauna",
+      "common": "Nutria de río",
+      "original": "Lontra longicaudis",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "75:fauna:2",
+      "area": "Manglares Cayapas Mataje",
+      "kind": "fauna",
+      "common": "Cangrejo azul",
+      "original": "Cardisoma crassum",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "76:flora:0",
+      "area": "Arenillas",
+      "kind": "flora",
+      "common": "Fernansánchez",
+      "original": "Triplaris cumingiana",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "76:flora:1",
+      "area": "Arenillas",
+      "kind": "flora",
+      "common": "Palo santo",
+      "original": "Bursera graveolens",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "76:flora:2",
+      "area": "Arenillas",
+      "kind": "flora",
+      "common": "Ceibo",
+      "original": "Ceiba trichistandra",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Ceiba trischistandra",
+      "nota": "Grafía aceptada por Kew. Se conserva el rótulo original del Atlas."
+    },
+    {
+      "key": "76:fauna:0",
+      "area": "Arenillas",
+      "kind": "fauna",
+      "common": "Orito de mejillas rojas",
+      "original": "Pyrrhura albifrons",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": "No se confirmó este nombre para Arenillas. La lista de aves de la KBA identifica Brotogeris pyrrhoptera entre sus especies relevantes; esto no permite reidentificar el registro original."
+    },
+    {
+      "key": "76:fauna:1",
+      "area": "Arenillas",
+      "kind": "fauna",
+      "common": "Gavilán acanelado",
+      "original": "Parabuteo unicinctus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "76:fauna:2",
+      "area": "Arenillas",
+      "kind": "fauna",
+      "common": "Tigrillo",
+      "original": "Leopardus pardalis",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "77:flora:0",
+      "area": "Cofán Bermejo",
+      "kind": "flora",
+      "common": "Pambil",
+      "original": "Iriartea deltoidea",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "77:flora:1",
+      "area": "Cofán Bermejo",
+      "kind": "flora",
+      "common": "Chuncho",
+      "original": "Cedrelinga cateniformis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "77:flora:2",
+      "area": "Cofán Bermejo",
+      "kind": "flora",
+      "common": "Copal",
+      "original": "Protium",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "77:fauna:0",
+      "area": "Cofán Bermejo",
+      "kind": "fauna",
+      "common": "Tapir andino",
+      "original": "Tapirus pinchaque",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "77:fauna:1",
+      "area": "Cofán Bermejo",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "77:fauna:2",
+      "area": "Cofán Bermejo",
+      "kind": "fauna",
+      "common": "Jaguar",
+      "original": "Panthera onca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "78:flora:0",
+      "area": "Limoncocha",
+      "kind": "flora",
+      "common": "Ceibo gigante",
+      "original": "Ceiba pentandra",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "78:fauna:0",
+      "area": "Limoncocha",
+      "kind": "fauna",
+      "common": "Mono ardilla",
+      "original": "Saimiri sciureus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "78:fauna:1",
+      "area": "Limoncocha",
+      "kind": "fauna",
+      "common": "Tortuga charapa",
+      "original": "Podocnemis unifilis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "78:fauna:2",
+      "area": "Limoncocha",
+      "kind": "fauna",
+      "common": "Caimán negro",
+      "original": "Melanosuchus niger",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "78:fauna:3",
+      "area": "Limoncocha",
+      "kind": "fauna",
+      "common": "Hoatzín",
+      "original": "Opisthocomus hoazin",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "78:fauna:4",
+      "area": "Limoncocha",
+      "kind": "fauna",
+      "common": "Águila arpía",
+      "original": "Harpia harpyja",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "79:flora:0",
+      "area": "El Cóndor",
+      "kind": "flora",
+      "common": "Planta carnívora",
+      "original": "Drosera spp.",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "79:fauna:0",
+      "area": "El Cóndor",
+      "kind": "fauna",
+      "common": "Rana nodriza del Cóndor",
+      "original": "Hyloxalus jacobuspetersi",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "79:fauna:1",
+      "area": "El Cóndor",
+      "kind": "fauna",
+      "common": "Perico de pecho blanco",
+      "original": "Pyrrhura albipectus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "79:fauna:2",
+      "area": "El Cóndor",
+      "kind": "fauna",
+      "common": "Vampiro común",
+      "original": "Desmodus rotundus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "79:fauna:3",
+      "area": "El Cóndor",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "79:fauna:4",
+      "area": "El Cóndor",
+      "kind": "fauna",
+      "common": "Jaguar",
+      "original": "Panthera onca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "80:flora:0",
+      "area": "El Quimi",
+      "kind": "flora",
+      "common": "Drosera Cóndor (planta carnívora)",
+      "original": "",
+      "status": "identificacion_pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "80:flora:1",
+      "area": "El Quimi",
+      "kind": "flora",
+      "common": "Romerillo macho",
+      "original": "Podocarpus oleifolius",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "80:fauna:0",
+      "area": "El Quimi",
+      "kind": "fauna",
+      "common": "Murciélago frutero plateado",
+      "original": "Artibeus glaucus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "80:fauna:1",
+      "area": "El Quimi",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "80:fauna:2",
+      "area": "El Quimi",
+      "kind": "fauna",
+      "common": "Jaguar",
+      "original": "Panthera onca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "80:fauna:3",
+      "area": "El Quimi",
+      "kind": "fauna",
+      "common": "Puma",
+      "original": "Puma concolor",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "81:flora:0",
+      "area": "Cerro Plateado",
+      "kind": "flora",
+      "common": "Bambú enano",
+      "original": "Neurolepis asymmetrica",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "81:fauna:0",
+      "area": "Cerro Plateado",
+      "kind": "fauna",
+      "common": "Colibrí solángel real",
+      "original": "Heliangelus regalis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "81:fauna:1",
+      "area": "Cerro Plateado",
+      "kind": "fauna",
+      "common": "Colibrí lucero",
+      "original": "Heliangelus micraster",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "81:fauna:2",
+      "area": "Cerro Plateado",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "81:fauna:3",
+      "area": "Cerro Plateado",
+      "kind": "fauna",
+      "common": "Jaguar",
+      "original": "Panthera onca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "81:fauna:4",
+      "area": "Cerro Plateado",
+      "kind": "fauna",
+      "common": "Rana torrente del Cóndor",
+      "original": "Hyloscirtus condor",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "82:flora:0",
+      "area": "Colonso Chalupas",
+      "kind": "flora",
+      "common": "Pambil",
+      "original": "Iriartea deltoidea",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "82:flora:1",
+      "area": "Colonso Chalupas",
+      "kind": "flora",
+      "common": "Canelo negro",
+      "original": "Ocotea floribunda",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "82:flora:2",
+      "area": "Colonso Chalupas",
+      "kind": "flora",
+      "common": "Ceibo gigante",
+      "original": "Ceiba pentandra",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "82:fauna:0",
+      "area": "Colonso Chalupas",
+      "kind": "fauna",
+      "common": "Mono lanudo",
+      "original": "Lagothrix lagothricha",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "82:fauna:1",
+      "area": "Colonso Chalupas",
+      "kind": "fauna",
+      "common": "Águila arpía",
+      "original": "Harpia harpyja",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "82:fauna:2",
+      "area": "Colonso Chalupas",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "83:flora:0",
+      "area": "Pululahua",
+      "kind": "flora",
+      "common": "Orquídea del cráter",
+      "original": "Pleurothallis truncata",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "83:flora:1",
+      "area": "Pululahua",
+      "kind": "flora",
+      "common": "Aliso",
+      "original": "Alnus acuminata",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "83:flora:2",
+      "area": "Pululahua",
+      "kind": "flora",
+      "common": "Pumamaqui",
+      "original": "Oreopanax ecuadorensis",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Oreopanax ecuadoriensis",
+      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen."
+    },
+    {
+      "key": "83:fauna:0",
+      "area": "Pululahua",
+      "kind": "fauna",
+      "common": "Cervicabra",
+      "original": "Mazama rufina",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "83:fauna:1",
+      "area": "Pululahua",
+      "kind": "fauna",
+      "common": "Zorro andino",
+      "original": "Lycalopex culpaeus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "83:fauna:2",
+      "area": "Pululahua",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "84:flora:0",
+      "area": "Cordillera Oriental del Carchi",
+      "kind": "flora",
+      "common": "Frailejones",
+      "original": "Espeletia pycnophylla",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "84:flora:1",
+      "area": "Cordillera Oriental del Carchi",
+      "kind": "flora",
+      "common": "Chuquiragua",
+      "original": "Chuquiraga jussieui",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "84:flora:2",
+      "area": "Cordillera Oriental del Carchi",
+      "kind": "flora",
+      "common": "Guandera",
+      "original": "Clusia flavoflora",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "84:fauna:0",
+      "area": "Cordillera Oriental del Carchi",
+      "kind": "fauna",
+      "common": "Tapir andino",
+      "original": "Tapirus pinchaque",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "84:fauna:1",
+      "area": "Cordillera Oriental del Carchi",
+      "kind": "fauna",
+      "common": "Zorro andino",
+      "original": "Lycalopex culpaeus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "84:fauna:2",
+      "area": "Cordillera Oriental del Carchi",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "85:flora:0",
+      "area": "Yacuambi",
+      "kind": "flora",
+      "common": "Romerillo",
+      "original": "Podocarpus oleifolius",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "85:flora:1",
+      "area": "Yacuambi",
+      "kind": "flora",
+      "common": "Yumbingue",
+      "original": "Tococa guianensis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "85:fauna:0",
+      "area": "Yacuambi",
+      "kind": "fauna",
+      "common": "Cutín silvador",
+      "original": "Pristimantis phoxocephalus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "85:fauna:1",
+      "area": "Yacuambi",
+      "kind": "fauna",
+      "common": "Tapir andino",
+      "original": "Tapirus pinchaque",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "85:fauna:2",
+      "area": "Yacuambi",
+      "kind": "fauna",
+      "common": "Tucán andino pechigrís",
+      "original": "Andigena hypoglauca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "85:fauna:3",
+      "area": "Yacuambi",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "86:flora:0",
+      "area": "Mazán",
+      "kind": "flora",
+      "common": "Sarar",
+      "original": "Weinmannia fagaroides",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "86:flora:1",
+      "area": "Mazán",
+      "kind": "flora",
+      "common": "Pumamaqui",
+      "original": "Oreopanax ecuadorensis",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Oreopanax ecuadoriensis",
+      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen."
+    },
+    {
+      "key": "86:flora:2",
+      "area": "Mazán",
+      "kind": "flora",
+      "common": "Chuquiragua",
+      "original": "Chuquiraga jussieui",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "86:fauna:0",
+      "area": "Mazán",
+      "kind": "fauna",
+      "common": "Curiquingue",
+      "original": "Phalcoboenus carunculatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "86:fauna:1",
+      "area": "Mazán",
+      "kind": "fauna",
+      "common": "Zorro andino",
+      "original": "Lycalopex culpaeus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "86:fauna:2",
+      "area": "Mazán",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "87:flora:0",
+      "area": "Taita Imbabura",
+      "kind": "flora",
+      "common": "Yagual",
+      "original": "Polylepis reticulata",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "87:flora:1",
+      "area": "Taita Imbabura",
+      "kind": "flora",
+      "common": "Achupalla",
+      "original": "Puya hamata",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "87:flora:2",
+      "area": "Taita Imbabura",
+      "kind": "flora",
+      "common": "Chilca",
+      "original": "Baccharis latifolia",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "87:fauna:0",
+      "area": "Taita Imbabura",
+      "kind": "fauna",
+      "common": "Cóndor andino",
+      "original": "Vultur gryphus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "87:fauna:1",
+      "area": "Taita Imbabura",
+      "kind": "fauna",
+      "common": "Rana cutín del Imbabura",
+      "original": "Pristimantis imbaburae",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "87:fauna:2",
+      "area": "Taita Imbabura",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "88:flora:0",
+      "area": "Curiquingue Gallocantana",
+      "kind": "flora",
+      "common": "Yagual",
+      "original": "Polylepis reticulata",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "88:flora:1",
+      "area": "Curiquingue Gallocantana",
+      "kind": "flora",
+      "common": "Chuquiragua",
+      "original": "Chuquiraga jussieui",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "88:fauna:0",
+      "area": "Curiquingue Gallocantana",
+      "kind": "fauna",
+      "common": "Tucán andino pechigrís",
+      "original": "Andigena hypoglauca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "88:fauna:1",
+      "area": "Curiquingue Gallocantana",
+      "kind": "fauna",
+      "common": "Puercoespín quichua",
+      "original": "Coendou quichua",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "88:fauna:2",
+      "area": "Curiquingue Gallocantana",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "88:fauna:3",
+      "area": "Curiquingue Gallocantana",
+      "kind": "fauna",
+      "common": "Puma",
+      "original": "Puma concolor",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "89:flora:0",
+      "area": "Siete Iglesias",
+      "kind": "flora",
+      "common": "Cedro de montaña",
+      "original": "Cedrela montana",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "89:fauna:0",
+      "area": "Siete Iglesias",
+      "kind": "fauna",
+      "common": "Gallo de la peña andino",
+      "original": "Rupicola peruvianus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "89:fauna:1",
+      "area": "Siete Iglesias",
+      "kind": "fauna",
+      "common": "Tapir andino",
+      "original": "Tapirus pinchaque",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "89:fauna:2",
+      "area": "Siete Iglesias",
+      "kind": "fauna",
+      "common": "Colibrí pico de espada",
+      "original": "Ensifera ensifera",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "89:fauna:3",
+      "area": "Siete Iglesias",
+      "kind": "fauna",
+      "common": "Puercoespín quichua",
+      "original": "Coendou quichua",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "89:fauna:4",
+      "area": "Siete Iglesias",
+      "kind": "fauna",
+      "common": "Águila andina",
+      "original": "Spizaetus isidori",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "90:flora:0",
+      "area": "La Bonita",
+      "kind": "flora",
+      "common": "Cedro de montaña",
+      "original": "Cedrela montana",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "90:fauna:0",
+      "area": "La Bonita",
+      "kind": "fauna",
+      "common": "Zamarrito pechiblanco",
+      "original": "Eriocnemis alinae",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "90:fauna:1",
+      "area": "La Bonita",
+      "kind": "fauna",
+      "common": "Picoespina arcoíris",
+      "original": "Chalcostigma herrani",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "90:fauna:2",
+      "area": "La Bonita",
+      "kind": "fauna",
+      "common": "Tángara de montaña de pecho negro",
+      "original": "Buthraupis eximia",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "90:fauna:3",
+      "area": "La Bonita",
+      "kind": "fauna",
+      "common": "Puma",
+      "original": "Puma concolor",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "90:fauna:4",
+      "area": "La Bonita",
+      "kind": "fauna",
+      "common": "Nutria de río",
+      "original": "Lontra longicaudis",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "91:flora:0",
+      "area": "Tambillo",
+      "kind": "flora",
+      "common": "Pumamaqui",
+      "original": "Oreopanax ecuadorensis",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Oreopanax ecuadoriensis",
+      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen."
+    },
+    {
+      "key": "91:flora:1",
+      "area": "Tambillo",
+      "kind": "flora",
+      "common": "Yagual",
+      "original": "Polylepis reticulata",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "91:flora:2",
+      "area": "Tambillo",
+      "kind": "flora",
+      "common": "Orquídeas de altura",
+      "original": "Pleurothallis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "91:fauna:0",
+      "area": "Tambillo",
+      "kind": "fauna",
+      "common": "Tapir andino",
+      "original": "Tapirus pinchaque",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "91:fauna:1",
+      "area": "Tambillo",
+      "kind": "fauna",
+      "common": "Colibrí picoespada",
+      "original": "Ensifera ensifera",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "91:fauna:2",
+      "area": "Tambillo",
+      "kind": "fauna",
+      "common": "Curiquingue",
+      "original": "Phalcoboenus carunculatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "92:fauna:0",
+      "area": "Marcos Perez de Castilla",
+      "kind": "fauna",
+      "common": "Cutín Tik Tik",
+      "original": "Pristimantis tikbit",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "92:fauna:1",
+      "area": "Marcos Perez de Castilla",
+      "kind": "fauna",
+      "common": "Rana marsupial del Azuay",
+      "original": "Gastrotheca litonedis",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "92:fauna:2",
+      "area": "Marcos Perez de Castilla",
+      "kind": "fauna",
+      "common": "Pava andina",
+      "original": "Penelope montagnii",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "92:fauna:3",
+      "area": "Marcos Perez de Castilla",
+      "kind": "fauna",
+      "common": "Colibrí pico de espada",
+      "original": "Ensifera ensifera",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "92:fauna:4",
+      "area": "Marcos Perez de Castilla",
+      "kind": "fauna",
+      "common": "Zorrillo andino",
+      "original": "Conepatus semistriatus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "92:fauna:5",
+      "area": "Marcos Perez de Castilla",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "93:flora:0",
+      "area": "Tiwi Nunka",
+      "kind": "flora",
+      "common": "Chonta",
+      "original": "Bactris gasipaes",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "93:fauna:0",
+      "area": "Tiwi Nunka",
+      "kind": "fauna",
+      "common": "Rana de cristal de María Elena",
+      "original": "Chimerella mariaelenae",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "93:fauna:1",
+      "area": "Tiwi Nunka",
+      "kind": "fauna",
+      "common": "Tapir amazónico",
+      "original": "Tapirus terrestris",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "93:fauna:2",
+      "area": "Tiwi Nunka",
+      "kind": "fauna",
+      "common": "Cuchucho",
+      "original": "Nasua nasua",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "93:fauna:3",
+      "area": "Tiwi Nunka",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "93:fauna:4",
+      "area": "Tiwi Nunka",
+      "kind": "fauna",
+      "common": "Puma",
+      "original": "Puma concolor",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "94:fauna:0",
+      "area": "Neblina Piedra",
+      "kind": "fauna",
+      "common": "Olinguito",
+      "original": "Bassaricyon neblina",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "94:fauna:1",
+      "area": "Neblina Piedra",
+      "kind": "fauna",
+      "common": "Águila andina",
+      "original": "Spizaetus isidori",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "94:fauna:2",
+      "area": "Neblina Piedra",
+      "kind": "fauna",
+      "common": "Estrellita de Esmeraldas",
+      "original": "Chaetocercus berlepschi",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "94:fauna:3",
+      "area": "Neblina Piedra",
+      "kind": "fauna",
+      "common": "Tigrillo",
+      "original": "Leopardus pardalis",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "94:fauna:4",
+      "area": "Neblina Piedra",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "94:fauna:5",
+      "area": "Neblina Piedra",
+      "kind": "fauna",
+      "common": "Tucán andino pechigrís",
+      "original": "Andigena hypoglauca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "95:flora:0",
+      "area": "Neblina Sur",
+      "kind": "flora",
+      "common": "Aliso",
+      "original": "Alnus acuminata",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "95:flora:1",
+      "area": "Neblina Sur",
+      "kind": "flora",
+      "common": "Pumamaqui",
+      "original": "Oreopanax ecuadorensis",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Oreopanax ecuadoriensis",
+      "nota": "Grafía aceptada por Kew. Se conserva el nombre original de la fuente; no se reidentifica la imagen."
+    },
+    {
+      "key": "95:fauna:0",
+      "area": "Neblina Sur",
+      "kind": "fauna",
+      "common": "Tigrillo",
+      "original": "Leopardus pardalis",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "95:fauna:1",
+      "area": "Neblina Sur",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "95:fauna:2",
+      "area": "Neblina Sur",
+      "kind": "fauna",
+      "common": "Tucán andino pechigrís",
+      "original": "Andigena hypoglauca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "95:fauna:3",
+      "area": "Neblina Sur",
+      "kind": "fauna",
+      "common": "Águila andina",
+      "original": "Spizaetus isidori",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "96:flora:0",
+      "area": "Candelaria",
+      "kind": "flora",
+      "common": "Orquídea",
+      "original": "Teagueya spp.",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "96:flora:1",
+      "area": "Candelaria",
+      "kind": "flora",
+      "common": "Sangre de drago",
+      "original": "Croton lechleri",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "96:fauna:0",
+      "area": "Candelaria",
+      "kind": "fauna",
+      "common": "Águila andina",
+      "original": "Spizaetus isidori",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "96:fauna:1",
+      "area": "Candelaria",
+      "kind": "fauna",
+      "common": "Estrella de garganta azul",
+      "original": "Oreotrochilus cyanolaemus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "96:fauna:2",
+      "area": "Candelaria",
+      "kind": "fauna",
+      "common": "Puma",
+      "original": "Puma concolor",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "96:fauna:3",
+      "area": "Candelaria",
+      "kind": "fauna",
+      "common": "Cutín de la Candelaria",
+      "original": "Pristimantis bellae",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "97:fauna:0",
+      "area": "Neblina Norte",
+      "kind": "fauna",
+      "common": "Oso andino",
+      "original": "Tremarctos ornatus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "97:fauna:1",
+      "area": "Neblina Norte",
+      "kind": "fauna",
+      "common": "Cóndor andino",
+      "original": "Vultur gryphus",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "97:fauna:2",
+      "area": "Neblina Norte",
+      "kind": "fauna",
+      "common": "Águila andina",
+      "original": "Spizaetus isidori",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "97:fauna:3",
+      "area": "Neblina Norte",
+      "kind": "fauna",
+      "common": "Tigrillo",
+      "original": "Leopardus pardalis",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "97:fauna:4",
+      "area": "Neblina Norte",
+      "kind": "fauna",
+      "common": "Tucán andino pechigrís",
+      "original": "Andigena hypoglauca",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "97:fauna:5",
+      "area": "Neblina Norte",
+      "kind": "fauna",
+      "common": "Tapir andino",
+      "original": "Tapirus pinchaque",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "98:flora:0",
+      "area": "Cazaderos",
+      "kind": "flora",
+      "common": "Guayacán",
+      "original": "Tabebuia billbergii",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "98:fauna:0",
+      "area": "Cazaderos",
+      "kind": "fauna",
+      "common": "Perico cachetirojo",
+      "original": "Psittacara erythrogenys",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "98:fauna:1",
+      "area": "Cazaderos",
+      "kind": "fauna",
+      "common": "Mono aullador de manto dorado",
+      "original": "",
+      "status": "referencia_bibliografica",
+      "taxonReferencia": "Alouatta palliata",
+      "nota": "Correspondencia bibliográfica del rótulo original; no confirma el ejemplar, la fotografía ni la ocurrencia en el área."
+    },
+    {
+      "key": "98:fauna:2",
+      "area": "Cazaderos",
+      "kind": "fauna",
+      "common": "Perico macareño",
+      "original": "Brotogeris pyrrhoptera",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "98:fauna:3",
+      "area": "Cazaderos",
+      "kind": "fauna",
+      "common": "Cocodrilo de la Costa",
+      "original": "Crocodylus acutus",
+      "status": "pendiente",
+      "taxonReferencia": null,
+      "nota": null
+    },
+    {
+      "key": "98:fauna:4",
+      "area": "Cazaderos",
+      "kind": "fauna",
+      "common": "Tigrillo",
+      "original": "Leopardus pardalis",
+      "status": "sintesis_local",
+      "taxonReferencia": null,
+      "nota": null
+    }
+  ]
+}

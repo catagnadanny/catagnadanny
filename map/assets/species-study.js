@@ -561,5 +561,524 @@ window.BIOSIG_SPECIES_STUDY = {
         "https://doi.org/10.47230/ra.v8i2.145"
       ]
     ]
+  },
+  "Oreopanax ecuadoriensis": {
+    "family": "Araliaceae",
+    "description": "Árbol del género Oreopanax. Kew acepta la grafía Oreopanax ecuadoriensis Seem.; no debe confundirse el nombre vernáculo pumamaqui con una identificación diagnóstica.",
+    "habitat": "Bioma tropical húmedo según Kew.",
+    "distribution": "Nativo de Ecuador; la distribución nacional no demuestra presencia actual en cada área.",
+    "role": "Es un componente arbóreo del ecosistema. No se dispone de una referencia específica sobre interacciones ecológicas para esta ficha.",
+    "conservation": "Kew enlaza una evaluación UICN LC; su predicción de riesgo de extinción de 2024 es distinta de una evaluación de Lista Roja. Consultar fecha y ámbito de la evaluación.",
+    "sources": [
+      [
+        "Kew Science · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/91189-1/general-information"
+      ],
+      [
+        "UICN · evaluación enlazada por Kew",
+        "https://www.iucnredlist.org/species/43027/10771295"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Ceiba trischistandra": {
+    "family": "Malvaceae",
+    "description": "Árbol del género Ceiba; el nombre aceptado en Kew se escribe Ceiba trischistandra (A.Gray) Bakh.",
+    "habitat": "Kew indica como bioma principal el tropical húmedo; esta clasificación general no describe por sí sola el microhábitat local.",
+    "distribution": "Occidente de Ecuador y noroccidente de Perú.",
+    "role": "Componente arbóreo de la vegetación; interacciones específicas pendientes de fuente.",
+    "conservation": "Kew recoge una predicción de riesgo de amenaza de 2024; no equivale a una categoría formal de UICN.",
+    "sources": [
+      [
+        "Kew Science · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/51087-2/general-information"
+      ],
+      [
+        "Kew · taxonomía y distribución",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:51087-2"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Handroanthus chrysanthus": {
+    "family": "Bignoniaceae",
+    "description": "Árbol conocido como guayacán; Kew acepta este nombre y registra Tabebuia chrysantha como sinónimo.",
+    "habitat": "Bioma tropical húmedo según Kew; puede ocupar distintos ambientes dentro de su distribución.",
+    "distribution": "Nativo desde México hasta Perú, con presencia nativa en Ecuador y Trinidad y Tobago.",
+    "role": "Componente de la vegetación arbórea; Kew documenta usos ambientales. Las interacciones con polinizadores deben contrastarse con fuentes específicas.",
+    "conservation": "La información del proyecto colombiano citada por Kew indica preocupación menor; no se extrapola una categoría nacional ecuatoriana.",
+    "sources": [
+      [
+        "Kew Science · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/77085066-1/general-information"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Polylepis reticulata": {
+    "family": "Rosaceae",
+    "description": "Árbol del género Polylepis, conocido en el catálogo como yagual.",
+    "habitat": "Bioma tropical montano.",
+    "distribution": "Nativo de Ecuador según Kew.",
+    "role": "Forma parte de la vegetación leñosa montana. La función específica de esta especie debe verificarse con estudios locales.",
+    "conservation": "Vulnerable (VU) en la evaluación de UICN enlazada por Kew; verificar su fecha y ámbito.",
+    "sources": [
+      [
+        "Kew Science · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/206516-2/general-information"
+      ],
+      [
+        "UICN",
+        "https://www.iucnredlist.org/species/36207/9987156"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Andigena hypoglauca": {
+    "family": "Ramphastidae",
+    "description": "Tucán de alrededor de 42–45 cm, con pico de tres colores, corona negra y vientre gris azulado.",
+    "habitat": "Dosel y bordes de bosques montanos húmedos, especialmente bosques nublados andinos.",
+    "distribution": "Andes de Colombia, Ecuador y Perú; en Ecuador se asocia especialmente a la vertiente oriental.",
+    "role": "Consume principalmente frutos, incluidos Rubus y Cecropia; la frugivoría permite estudiar la dispersión de semillas.",
+    "conservation": "La conservación de bosques nublados mantiene su hábitat; la categoría de amenaza requiere consulta de una evaluación fechada.",
+    "sources": [
+      [
+        "BioWeb Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Andigena+hypoglauca&rank=species"
+      ],
+      [
+        "Animal Diversity Web",
+        "https://www.animaldiversity.org/accounts/Andigena_hypoglauca/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Lontra longicaudis": {
+    "family": "Mustelidae",
+    "description": "Nutria neotropical de talla mediana. BioWeb describe pelaje marrón rojizo en la forma L. l. enudris; el género incluye también L. annectens.",
+    "habitat": "Ríos, quebradas y otros sistemas de agua dulce en regiones tropicales y subtropicales.",
+    "distribution": "Ecuador según BioWeb. El alcance de L. longicaudis en sentido histórico ha cambiado en algunas revisiones taxonómicas: no se confirma la identidad de cada registro costero.",
+    "role": "Depredador asociado a ecosistemas acuáticos; consultar estudios de dieta para atribuir presas concretas al registro.",
+    "conservation": "El Libro Rojo ecuatoriano de 2011 la clasificó como VU, evaluación histórica que debe contrastarse con revisiones posteriores y con la separación de L. annectens.",
+    "sources": [
+      [
+        "BioWeb Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Lontra+longicaudis&rank=species"
+      ],
+      [
+        "BioWeb · especie diferenciada Lontra annectens",
+        "https://bioweb.bio/mammalia/taxa/card?name=Lontra+annectens&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Eretmochelys imbricata": {
+    "family": "Cheloniidae",
+    "description": "Tortuga marina de pico estrecho y curvado; las placas del caparazón se superponen.",
+    "habitat": "Ambientes marinos cálidos, especialmente arrecifes y otras zonas de alimentación; usa playas para anidar.",
+    "distribution": "Aguas cálidas de los océanos Atlántico, Pacífico e Índico.",
+    "role": "Consume principalmente esponjas; forma parte de las redes tróficas de arrecifes.",
+    "conservation": "NOAA documenta capturas accidentales, explotación directa, pérdida de arrecifes y playas y contaminación. Incluida en CITES I; la categoría ESA no es una evaluación nacional ecuatoriana.",
+    "sources": [
+      [
+        "NOAA Fisheries",
+        "https://www.fisheries.noaa.gov/species/hawksbill-turtle"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Harpia harpyja": {
+    "family": "Accipitridae",
+    "description": "Rapaz de gran tamaño adaptada a capturar vertebrados en el dosel; usa árboles muy grandes para anidar.",
+    "habitat": "Bosques tropicales, principalmente de tierras bajas, con disponibilidad de presas y árboles de nidificación.",
+    "distribution": "Desde el sur de México hasta Sudamérica, incluido Ecuador; ha desaparecido localmente de partes de su rango histórico.",
+    "role": "Depredador de mamíferos arbóreos y otras presas vertebradas; su reproducción depende de un paisaje forestal suficiente.",
+    "conservation": "BirdLife identifica pérdida y degradación de bosques y persecución directa como amenazas relevantes.",
+    "sources": [
+      [
+        "BirdLife International",
+        "https://datazone.birdlife.org/species/factsheet/harpy-eagle-harpia-harpyja"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Mazama rufina": {
+    "family": "Cervidae",
+    "description": "Cérvido pequeño de pelaje rojizo y marcas claras alrededor de nariz y mentón, descrito en Mammalian Species (2022).",
+    "habitat": "Ambientes andinos; el artículo documenta ejemplares de montaña en Ecuador, incluido Sangay.",
+    "distribution": "Andes del norte de Sudamérica, incluido Ecuador. El artículo y el registro ITIS consultados emplean Mazama rufina; revisar futuras combinaciones taxonómicas.",
+    "role": "Herbívoro de ambientes montanos; la dieta detallada y su función de dispersión requieren fuente específica.",
+    "conservation": "No se asigna una categoría actual sin consultar la evaluación correspondiente.",
+    "sources": [
+      [
+        "Mammalian Species · revisión de 2022",
+        "https://academic.oup.com/mspecies/article/54/1016/seac001/6565922"
+      ],
+      [
+        "ITIS · TSN 625072",
+        "https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=625072"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Phalcoboenus carunculatus": {
+    "family": "Falconidae",
+    "description": "Rapaz andina mediana, con patas largas, plumaje negro y blanco y piel facial visible.",
+    "habitat": "Páramos y ambientes abiertos de altura.",
+    "distribution": "Ecuador y sur de Colombia; BirdLife identifica sitios importantes en Cajas, Chimborazo y otros páramos.",
+    "role": "Busca carroña, insectos, semillas y pequeños vertebrados; combina aprovechamiento de carroña y depredación.",
+    "conservation": "La conservación de los páramos resulta pertinente para mantener su hábitat. Consultar la evaluación actual de BirdLife.",
+    "sources": [
+      [
+        "BirdLife International",
+        "https://datazone.birdlife.org/species/factsheet/carunculated-caracara-phalcoboenus-carunculatus"
+      ],
+      [
+        "Ecuador Terra Incognita · 2018",
+        "https://terraecuador.net/nuestra_fauna/111_nf_phalcoboenus_carunculatus.html"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Tayassu pecari": {
+    "family": "Tayassuidae",
+    "description": "Pecarí de pelaje oscuro y grueso con zona clara en el mentón y alrededor de la boca.",
+    "habitat": "Bosques tropicales y otros ambientes con refugios y acceso al agua.",
+    "distribution": "América tropical, incluido Ecuador, donde BioWeb reúne registros y mapas de distribución.",
+    "role": "Consumidor de recursos vegetales y otros alimentos; su actividad terrestre se integra en la dinámica de los ecosistemas forestales.",
+    "conservation": "La literatura ecuatoriana documenta caza y fragmentación del hábitat como presiones. No se presenta una categoría actual sin evaluación fechada.",
+    "sources": [
+      [
+        "BioWeb Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Tayassu+pecari&rank=species"
+      ],
+      [
+        "Animal Diversity Web",
+        "https://animaldiversity.org/accounts/Tayassu_pecari/"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Alnus acuminata": {
+    "family": "Betulaceae",
+    "description": "Árbol nativo del género Alnus, denominado aliso.",
+    "habitat": "Kew indica principalmente bioma tropical estacionalmente seco; es una clasificación amplia de la especie.",
+    "distribution": "Desde México hasta el norte de Argentina, incluido Ecuador.",
+    "role": "Kew documenta usos ambientales y como alimento animal; no se cuantifica su función en el área concreta.",
+    "conservation": "Preocupación menor (LC) en la evaluación de UICN enlazada por Kew; comprobar fecha.",
+    "sources": [
+      [
+        "Kew Science · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/294882-1/general-information"
+      ],
+      [
+        "UICN",
+        "https://www.iucnredlist.org/species/32025/2808218"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Cedrela montana": {
+    "family": "Meliaceae",
+    "description": "Árbol del género Cedrela, denominado cedro de montaña.",
+    "habitat": "Bioma tropical húmedo según Kew.",
+    "distribution": "Nativo de Bolivia, Colombia, Ecuador, Perú y Venezuela.",
+    "role": "Componente arbóreo del bosque; Kew refiere usos como alimento animal.",
+    "conservation": "Vulnerable (VU) según la evaluación UICN enlazada por Kew; no es una estimación de abundancia local.",
+    "sources": [
+      [
+        "Kew Science · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/577770-1/general-information"
+      ],
+      [
+        "UICN",
+        "https://www.iucnredlist.org/species/171987166/171989709"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Ceiba pentandra": {
+    "family": "Malvaceae",
+    "description": "Árbol de gran porte, con hojas compuestas digitadas y tronco que puede presentar espinas.",
+    "habitat": "Kew señala un bioma tropical estacionalmente seco y registra presencia en una variedad de ambientes.",
+    "distribution": "Nativo desde México hasta América tropical, incluido Ecuador; introducido en otras regiones.",
+    "role": "Los árboles grandes ofrecen estructura de hábitat; BirdLife documenta su uso como árbol de nidificación por el águila arpía.",
+    "conservation": "Kew cita la evaluación UICN 2021 de preocupación menor (LC); no implica ausencia de amenazas locales.",
+    "sources": [
+      [
+        "Kew Science · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/1166232-2/general-information"
+      ],
+      [
+        "BirdLife · árboles de nidificación de Harpia harpyja",
+        "https://datazone.birdlife.org/species/factsheet/harpy-eagle-harpia-harpyja"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Iriartea deltoidea": {
+    "family": "Arecaceae",
+    "description": "Palma arborescente solitaria, denominada pambil.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "América Central y Sudamérica tropical, incluido Ecuador.",
+    "role": "Kew documenta usos como alimento animal y usos ambientales; permite investigar interacciones con la fauna.",
+    "conservation": "Kew cita la evaluación global UICN 2021 de preocupación menor (LC).",
+    "sources": [
+      [
+        "Kew Science · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/667594-1/general-information"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Podocarpus oleifolius": {
+    "family": "Podocarpaceae",
+    "description": "Conífera arbórea del género Podocarpus; llamada romerillo en el catálogo.",
+    "habitat": "Bioma subtropical según Kew; en fuentes colombianas se describe como andina.",
+    "distribution": "Desde el sur de México hasta el occidente de Sudamérica, incluido Ecuador.",
+    "role": "Componente arbóreo de bosques; sus relaciones específicas con dispersores requieren documentación adicional.",
+    "conservation": "Kew cita una evaluación UICN global de 2021 de preocupación menor (LC), distinta de evaluaciones regionales.",
+    "sources": [
+      [
+        "Kew Science · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/263553-1/general-information"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Espeletia pycnophylla": {
+    "family": "Asteraceae",
+    "description": "Subarbusto o arbusto del género Espeletia, conocido como frailejón; Kew reconoce varias subespecies.",
+    "habitat": "Bioma tropical montano; ambientes andinos de altura.",
+    "distribution": "Colombia y Ecuador.",
+    "role": "Elemento de la vegetación de alta montaña; no se atribuyen cantidades de agua almacenada a partir de la ficha.",
+    "conservation": "Kew cita información de conservación colombiana; verificar una evaluación ecuatoriana o global antes de asignar categoría.",
+    "sources": [
+      [
+        "Kew Science · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/97756-2/general-information"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Espeletia pycnophylla subsp. llanaganatensis": {
+    "family": "Asteraceae",
+    "description": "Subespecie aceptada por Kew, publicada por Cuatrecasas en 1980.",
+    "habitat": "Bioma tropical montano.",
+    "distribution": "Nativa de Ecuador.",
+    "role": "Componente de la vegetación de altura; función específica pendiente de fuente.",
+    "conservation": "No se asigna categoría de amenaza sin evaluación de esta subespecie.",
+    "sources": [
+      [
+        "Kew Science · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/97760-2/general-information"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Alouatta palliata": {
+    "family": "Atelidae",
+    "description": "Primate de pelaje oscuro con una franja lateral de pelos claros, cola prensil y vocalizaciones fuertes.",
+    "habitat": "Bosques secos de la Costa, bosques húmedos del Chocó y bosques piemontanos occidentales.",
+    "distribution": "BioWeb documenta presencia en el occidente ecuatoriano; la especie también habita Centroamérica y parte de Sudamérica.",
+    "role": "La alimentación con frutos y hojas contribuye a interacciones de dispersión de semillas; BioWeb cita investigaciones sobre este papel.",
+    "conservation": "Vulnerable (VU) global según BioWeb; en peligro crítico (CR) en la Lista Roja ecuatoriana de mamíferos de Tirira (2021); CITES I.",
+    "sources": [
+      [
+        "BioWeb Ecuador · PUCE",
+        "https://bioweb.bio/mammalia/taxa/card?name=Alouatta+palliata&rank=species"
+      ],
+      [
+        "Catálogo nacional de especies CITES de Ecuador",
+        "https://biodiversidad.ambiente.gob.ec/biodiversidad-web/reports/catalogo.html?id=4"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Lepidochelys olivacea": {
+    "family": "Cheloniidae",
+    "description": "Tortuga marina pequeña con caparazón de tonalidad olivácea y número variable de placas costales.",
+    "habitat": "Aguas tropicales oceánicas y costeras, con playas de anidación.",
+    "distribution": "Océanos Pacífico, Atlántico e Índico en zonas tropicales.",
+    "role": "Consumidora de crustáceos, moluscos, otros invertebrados y algunos recursos vegetales.",
+    "conservation": "Vulnerable (VU) según CMS, incluida en sus apéndices I y II y en CITES I. NOAA documenta capturas accidentales, extracción de huevos y pérdida de hábitat.",
+    "sources": [
+      [
+        "NOAA Fisheries",
+        "https://www.fisheries.noaa.gov/species/olive-ridley-turtle"
+      ],
+      [
+        "Convención sobre Especies Migratorias",
+        "https://www.cms.int/species/lepidochelys-olivacea"
+      ],
+      [
+        "US Fish & Wildlife Service",
+        "https://www.fws.gov/species/olive-ridley-sea-turtle-lepidochelys-olivacea"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Sula nebouxii": {
+    "family": "Sulidae",
+    "description": "Ave marina de pico puntiagudo, alas largas y patas azules en adultos.",
+    "habitat": "Aguas costeras, bahías e islas, donde se alimenta y reproduce.",
+    "distribution": "Costa pacífica de América tropical, incluida la costa ecuatoriana.",
+    "role": "Captura peces mediante zambullidas y se integra en las redes tróficas marinas.",
+    "conservation": "Preocupación menor (LC) según la ficha citada de National Geographic; contrastar la fecha de evaluación con BirdLife.",
+    "sources": [
+      [
+        "BioWeb Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Sula+nebouxii&rank=species"
+      ],
+      [
+        "National Geographic · ficha de especie",
+        "https://www.nationalgeographic.com/animals/birds/facts/blue-footed-booby"
+      ],
+      [
+        "Guía de aves de los Andes y costa occidental",
+        "https://www.vorstman.com/vogelgids_andw/en/species/blue-footed-booby.html"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Fregata magnificens": {
+    "family": "Fregatidae",
+    "description": "Ave marina del género Fregata; BioWeb documenta el nombre fragata magnífica.",
+    "habitat": "Ambientes costeros y marinos.",
+    "distribution": "BioWeb contiene localidades y registros de distribución en Ecuador.",
+    "role": "Componente de las comunidades de aves marinas; dieta y función específicas pendientes de contraste adicional.",
+    "conservation": "Consultar estado y fecha en la ficha de BioWeb; no se asigna categoría sin una evaluación comprobada.",
+    "sources": [
+      [
+        "BioWeb Ecuador · PUCE",
+        "https://bioweb.bio/aves/taxa/card?name=Fregata+magnificens&rank=species"
+      ],
+      [
+        "BioWeb · mapa de distribución",
+        "https://bioweb.bio/aves/taxa/maps?name=Fregata+magnificens&rank=species"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Tursiops truncatus": {
+    "family": "Delphinidae",
+    "description": "Delfín de cuerpo gris, vientre más claro y rostro relativamente corto y robusto.",
+    "habitat": "Aguas costeras y oceánicas.",
+    "distribution": "Amplia distribución mundial; existen poblaciones diferenciadas. El nombre común no confirma el taxón de cada avistamiento.",
+    "role": "Consumidor de peces y otros animales marinos; no constituye evidencia de dieta local.",
+    "conservation": "NOAA registra protección en el ámbito estadounidense y CITES II. Consultar evaluación de UICN y las amenazas de la población ecuatoriana.",
+    "sources": [
+      [
+        "NOAA Fisheries",
+        "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Chelonia mydas": {
+    "family": "Cheloniidae",
+    "description": "Tortuga marina de gran tamaño con caparazón duro.",
+    "habitat": "Juveniles en aguas oceánicas; ejemplares mayores utilizan zonas costeras de alimentación y playas reproductivas.",
+    "distribution": "Distribución tropical y subtropical, con poblaciones del Pacífico oriental.",
+    "role": "Los adultos consumen sobre todo algas y pastos marinos, aunque la dieta del Pacífico oriental puede incluir más presas animales.",
+    "conservation": "CITES I; NOAA distingue poblaciones y categorías ESA. No debe confundirse el estado de una población con la evaluación global UICN.",
+    "sources": [
+      [
+        "NOAA Fisheries",
+        "https://www.fisheries.noaa.gov/species/green-turtle"
+      ],
+      [
+        "NOAA · biología",
+        "https://www.fisheries.noaa.gov/species/green-turtle/science?page=1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Dermochelys coriacea": {
+    "family": "Dermochelyidae",
+    "description": "Tortuga marina de gran tamaño, con piel resistente y caparazón no rígido.",
+    "habitat": "Aguas oceánicas y playas tropicales y subtropicales de reproducción.",
+    "distribution": "Amplia distribución oceánica; realiza migraciones extensas.",
+    "role": "Consumidor marino de organismos de cuerpo blando, como medusas; su movilidad vincula hábitats distantes.",
+    "conservation": "NOAA destaca capturas incidentales, extracción de huevos y pérdida de hábitat; señala especial preocupación por poblaciones del Pacífico. CITES I.",
+    "sources": [
+      [
+        "NOAA Fisheries",
+        "https://www.fisheries.noaa.gov/species/leatherback-turtle"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Mobula birostris": {
+    "family": "Mobulidae",
+    "description": "Raya de gran tamaño, con aletas pectorales extendidas y cuerpo aplanado.",
+    "habitat": "Ambientes marinos; realiza desplazamientos migratorios.",
+    "distribution": "Distribución oceánica amplia; el registro local debe comprobarse con evidencia de la zona.",
+    "role": "Filtra zooplancton y participa en las redes tróficas pelágicas.",
+    "conservation": "NOAA identifica sobrepesca, capturas incidentales y extracción para comercio internacional. CITES II; no se equipara el estado ESA con UICN.",
+    "sources": [
+      [
+        "NOAA Fisheries",
+        "https://www.fisheries.noaa.gov/species/giant-manta-ray"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Monopyle paniculata": {
+    "family": "Gesneriaceae",
+    "description": "Planta del género Monopyle. El nombre es aceptado por Kew; la identificación morfológica detallada requiere la descripción botánica.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "Nativa de Ecuador.",
+    "role": "Función ecológica específica sin fuente consultada.",
+    "conservation": "En peligro crítico (CR) en la evaluación UICN enlazada por Kew. Verificar su fecha antes de comparar categorías.",
+    "sources": [
+      [
+        "Kew Science · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/381830-1/general-information"
+      ],
+      [
+        "UICN",
+        "https://www.iucnredlist.org/species/45352/10993300"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Phragmotheca centinelensis": {
+    "family": "Malvaceae",
+    "description": "Árbol descrito en PhytoKeys 254 en 2025; Kew reconoce el nombre Phragmotheca centinelensis.",
+    "habitat": "Bioma tropical húmedo.",
+    "distribution": "Nativo de Ecuador según Kew.",
+    "role": "Función ecológica específica pendiente de estudio.",
+    "conservation": "No se asigna categoría de Lista Roja sin fuente de evaluación; su descripción reciente no demuestra abundancia ni amenaza por sí sola.",
+    "sources": [
+      [
+        "Kew Science · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/77359001-1/general-information"
+      ],
+      [
+        "Kew · taxonomía",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77359001-1"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
+  },
+  "Polylepis pauta": {
+    "family": "Rosaceae",
+    "description": "Arbusto o árbol del género Polylepis, aceptado por Kew.",
+    "habitat": "Bioma tropical montano.",
+    "distribution": "Nativo del norte y centro de Ecuador según el tratamiento taxonómico de Kew.",
+    "role": "Componente leñoso de ambientes de montaña; función específica por documentar.",
+    "conservation": "Vulnerable (VU) en la evaluación de UICN que enlaza Kew; verificar la fecha y el tratamiento taxonómico.",
+    "sources": [
+      [
+        "Kew Science · Plants of the World Online",
+        "https://powo.science.kew.org/taxon/206509-2/general-information"
+      ],
+      [
+        "UICN",
+        "https://www.iucnredlist.org/species/32991/9742377"
+      ]
+    ],
+    "reviewedAt": "2026-12-08"
   }
 };
