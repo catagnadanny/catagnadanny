@@ -139,6 +139,21 @@ function start(){
   }
   groupBox.addEventListener('change',()=>{for(const [code] of children)if(groupBox.checked)enabled.add(code);else enabled.delete(code);filtersChanged();});groupControls.push({groupBox,children});$('mb-layer-list').append(details);
  }
+ const shareStatus=$('mb-copy-status'), shareField=$('mb-share-url');
+ $('mb-copy-link').addEventListener('click',async ()=>{
+  const url=location.href;
+  shareField.hidden=true;
+  try{
+   await navigator.clipboard.writeText(url);
+   shareStatus.textContent='Enlace copiado.';
+  }catch{
+   shareStatus.textContent='Selecciona y copia este enlace.';
+   shareField.value=url;
+   shareField.hidden=false;
+   shareField.focus();
+   shareField.select();
+  }
+ });
  const coverageChoice=$('mb-coverage-choice');
  for(const item of items)coverageChoice.add(new Option(item.label,String(item.code)));
  coverageChoice.addEventListener('change',()=>{
@@ -175,7 +190,7 @@ for(const {groupBox,children} of groupControls){for(const [code,cb] of children)
  }
  function updateClip(){updateSplitLabels();if(mode.value!=='compare'||current.length!==2)return;const rect=container.getBoundingClientRect();const at=rect.left+rect.width*Number(split.value)/100;for(const item of current){const img=item.layer.getElement();if(!img)continue;const r=img.getBoundingClientRect();if(!r.width)continue;const n=Math.max(0,Math.min(100,(at-r.left)/r.width*100));img.style.clipPath=item.side==='left'?'inset(0 '+(100-n)+'% 0 0)':'inset(0 0 0 '+n+'%)';}line.style.left=split.value+'%';}
  function prefix(){return focused?'Área seleccionada: '+displayName(areaById.get(focused))+'. ':'';}
- function refreshURL(){const u=new URL(location.href);u.searchParams.delete('mapbiomas');u.searchParams.set('coverage',[...enabled].join(',') || 'none');u.searchParams.set('mode',mode.value);u.searchParams.set('from',from.value);u.searchParams.set('to',to.value);if(focused)u.searchParams.set('area',focused);else u.searchParams.delete('area');history.replaceState(history.state,'',u);}
+ function refreshURL(){const u=new URL(location.href);u.searchParams.delete('mapbiomas');u.searchParams.set('coverage',[...enabled].join(',') || 'none');u.searchParams.set('mode',mode.value);u.searchParams.set('from',from.value);u.searchParams.set('to',to.value);if(focused)u.searchParams.set('area',focused);else u.searchParams.delete('area');if(u.href!==location.href){shareStatus.textContent='';shareField.hidden=true;}history.replaceState(history.state,'',u);}
  async function render(){const run=++generation;syncControls();renderStats();refreshURL();clear();if(mode.value==='none'){status.textContent=prefix()+'Sin capa de cobertura.';return;}if(mode.value==='compare'&&from.value===to.value){status.textContent=prefix()+'Selecciona dos años diferentes o activa la vista de un solo año.';return;}
   const list=mode.value==='compare'?[from.value,to.value]:[from.value];status.textContent=prefix()+'Cargando '+list.join(' y ')+'…';const selection=new Set(enabled);
   const results=await Promise.allSettled(list.map(y=>makeURL(y,selection)));const urls=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
