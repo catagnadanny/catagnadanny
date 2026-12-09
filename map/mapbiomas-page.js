@@ -54,8 +54,10 @@ function start(){
  if(!S||!window.L||!window.GEOGRAPHY||typeof PROTECTED_AREAS==='undefined'){status.textContent='No se pudo cargar la cartografía. Actualiza la página.';return;}
  const years=S.years.map(String), available=[...years,...S.legacyYears.map(String)];
  const items=S.groups.flatMap(g=>g.items), palette=new Map(items.map(i=>[i.code,hexRGB(i.color)]));
- const enabled=new Set([items[0].code]);
  const params=new URLSearchParams(location.search), requested=params.get('mapbiomas');
+ const coverage=params.get('coverage');
+ const codes=(coverage || '').split(',').map(Number).filter(code=>palette.has(code));
+ const enabled=new Set(coverage==='none'?[]:codes.length?codes:[items[0].code]);
  const bounds=S.bounds, attribution='<a href="'+S.source+'" target="_blank" rel="noopener">MapBiomas Ecuador</a> · CC BY 4.0';
  const map=L.map(container,{scrollWheelZoom:false,minZoom:5,maxZoom:15,maxBounds:[[-7,-84],[4,-73]],maxBoundsViscosity:.85}).fitBounds(bounds);
  for(const [name,z] of [['mb-base-land',250],['mb-left-pane',350],['mb-right-pane',351],['mb-snap-borders',450]]){const p=map.createPane(name);p.style.zIndex=String(z);if(name!=='mb-snap-borders')p.style.pointerEvents='none';}
@@ -173,7 +175,7 @@ for(const {groupBox,children} of groupControls){for(const [code,cb] of children)
  }
  function updateClip(){updateSplitLabels();if(mode.value!=='compare'||current.length!==2)return;const rect=container.getBoundingClientRect();const at=rect.left+rect.width*Number(split.value)/100;for(const item of current){const img=item.layer.getElement();if(!img)continue;const r=img.getBoundingClientRect();if(!r.width)continue;const n=Math.max(0,Math.min(100,(at-r.left)/r.width*100));img.style.clipPath=item.side==='left'?'inset(0 '+(100-n)+'% 0 0)':'inset(0 0 0 '+n+'%)';}line.style.left=split.value+'%';}
  function prefix(){return focused?'Área seleccionada: '+displayName(areaById.get(focused))+'. ':'';}
- function refreshURL(){const u=new URL(location.href);u.searchParams.delete('mapbiomas');u.searchParams.set('mode',mode.value);u.searchParams.set('from',from.value);u.searchParams.set('to',to.value);if(focused)u.searchParams.set('area',focused);else u.searchParams.delete('area');history.replaceState(history.state,'',u);}
+ function refreshURL(){const u=new URL(location.href);u.searchParams.delete('mapbiomas');u.searchParams.set('coverage',[...enabled].join(',') || 'none');u.searchParams.set('mode',mode.value);u.searchParams.set('from',from.value);u.searchParams.set('to',to.value);if(focused)u.searchParams.set('area',focused);else u.searchParams.delete('area');history.replaceState(history.state,'',u);}
  async function render(){const run=++generation;syncControls();renderStats();refreshURL();clear();if(mode.value==='none'){status.textContent=prefix()+'Sin capa de cobertura.';return;}if(mode.value==='compare'&&from.value===to.value){status.textContent=prefix()+'Selecciona dos años diferentes o activa la vista de un solo año.';return;}
   const list=mode.value==='compare'?[from.value,to.value]:[from.value];status.textContent=prefix()+'Cargando '+list.join(' y ')+'…';const selection=new Set(enabled);
   const results=await Promise.allSettled(list.map(y=>makeURL(y,selection)));const urls=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
