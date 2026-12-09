@@ -14,7 +14,7 @@ test('Guia 2B admite alternativa de flora y MapBiomas opcional',()=>{
  assert.match(read('map/guias/guia-3A.html'),/compare=HB01002,HB01005/);
  assert.match(read('map/guias/guia-3A.html'),/compare=HB01006,HB01041/);
 });
-test('Mapa temporal: piloto separado y comparacion porcentual condicionada',()=>{const s=read('map/mapbiomas-page.js');assert.match(s,/requested==='compare'&&!params.has\('to'\)\)to.value='2025'/);assert.match(s,/No comparable/);assert.match(read('map/mapbiomas.html'),/Abrir piloto 2024/);});
+test('Mapa temporal: piloto separado y comparacion porcentual condicionada',()=>{const s=read('map/mapbiomas-page.js');assert.match(s,/requested==='compare'&&!params.has\('to'\)\)to.value='2025'/);assert.match(read('map/mapbiomas.html'),/Abrir piloto 2024/);});
 test('Referencia fotografica corregida y respaldo taxonomico local',()=>{assert.match(read('map/species-detail.js'),/commons\/2\/27\/Ucides_occidentalis\.jpg/);const ctx={window:{}};vm.runInNewContext(read('map/assets/species-reference-index.js'),ctx);assert.ok(Object.keys(ctx.window.BIOSIG_SPECIES_REFERENCE_INDEX).length>100);});
 
 test('Mediciones aproximadas y validacion de coordenadas',()=>{
@@ -55,4 +55,15 @@ test('Herramientas complementarias plegadas por defecto y navegación principal 
  assert.match(read('map/explorer.js'),/Volver a la página principal/);
  assert.match(read('map/styles.css'),/\.continental-explorer \.map-home-nav\{display:flex;position:static/);
  assert.ok(fs.existsSync(new URL('../index.html',import.meta.url)));
+});
+
+test('El cambio se calcula sobre las hectáreas identificadas del primer año', () => {
+ const sandbox={module:{exports:{}}};
+ vm.runInNewContext(read('map/mapbiomas-page.js'),sandbox);
+ const {mappedChange}=sandbox.module.exports;
+ assert.equal(mappedChange(100,115).percentage,'+15 %');
+ assert.equal(mappedChange(100,90).percentage,'-10 %');
+ assert.equal(mappedChange(100,100).percentage,'0 %');
+ assert.equal(mappedChange(0,10).percentage,'Sin base (0 ha)');
+ assert.equal(mappedChange(0,10).delta,10);
 });

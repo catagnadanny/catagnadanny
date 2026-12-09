@@ -41,6 +41,13 @@ function makeFilteredPNG(source,palette,enabled){
  else for(const [code,rgb] of palette){if(code>0&&code<256){colors.set(rgb,code*3);if(enabled.has(code))alpha[code]=255;}}
  return joinBytes([PNG_SIGNATURE,pngChunk('IHDR',header),pngChunk('PLTE',colors),pngChunk('tRNS',alpha),...source.compressed,pngChunk('IEND',new Uint8Array(0))]);
 }
+ const changeFormat=new Intl.NumberFormat('es-EC',{maximumFractionDigits:2,signDisplay:'exceptZero'});
+ function mappedChange(first,last){
+  const delta=last-first;
+  const percent=first>0?delta/first*100:null;
+  return {delta,ha:changeFormat.format(delta),
+   percentage:percent===null?'Sin base (0 ha)':changeFormat.format(percent)+' %'};
+ }
 function start(){
  const container=$('mb-map'),status=$('mb-status');
  if(!container||!status)return;
@@ -178,13 +185,6 @@ function start(){
   }
   sel.addEventListener('change',()=>{trendCode=Number(sel.value);draw();});draw();host.append(wrap);
  }
- const changeFormat=new Intl.NumberFormat('es-EC',{maximumFractionDigits:2,signDisplay:'exceptZero'});
- function mappedChange(first,last){
-  const delta=last-first;
-  const percent=first>0?delta/first*100:null;
-  return {delta,ha:changeFormat.format(delta),
-   percentage:percent===null?'Sin base (0 ha)':changeFormat.format(percent)+' %'};
- }
  function explainComparison(host,data,ys,selected,nf){
   const section=document.createElement('section');
   section.className='mb-trend';
@@ -273,6 +273,6 @@ function start(){
  fetch('assets/mapbiomas/area-stats.json').then(r=>{if(!r.ok)throw Error('No disponible');return r.json();}).then(d=>{stats=d;}).catch(()=>{}).finally(()=>{statsLoaded=true;renderStats();});
  if(areaById.has(params.get('area')))focusArea(params.get('area'));render();requestAnimationFrame(()=>{map.invalidateSize();updateClip();});
 }
-if(typeof module==='object'&&module.exports)module.exports={colorize,readCoveragePNG,makeFilteredPNG,pngChunk,joinBytes};
+if(typeof module==='object'&&module.exports)module.exports={mappedChange,colorize,readCoveragePNG,makeFilteredPNG,pngChunk,joinBytes};
 if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();}
 })();
