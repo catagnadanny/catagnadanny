@@ -239,10 +239,10 @@ function start(){
    if(d.classifiedHa<=0){
     finding='el mapa carece de superficie clasificada.';
    }else if(!selected.length || selected.length===items.length){
-    finding='MapBiomas clasificó '+nf.format(d.classifiedHa)+' ha en total.';
+    finding='MapBiomas clasificó '+nf.format(d.classifiedHa)+' ha en total, considerando todas las coberturas del área.';
    }else{
     const hectares=selected.reduce((sum,item)=>sum+d.classes[String(item.code)],0);
-    const category=selected.length===1?' de '+selected[0].label.toLocaleLowerCase('es'):' en las '+selected.length+' categorías seleccionadas';
+    const category=selected.length===1?' exclusivamente de '+selected[0].label.toLocaleLowerCase('es'):' como suma de las '+selected.length+' categorías seleccionadas';
     finding='MapBiomas identificó '+nf.format(hectares)+' ha'+category+' en la superficie clasificada.';
    }
    const missing=d.unclassifiedWithinRasterHa;
@@ -257,7 +257,7 @@ function start(){
   if(ys.length===2)explainComparison(host,data,ys,selected,nf);
   const wrapper=document.createElement('div');wrapper.className='mb-stats-scroll';const table=document.createElement('table');table.className='mb-stats-table';
   const row=(tag,cells)=>{const tr=document.createElement('tr');for(const cell of cells){const td=document.createElement(tag);td.textContent=cell;if(tag==='th')td.scope='col';tr.append(td);}return tr;};
-  const head=document.createElement('thead');head.append(row('th',['Cobertura',...ys.map(y=>y+' (ha)'),...(ys.length===2?['Cambio (ha)','Cambio (%)']:[])]));table.append(head);const body=document.createElement('tbody');
+  const head=document.createElement('thead');head.append(row('th',['Cobertura (una por fila)',...ys.map(y=>y+' (ha)'),...(ys.length===2?['Cambio (ha)','Cambio (%)']:[])]));table.append(head);const body=document.createElement('tbody');
   for(const item of selected){
    const vals=ys.map(y=>data.years[y].classes[item.code]);
    const cells=[item.label,...vals.map(v=>nf.format(v))];
