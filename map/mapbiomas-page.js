@@ -174,9 +174,48 @@ function start(){
    const desc=document.createElement('p');desc.className='mb-stats-note';desc.textContent=item.label+' · hectáreas clasificadas (eje desde cero).';graph.append(desc);
    const bars=document.createElement('div');bars.className='mb-trend-bars';
    vals.forEach((v,i)=>{const col=document.createElement('div');col.className='mb-trend-col';const amount=document.createElement('span');amount.className='mb-trend-value';amount.textContent=nf.format(v);const track=document.createElement('div');track.className='mb-trend-track';const bar=document.createElement('div');bar.className='mb-trend-bar';bar.style.height=(maximum?v/maximum*100:0)+'%';bar.style.backgroundColor=item.color;bar.setAttribute('aria-hidden','true');track.append(bar);const year=document.createElement('span');year.textContent=years[i];col.append(amount,track,year);bars.append(col);});graph.append(bars);
-   const delta=document.createElement('p');delta.className='mb-stats-note';const change=vals.at(-1)-vals[0];delta.textContent=series.some(d=>coverageFraction(d)<.98)?'Diferencia 2000–2025: no comparable por cobertura parcial. Las barras muestran únicamente la superficie clasificada de cada corte.':'Diferencia 2000–2025: '+(change>0?'+':'')+nf.format(change)+' ha. Es un cambio neto de clase, no una medición directa de pérdida de especies.';graph.append(delta);
+
   }
   sel.addEventListener('change',()=>{trendCode=Number(sel.value);draw();});draw();host.append(wrap);
+ }
+ const changeFormat=new Intl.NumberFormat('es-EC',{maximumFractionDigits:2,signDisplay:'exceptZero'});
+ function mappedChange(first,last){
+  const delta=last-first;
+  const percent=first>0?delta/first*100:null;
+  return {delta,ha:changeFormat.format(delta),
+   percentage:percent===null?'Sin base (0 ha)':changeFormat.format(percent)+' %'};
+ }
+ function explainComparison(host,data,ys,selected,nf){
+  const section=document.createElement('section');
+  section.className='mb-trend';
+  const heading=document.createElement('h4');
+  heading.textContent='Cómo interpretar el cambio';
+  section.append(heading);
+  const label=document.createElement('label');
+  label.textContent='Cobertura que quieres interpretar ';
+  const select=document.createElement('select');
+  for(const item of selected)select.add(new Option(item.label,String(item.code)));
+  label.append(select);
+  if(selected.length>1)section.append(label);
+  const report=document.createElement('p');
+  report.setAttribute('aria-live','polite');
+  function describe(){
+   const item=selected.find(i=>String(i.code)===select.value);
+   const [a,b]=ys.map(y=>data.years[y].classes[item.code]);
+   const change=mappedChange(a,b);
+   const intro=data.name+' · '+item.label+'. ';
+   const amount='El mapa registró '+nf.format(a)+' ha en '+ys[0]+' y '+nf.format(b)+' ha en '+ys[1]+'. ';
+   const direction=change.delta>0?'más':'menos';
+   const result=change.delta===0?'La superficie cartografiada fue igual en ambos años.':
+    'En '+ys[1]+' se cartografiaron '+nf.format(Math.abs(change.delta))+' ha '+direction+' que en '+ys[0]+'.';
+   const relative=a===0?' El porcentaje de cambio queda sin definir porque el valor inicial es 0 ha.':
+    ' El cambio respecto a '+ys[0]+' fue de '+change.percentage+'.';
+   report.textContent=intro+amount+result+relative;
+  }
+  select.addEventListener('change',describe);describe();section.append(report);
+  const interpretation=document.createElement('p');
+  interpretation.textContent='La diferencia resume el balance de hectáreas de esa clase. Para saber dónde cambió, compara los mismos sectores en ambos mapas. Para evaluar recuperación o deterioro ecológico, contrasta las imágenes con observaciones de campo.';
+  section.append(interpretation);host.append(section);
  }
  function renderStats(){
   const host=$('mb-stats-body');host.replaceChildren();
@@ -190,7 +229,7 @@ function start(){
   if(mode.value==='none'){note('Activa una cobertura para consultar la comparación.');return;}
   if(ys.some(y=>!data.years[y])){note('El año 2024 es un piloto visual y no dispone de estadísticas de origen. Selecciona uno de los seis cortes principales para comparar superficies.');renderTrend(host,data);return;}
   const selected=items.filter(item=>enabled.has(item.code));
-  const partial=ys.some(y=>coverageFraction(data.years[y])<.98);
+  const partial=ys.some(y=>data.years[y].unclassifiedWithinRasterHa>0 || data.years[y].outsideRasterGeometryHa>0);
   for(const year of ys){
    const d=data.years[year];
    const outside=d.outsideRasterGeometryHa??0;
@@ -212,13 +251,23 @@ function start(){
    const extent=outside>0?' Además, '+nf.format(outside)+' ha quedaron fuera de la extensión del mapa.':'';
    note(context+finding+(total>0 && (missing>0 || d.classifiedHa>0)?remainder:'')+extent);
   }
-  if(ys.length===2 && partial)note('La clasificación es parcial en al menos uno de los años. La tabla muestra las hectáreas identificadas por año y deja el cambio sin calcular.','mb-stats-warning');
+  if(ys.length===2 && partial)note('La comparación usa las hectáreas cartografiadas en cada año. Hay sectores sin clasificar. Si la zona observada cambia entre fechas, también puede cambiar el total registrado.','mb-stats-warning');
   if(ys.some(y=>data.years[y].classifiedHa<=0))return;
   if(!enabled.size){note('Activa al menos una categoría para ver su superficie.');return;}
+  if(ys.length===2)explainComparison(host,data,ys,selected,nf);
   const wrapper=document.createElement('div');wrapper.className='mb-stats-scroll';const table=document.createElement('table');table.className='mb-stats-table';
   const row=(tag,cells)=>{const tr=document.createElement('tr');for(const cell of cells){const td=document.createElement(tag);td.textContent=cell;if(tag==='th')td.scope='col';tr.append(td);}return tr;};
   const head=document.createElement('thead');head.append(row('th',['Cobertura',...ys.map(y=>y+' (ha)'),...(ys.length===2?['Cambio (ha)','Cambio (%)']:[])]));table.append(head);const body=document.createElement('tbody');
-  for(const item of selected){const vals=ys.map(y=>data.years[y].classes[String(item.code)]);body.append(row('td',[item.label,...vals.map(v=>nf.format(v)),...(vals.length===2?[partial?'No comparable':nf.format(vals[1]-vals[0]),!partial&&vals[0]>0?nf.format((vals[1]-vals[0])/vals[0]*100)+' %':'No comparable']:[])]));}table.append(body);wrapper.append(table);host.append(wrapper);
+  for(const item of selected){
+   const vals=ys.map(y=>data.years[y].classes[item.code]);
+   const cells=[item.label,...vals.map(v=>nf.format(v))];
+   if(vals.length===2){
+    const change=mappedChange(vals[0],vals[1]);
+    cells.push(change.ha,change.percentage);
+   }
+   body.append(row('td',cells));
+  }
+  table.append(body);wrapper.append(table);host.append(wrapper);
   renderTrend(host,data);
  }
  fetch('assets/mapbiomas/area-stats.json').then(r=>{if(!r.ok)throw Error('No disponible');return r.json();}).then(d=>{stats=d;}).catch(()=>{}).finally(()=>{statsLoaded=true;renderStats();});
