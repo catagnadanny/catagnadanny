@@ -30,38 +30,38 @@
 <div class="mb-swipe" id="mb-swipe"><label for="mb-split">Desliza la división entre los años</label><input id="mb-split" type="range" min="0" max="100" value="50" step="1"><div class="mb-swipe-hints"><span id="mb-left-year"></span><output id="mb-split-value" for="mb-split">50 %</output><span id="mb-right-year"></span></div></div>
 <p id="mb-basemap-status" class="mb-map-note" role="status"></p><p id="mb-status" class="mb-live" role="status" aria-live="polite">Cargando comparación temporal…</p><p class="mb-map-note">Los filtros se aplican por igual a ambos años. Las áreas desactivadas son transparentes y no indican ausencia de vegetación. Las delimitaciones proceden de la capa SNAP de BioSIG.</p>
 <section class="mb-stats" aria-labelledby="mb-stats-title"><h3 id="mb-stats-title">Superficies por área protegida</h3><div id="mb-stats-body" aria-live="polite">Selecciona un área protegida para ver superficies calculadas a partir de los GeoTIFF originales.</div></section></div>
-<aside class="mb-sidebar" aria-labelledby="mb-legend-title"><div class="mb-legend-head"><span class="mb-kicker">CAPAS TEMÁTICAS</span><h3 id="mb-legend-title">Control de coberturas</h3><p>Activa o desactiva categorías y grupos para estudiar los cambios.</p></div><details id="glosario-coberturas" class="mb-layer-group"><summary>Glosario de coberturas</summary>
+<aside class="mb-sidebar" aria-labelledby="mb-legend-title"><div class="mb-legend-head"><span class="mb-kicker">CAPAS TEMÁTICAS</span><h3 id="mb-legend-title">Control de coberturas</h3><p>Toca el nombre de una cobertura para leer su definición. Usa las casillas para mostrar u ocultar capas.</p></div><details id="glosario-coberturas" class="mb-layer-group"><summary>Glosario de coberturas</summary>
 <p>El número identifica la clase y el color permite reconocerla en el mapa. Abre un grupo para consultar sus términos.</p>
 <details class="mb-layer-group"><summary>Bosques</summary><p>Terrenos donde predominan los árboles.</p><dl>
-<dt><strong>Bosque</strong> · 3</dt><dd>Terreno donde predominan los árboles, como un bosque húmedo amazónico o un bosque seco de la Costa.</dd>
-<dt><strong>Bosque abierto</strong> · 4</dt><dd>Bosque con espacios entre las copas de los árboles. Estos claros pueden formar parte de su estructura natural.</dd>
-<dt><strong>Manglar</strong> · 5</dt><dd>Bosque de mangles en estuarios y bordes costeros donde entra y sale la marea.</dd>
-<dt><strong>Bosque inundable</strong> · 6</dt><dd>Bosque cuyo suelo queda bajo el agua por temporadas o todo el año, por ejemplo cuando se desborda un río.</dd>
+<dt><strong>Bosque</strong> · 3</dt><dd id="mb-definition-3">Terreno donde predominan los árboles, como un bosque húmedo amazónico o un bosque seco de la Costa.</dd>
+<dt><strong>Bosque abierto</strong> · 4</dt><dd id="mb-definition-4">Bosque con espacios entre las copas de los árboles. Estos claros pueden formar parte de su estructura natural.</dd>
+<dt><strong>Manglar</strong> · 5</dt><dd id="mb-definition-5">Bosque de mangles en estuarios y bordes costeros donde entra y sale la marea.</dd>
+<dt><strong>Bosque inundable</strong> · 6</dt><dd id="mb-definition-6">Bosque cuyo suelo queda bajo el agua por temporadas o todo el año, por ejemplo cuando se desborda un río.</dd>
 </dl></details>
 <details class="mb-layer-group"><summary>Formaciones naturales no forestales</summary><p>Vegetación natural dominada por hierbas o arbustos.</p><dl>
-<dt><strong>Humedal no forestal</strong> · 11</dt><dd>Terreno encharcado o inundable donde abundan plantas bajas, como los juncos.</dd>
-<dt><strong>Pastizal</strong> · 12</dt><dd>Terreno cubierto principalmente por hierbas y gramíneas que crecen de forma natural. MapBiomas denomina «herbazal» a esta clase.</dd>
-<dt><strong>Otra formación natural no forestal</strong> · 13</dt><dd>Vegetación natural que se agrupa aparte de las demás formaciones sin bosque, como algunos matorrales secos.</dd>
-<dt><strong>Vegetación herbácea y arbustiva andina</strong> · 81</dt><dd>Hierbas y arbustos de los Andes, como los pajonales de páramo que crecen por encima del bosque.</dd>
-<dt><strong>Herbácea andina inundable</strong> · 82</dt><dd>Vegetación baja andina que crece sobre suelos encharcados o inundables, como en los humedales de páramo.</dd>
+<dt><strong>Humedal no forestal</strong> · 11</dt><dd id="mb-definition-11">Terreno encharcado o inundable donde abundan plantas bajas, como los juncos.</dd>
+<dt><strong>Pastizal</strong> · 12</dt><dd id="mb-definition-12">Terreno cubierto principalmente por hierbas y gramíneas que crecen de forma natural. MapBiomas denomina «herbazal» a esta clase.</dd>
+<dt><strong>Otra formación natural no forestal</strong> · 13</dt><dd id="mb-definition-13">Vegetación natural que se agrupa aparte de las demás formaciones sin bosque, como algunos matorrales secos.</dd>
+<dt><strong>Vegetación herbácea y arbustiva andina</strong> · 81</dt><dd id="mb-definition-81">Hierbas y arbustos de los Andes, como los pajonales de páramo que crecen por encima del bosque.</dd>
+<dt><strong>Herbácea andina inundable</strong> · 82</dt><dd id="mb-definition-82">Vegetación baja andina que crece sobre suelos encharcados o inundables, como en los humedales de páramo.</dd>
 </dl></details>
 <details class="mb-layer-group"><summary>Usos agropecuarios y silvicultura</summary><p>Tierras dedicadas a cultivos, ganadería o producción forestal.</p><dl>
-<dt><strong>Silvicultura</strong> · 9</dt><dd>Plantaciones de árboles manejadas para obtener madera u otros productos forestales.</dd>
-<dt><strong>Mosaico de usos</strong> · 21</dt><dd>Paisaje agrícola donde se combinan cultivos, pastos para el ganado o ambos.</dd>
-<dt><strong>Banano</strong> · 74</dt><dd>Superficie dedicada al cultivo de banano.</dd>
+<dt><strong>Silvicultura</strong> · 9</dt><dd id="mb-definition-9">Plantaciones de árboles manejadas para obtener madera u otros productos forestales.</dd>
+<dt><strong>Mosaico de usos</strong> · 21</dt><dd id="mb-definition-21">Paisaje agrícola donde se combinan cultivos, pastos para el ganado o ambos.</dd>
+<dt><strong>Banano</strong> · 74</dt><dd id="mb-definition-74">Superficie dedicada al cultivo de banano.</dd>
 </dl></details>
 <details class="mb-layer-group"><summary>Áreas sin vegetación</summary><p>Superficies donde predominan la roca, la arena, el suelo descubierto o las construcciones.</p><dl>
-<dt><strong>Playa y duna</strong> · 23</dt><dd>Acumulaciones de arena, como playas, dunas o bancos de arena.</dd>
-<dt><strong>Infraestructura urbana</strong> · 24</dt><dd>Superficies construidas, como viviendas, calles y otras obras de una población.</dd>
-<dt><strong>Otra área antrópica sin vegetación</strong> · 25</dt><dd>Suelo que ha quedado descubierto por actividades humanas, como el movimiento de tierras.</dd>
-<dt><strong>Afloramiento rocoso</strong> · 29</dt><dd>Lugar donde la roca sale a la superficie y queda visible entre la vegetación o el suelo.</dd>
-<dt><strong>Minería</strong> · 30</dt><dd>Superficie ocupada por la extracción de minerales, como una cantera o una mina a cielo abierto.</dd>
-<dt><strong>Otra área natural no vegetada</strong> · 68</dt><dd>Terreno que queda descubierto por causas naturales, como ciertas superficies de origen volcánico.</dd>
+<dt><strong>Playa y duna</strong> · 23</dt><dd id="mb-definition-23">Acumulaciones de arena, como playas, dunas o bancos de arena.</dd>
+<dt><strong>Infraestructura urbana</strong> · 24</dt><dd id="mb-definition-24">Superficies construidas, como viviendas, calles y otras obras de una población.</dd>
+<dt><strong>Otra área antrópica sin vegetación</strong> · 25</dt><dd id="mb-definition-25">Suelo que ha quedado descubierto por actividades humanas, como el movimiento de tierras.</dd>
+<dt><strong>Afloramiento rocoso</strong> · 29</dt><dd id="mb-definition-29">Lugar donde la roca sale a la superficie y queda visible entre la vegetación o el suelo.</dd>
+<dt><strong>Minería</strong> · 30</dt><dd id="mb-definition-30">Superficie ocupada por la extracción de minerales, como una cantera o una mina a cielo abierto.</dd>
+<dt><strong>Otra área natural no vegetada</strong> · 68</dt><dd id="mb-definition-68">Terreno que queda descubierto por causas naturales, como ciertas superficies de origen volcánico.</dd>
 </dl></details>
 <details class="mb-layer-group"><summary>Agua, hielo y acuicultura</summary><p>Superficies de agua, hielo permanente o estanques de producción acuícola.</p><dl>
-<dt><strong>Acuicultura</strong> · 31</dt><dd>Estanques o piscinas donde se crían organismos acuáticos, como los camarones.</dd>
-<dt><strong>Río, lago y océano</strong> · 33</dt><dd>Agua abierta de ríos, lagos o del mar.</dd>
-<dt><strong>Glaciar</strong> · 34</dt><dd>Masa de hielo que persiste durante años en alta montaña.</dd>
+<dt><strong>Acuicultura</strong> · 31</dt><dd id="mb-definition-31">Estanques o piscinas donde se crían organismos acuáticos, como los camarones.</dd>
+<dt><strong>Río, lago y océano</strong> · 33</dt><dd id="mb-definition-33">Agua abierta de ríos, lagos o del mar.</dd>
+<dt><strong>Glaciar</strong> · 34</dt><dd id="mb-definition-34">Masa de hielo que persiste durante años en alta montaña.</dd>
 </dl></details>
 <p><strong>Sin datos · 0.</strong> El visor deja transparente ese punto porque carece de una clase asignada.</p>
 <a class="mb-source" href="https://ecuador.mapbiomas.org/iniciativas-y-productos/cobertura-y-uso-del-suelo/cobertura-30m/" target="_blank" rel="noopener">Leyenda de MapBiomas Ecuador · Colección 4</a>

@@ -78,7 +78,33 @@ function start(){
  for(const group of S.groups){
   const details=document.createElement('details');details.className='mb-layer-group';details.open=group===S.groups[0];const summary=document.createElement('summary');summary.textContent=group.name;details.append(summary);
   const [allLabel,groupBox]=label('Activar grupo','mb-group-toggle');details.append(allLabel);const children=[];
-  for(const item of group.items){const [l,cb]=label('','mb-layer-item');const color=document.createElement('span');color.className='mb-color';color.style.background=item.color;color.setAttribute('aria-hidden','true');const name=document.createElement('span');name.textContent=item.label;const code=document.createElement('small');code.textContent=item.code;l.append(color,name,code);details.append(l);children.push([item.code,cb]);cb.addEventListener('change',()=>{if(cb.checked)enabled.add(item.code);else enabled.delete(item.code);filtersChanged();});}
+  for(const item of group.items){
+   const row=document.createElement('div');
+   row.className='mb-layer-item';
+   const cb=document.createElement('input');
+   cb.type='checkbox';
+   cb.setAttribute('aria-label','Mostrar '+item.label);
+   const color=document.createElement('span');
+   color.className='mb-color';
+   color.style.background=item.color;
+   color.setAttribute('aria-hidden','true');
+   const entry=document.createElement('details');
+   entry.className='mb-inline-definition';
+   const term=document.createElement('summary');
+   term.textContent=item.label;
+   const definition=document.createElement('p');
+   definition.textContent=$('mb-definition-'+item.code)?.textContent || 'Consulta la leyenda de MapBiomas Ecuador.';
+   entry.append(term,definition);
+   const code=document.createElement('small');
+   code.textContent=item.code;
+   row.append(cb,color,entry,code);
+   details.append(row);
+   children.push([item.code,cb]);
+   cb.addEventListener('change',()=>{
+    if(cb.checked) enabled.add(item.code); else enabled.delete(item.code);
+    filtersChanged();
+   });
+  }
   groupBox.addEventListener('change',()=>{for(const [code] of children)if(groupBox.checked)enabled.add(code);else enabled.delete(code);filtersChanged();});groupControls.push({groupBox,children});$('mb-layer-list').append(details);
  }
  function refreshFilters(){for(const {groupBox,children} of groupControls){for(const [code,cb] of children)cb.checked=enabled.has(code);const count=children.filter(([code])=>enabled.has(code)).length;groupBox.checked=count===children.length;groupBox.indeterminate=count>0&&count<children.length;}$('mb-layer-count').textContent=enabled.size+' / '+palette.size+' activas';}
