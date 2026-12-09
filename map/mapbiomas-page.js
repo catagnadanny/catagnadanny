@@ -54,7 +54,7 @@ function start(){
  if(!S||!window.L||!window.GEOGRAPHY||typeof PROTECTED_AREAS==='undefined'){status.textContent='No se pudo cargar la cartografía. Actualiza la página.';return;}
  const years=S.years.map(String), available=[...years,...S.legacyYears.map(String)];
  const items=S.groups.flatMap(g=>g.items), palette=new Map(items.map(i=>[i.code,hexRGB(i.color)]));
- const enabled=new Set(palette.keys());
+ const enabled=new Set([items[0].code]);
  const params=new URLSearchParams(location.search), requested=params.get('mapbiomas');
  const bounds=S.bounds, attribution='<a href="'+S.source+'" target="_blank" rel="noopener">MapBiomas Ecuador</a> · CC BY 4.0';
  const map=L.map(container,{scrollWheelZoom:false,minZoom:5,maxZoom:15,maxBounds:[[-7,-84],[4,-73]],maxBoundsViscosity:.85}).fitBounds(bounds);
