@@ -73,6 +73,29 @@ function start(){
  if(params.get('mode')==='none'||params.get('mode')==='single')mode.value=params.get('mode');
  const line=document.createElement('div');line.className='mb-map-divider';line.hidden=true;line.setAttribute('aria-hidden','true');container.append(line);
  const cache=new Map();let current=[],generation=0,focused='',playing=false,timer=null,stats=null,statsLoaded=false,trendCode=3;
+ const definitions={
+  3: "Terreno donde predominan los árboles, como un bosque húmedo amazónico o un bosque seco de la Costa.",
+  4: "Bosque con espacios entre las copas de los árboles. Estos claros pueden formar parte de su estructura natural.",
+  5: "Bosque de mangles en estuarios y bordes costeros donde entra y sale la marea.",
+  6: "Bosque cuyo suelo queda bajo el agua por temporadas o todo el año, por ejemplo cuando se desborda un río.",
+  11: "Terreno encharcado o inundable donde abundan plantas bajas, como los juncos.",
+  12: "Terreno cubierto principalmente por hierbas y gramíneas que crecen de forma natural. MapBiomas denomina «herbazal» a esta clase.",
+  13: "Vegetación natural que se agrupa aparte de las demás formaciones sin bosque, como algunos matorrales secos.",
+  81: "Hierbas y arbustos de los Andes, como los pajonales de páramo que crecen por encima del bosque.",
+  82: "Vegetación baja andina que crece sobre suelos encharcados o inundables, como en los humedales de páramo.",
+  9: "Plantaciones de árboles manejadas para obtener madera u otros productos forestales.",
+  21: "Paisaje agrícola donde se combinan cultivos, pastos para el ganado o ambos.",
+  74: "Superficie dedicada al cultivo de banano.",
+  23: "Acumulaciones de arena, como playas, dunas o bancos de arena.",
+  24: "Superficies construidas, como viviendas, calles y otras obras de una población.",
+  25: "Suelo que ha quedado descubierto por actividades humanas, como el movimiento de tierras.",
+  29: "Lugar donde la roca sale a la superficie y queda visible entre la vegetación o el suelo.",
+  30: "Superficie ocupada por la extracción de minerales, como una cantera o una mina a cielo abierto.",
+  68: "Terreno que queda descubierto por causas naturales, como ciertas superficies de origen volcánico.",
+  31: "Estanques o piscinas donde se crían organismos acuáticos, como los camarones.",
+  33: "Agua abierta de ríos, lagos o del mar.",
+  34: "Masa de hielo que persiste durante años en alta montaña."
+ };
  const groupControls=[];
  function label(text,cls){const el=document.createElement('label');el.className=cls;const cb=document.createElement('input');cb.type='checkbox';el.append(cb,document.createTextNode(text));return [el,cb];}
  for(const group of S.groups){
@@ -93,7 +116,7 @@ function start(){
    const term=document.createElement('summary');
    term.textContent=item.label;
    const definition=document.createElement('p');
-   definition.textContent=$('mb-definition-'+item.code)?.textContent || 'Consulta la leyenda de MapBiomas Ecuador.';
+   definition.textContent=definitions[item.code] || 'Consulta la leyenda de MapBiomas Ecuador.';
    entry.append(term,definition);
    const code=document.createElement('small');
    code.textContent=item.code;
