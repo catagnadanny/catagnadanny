@@ -183,21 +183,42 @@ function start(){
   if(!focused){host.textContent='Selecciona un área protegida para consultar sus superficies.';return;}
   if(!statsLoaded){host.textContent='Consultando estadísticas…';return;}
   if(!stats?.areas?.[focused]){host.textContent='Información cuantitativa no disponible.';return;}
-  const data=stats.areas[focused],ys=mode.value==='compare'?[from.value,to.value]:[from.value];
+  const data=stats.areas[focused],ys=mode.value==='compare'&&from.value!==to.value?[from.value,to.value]:[from.value];
   const note=(txt,cls='mb-stats-note')=>{const p=document.createElement('p');p.className=cls;p.textContent=txt;host.append(p);};
   const nf=new Intl.NumberFormat('es-EC',{maximumFractionDigits:2});
   note(data.name+' · Superficies calculadas en los GeoTIFF originales de aproximadamente 30 m. Se aplica la misma delimitación SNAP actual a los seis años. No son superficies legales ni censos de especies.');
   if(mode.value==='none'){note('Activa una cobertura para consultar la comparación.');return;}
   if(ys.some(y=>!data.years[y])){note('El año 2024 es un piloto visual y no dispone de estadísticas de origen. Selecciona uno de los seis cortes principales para comparar superficies.');renderTrend(host,data);return;}
-  for(const y of ys){const d=data.years[y];const fraction=coverageFraction(d);note(y+': '+nf.format(d.classifiedHa)+' ha clasificadas'+(fraction===null?'':' ('+nf.format(fraction*100)+' % de la superficie evaluada)')+'; '+nf.format(d.unclassifiedWithinRasterHa)+' ha sin clasificación dentro del ráster; '+nf.format(d.outsideRasterGeometryHa??0)+' ha fuera de su extensión.');}
-  if(ys.some(y=>data.years[y].classifiedHa<=0)){note('Información de cobertura no disponible para esta área en al menos un año seleccionado. No se muestran ceros como si fueran mediciones.','mb-stats-warning');return;}
+  const selected=items.filter(item=>enabled.has(item.code));
   const partial=ys.some(y=>coverageFraction(data.years[y])<.98);
- if(partial)note('Cobertura parcial: las cifras solo describen la porción clasificada. Las zonas sin datos, incluidas las superficies marinas, no equivalen a pérdida de vegetación. No se calcula diferencia ni porcentaje cuando un corte tiene cobertura parcial.','mb-stats-warning');
+  for(const year of ys){
+   const d=data.years[year];
+   const outside=d.outsideRasterGeometryHa??0;
+   const total=d.classifiedHa+d.unclassifiedWithinRasterHa+outside;
+   const context='En '+year+', en '+data.name+', ';
+   let finding;
+   if(d.classifiedHa<=0){
+    finding='el mapa carece de superficie clasificada.';
+   }else if(!selected.length || selected.length===items.length){
+    finding='MapBiomas clasificó '+nf.format(d.classifiedHa)+' ha en total.';
+   }else{
+    const hectares=selected.reduce((sum,item)=>sum+d.classes[String(item.code)],0);
+    const category=selected.length===1?' de '+selected[0].label.toLocaleLowerCase('es'):' en las '+selected.length+' categorías seleccionadas';
+    finding='MapBiomas identificó '+nf.format(hectares)+' ha'+category+' en la superficie clasificada.';
+   }
+   const missing=d.unclassifiedWithinRasterHa;
+   const percent=total>0?' ('+nf.format(missing/total*100)+' % de la superficie evaluada)':'';
+   const remainder=missing>0?' Superficie sin clasificar dentro del mapa: '+nf.format(missing)+' ha'+percent+'.':' Toda la superficie evaluada dentro del mapa cuenta con clasificación.';
+   const extent=outside>0?' Además, '+nf.format(outside)+' ha quedaron fuera de la extensión del mapa.':'';
+   note(context+finding+(total>0 && (missing>0 || d.classifiedHa>0)?remainder:'')+extent);
+  }
+  if(ys.length===2 && partial)note('La clasificación es parcial en al menos uno de los años. La tabla muestra las hectáreas identificadas por año y deja el cambio sin calcular.','mb-stats-warning');
+  if(ys.some(y=>data.years[y].classifiedHa<=0))return;
   if(!enabled.size){note('Activa al menos una categoría para ver su superficie.');return;}
   const wrapper=document.createElement('div');wrapper.className='mb-stats-scroll';const table=document.createElement('table');table.className='mb-stats-table';
   const row=(tag,cells)=>{const tr=document.createElement('tr');for(const cell of cells){const td=document.createElement(tag);td.textContent=cell;if(tag==='th')td.scope='col';tr.append(td);}return tr;};
   const head=document.createElement('thead');head.append(row('th',['Cobertura',...ys.map(y=>y+' (ha)'),...(ys.length===2?['Cambio (ha)','Cambio (%)']:[])]));table.append(head);const body=document.createElement('tbody');
-  for(const item of items.filter(i=>enabled.has(i.code))){const vals=ys.map(y=>data.years[y].classes[String(item.code)]);body.append(row('td',[item.label,...vals.map(v=>nf.format(v)),...(vals.length===2?[partial?'No comparable':nf.format(vals[1]-vals[0]),!partial&&vals[0]>0?nf.format((vals[1]-vals[0])/vals[0]*100)+' %':'No comparable']:[])]));}table.append(body);wrapper.append(table);host.append(wrapper);
+  for(const item of selected){const vals=ys.map(y=>data.years[y].classes[String(item.code)]);body.append(row('td',[item.label,...vals.map(v=>nf.format(v)),...(vals.length===2?[partial?'No comparable':nf.format(vals[1]-vals[0]),!partial&&vals[0]>0?nf.format((vals[1]-vals[0])/vals[0]*100)+' %':'No comparable']:[])]));}table.append(body);wrapper.append(table);host.append(wrapper);
   renderTrend(host,data);
  }
  fetch('assets/mapbiomas/area-stats.json').then(r=>{if(!r.ok)throw Error('No disponible');return r.json();}).then(d=>{stats=d;}).catch(()=>{}).finally(()=>{statsLoaded=true;renderStats();});
