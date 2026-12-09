@@ -247,7 +247,7 @@ Entrada WGS84 EPSG:4326. No se calculan superficies ni distancias en estas prác
 
 ## Condiciones de uso
 
-La capa SNAP de IDE Ambiente se descargó el 6/12/2026, pero su fecha exacta de edición no está confirmada. Sus geometrías están simplificadas para uso educativo. Las imágenes en línea y fuentes externas requieren internet. Los registros regionales no prueban presencia local. Las capturas, matrices y proyectos se entregan por separado. BioSIG no guarda automáticamente las respuestas de las guías.
+La capa SNAP de IDE Ambiente se descargó el 6/12/2026, pero su fecha exacta de edición no está confirmada. Sus geometrías están simplificadas para uso educativo. Las imágenes en línea y fuentes externas requieren internet. Los registros regionales no prueban presencia local. Completa la guía en esta página y adjunta las evidencias. Pulsa Guardar borrador para conservarlas junto con tus respuestas en este navegador y dispositivo.
 
 ## Ampliación pedagógica integrada · noviembre de 2026
 
@@ -277,7 +277,7 @@ Una especie nativa pertenece naturalmente a una región; una endémica tiene una
 
 7. **Definir sectores.** Sobre una copia de la captura marca A interior, B borde y C entorno. Comprobación: Son anotaciones de análisis, no zonificación oficial.
 
-8. **Registrar y respaldar.** Anota la observación, el área y la fuente en el **Cuaderno de respuesta** o en la matriz de esta guía, fuera del visor. Conserva una copia de tu documento, las capturas y los proyectos en tu carpeta de trabajo. Comprobación: Puedes relacionar cada registro con su evidencia; BioSIG no guarda automáticamente estas respuestas ni sus archivos.
+8. **Registrar y respaldar.** Anota la observación, el área y la fuente en el **Cuaderno de respuesta** o en la matriz de esta guía, fuera del visor. Conserva una copia de tu documento, las capturas y los proyectos en tu carpeta de trabajo. Comprobación: Puedes relacionar cada registro con su evidencia; pulsa Guardar borrador para conservar aquí las respuestas y los archivos adjuntos.
 
 ### Comprobación individual antes y después
 
