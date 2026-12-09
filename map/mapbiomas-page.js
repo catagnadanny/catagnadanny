@@ -214,7 +214,7 @@ function start(){
   }
   select.addEventListener('change',describe);describe();section.append(report);
   const interpretation=document.createElement('p');
-  interpretation.textContent='La diferencia resume el balance de hectáreas de esa clase. Para saber dónde cambió, compara los mismos sectores en ambos mapas. Para evaluar recuperación o deterioro ecológico, contrasta las imágenes con observaciones de campo.';
+  interpretation.textContent='Cada fila compara una sola cobertura. El porcentaje de cambio se calcula respecto a las hectáreas de esa misma cobertura en el primer año seleccionado. Por ejemplo, el porcentaje de la fila Manglar usa únicamente las hectáreas de manglar de ambos años, incluso con varias categorías activas. Para saber dónde cambió, compara los mismos sectores en ambos mapas. Para evaluar recuperación o deterioro ecológico, contrasta las imágenes con observaciones de campo.';
   section.append(interpretation);host.append(section);
  }
  function renderStats(){
@@ -257,7 +257,7 @@ function start(){
   if(ys.length===2)explainComparison(host,data,ys,selected,nf);
   const wrapper=document.createElement('div');wrapper.className='mb-stats-scroll';const table=document.createElement('table');table.className='mb-stats-table';
   const row=(tag,cells)=>{const tr=document.createElement('tr');for(const cell of cells){const td=document.createElement(tag);td.textContent=cell;if(tag==='th')td.scope='col';tr.append(td);}return tr;};
-  const head=document.createElement('thead');head.append(row('th',['Cobertura (una por fila)',...ys.map(y=>y+' (ha)'),...(ys.length===2?['Cambio (ha)','Cambio (%)']:[])]));table.append(head);const body=document.createElement('tbody');
+  const head=document.createElement('thead');head.append(row('th',['Cobertura (una por fila)',...ys.map(y=>y+' (ha)'),...(ys.length===2?['Cambio (ha)','Cambio de esa cobertura (%)']:[])]));table.append(head);const body=document.createElement('tbody');
   for(const item of selected){
    const vals=ys.map(y=>data.years[y].classes[item.code]);
    const cells=[item.label,...vals.map(v=>nf.format(v))];
