@@ -137,11 +137,24 @@ function start(){
   }
   groupBox.addEventListener('change',()=>{for(const [code] of children)if(groupBox.checked)enabled.add(code);else enabled.delete(code);filtersChanged();});groupControls.push({groupBox,children});$('mb-layer-list').append(details);
  }
- function refreshFilters(){for(const {groupBox,children} of groupControls){for(const [code,cb] of children)cb.checked=enabled.has(code);const count=children.filter(([code])=>enabled.has(code)).length;groupBox.checked=count===children.length;groupBox.indeterminate=count>0&&count<children.length;}$('mb-layer-count').textContent=enabled.size+' / '+palette.size+' activas';}
+ const coverageChoice=$('mb-coverage-choice');
+ for(const item of items)coverageChoice.add(new Option(item.label,String(item.code)));
+ coverageChoice.addEventListener('change',()=>{
+  enabled.clear();
+  if(coverageChoice.value==='all'){
+   for(const item of items)enabled.add(item.code);
+  }else{
+   enabled.add(Number(coverageChoice.value));
+  }
+  filtersChanged();
+ });
+ function refreshFilters(){
+  coverageChoice.value=enabled.size===1?String([...enabled][0]):enabled.size===items.length?'all':'custom';
+for(const {groupBox,children} of groupControls){for(const [code,cb] of children)cb.checked=enabled.has(code);const count=children.filter(([code])=>enabled.has(code)).length;groupBox.checked=count===children.length;groupBox.indeterminate=count>0&&count<children.length;}$('mb-layer-count').textContent=enabled.size+' / '+palette.size+' activas';}
  function filtersChanged(){refreshFilters();render();}
  $('mb-all').addEventListener('click',()=>{for(const code of palette.keys())enabled.add(code);filtersChanged();});$('mb-none').addEventListener('click',()=>{enabled.clear();filtersChanged();});refreshFilters();
  for(const y of years){const b=document.createElement('button');b.type='button';b.textContent=y;b.dataset.year=y;b.addEventListener('click',()=>{stop();from.value=y;mode.value='single';render();});$('mb-timeline').append(b);}
- function syncControls(){const compare=mode.value==='compare';$('mb-to-label').hidden=!compare;to.disabled=!compare;from.disabled=mode.value==='none';swipe.hidden=!compare;line.hidden=!compare;$('mb-left-year').textContent=from.value+' a la izquierda';$('mb-right-year').textContent=to.value+' a la derecha';split.setAttribute('aria-label','Porcentaje del mapa de '+from.value+' a la izquierda');$('mb-switch').textContent=compare?'Ver solo el año inicial':'Comparar dos años';$('mb-switch').disabled=mode.value==='none';for(const b of $('mb-timeline').children)b.setAttribute('aria-pressed',String(mode.value!=='none'&&(b.dataset.year===from.value||compare&&b.dataset.year===to.value)));}
+ function syncControls(){const compare=mode.value==='compare';$('mb-to-label').hidden=!compare;to.disabled=!compare;from.disabled=mode.value==='none';swipe.hidden=!compare;line.hidden=!compare;$('mb-split-help').textContent='Hacia la izquierda ves más de '+to.value+'; hacia la derecha, más de '+from.value+'.';updateSplitLabels();split.setAttribute('aria-label','Porcentaje del mapa de '+from.value+' a la izquierda');$('mb-switch').textContent=compare?'Ver solo el año inicial':'Comparar dos años';$('mb-switch').disabled=mode.value==='none';for(const b of $('mb-timeline').children)b.setAttribute('aria-pressed',String(mode.value!=='none'&&(b.dataset.year===from.value||compare&&b.dataset.year===to.value)));}
  function loadCoverage(year){
   if(cache.has(year))return cache.get(year);
   const entry=S.yearsData[year]||S.legacyData[year],legacy=Boolean(S.legacyData[year]);
@@ -151,7 +164,14 @@ function start(){
  }
  async function makeURL(year,selection){const source=await loadCoverage(year);return URL.createObjectURL(new Blob([makeFilteredPNG(source,palette,selection)],{type:'image/png'}));}
  function clear(){for(const item of current){map.removeLayer(item.layer);URL.revokeObjectURL(item.url);}current=[];}
- function updateClip(){if(mode.value!=='compare'||current.length!==2)return;const rect=container.getBoundingClientRect();const at=rect.left+rect.width*Number(split.value)/100;for(const item of current){const img=item.layer.getElement();if(!img)continue;const r=img.getBoundingClientRect();if(!r.width)continue;const n=Math.max(0,Math.min(100,(at-r.left)/r.width*100));img.style.clipPath=item.side==='left'?'inset(0 '+(100-n)+'% 0 0)':'inset(0 0 0 '+n+'%)';}line.style.left=split.value+'%';$('mb-split-value').value=split.value+' %';}
+ function updateSplitLabels(){
+  const left=from.value+' (izquierda): '+split.value+' %';
+  const right=to.value+' (derecha): '+(100-Number(split.value))+' %';
+  $('mb-left-year').textContent=left;
+  $('mb-right-year').textContent=right;
+  split.setAttribute('aria-valuetext',left+'; '+right);
+ }
+ function updateClip(){updateSplitLabels();if(mode.value!=='compare'||current.length!==2)return;const rect=container.getBoundingClientRect();const at=rect.left+rect.width*Number(split.value)/100;for(const item of current){const img=item.layer.getElement();if(!img)continue;const r=img.getBoundingClientRect();if(!r.width)continue;const n=Math.max(0,Math.min(100,(at-r.left)/r.width*100));img.style.clipPath=item.side==='left'?'inset(0 '+(100-n)+'% 0 0)':'inset(0 0 0 '+n+'%)';}line.style.left=split.value+'%';}
  function prefix(){return focused?'Área seleccionada: '+displayName(areaById.get(focused))+'. ':'';}
  function refreshURL(){const u=new URL(location.href);u.searchParams.delete('mapbiomas');u.searchParams.set('mode',mode.value);u.searchParams.set('from',from.value);u.searchParams.set('to',to.value);if(focused)u.searchParams.set('area',focused);else u.searchParams.delete('area');history.replaceState(history.state,'',u);}
  async function render(){const run=++generation;syncControls();renderStats();refreshURL();clear();if(mode.value==='none'){status.textContent=prefix()+'Sin capa de cobertura.';return;}if(mode.value==='compare'&&from.value===to.value){status.textContent=prefix()+'Selecciona dos años diferentes o activa la vista de un solo año.';return;}
