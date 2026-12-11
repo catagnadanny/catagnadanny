@@ -102,7 +102,7 @@ test('Los enlaces mantienen su destino original al trasladar la lectura desde as
  assert.equal(links.find(link=>link.textContent==='Volver').href,'#objetivo');
 });
 
-test('Cada lector abre el caso SIG correcto y conserva el Markdown editable de esa misma guía',()=>{
+test('Cada lector abre el caso SIG correcto y ofrece solo la descarga en Word',()=>{
  for(const id of ids){
   const document=htmlDocument(read(readerPath(id))),base=origin+'/'+readerPath(id);
   const tools=document.querySelector('.guide-tools'),mapLink=tools.querySelectorAll('a').find(link=>new URL(link.href,base).pathname==='/map/index.html');
@@ -111,9 +111,8 @@ test('Cada lector abre el caso SIG correcto y conserva el Markdown editable de e
   const word=tools.querySelector('a[href="cuaderno-biosig.docx"]');
   assert.ok(word?.hasAttribute('download'));
   assert.equal(word.textContent,'Descargar cuaderno en Word');
-  const editable=tools.querySelector('a.editable[download]');
-  assert.ok(editable);
-  assert.equal(new URL(editable.href,base).pathname,'/'+sourcePath(id),'La descarga es el original de la misma guía');
+  assert.equal(tools.querySelectorAll('a[download]').length,1);
+  assert.ok(!tools.querySelectorAll('a').some(link=>link.href.endsWith('.md')));
   assert.ok(!tools.querySelectorAll('a').some(link=>link.href.includes('ficha-de-trabajo')),'El lector no sustituye la guía con la ficha general de una lección');
  }
 });
