@@ -63,6 +63,7 @@
   function field(container, key, label, sources = false, rows = 3) {
     activeKeys.add(key);
     const input = element('textarea');
+    input.dataset.field = key;
     input.rows = rows;
     input.setAttribute('aria-label', label);
     input.value = values[key] || '';
@@ -232,4 +233,19 @@
     }
   }
   save.onclick = saveBottom.onclick = persist;
+  const wordButton=document.getElementById('download-workbook');
+  const wordStatus=document.getElementById('word-status');
+  wordButton.disabled=false;
+  wordButton.onclick=async () => {
+    wordButton.disabled=true;
+    wordStatus.textContent='Preparando tu cuaderno…';
+    try {
+      await downloadWorkbook(id,captureGuide(content),[...files.values()]);
+      wordStatus.textContent='Cuaderno listo para descargar.';
+    } catch {
+      wordStatus.textContent='No se pudo preparar el Word. Tus respuestas siguen aquí. Vuelve a intentarlo.';
+    } finally {
+      wordButton.disabled=false;
+    }
+  };
 })();

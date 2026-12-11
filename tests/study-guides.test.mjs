@@ -108,10 +108,10 @@ test('Cada lector abre el caso SIG correcto y ofrece solo la descarga en Word',(
   const tools=document.querySelector('.guide-tools'),mapLink=tools.querySelectorAll('a').find(link=>new URL(link.href,base).pathname==='/map/index.html');
   assert.ok(mapLink,'Acceso al caso '+id);
   assert.equal(new URL(mapLink.href,base).searchParams.get('compare'),null,'El caso corresponde a la guía '+id);
-  const word=tools.querySelector('a[href="cuaderno-biosig.docx"]');
-  assert.ok(word?.hasAttribute('download'));
+  const word=tools.querySelector('#download-workbook');
+  assert.equal(word.tagName,'BUTTON');
   assert.equal(word.textContent,'Descargar cuaderno en Word');
-  assert.equal(tools.querySelectorAll('a[download]').length,1);
+  assert.equal(tools.querySelectorAll('a[download]').length,0);
   assert.ok(!tools.querySelectorAll('a').some(link=>link.href.endsWith('.md')));
   assert.ok(!tools.querySelectorAll('a').some(link=>link.href.includes('ficha-de-trabajo')),'El lector no sustituye la guía con la ficha general de una lección');
  }

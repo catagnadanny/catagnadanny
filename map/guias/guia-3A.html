@@ -8,14 +8,17 @@
 <link rel="icon" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="cuaderno.css?v=2">
-<script defer src="cuaderno.js?v=2"></script>
+<script defer src="lib/jszip.min.js"></script>
+<script defer src="lib/cfb.min.js"></script>
+<script defer src="exportar-word.js"></script>
+<script defer src="cuaderno.js?v=3"></script>
 <script defer src="print.js"></script>
 </head>
 <body data-guide-id="3A">
 <a class="skip" href="#guide-document">Ir al contenido de la guía</a>
 <header class="site-header"><a class="identity" href="../../#guias" aria-label="BioSIG, volver a las guías"><img src="../../assets/favicon.svg" width="34" height="34" alt=""><span>Bio<strong>SIG</strong></span></a><nav aria-label="Navegación de la guía"><a href="../../#guias">Volver a las guías</a><a href="../../recursos/conservacion-biodiversidad/index.html">Volver a la lección</a></nav></header>
 <main>
-<div class="guide-tools" aria-label="Acciones de la guía"><button type="button" id="print-guide">Imprimir guía 3A</button><a class="action" href="cuaderno-biosig.docx" download="Cuaderno de trabajo BioSIG.docx">Descargar cuaderno en Word</a><a class="action primary" href="/map/index.html" target="_blank" rel="noopener">Trabajar en el SIG <span aria-hidden="true">↗</span></a></div>
+<div class="guide-tools" aria-label="Acciones de la guía"><button type="button" id="print-guide">Imprimir guía 3A</button><button type="button" id="download-workbook" disabled>Descargar cuaderno en Word</button><span role="status" id="word-status"></span><a class="action primary" href="/map/index.html" target="_blank" rel="noopener">Trabajar en el SIG <span aria-hidden="true">↗</span></a></div>
 <aside class="guide-index"><details><summary>Índice de la guía 3A <span>21 apartados</span></summary><nav aria-label="Índice de secciones"><ol><li class="toc-level-2"><a href="#objetivo">Objetivo</a></li>
 <li class="toc-level-2"><a href="#pregunta-de-investigacion">Pregunta de investigación</a></li>
 <li class="toc-level-2"><a href="#tu-entrega">Tu entrega</a></li>
