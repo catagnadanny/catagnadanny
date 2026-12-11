@@ -108,7 +108,10 @@ test('Cada lector abre el caso SIG correcto y conserva el Markdown editable de e
   const tools=document.querySelector('.guide-tools'),mapLink=tools.querySelectorAll('a').find(link=>new URL(link.href,base).pathname==='/map/index.html');
   assert.ok(mapLink,'Acceso al caso '+id);
   assert.equal(new URL(mapLink.href,base).searchParams.get('compare'),null,'El caso corresponde a la guía '+id);
-  const editable=tools.querySelector('a[download]');
+  const word=tools.querySelector('a[href="cuaderno-biosig.docx"]');
+  assert.ok(word?.hasAttribute('download'));
+  assert.equal(word.textContent,'Descargar cuaderno en Word');
+  const editable=tools.querySelector('a.editable[download]');
   assert.ok(editable);
   assert.equal(new URL(editable.href,base).pathname,'/'+sourcePath(id),'La descarga es el original de la misma guía');
   assert.ok(!tools.querySelectorAll('a').some(link=>link.href.includes('ficha-de-trabajo')),'El lector no sustituye la guía con la ficha general de una lección');
