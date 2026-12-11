@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 
 const projectRoot=fileURLToPath(new URL('../',import.meta.url));
 const GUIDE_CONFIG={
- '2A':{compare:'HB01002,HB01009',lesson:'ecuador-megadiverso'},
+ '2A':{compare:'',lesson:'ecuador-megadiverso'},
  '2B':{compare:'',lesson:'ecuador-megadiverso'},
  '3A':{compare:'HB01006,HB01041',lesson:'conservacion-biodiversidad'},
  '3B':{compare:'HB01005,HB01009',lesson:'conservacion-biodiversidad'}

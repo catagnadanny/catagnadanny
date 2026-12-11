@@ -1,6 +1,6 @@
 # Guía 2A · Dos territorios, distintas formas de vida
 
-Unidad 2 · 120 min · Parejas o equipos pequeños · dos sesiones sugeridas
+Unidad 2 · 120 min · Individual, en pareja o en equipo · dos sesiones sugeridas
 
 ## Objetivo
 
@@ -20,7 +20,7 @@ Revisa las lecciones 2.1 y 2.2. Reconoce la diferencia entre región, ecosistema
 
 ## Territorio
 
-Cotopaxi (HB01002) y Yasuní (HB01009) son el ejemplo inicial. Puedes elegir otras dos áreas del catálogo de BioSIG; trabaja con esa pareja durante toda la guía.
+Elige las dos áreas protegidas de BioSIG que te interese comparar. Puedes guiarte por una especie, un paisaje o una pregunta propia.
 
 ## Contenidos del sílabo
 
@@ -38,15 +38,15 @@ Cotopaxi (HB01002) y Yasuní (HB01009) son el ejemplo inicial. Puedes elegir otr
 
 - Explorador BioSIG con los dos polígonos, sus fichas territoriales y las fichas individuales de flora y fauna.
 
-- Fotografías y mosaicos satelitales; si no hay conexión, usar imágenes consultadas previamente con sus créditos.
+- Fotografías y mosaicos satelitales. Si trabajas sin conexión, puedes usar imágenes que ya hayas consultado.
 
-- BIOWEB y artículo de Bass et al. sobre Yasuní para contrastar información biológica. No atribuir a otras áreas datos publicados solo para Yasuní.
+- BIOWEB para contrastar información biológica de tus áreas. Si eliges Yasuní, también puedes consultar el artículo de Bass et al. No atribuir a otras áreas datos publicados solo para Yasuní.
 
 ## Ruta de trabajo en BioSIG · Unidad 2
 
-1. Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01002,HB01009). Se cargarán Cotopaxi (HB01002) y Yasuní (HB01009) en **Comparar áreas protegidas**. Si prefieres otras dos áreas, limpia la comparación y añade la pareja elegida mediante **+ Comparar**.
+1. Abre [Trabajar en el SIG](../../index.html) y elige dos áreas protegidas del catálogo. Busca cada una por su nombre y pulsa **+ Comparar** en su ficha.
 2. Contrasta los polígonos, el tipo de ambiente y las fichas del Atlas SNAP 2026 de las dos áreas elegidas (Cotopaxi p. 21 y Yasuní p. 25 en el ejemplo). Distingue la superficie de la capa IDE de los registros biológicos publicados.
-3. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025** y revisa los registros con sus fechas reales. Distingue los muestreos de fauna del sector de la vía Maxus del Yasuní de la síntesis científica publicada en 2010. La reducción de biomasa de primates publicada en 2026 corresponde solo al sector de muestreo; los antecedentes no forman una serie anual completa.
+3. En **Comparar áreas protegidas**, abre **Ver antecedentes de flora y fauna · 2000–2025** y revisa los registros con sus fechas reales. Si eliges Yasuní, distingue los muestreos de fauna del sector de la vía Maxus del Yasuní de la síntesis científica publicada en 2010. La reducción de biomasa de primates publicada en 2026 corresponde solo al sector de muestreo; los antecedentes no forman una serie anual completa.
 4. Anota en la matriz los nombres de las especies, el año y la fuente; explica si existe evidencia suficiente para comparar su presencia, abundancia o hábitat entre áreas. Usa fotografías y vistas satelitales sin atribuirles censos de especies.
 5. Si vas a trabajar en QGIS, abre **Fuente, cobertura y límites de uso de esta cartografía** y pulsa **Descargar capa con metadatos**; selecciona después los dos territorios en QGIS. La opción **Descargar áreas visibles**, dentro de **Datos y descargas para QGIS**, exporta los filtros del visor, no la pareja de comparación. Entrega una matriz comparativa de los dos territorios y una secuencia de enseñanza.
 
@@ -58,9 +58,9 @@ Cotopaxi (HB01002) y Yasuní (HB01009) son el ejemplo inicial. Puedes elegir otr
 
 ### 1. Plantea una hipótesis · 10 min
 
-- En parejas, escribe qué diferencias esperas entre tus dos áreas y por qué. Separa conocimiento previo de suposición.
+- Escribe qué diferencias esperas entre tus dos áreas y por qué. Separa conocimiento previo de suposición.
 
-- Asigna los roles de navegante SIG y relator; intercámbialos después de estudiar la segunda área.
+- Si trabajas con alguien más, pueden explorar el mapa y tomar notas juntos, o repartirse esas tareas como prefieran.
 
 **Comprobación:** Una hipótesis contrastable y dos variables ambientales por investigar.
 
@@ -76,7 +76,7 @@ Cotopaxi (HB01002) y Yasuní (HB01009) son el ejemplo inicial. Puedes elegir otr
 
 ### 3. Compara territorios con WebGIS · 25 min
 
-- Revisa la pareja Cotopaxi–Yasuní preparada al abrir **Trabajar en el SIG** y transcribe los atributos relevantes. Para cambiarla, pulsa **Limpiar comparación** en **Comparar áreas protegidas**; selecciona la primera área y pulsa **+ Comparar** en su ficha; repite con la segunda.
+- En **Comparar áreas protegidas**, revisa los atributos de las dos áreas que elegiste. Si quieres elegir otras, pulsa **Limpiar comparación** y añade tu nueva selección con **+ Comparar**.
 
 - Pulsa **Acercar al área en el mapa**. En **Mapa de fondo** elige **Satélite · en línea** y activa o desactiva **Mostrar delimitaciones**. Describe dos rasgos visibles por área y la localización relativa respecto al litoral y a la otra área. Usa la barra de escala como referencia, sin calcular riqueza a partir de superficie.
 
@@ -106,7 +106,7 @@ Cotopaxi (HB01002) y Yasuní (HB01009) son el ejemplo inicial. Puedes elegir otr
 
 ### 6. Comparte y revisa · 15 min
 
-- Otra pareja revisa tu matriz: ¿se puede rastrear cada afirmación hasta una observación o fuente?
+- Puedes pedir a un compañero que revise tu matriz: ¿se puede rastrear cada afirmación hasta una observación o fuente?
 
 - Expón tu decisión en tres minutos. Corrige al menos una afirmación a partir de la retroalimentación y guarda la evidencia final.
 
@@ -177,7 +177,7 @@ Antes: comprueba que los estudiantes distinguen observación de inferencia. Dura
 
 1. Abre **Fuente, cobertura y límites de uso de esta cartografía** y pulsa **Descargar capa con metadatos**. Arrastra protected-areas.geojson a QGIS y revisa la tabla de atributos.
 
-2. Selecciona por expresión: "id" IN ('HB01002','HB01009'). Exporta las entidades seleccionadas como un GeoPackage; conserva el original.
+2. Selecciona por el campo **id** las dos áreas que elegiste. Exporta las entidades seleccionadas como un GeoPackage y conserva el original.
 
 3. Etiqueta por name y representa category con símbolos categorizados. Prepara una vista general y una de detalle; registra la escala de cada una. Exporta un PDF con título, leyenda, escala, fuente y fecha.
 
@@ -239,7 +239,7 @@ La megadiversidad se estudia relacionando ambientes, especies y escalas. Un ecos
 
 ### Tutorial operativo de BIOSIG
 
-1. **Entrar al explorador.** Desde esta guía abre [Trabajar en el SIG](../../index.html?compare=HB01002,HB01009). El visor prepara Cotopaxi y Yasuní en **Comparar áreas protegidas**. Para observar el contexto general, pulsa **Ver continente**. Comprobación: Las fichas corresponden al caso de esta guía y el listado permite seleccionar otras áreas.
+1. **Entrar al explorador.** Abre [Trabajar en el SIG](../../index.html). Puedes recorrer el catálogo o usar **Buscar área** para localizar los territorios que te interesen.
 
 2. **Preparar la consulta.** En **Categoría en la fuente** selecciona **Todas las categorías** y en **Subsistema**, **Todos los subsistemas**. Borra el texto de **Buscar área**. Comprobación: **Áreas disponibles** vuelve a mostrar la selección completa de la capa.
 
@@ -251,7 +251,7 @@ La megadiversidad se estudia relacionando ambientes, especies y escalas. Un ecos
 
 6. **Conservar evidencia.** Captura la vista con la barra de escala y los créditos visibles. Pon nombre de archivo, área, fecha de consulta y descripción en tu registro. Comprobación: Puedes localizar de nuevo la observación. No atribuyes fecha de captura al mosaico si no está informada.
 
-7. **Comparar dos áreas.** Si necesitas cambiar la pareja preparada, abre **Comparar áreas protegidas** y pulsa **Limpiar comparación**. Selecciona la primera área y pulsa **+ Comparar** en su ficha; busca la segunda y repite. Consulta las fichas del apartado **Comparar áreas protegidas**. Comprobación: Dos nombres distintos y atributos contrastables.
+7. **Comparar dos áreas.** Si quieres cambiar tus áreas, abre **Comparar áreas protegidas** y pulsa **Limpiar comparación**. Selecciona la primera área y pulsa **+ Comparar** en su ficha; busca la segunda y repite. Consulta las fichas del apartado **Comparar áreas protegidas**. Comprobación: Dos nombres distintos y atributos contrastables.
 
 8. **Registrar y respaldar.** Anota la observación, el área y la fuente en el **Cuaderno de respuesta** o en la matriz de esta guía, fuera del visor. Conserva una copia de tu documento, las capturas y los proyectos en tu carpeta de trabajo. Comprobación: Puedes relacionar cada registro con su evidencia; pulsa Guardar borrador para conservar aquí las respuestas y los archivos adjuntos.
 
