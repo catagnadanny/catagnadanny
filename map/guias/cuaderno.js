@@ -59,7 +59,9 @@
     restoreFailed = true;
     status.textContent = 'El almacenamiento local no está disponible. Puedes completar e imprimir la guía.';
   }
+  const activeKeys = new Set();
   function field(container, key, label, sources = false, rows = 3) {
+    activeKeys.add(key);
     const input = element('textarea');
     input.rows = rows;
     input.setAttribute('aria-label', label);
@@ -105,7 +107,16 @@
   for (const table of content.querySelectorAll('table')) {
     const body = table.tBodies[0];
     if (!body || ![...body.querySelectorAll('td')].some(cell => /^(Completar)?$/.test(cell.textContent.trim()))) continue;
-    const key = 'matriz-'+matrixIndex++;
+    // Keep the original identifiers when a guide moves a matrix to another step.
+    const firstHeader = table.tHead.rows[0].cells[0].textContent;
+    const stableKeys = {
+      'Área/código': 'matriz-1', 'Documento/emisor/fecha': 'matriz-2',
+      'Variable': 'matriz-0', 'Área y estrategia': 'matriz-3',
+      'Área y cobertura': 'mapbiomas-comparacion',
+      'Actor y sector': 'participacion', 'Acción': 'matriz-3'
+    };
+    const original = 'matriz-'+matrixIndex++;
+    const key = ['3A','3B'].includes(id) ? stableKeys[firstHeader] || original : original;
     const headers = [...table.tHead.rows[0].cells].map(cell => cell.textContent);
     const template = body.rows[0].cloneNode(true);
     function activate(row, index) {
@@ -130,6 +141,35 @@
     add.onclick = () => { addRow(); values[countKey] = body.rows.length; changed(); body.lastElementChild.querySelector('textarea')?.focus(); };
     table.parentElement.after(add);
   }
+  // Keep retired free-text responses accessible to students resuming older drafts.
+  const oldEntries = Object.entries(values).filter(([key,value]) =>
+    !activeKeys.has(key) && typeof value === 'string' && value.trim());
+  if (oldEntries.length) {
+    const previous = element('details');
+    previous.append(element('summary','Respuestas de tu guía anterior'));
+    for (const [key] of oldEntries) {
+      const label = key.replaceAll('-', ' ');
+      const item = element('label', label);
+      field(item, key, label);
+      previous.append(item);
+    }
+    content.append(previous);
+  }
+  function revealOptional() {
+    const target = document.getElementById(location.hash.slice(1));
+    const section = target?.closest('details.guide-optional');
+    if (section) section.open = true;
+  }
+  revealOptional();
+  window.addEventListener('hashchange', revealOptional);
+  let closedForPrint = [];
+  window.addEventListener('beforeprint', () => {
+    closedForPrint = [...content.querySelectorAll('details:not([open])')];
+    for (const section of closedForPrint) section.open = true;
+  });
+  window.addEventListener('afterprint', () => {
+    for (const section of closedForPrint) section.open = false;
+  });
   const attachments = element('section');
   const label = element('label', 'Adjuntar evidencias');
   const picker = element('input');
