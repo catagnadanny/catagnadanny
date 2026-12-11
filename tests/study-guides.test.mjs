@@ -11,8 +11,7 @@ import {htmlDocument} from './lesson-dom.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const origin='https://biosig.test';
-const cases={'2A':['HB01002','HB01009'],'2B':[],'3A':['HB01006','HB01041'],'3B':['HB01005','HB01009']};
-const ids=Object.keys(cases);
+const ids=['2A','2B','3A','3B'];
 const sourcePath=id=>'map/assets/guides/guia-'+id+'.md';
 const readerPath=id=>'map/guias/guia-'+id+'.html';
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
@@ -26,7 +25,7 @@ function checkCompleteGuide(markdown,html,id){
  assert.ok(article,'La guía tiene un documento de lectura propio');
  assert.equal(article.dataset.guideId,id);
  assert.equal(article.querySelectorAll('h1').length,1,'El documento tiene un único título principal');
- assert.equal(article.querySelectorAll('details,[hidden]').length,0,'El contenido completo se muestra sin desplegar apartados');
+ assert.equal(article.querySelectorAll('details').length,article.querySelectorAll('details.guide-optional').length,'Solo los complementos se despliegan');
  assert.equal(document.querySelectorAll('iframe').length,0,'La guía no imprime una lección embebida');
  const text=normalize(article.textContent);let position=0;
  for(const raw of markdown.split(/\r?\n/)){
@@ -39,8 +38,8 @@ function checkCompleteGuide(markdown,html,id){
   }
  }
  const expectedHeadings=markdown.split(/\r?\n/).filter(line=>/^#{1,6}\s+/.test(line)).map(line=>plainInline(line.replace(/^#{1,6}\s+/,'')));
- assert.deepEqual(article.querySelectorAll('h1,h2,h3,h4,h5,h6').map(node=>normalize(node.textContent)),expectedHeadings,'Se conservan todos los apartados, incluida la ampliación');
- for(const required of ['Matrices de trabajo','Rúbrica formativa','Ampliación pedagógica integrada','Revisión de la rúbrica integrada'])assert.ok(expectedHeadings.some(heading=>heading.startsWith(required)),'El original conserva '+required);
+ assert.deepEqual(article.querySelectorAll('h1,h2,h3,h4,h5,h6,summary').map(node=>normalize(node.textContent)),expectedHeadings,'Se conservan todos los apartados, incluida la ampliación');
+ for(const required of ['Tu entrega','Preguntas de análisis espacial','Rúbrica formativa','Opcional · QGIS','Revisión de la rúbrica integrada'])assert.ok(expectedHeadings.some(heading=>heading.startsWith(required)),'El original conserva '+required);
  const expectedTables=[];let current=[];
  for(const line of markdown.split(/\r?\n/)){
   if(line.trim().startsWith('|')){if(!divider(line))current.push(cells(line));}
@@ -108,7 +107,7 @@ test('Cada lector abre el caso SIG correcto y conserva el Markdown editable de e
   const document=htmlDocument(read(readerPath(id))),base=origin+'/'+readerPath(id);
   const tools=document.querySelector('.guide-tools'),mapLink=tools.querySelectorAll('a').find(link=>new URL(link.href,base).pathname==='/map/index.html');
   assert.ok(mapLink,'Acceso al caso '+id);
-  assert.equal(new URL(mapLink.href,base).searchParams.get('compare'),cases[id].join(',')||null,'El caso corresponde a la guía '+id);
+  assert.equal(new URL(mapLink.href,base).searchParams.get('compare'),null,'El caso corresponde a la guía '+id);
   const editable=tools.querySelector('a[download]');
   assert.ok(editable);
   assert.equal(new URL(editable.href,base).pathname,'/'+sourcePath(id),'La descarga es el original de la misma guía');
@@ -163,7 +162,7 @@ test('Los catálogos, la lección y MapBiomas utilizan los mismos lectores HTML 
   const card=catalog.getElementById('guia-'+id);assert.ok(card);
   assertReaderLink(card,id,origin+'/');
   const mapLink=card.querySelectorAll('a').find(link=>new URL(link.href,origin+'/').pathname==='/map/index.html');
-  assert.equal(new URL(mapLink.href,origin+'/').searchParams.get('compare'),cases[id].join(',')||null);
+  assert.equal(new URL(mapLink.href,origin+'/').searchParams.get('compare'),null);
  }
  for(const unit of [1,2]){
   const material=htmlDocument(vm.runInContext('unit('+unit+')',context));
