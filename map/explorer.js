@@ -13,12 +13,9 @@ const GUIDE_CASES=[
     "title": "Dos territorios, distintas formas de vida",
     "duration": "120 min",
     "subtitle": "Ambientes y fauna del Ecuador continental",
-    "focus": "Relaciona dos territorios y su fauna representativa; Cotopaxi y Yasuní son el ejemplo inicial.",
-    "areas": [
-      "HB01002",
-      "HB01009"
-    ],
-    "extra": "Puedes elegir otras dos áreas y mantener esa pareja durante toda la actividad.",
+    "focus": "Elige dos áreas y relaciona sus ambientes con la fauna documentada.",
+    "areas": [],
+    "extra": "Mantén la misma pareja durante la actividad.",
     "product": "Matriz de dos territorios y evidencias de fauna y hábitat."
   },
   {
@@ -27,11 +24,9 @@ const GUIDE_CASES=[
     "title": "Flora, agua y señales de presión territorial",
     "duration": "120 min",
     "subtitle": "Ambientes, vegetación y agua",
-    "focus": "Explora cualquier área y consulta las fichas disponibles; MapBiomas es un complemento opcional.",
-    "areas": [
-      "HB01001"
-    ],
-    "extra": "Cajas es un ejemplo inicial; selecciona otra área del catálogo si lo deseas.",
+    "focus": "Elige un área para estudiar su vegetación, el agua y las posibles presiones sobre su entorno.",
+    "areas": [],
+    "extra": "Si faltan plantas documentadas, puedes usar evidencia de hábitat. MapBiomas es opcional.",
     "product": "Croquis A–C, registros disponibles de flora y fauna, evidencias de hábitat y plan de verificación; serie temporal opcional."
   },
   {
@@ -40,12 +35,9 @@ const GUIDE_CASES=[
     "title": "Ordenar el territorio con evidencia y normas",
     "duration": "140 min",
     "subtitle": "Historia, gobernanza y cambios territoriales",
-    "focus": "Compara Podocarpus y Yacuri; contrasta las superficies de la capa con cambios jurídicos y revisa la línea 2000–2025 sin inventar censos.",
-    "areas": [
-      "HB01006",
-      "HB01041"
-    ],
-    "extra": "También puedes trabajar la comparación normativa Cotopaxi–Machalilla prevista en la guía.",
+    "focus": "Elige dos áreas y contrasta sus antecedentes cartográficos y normativos.",
+    "areas": [],
+    "extra": "Usa las mismas áreas para el diagnóstico y la comparación histórica.",
     "product": "Matriz temporal, análisis de norma y decisión argumentada."
   },
   {
@@ -54,20 +46,17 @@ const GUIDE_CASES=[
     "title": "Conservar con el territorio y sus comunidades",
     "duration": "140 min",
     "subtitle": "Conservación in situ y ex situ",
-    "focus": "Compara Machalilla y Yasuní para seleccionar una especie documentada, examinar su hábitat y diseñar seguimiento y participación.",
-    "areas": [
-      "HB01005",
-      "HB01009"
-    ],
-    "extra": "La guía permite trabajar con otra área cuyo registro biológico tenga fuente suficiente.",
+    "focus": "Elige un área y una especie para diseñar una propuesta de conservación y seguimiento.",
+    "areas": [],
+    "extra": "Puedes proponer una investigación previa si falta evidencia para elegir una medida.",
     "product": "Ficha de especie, alternativas de conservación y propuesta participativa."
   }
 ];
 
 function guideHubMarkup(){
  return '<section class="guide-hub" id="guias-sig" aria-labelledby="guide-hub-title">'
- +'<header class="guide-hub-header"><span class="atlas-eyebrow">Secuencias didácticas de BioSIG</span><h4 id="guide-hub-title">Cuatro guías para explorar, investigar y conservar</h4><p>Dos guías de la Unidad 2 y dos de la Unidad 3. Usa &quot;Preparar en el SIG&quot; para cargar las áreas de cada actividad; abre la guía completa para leer e imprimir sus pasos, matrices y rúbrica.</p></header>'
- +'<div class="guide-hub-grid">'+GUIDE_CASES.map(g=>'<article class="guide-course-card"><div class="guide-card-meta"><span>Unidad '+g.unit+' · Guía '+esc(g.id)+'</span><span>'+esc(g.duration)+'</span></div><h5>'+esc(g.title)+'</h5><p class="guide-card-subtitle">'+esc(g.subtitle)+'</p><p>'+esc(g.focus)+'</p><p class="guide-card-product"><strong>Producto:</strong> '+esc(g.product)+'</p><p class="guide-card-extra">'+esc(g.extra)+'</p><div class="guide-card-actions"><button type="button" class="btn small" data-guide-start="'+esc(g.id)+'">Preparar en el SIG</button><a href="guias/guia-'+esc(g.id)+'.html">Leer e imprimir guía '+esc(g.id)+'</a></div></article>').join('')+'</div>'
+ +'<header class="guide-hub-header"><span class="atlas-eyebrow">Secuencias didácticas de BioSIG</span><h4 id="guide-hub-title">Cuatro guías para explorar, investigar y conservar</h4><p>Dos guías de la Unidad 2 y dos de la Unidad 3. Busca el territorio que te interesa o abre la guía para consultar la actividad y registrar tus respuestas.</p></header>'
+ +'<div class="guide-hub-grid">'+GUIDE_CASES.map(g=>'<article class="guide-course-card"><div class="guide-card-meta"><span>Unidad '+g.unit+' · Guía '+esc(g.id)+'</span><span>'+esc(g.duration)+'</span></div><h5>'+esc(g.title)+'</h5><p class="guide-card-subtitle">'+esc(g.subtitle)+'</p><p>'+esc(g.focus)+'</p><p class="guide-card-product"><strong>Producto:</strong> '+esc(g.product)+'</p><p class="guide-card-extra">'+esc(g.extra)+'</p><div class="guide-card-actions"><a href="guias/guia-'+esc(g.id)+'.html">Leer e imprimir guía '+esc(g.id)+'</a></div></article>').join('')+'</div>'
  +'<p class="small-text">El mapa permite consultar polígonos SNAP y fichas del Atlas 2026, comparar dos áreas y descargar GeoJSON. Las guías distinguen hechos respaldados por las fuentes de hipótesis estudiantiles.</p>'
  +'</section>';
 }
