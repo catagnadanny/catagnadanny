@@ -19,7 +19,7 @@ test('Enlaces limitados a destinos de BioSIG existentes en el repositorio',()=>{
 });
 function harness({storageBlocked=false,disabled=false,voices=[],speechAvailable=true}={}){
   const elements=new Map(),events={},windowEvents={},utterances=[],storage=new Map(disabled?[['biosig.sacha.disabled.v1','1']]:[]);
-  const element=id=>{if(!elements.has(id))elements.set(id,{id,hidden:['closed','destination','question-form','voice-controls','disable','close','minimize'].includes(id),value:'',checked:false,disabled:false,dataset:{},textContent:'Hola, soy Sacha.',children:[],listeners:{},addEventListener(name,fn){this.listeners[name]=fn;},setAttribute(name,value){this[name]=value;},removeAttribute(name){delete this[name];},focus(){this.focused=true;},append(child){this.children.push(child);}});return elements.get(id);};
+  const element=id=>{if(!elements.has(id))elements.set(id,{id,hidden:['closed','destination','question-form','voice-controls','disable','close','minimize'].includes(id),value:'',checked:false,disabled:false,dataset:{},textContent:'Hola, soy Sacha.',children:[],listeners:{},addEventListener(name,fn){this.listeners[name]=fn;},setAttribute(name,value){this[name]=value;},removeAttribute(name){delete this[name];},focus(){this.focused=true;},append(child){this.children.push(child);},replaceChildren(){this.children=[];}});return elements.get(id);};
   let cancelled=0;
   const synth={getVoices:()=>voices,cancel(){cancelled++;},speak(u){utterances.push(u);},addEventListener(){}};
   const window={addEventListener:(name,fn)=>windowEvents[name]=fn,...(speechAvailable?{speechSynthesis:synth,SpeechSynthesisUtterance:class{constructor(text){this.text=text;}}}:{})};
@@ -62,4 +62,14 @@ test('Preview aislado entrega solo assets permitidos y bloquea código principal
     for(const path of ['/api/config','/.env','/.git/config','/serve.mjs','/README.md','/../data.js','/%2e%2e%2fapp.js'])assert.equal((await fetch(origin+path)).status,404,path);
     assert.equal((await fetch(origin+'/',{method:'POST'})).status,404);
   }finally{await new Promise(resolve=>server.close(resolve));}
+});
+
+test('Selector respeta voz elegida y estilo; probar requiere consentimiento',()=>{
+  const voices=[{name:'Uno',voiceURI:'uno',lang:'es-ES',localService:true},{name:'Dos',voiceURI:'dos',lang:'es-MX',localService:true}];
+  const h=harness({voices});h.click('try-voice');assert.equal(h.utterances.length,0);
+  assert.equal(h.el('voice-choice').children.length,2);
+  h.el('voice').checked=true;h.change('voice');h.el('voice-choice').value='dos';h.change('voice-choice');h.click('try-voice');
+  assert.equal(h.utterances[0].voice,voices[1]);assert.equal(h.utterances[0].pitch,1.18);assert.equal(h.utterances[0].rate,1.04);assert.match(h.utterances[0].text,/compañero de exploración/);
+  h.el('voice-style').value='suave';h.change('voice-style');h.click('read');assert.equal(h.utterances[1].rate,.94);
+  h.el('voice').checked=false;h.change('voice');h.click('try-voice');assert.equal(h.utterances.length,2);assert.equal(h.el('try-voice').disabled,true);
 });

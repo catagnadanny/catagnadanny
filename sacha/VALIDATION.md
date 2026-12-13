@@ -30,3 +30,7 @@ El entorno restringido bloqueó inicialmente red y puertos locales. La ejecució
 pnpm 11 instaló las versiones del lockfile pero terminó con `ERR_PNPM_IGNORED_BUILDS` por la política de scripts de esbuild. El binario disponible permitió completar la compilación. No se cambió el lockfile ni la política del repositorio; se retiró el archivo auxiliar creado por esa versión de pnpm. La CI existente usa pnpm 10.
 
 Preview independiente verificado: `http://127.0.0.1:4185`, mientras esté activo `node sacha/serve.mjs`. Solo accesible en este equipo. No se ha creado un preview público ni se ha ejecutado un despliegue de producción. Los enlaces educativos se contrastaron con las rutas reales del repositorio; no se modificaron sus destinos.
+
+## Ajuste de voz solicitado después de la primera revisión
+
+Añadido selector de voces locales, estilos Alegre/Suave/Natural y prueba breve con consentimiento. Estilo inicial: pitch 1.18, rate 1.04, volumen 0.85. La percepción de calidez depende de la voz instalada y requiere elección del usuario; no se promete expresividad humana. Suite de Sacha actualizada: 9/9 aprobadas. Se mantiene como referencia la ejecución completa anterior; este ajuste no modifica BioSIG ni su compilación.

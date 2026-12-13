@@ -9,19 +9,37 @@ function storedDisabled(){try{return localStorage.getItem(key)==='1';}catch{retu
 function remember(disabled){try{if(disabled)localStorage.setItem(key,'1');else localStorage.removeItem(key);return true;}catch{return false;}}
 function localVoices(){try{return synth ? synth.getVoices().filter(v=>v.localService && /^es(?:-|_)/i.test(v.lang)) : [];}catch{return [];}}
 function stop(){clearTimeout(timer);speechToken++;try{synth?.cancel();}catch{}state('idle');}
+function refreshVoices(){
+  const selected=$('voice-choice').value;
+  const voices=localVoices();
+  $('voice-choice').replaceChildren();
+  for(const voice of voices){
+    const option=document.createElement('option');
+    option.value=voice.voiceURI;option.textContent=`${voice.name} (${voice.lang})`;
+    $('voice-choice').append(option);
+  }
+  if(voices.some(voice=>voice.voiceURI===selected))$('voice-choice').value=selected;
+  voiceAvailability();
+}
 function voiceAvailability(){
   const available=localVoices().length>0 && typeof window.SpeechSynthesisUtterance==='function';
   $('read').disabled=!available || !$('voice').checked;
+  $('try-voice').disabled=$('read').disabled;
+  $('voice-choice').disabled=!available;
   $('voice-status').textContent=available?'Voz local disponible. Puedes detenerla o retirar el permiso cuando quieras.':'Sin voz local en español disponible. Todas las respuestas siguen disponibles en texto.';
   return available;
 }
-function speak(){
+function speak(text=$('reply').textContent){
   stop();
   if(!$('voice').checked || !voiceAvailability() || $('panel').hidden || $('closed').hidden===false)return;
   const token=speechToken;
   try{
-    const utterance=new window.SpeechSynthesisUtterance($('reply').textContent);
-    utterance.voice=localVoices()[0];utterance.lang=utterance.voice.lang;utterance.rate=.95;
+    const utterance=new window.SpeechSynthesisUtterance(text);
+    utterance.voice=localVoices().find(voice=>voice.voiceURI===$('voice-choice').value) || localVoices()[0];
+    utterance.lang=utterance.voice.lang;
+    const style={alegre:{pitch:1.18,rate:1.04},suave:{pitch:1.08,rate:.94},natural:{pitch:1,rate:1}};
+    const settings=style[$('voice-style').value] || style.alegre;
+    utterance.pitch=settings.pitch;utterance.rate=settings.rate;utterance.volume=.85;
     utterance.onstart=()=>{if(token===speechToken)state('speaking');};
     utterance.onend=()=>{if(token===speechToken)state('idle');};
     utterance.onerror=()=>{if(token===speechToken){state('idle');$('voice-status').textContent='No se pudo reproducir la voz. Puedes leer la respuesta.';}};
@@ -51,7 +69,10 @@ $('question-form').addEventListener('submit',event=>{event.preventDefault();resp
 $('question').addEventListener('input',()=>{stop();state($('question').value.trim()?'listening':'idle');});
 $('question').addEventListener('blur',()=>{if($('character').dataset.state==='listening')state('idle');});
 $('voice').addEventListener('change',()=>{stop();voiceAvailability();});
-$('read').addEventListener('click',speak);$('stop').addEventListener('click',stop);
+$('read').addEventListener('click',()=>speak());
+$('try-voice').addEventListener('click',()=>speak('¡Hola! Soy Sacha, tu compañero de exploración. ¿Descubrimos juntos la naturaleza?'));
+$('voice-choice').addEventListener('change',stop);
+$('voice-style').addEventListener('change',stop);$('stop').addEventListener('click',stop);
 $('close').addEventListener('click',()=>close());
 $('disable').addEventListener('click',()=>{const saved=remember(true);close(true);if(!saved)$('closed-message').textContent='Sacha está desactivado por ahora. El navegador no permite guardar esta preferencia.';});
 $('reopen').addEventListener('click',open);
@@ -60,7 +81,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape' && $('closed
 window.addEventListener('pagehide',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 window.addEventListener('storage',event=>{if(event.key===key && event.newValue==='1')close(true);});
-synth?.addEventListener?.('voiceschanged',voiceAvailability);
+synth?.addEventListener?.('voiceschanged',()=>{stop();refreshVoices();});
 for(const id of ['question-form','voice-controls','disable'])$(id).hidden=false;
-voiceAvailability();
+refreshVoices();
 if(storedDisabled())close(true);else open();

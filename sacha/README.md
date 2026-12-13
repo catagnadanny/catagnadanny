@@ -19,6 +19,7 @@ La página principal, build.mjs y vercel.json no se modifican. El build normal N
 ## Voz, privacidad y límites
 
 - Texto funcional por defecto; enlaces y explicación básica disponibles sin JavaScript.
+- Selector de voces locales en español y estilos Alegre (predeterminado), Suave y Natural. Botón Probar voz con saludo breve, siempre sujeto al consentimiento. Cambiar voz o estilo detiene el audio; la selección no se guarda.
 - Voz opcional con permiso explícito mediante casilla, no persistente. Solo voces de síntesis que el navegador identifica con `localService=true` y lengua española. Si no están disponibles, se mantiene el texto.
 - La síntesis pertenece al navegador/sistema; no se incluye servicio externo de voz ni API de pago. La disponibilidad y calidad dependen del equipo.
 - No hay reconocimiento de voz ni permiso de micrófono. «Te leo» es el estado de escritura, no captura de audio.
