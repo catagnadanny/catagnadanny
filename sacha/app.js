@@ -1,0 +1,66 @@
+import {answer, topics, safeDestination} from './content.js';
+const $ = id => document.getElementById(id);
+const key = 'biosig.sacha.disabled.v1';
+const synth = window.speechSynthesis;
+let timer, speechToken = 0;
+const labels = {idle:'En reposo', greeting:'¡Hola!', speaking:'Hablando', listening:'Te leo · sin micrófono'};
+function state(name){ $('character').dataset.state=name; $('state').textContent=labels[name]; }
+function storedDisabled(){try{return localStorage.getItem(key)==='1';}catch{return false;}}
+function remember(disabled){try{if(disabled)localStorage.setItem(key,'1');else localStorage.removeItem(key);return true;}catch{return false;}}
+function localVoices(){try{return synth ? synth.getVoices().filter(v=>v.localService && /^es(?:-|_)/i.test(v.lang)) : [];}catch{return [];}}
+function stop(){clearTimeout(timer);speechToken++;try{synth?.cancel();}catch{}state('idle');}
+function voiceAvailability(){
+  const available=localVoices().length>0 && typeof window.SpeechSynthesisUtterance==='function';
+  $('read').disabled=!available || !$('voice').checked;
+  $('voice-status').textContent=available?'Voz local disponible. Puedes detenerla o retirar el permiso cuando quieras.':'Sin voz local en español disponible. Todas las respuestas siguen disponibles en texto.';
+  return available;
+}
+function speak(){
+  stop();
+  if(!$('voice').checked || !voiceAvailability() || $('panel').hidden || $('closed').hidden===false)return;
+  const token=speechToken;
+  try{
+    const utterance=new window.SpeechSynthesisUtterance($('reply').textContent);
+    utterance.voice=localVoices()[0];utterance.lang=utterance.voice.lang;utterance.rate=.95;
+    utterance.onstart=()=>{if(token===speechToken)state('speaking');};
+    utterance.onend=()=>{if(token===speechToken)state('idle');};
+    utterance.onerror=()=>{if(token===speechToken){state('idle');$('voice-status').textContent='No se pudo reproducir la voz. Puedes leer la respuesta.';}};
+    synth.speak(utterance);
+  }catch{state('idle');$('voice-status').textContent='La voz no está disponible. Puedes leer la respuesta.';}
+}
+function respond(result){
+  stop();$('reply').textContent=result.text;
+  const href=safeDestination(result.link);
+  $('destination').hidden=!href;
+  if(href)$('destination').href=href;else $('destination').removeAttribute('href');
+  $('question').value='';speak();
+}
+function close(disabled=false){
+  stop();$('voice').checked=false;voiceAvailability();$('question').value='';
+  $('panel').hidden=true;$('closed').hidden=false;$('minimize').hidden=true;$('close').hidden=true;
+  $('closed-message').textContent=disabled?'Sacha está desactivado en este navegador.':'Sacha está cerrado. Puedes volver cuando quieras.';
+  $('closed-message').focus();
+}
+function open(){
+  remember(false);$('closed').hidden=true;$('panel').hidden=false;$('minimize').hidden=false;$('close').hidden=false;
+  $('minimize').textContent='Minimizar';$('minimize').setAttribute('aria-expanded','true');
+  stop();state('greeting');timer=setTimeout(()=>state('idle'),2300);$('question').focus();
+}
+for(const topic of topics){const button=document.createElement('button');button.type='button';button.textContent=topic.label;button.addEventListener('click',()=>respond(topic));$('topics').append(button);}
+$('question-form').addEventListener('submit',event=>{event.preventDefault();respond(answer($('question').value));});
+$('question').addEventListener('input',()=>{stop();state($('question').value.trim()?'listening':'idle');});
+$('question').addEventListener('blur',()=>{if($('character').dataset.state==='listening')state('idle');});
+$('voice').addEventListener('change',()=>{stop();voiceAvailability();});
+$('read').addEventListener('click',speak);$('stop').addEventListener('click',stop);
+$('close').addEventListener('click',()=>close());
+$('disable').addEventListener('click',()=>{const saved=remember(true);close(true);if(!saved)$('closed-message').textContent='Sacha está desactivado por ahora. El navegador no permite guardar esta preferencia.';});
+$('reopen').addEventListener('click',open);
+$('minimize').addEventListener('click',()=>{stop();const hidden=!$('panel').hidden;$('panel').hidden=hidden;$('minimize').textContent=hidden?'Expandir':'Minimizar';$('minimize').setAttribute('aria-expanded',String(!hidden));});
+document.addEventListener('keydown',event=>{if(event.key==='Escape' && $('closed').hidden)close();});
+window.addEventListener('pagehide',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+window.addEventListener('storage',event=>{if(event.key===key && event.newValue==='1')close(true);});
+synth?.addEventListener?.('voiceschanged',voiceAvailability);
+for(const id of ['question-form','voice-controls','disable'])$(id).hidden=false;
+voiceAvailability();
+if(storedDisabled())close(true);else open();

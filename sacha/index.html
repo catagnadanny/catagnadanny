@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Sacha · Tutor experimental de BioSIG</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><a href="https://catagnadanny.vercel.app/" rel="noopener noreferrer">Bio<strong>SIG</strong> ↗</a><span>LABORATORIO · PROTOTIPO</span></header>
+<main>
+<section class="intro"><p class="eyebrow">APRENDER A MIRAR EL TERRITORIO</p><h1>Explora con<br><em>Sacha.</em></h1><p>Tu compañero de exploración y conservación. Una pregunta, un mapa y muchas formas de descubrir.</p><p class="note">Tutor con respuestas preparadas. No evalúa tus trabajos ni sustituye a tu docente.</p></section>
+<section class="tutor" aria-label="Tutor Sacha">
+<div class="toolbar"><span class="badge">OSO DE ANTEOJOS</span><div><button id="minimize" aria-expanded="true" aria-controls="panel" hidden>Minimizar</button><button id="close" hidden>Cerrar</button></div></div>
+<div id="panel">
+<div class="portrait" id="character" data-state="idle">
+<svg viewBox="0 0 320 270" role="img" aria-labelledby="bear-title"><title id="bear-title">Sacha, un oso de anteojos con pañuelo verde</title>
+<circle cx="160" cy="132" r="116" fill="#e2ebd6"/><path d="M45 210 Q20 165 44 143 Q74 169 45 210M276 217 Q300 164 275 150 Q248 178 276 217" fill="#7a9d6a"/>
+<ellipse cx="162" cy="249" rx="82" ry="10" fill="#bdd0b3"/>
+<g class="bear"><ellipse cx="163" cy="210" rx="65" ry="44" fill="#303e37"/>
+<g class="paw"><ellipse cx="234" cy="180" rx="24" ry="48" transform="rotate(-25 234 180)" fill="#303e37"/><ellipse cx="249" cy="153" rx="14" ry="17" fill="#ddbd83"/></g>
+<circle cx="99" cy="74" r="30" fill="#303e37"/><circle cx="225" cy="74" r="30" fill="#303e37"/><circle cx="99" cy="74" r="17" fill="#b5a47e"/><circle cx="225" cy="74" r="17" fill="#b5a47e"/>
+<path d="M80 127 Q79 56 162 55 Q245 56 244 127 L239 166 Q221 204 162 205 Q102 204 85 165Z" fill="#303e37"/>
+<path d="M102 97 Q118 79 140 100 L151 132 L136 150 Q107 150 96 128ZM222 98 Q201 80 182 101 L172 132 L188 151 Q216 148 228 125Z" fill="#f3dfac"/>
+<g class="eyes" fill="#1b2924"><ellipse cx="123" cy="120" rx="8" ry="10"/><ellipse cx="201" cy="120" rx="8" ry="10"/></g><g fill="white"><circle cx="125" cy="117" r="3"/><circle cx="203" cy="117" r="3"/></g>
+<ellipse cx="162" cy="157" rx="32" ry="25" fill="#f3dfac"/><path d="M149 147 Q162 141 175 147 Q174 160 162 161 Q150 159 149 147" fill="#1b2924"/>
+<path d="M150 169 Q162 179 175 168" fill="none" stroke="#1b2924" stroke-width="4" stroke-linecap="round" class="smile"/><ellipse class="mouth" cx="162" cy="173" rx="9" ry="7" fill="#1b2924"/>
+<path d="M112 195 Q162 216 214 195 L197 219 L170 216 L145 242 L137 217Z" fill="#558369"/><path d="M151 217 L162 224 L173 216" fill="#ebc172"/>
+</g></svg><span id="state" class="state">En reposo</span></div>
+<div class="conversation"><p class="eyebrow">SACHA TE ACOMPAÑA</p><p id="reply" role="status" aria-live="polite" aria-atomic="true">¡Hola! Soy Sacha. Elige un tema o escribe tu pregunta para explorar BioSIG.</p><a id="destination" hidden target="_blank" rel="noopener noreferrer">Abrir sección de BioSIG ↗</a>
+<div id="topics" class="topics" aria-label="Temas disponibles"></div>
+<form id="question-form" hidden><label for="question">¿Qué quieres explorar?</label><div class="input-row"><input id="question" maxlength="500" autocomplete="off" placeholder="Por ejemplo: ¿cómo empiezo la guía 2A?"><button type="submit">Preguntar</button></div></form>
+<div id="voice-controls" hidden><label class="consent"><input type="checkbox" id="voice"> Permito leer las respuestas con una voz local del navegador.</label><p class="small">Opcional, solo durante esta sesión. No usamos micrófono. El estado «escucha» indica que estás escribiendo.</p><button id="read" disabled>Leer respuesta</button> <button id="stop">Detener voz</button><p id="voice-status" class="small" role="status"></p></div>
+<button id="disable" class="text-button" hidden>Desactivar Sacha en este navegador</button>
+</div></div>
+<div id="closed" hidden><p id="closed-message" tabindex="-1">Sacha está cerrado. Puedes volver cuando quieras.</p><button id="reopen">Volver a activar Sacha</button></div>
+<noscript><p class="nojs">Sacha funciona en modo texto: consulta las guías y compara observaciones, fuentes y escalas. Activa JavaScript si quieres usar las respuestas interactivas.</p></noscript>
+</section>
+<nav class="resources" aria-label="Recursos de BioSIG"><span>CONTINÚA EXPLORANDO</span><a href="https://catagnadanny.vercel.app/map/index.html" rel="noopener noreferrer" target="_blank">Mapa SIG ↗</a><a href="https://catagnadanny.vercel.app/map/guias/guia-2A.html" rel="noopener noreferrer" target="_blank">Guía 2A ↗</a><a href="https://catagnadanny.vercel.app/map/guias/guia-2B.html" rel="noopener noreferrer" target="_blank">Guía 2B ↗</a><a href="https://catagnadanny.vercel.app/map/mapbiomas.html" rel="noopener noreferrer" target="_blank">MapBiomas ↗</a></nav>
+</main><footer>Una experiencia experimental de BioSIG · Sin cuentas, sin conversaciones guardadas, sin servicios de IA.</footer>
+</body></html>
