@@ -22,7 +22,7 @@ Abre `http://127.0.0.1:4185`. Sin configuración, funcionan los temas educativos
 node --env-file=sacha/.env.local sacha/serve.mjs
 ```
 
-4. Recargar el preview. Marcar «Activar conversación en línea» y preguntar, por ejemplo: «¿Cómo elijo dos áreas para la guía 2A?»; después «¿Qué evidencia debería comparar?».
+4. Recargar el preview. La conversación en línea queda seleccionada al cargar; basta escribir y enviar una pregunta, por ejemplo: «¿Cómo elijo dos áreas para la guía 2A?»; después «¿Qué evidencia debería comparar?».
 
 La bandera de confirmación es una declaración del administrador, **no una comprobación automática de facturación**. No se crean cuentas, se compran créditos ni se habilita pago. Groq documenta un nivel gratuito; sus modelos, cuotas y condiciones pueden cambiar. Si se usa una clave de un plan de pago, el código no puede garantizar coste cero. No configurar esa clave.
 
@@ -33,6 +33,12 @@ Proveedor fijo: `https://api.groq.com/openai/v1/chat/completions`. Modelo: `open
 - [Modelos](https://console.groq.com/docs/models).
 - [Control de razonamiento](https://console.groq.com/docs/reasoning): `include_reasoning:false`; solo se entrega el texto final.
 - [Tratamiento de datos](https://console.groq.com/docs/your-data).
+
+## Interfaz minimalista
+
+Sacha se presenta en texto y saluda de cuerpo completo. Las manos, brazos, cabeza, torso y piernas tienen animaciones SVG/CSS para saludo, reposo, escucha y habla; se respeta movimiento reducido. No hay audio automático.
+
+La pantalla principal contiene el personaje, sugerencias en nubes pequeñas, la respuesta y la barra de preguntas. Voz, modo local/en línea, historial, borrado y desactivación se reúnen en Ajustes. Las sugerencias locales no gastan cuota y dejan contexto para preguntas posteriores. Cerrar elimina el historial; reabrir recupera el modo preferido de la sesión, pero nunca el permiso de voz.
 
 ## Qué puede consultar
 
@@ -53,7 +59,7 @@ El exportador solo lee siete rutas fijas; no se ejecuta al atender consultas. El
 
 ## Privacidad, límites y controles
 
-- Consentimiento separado para conversación y voz. Sin consentimiento no se envía la pregunta a la API. El estado de disponibilidad se consulta al servidor local.
+- Conversación en línea seleccionada al cargar si el servidor está configurado, por petición del usuario. No se envían preguntas automáticamente: la acción Enviar inicia la consulta, con una nota visible de envío a Groq junto a la barra. En Ajustes puede cambiarse a temas locales; esa elección se respeta durante la sesión. La voz sigue requiriendo activación explícita separada. El estado de disponibilidad se consulta al servidor local.
 - Historial solo en memoria del navegador, máximo tres intercambios enviados y cuatro visibles. Borrar, retirar consentimiento, cerrar/desactivar Sacha o salir de la página elimina ese historial. Borrar localmente no elimina datos ya tratados por el proveedor.
 - Groq procesa las preguntas y los fragmentos educativos. Su política contempla excepciones de retención por fiabilidad/abuso y un ajuste Zero Data Retention. Revisar esos controles en la cuenta; no afirmar que un proveedor externo nunca almacena datos.
 - No hay logs de preguntas, respuestas o claves en el servidor. La clave se usa solo en la cabecera de autorización del servidor, nunca en el prompt ni en el cliente.

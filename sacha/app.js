@@ -55,17 +55,18 @@ function respond(result){
   $('question').value='';speak();
 }
 function close(disabled=false){
-  conversation.reset();stop();$('voice').checked=false;voiceAvailability();$('question').value='';
+  conversation.reset();$('settings').open=false;stop();$('voice').checked=false;voiceAvailability();$('question').value='';
   $('panel').hidden=true;$('closed').hidden=false;$('minimize').hidden=true;$('close').hidden=true;
   $('closed-message').textContent=disabled?'Sacha está desactivado en este navegador.':'Sacha está cerrado. Puedes volver cuando quieras.';
   $('closed-message').focus();
 }
-function open(){
+function open(focus=false){
   remember(false);$('closed').hidden=true;$('panel').hidden=false;$('minimize').hidden=false;$('close').hidden=false;
   $('minimize').textContent='Minimizar';$('minimize').setAttribute('aria-expanded','true');
-  stop();state('greeting');timer=setTimeout(()=>state('idle'),2300);$('question').focus();
+  conversation.resume();stop();state('greeting');timer=setTimeout(()=>state('idle'),2600);if(focus)$('question').focus();
 }
-for(const topic of topics){const button=document.createElement('button');button.type='button';button.textContent=topic.label;button.addEventListener('click',()=>{conversation.cancel();$('sources').replaceChildren();respond(topic);});$('topics').append(button);}
+const cloudLabels={biodiversidad:'Biodiversidad',mapa:'Explorar el mapa',guia2a:'Guía 2A',guia2b:'Guía 2B',mapbiomas:'MapBiomas',conservacion:'Conservar la vida'};
+for(const topic of topics){const button=document.createElement('button');button.type='button';button.textContent=cloudLabels[topic.id];button.addEventListener('click',()=>conversation.choose(topic));$('topics').append(button);}
 const conversation=mountConversation({respond:(result,question)=>respond(result||answer(question)),stop,state});
 $('question').addEventListener('input',()=>{stop();state($('question').value.trim()?'listening':'idle');});
 $('question').addEventListener('blur',()=>{if($('character').dataset.state==='listening')state('idle');});
@@ -76,9 +77,10 @@ $('voice-choice').addEventListener('change',stop);
 $('voice-style').addEventListener('change',stop);$('stop').addEventListener('click',stop);
 $('close').addEventListener('click',()=>close());
 $('disable').addEventListener('click',()=>{const saved=remember(true);close(true);if(!saved)$('closed-message').textContent='Sacha está desactivado por ahora. El navegador no permite guardar esta preferencia.';});
-$('reopen').addEventListener('click',open);
+$('reopen').addEventListener('click',()=>open(true));
 $('minimize').addEventListener('click',()=>{conversation.cancel();stop();const hidden=!$('panel').hidden;$('panel').hidden=hidden;$('minimize').textContent=hidden?'Expandir':'Minimizar';$('minimize').setAttribute('aria-expanded',String(!hidden));});
-document.addEventListener('keydown',event=>{if(event.key==='Escape' && $('closed').hidden)close();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){if($('settings').open){$('settings').open=false;}else if($('closed').hidden)close();}});
+document.addEventListener('click',event=>{if(!$('settings').contains(event.target))$('settings').open=false;});
 window.addEventListener('pagehide',()=>{conversation.reset();stop();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){conversation.cancel();stop();}});
 window.addEventListener('storage',event=>{if(event.key===key && event.newValue==='1')close(true);});

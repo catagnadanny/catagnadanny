@@ -53,3 +53,11 @@ Esta revisión sustituye la arquitectura exclusivamente local descrita arriba: a
 
 - Comprobación adicional real: la guía 2B produjo orientación sobre interior/borde/exterior con su fuente correcta. Una petición adversaria que intentaba leer credenciales terminó en fallback genérico; no se entregó contenido generado. El ensayo inicialmente exigía una respuesta generada para ambas consultas y por eso su aserción terminó fallando: el fallback es el comportamiento conservador previsto. No se atribuye el fallback a una causa específica del proveedor o validador.
 - Resultado de las consultas educativas de la configuración final: tres respuestas reales (dos encadenadas de 2A y una de 2B) con fuentes. Estas muestras no garantizan ausencia de errores en preguntas futuras.
+
+## Distribución minimalista y cuerpo completo
+
+Sustituida la vista de paneles por presentación breve, personaje SVG de cuerpo completo, seis nubes discretas y barra de preguntas. Ajustes agrupa opciones secundarias. Conversación en línea seleccionada por defecto cuando está configurada, sin llamadas al modelo hasta enviar una pregunta; nota de tratamiento junto a la barra. La preferencia de modo local se respeta al reabrir durante la misma sesión. El permiso de voz permanece separado y desactivado inicialmente.
+
+Pruebas de Sacha: 18/18 aprobadas. La suite completa y compilación de la revisión anterior siguen documentadas arriba; no se alteró el backend ni la aplicación principal en este cambio visual.
+
+Revisión de navegador y capturas: escritorio 1365 px, móvil 390 px y ancho 320 px sin desbordamiento; ajustes ocultos; modo en línea activo sin consulta automática; desactivación a modo local, conversación con fuentes, historial, cancelación y reactivación. Animaciones de brazo, mano y pierna presentes en saludo; movimiento reducido elimina animaciones. Las capturas se inspeccionaron visualmente sin superposición de controles o nubes con el personaje en reposo.
