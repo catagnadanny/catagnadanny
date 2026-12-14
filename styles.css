@@ -187,7 +187,7 @@ body>header .brand small{display:none}
 /* Photographic backgrounds are confined to the two sections of the home page. */
 .thesis-cover,.home-research{position:relative;isolation:isolate;width:100%;max-width:none;padding-inline:max(32px,calc((100% - 1240px)/2));padding-bottom:76px}
 .thesis-cover>figure,.home-research>figure{position:absolute;inset:0;margin:0;z-index:-1;overflow:hidden;border:0;border-radius:0;background:#143c33;pointer-events:none}
-.thesis-cover>figure img,.home-research>figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thesis-cover>figure img,.home-research>figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:opacity(65%)}
 .thesis-cover>figure img{object-position:62% center;opacity:var(--photo-opacity,1)}
 .thesis-cover>figure::after,.home-research>figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,32,25,.88),rgba(5,32,25,.73) 45%,rgba(5,32,25,.12) 85%)}
 .thesis-cover>figure figcaption,.home-research>figure figcaption{position:absolute;z-index:1;bottom:12px;right:18px;max-width:calc(100% - 36px);background:#e8efe5;color:#233f33;border-radius:6px;pointer-events:auto}
