@@ -183,16 +183,27 @@ body>header .brand small{display:none}
  body>header .menu-toggle{margin-left:auto}
 }
 
-.thesis-cover{position:relative;isolation:isolate;padding-inline:clamp(18px,3vw,44px);padding-bottom:75px}
-.thesis-cover>figure{position:absolute;inset:0;margin:0;z-index:-1;overflow:hidden;border:0;border-radius:0;background:#fafcf9;pointer-events:none}
-.thesis-cover>figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center;opacity:var(--photo-opacity,1)}
-.thesis-cover>figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,249,.98) 0%,rgba(250,252,249,.92) 45%,rgba(250,252,249,.08) 83%),linear-gradient(0deg,#fafcf9,transparent 19%)}
-.thesis-cover>figure figcaption{position:absolute;z-index:1;bottom:10px;right:12px;background:#fafcf9ed;border-radius:6px;pointer-events:auto}
+
+/* Photographic backgrounds are confined to the two sections of the home page. */
+.thesis-cover,.home-research{position:relative;isolation:isolate;width:100%;max-width:none;padding-inline:max(32px,calc((100% - 1240px)/2));padding-bottom:76px}
+.thesis-cover>figure,.home-research>figure{position:absolute;inset:0;margin:0;z-index:-1;overflow:hidden;border:0;border-radius:0;background:#143c33;pointer-events:none}
+.thesis-cover>figure img,.home-research>figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thesis-cover>figure img{object-position:62% center;opacity:var(--photo-opacity,1)}
+.thesis-cover>figure::after,.home-research>figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,32,25,.88),rgba(5,32,25,.73) 45%,rgba(5,32,25,.12) 85%)}
+.thesis-cover>figure figcaption,.home-research>figure figcaption{position:absolute;z-index:1;bottom:12px;right:18px;max-width:calc(100% - 36px);background:#e8efe5;color:#233f33;border-radius:6px;pointer-events:auto}
+.thesis-cover,.thesis-cover .institution,.home-research .research-label,.home-research .research-label p{color:#fff}
+.thesis-cover .button{background:#ecf2d4;border-color:#ecf2d4;color:#193e30}
+.thesis-cover .button.secondary{background:#153b31;color:#fff;border-color:#bfcec3}
+.thesis-cover .button:hover{background:#cfe8af;color:#143a2a}
 .thesis-cover>.cover-side{align-self:end}
-.thesis-cover .purpose{margin:0}
+.thesis-cover .purpose{margin:0;background:#12372ef5}
+.home-research{border:0}
+.home-research>figure img{object-position:33% center}
+.home-research>figure::after{background:linear-gradient(95deg,rgba(4,33,25,.75),rgba(4,33,25,.25) 65%)}
+.home-research .research-body{background:#e4eddf;color:#193b31;padding:clamp(18px,3vw,40px);border-radius:14px}
 @media(max-width:760px){
- .thesis-cover{width:100%;padding-inline:18px;padding-bottom:62px}
- .thesis-cover>figure img{object-position:62% top}
- .thesis-cover>figure::after{background:linear-gradient(90deg,rgba(250,252,249,.94),rgba(250,252,249,.76)),linear-gradient(0deg,#fafcf9,transparent 30%)}
+ .thesis-cover,.home-research{padding-inline:18px}
+ .thesis-cover>figure::after{background:linear-gradient(90deg,rgba(4,29,23,.85),rgba(4,29,23,.66))}
+ .home-research>figure img{object-position:center top}
 }
 @media(prefers-reduced-motion:reduce){.thesis-cover>figure img{opacity:1}}
