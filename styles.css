@@ -182,3 +182,17 @@ body>header .brand small{display:none}
  .thesis-cover .actions a[href="#mapa"],.thesis-cover .actions a[href="#guias"]{order:-1}
  body>header .menu-toggle{margin-left:auto}
 }
+
+.thesis-cover{position:relative;isolation:isolate;padding-inline:clamp(18px,3vw,44px);padding-bottom:75px}
+.thesis-cover>figure{position:absolute;inset:0;margin:0;z-index:-1;overflow:hidden;border:0;border-radius:0;background:#fafcf9;pointer-events:none}
+.thesis-cover>figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center;opacity:var(--photo-opacity,1)}
+.thesis-cover>figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,249,.98) 0%,rgba(250,252,249,.92) 45%,rgba(250,252,249,.08) 83%),linear-gradient(0deg,#fafcf9,transparent 19%)}
+.thesis-cover>figure figcaption{position:absolute;z-index:1;bottom:10px;right:12px;background:#fafcf9ed;border-radius:6px;pointer-events:auto}
+.thesis-cover>.cover-side{align-self:end}
+.thesis-cover .purpose{margin:0}
+@media(max-width:760px){
+ .thesis-cover{width:100%;padding-inline:18px;padding-bottom:62px}
+ .thesis-cover>figure img{object-position:62% top}
+ .thesis-cover>figure::after{background:linear-gradient(90deg,rgba(250,252,249,.94),rgba(250,252,249,.76)),linear-gradient(0deg,#fafcf9,transparent 30%)}
+}
+@media(prefers-reduced-motion:reduce){.thesis-cover>figure img{opacity:1}}
