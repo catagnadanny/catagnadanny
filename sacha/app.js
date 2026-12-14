@@ -1,15 +1,17 @@
 import {answer, topics, safeDestination} from './content.js';
 import {mountConversation} from './conversation.js';
+import {createRemoteVoice} from './remote-voice.js';
 const $ = id => document.getElementById(id);
 const key = 'biosig.sacha.disabled.v1';
 const synth = window.speechSynthesis;
-let timer, speechToken = 0;
+let timer, speechToken = 0, providerTouched = false;
+const remote=createRemoteVoice({state,status:text=>$('voice-status').textContent=text,refresh:available=>{if(available&&!providerTouched&&!$('voice').checked)$('voice-provider').value='eleven';voiceAvailability();}});
 const labels = {idle:'En reposo', greeting:'¡Hola!', speaking:'Hablando', listening:'Te leo · sin micrófono', thinking:'Consultando materiales'};
 function state(name){ $('character').dataset.state=name; $('state').textContent=labels[name]; }
 function storedDisabled(){try{return localStorage.getItem(key)==='1';}catch{return false;}}
 function remember(disabled){try{if(disabled)localStorage.setItem(key,'1');else localStorage.removeItem(key);return true;}catch{return false;}}
 function localVoices(){try{return synth ? synth.getVoices().filter(v=>v.localService && /^es(?:-|_)/i.test(v.lang)) : [];}catch{return [];}}
-function stop(){clearTimeout(timer);speechToken++;try{synth?.cancel();}catch{}state('idle');}
+function stop(){remote.stop();clearTimeout(timer);speechToken++;try{synth?.cancel();}catch{}state('idle');}
 function refreshVoices(){
   const selected=$('voice-choice').value;
   const voices=localVoices();
@@ -23,16 +25,19 @@ function refreshVoices(){
   voiceAvailability();
 }
 function voiceAvailability(){
-  const available=localVoices().length>0 && typeof window.SpeechSynthesisUtterance==='function';
+  const online=$('voice-provider').value==='eleven';
+  const available=online?remote.available:localVoices().length>0 && typeof window.SpeechSynthesisUtterance==='function';
   $('read').disabled=!available || !$('voice').checked;
   $('try-voice').disabled=$('read').disabled;
-  $('voice-choice').disabled=!available;
+  $('voice-choice').disabled=online||!available;
+  if(online){$('voice-status').textContent=available?'ElevenLabs listo. Solo se envía el texto que Sacha va a leer.':'ElevenLabs pendiente de configuración. Puedes elegir voz local.';return available;}
   $('voice-status').textContent=available?'Voz local disponible. Puedes detenerla o retirar el permiso cuando quieras.':'Sin voz local en español disponible. Todas las respuestas siguen disponibles en texto.';
   return available;
 }
 function speak(text=$('reply').textContent){
   stop();
   if(!$('voice').checked || !voiceAvailability() || $('panel').hidden || $('closed').hidden===false)return;
+  if($('voice-provider').value==='eleven'){remote.speak(text,$('voice-style').value);return;}
   const token=speechToken;
   try{
     const utterance=new window.SpeechSynthesisUtterance(text);
@@ -73,6 +78,7 @@ $('question').addEventListener('blur',()=>{if($('character').dataset.state==='li
 $('voice').addEventListener('change',()=>{stop();voiceAvailability();});
 $('read').addEventListener('click',()=>speak());
 $('try-voice').addEventListener('click',()=>speak('¡Hola! Soy Sacha, tu compañero de exploración. ¿Descubrimos juntos la naturaleza?'));
+$('voice-provider').addEventListener('change',()=>{providerTouched=true;stop();$('voice').checked=false;voiceAvailability();});
 $('voice-choice').addEventListener('change',stop);
 $('voice-style').addEventListener('change',stop);$('stop').addEventListener('click',stop);
 $('close').addEventListener('click',()=>close());

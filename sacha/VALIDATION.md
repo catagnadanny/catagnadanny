@@ -61,3 +61,15 @@ Sustituida la vista de paneles por presentación breve, personaje SVG de cuerpo 
 Pruebas de Sacha: 18/18 aprobadas. La suite completa y compilación de la revisión anterior siguen documentadas arriba; no se alteró el backend ni la aplicación principal en este cambio visual.
 
 Revisión de navegador y capturas: escritorio 1365 px, móvil 390 px y ancho 320 px sin desbordamiento; ajustes ocultos; modo en línea activo sin consulta automática; desactivación a modo local, conversación con fuentes, historial, cancelación y reactivación. Animaciones de brazo, mano y pierna presentes en saludo; movimiento reducido elimina animaciones. Las capturas se inspeccionaron visualmente sin superposición de controles o nubes con el personaje en reposo.
+
+## ElevenLabs opcional (13/12/2026)
+
+Voz predeterminada Will, modelo eleven_multilingual_v2, español y estilo Alegre. El plan Free se comprobó mediante el endpoint de suscripción antes de generar la muestra: cuota de 10.000 caracteres y ampliación de consumo deshabilitada. Esta comprobación es de la configuración local al probar; no es una garantía permanente de facturación ni se ejecuta automáticamente en cada solicitud.
+
+- Sacha: **25/25 pruebas aprobadas**. Incluyen consentimiento, servidor con origen obligatorio, clave fuera del cuerpo, voz fija, caché, presupuesto persistente, errores, cancelación del proveedor y descarte de audio tardío.
+- Suite completa: **153 pruebas, 147 aprobadas y los mismos seis fallos previos** enumerados arriba.
+- Compilación: **aprobada**, con sus 14 pruebas internas; dist no contiene Sacha ni archivos privados.
+- Navegador automatizado con proveedor simulado: recorrido de conversación, ajustes, cancelación, animaciones y diseño móvil aprobado.
+- Prueba real: presentación breve generada con ElevenLabs (HTTP 200, audio/mpeg, 81.127 bytes). En el preview se verificó la reproducción al activar Escuchar a Sacha y Probar voz; el evento de reproducción mostró «Voz de ElevenLabs». Detener y retirar permiso dejan Sacha en reposo. La preferencia de voz queda apagada al terminar la revisión. La calidad subjetiva y el acento quedan para evaluación del usuario mediante la muestra; no se afirma una evaluación auditiva independiente.
+- Claves locales ignoradas por Git, permisos 0600, sin inclusión en cliente, commit o logs. Contador privado sin textos ni claves.
+- Solo cambios en sacha/ y pruebas dedicadas; main se mantiene en la base indicada. Sin fusión ni despliegue de producción. Reversión de voz documentada en README.

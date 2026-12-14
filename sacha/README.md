@@ -34,6 +34,28 @@ Proveedor fijo: `https://api.groq.com/openai/v1/chat/completions`. Modelo: `open
 - [Control de razonamiento](https://console.groq.com/docs/reasoning): `include_reasoning:false`; solo se entrega el texto final.
 - [Tratamiento de datos](https://console.groq.com/docs/your-data).
 
+## Voz expresiva con ElevenLabs Free
+
+La voz en línea es opcional y requiere activar **Escuchar a Sacha** en Ajustes. No hay audio automático al abrir. La voz predeterminada del preview local es **Will**, con modelo multilingüe en español y estilo Alegre; Suave y Natural siguen disponibles. La preferencia de voz local se respeta y cambiar de proveedor retira el permiso de audio.
+
+1. Usar una cuenta ElevenLabs **Free** y una voz predeterminada o propia habilitada para ese plan. La biblioteca comunitaria no está disponible en la API gratuita. El plan gratuito requiere atribución y es para uso no comercial; comprobar las condiciones antes de publicar.
+2. Copiar `sacha/.env.eleven.example` a `sacha/.env.eleven.local`, rellenar la clave y el ID de voz, activar `SACHA_ELEVEN_ENABLED=1` y confirmar el plan gratuito con `SACHA_ELEVEN_FREE_CONFIRMED=1`. Guardar con permisos 0600. No incluir claves en Git, chats ni el navegador.
+3. Reiniciar el preview independiente:
+
+```sh
+node --env-file=sacha/.env.local --env-file=sacha/.env.eleven.local sacha/serve.mjs
+```
+
+4. En Ajustes, seleccionar ElevenLabs, activar Escuchar a Sacha y pulsar Probar voz. Si falla o se agota la cuota, el texto permanece y puede elegirse voz local. No se cambia automáticamente a otro proveedor.
+
+Solo el servidor envía el texto que Sacha va a leer al endpoint fijo de ElevenLabs. No envía la clave al cliente, ni preguntas o materiales adicionales para generar voz. Las respuestas pueden contener fragmentos de la conversación; evitar datos personales. Sin micrófono ni clonación de voces.
+
+El adaptador permite una generación simultánea, una nueva cada diez segundos, máximo 2.400 caracteres por audio, 3.000 por día y 8.000 por mes UTC. El contador privado `.voice-usage.json` persiste al reiniciar y no guarda texto ni claves. Reserva caracteres antes del envío, incluso si hay error o cancelación. El caché en memoria reutiliza hasta 30 audios/12 MB; se borra al reiniciar. Estos límites corresponden a un solo proceso, no contabilizan otros usos de la cuenta y no sustituyen las cuotas del proveedor ni garantizan facturación si se cambia a un plan de pago. La bandera Free es una declaración del administrador.
+
+Sin reintentos, compras, ampliación de cuota ni fallback de pago. Timeout de 20 segundos; cerrar, minimizar, ocultar la pestaña o detener cancela petición y reproducción. Un envío ya procesado puede consumir cuota aun cancelado. La atribución a ElevenLabs está en Ajustes.
+
+Documentación revisada el 13/12/2026: [plan/API](https://elevenlabs.io/pricing/api), [condiciones de voz gratuita](https://elevenlabs.io/text-to-speech), [generación de audio](https://elevenlabs.io/docs/api-reference/text-to-speech/convert).
+
 ## Interfaz minimalista
 
 Sacha se presenta en texto y saluda de cuerpo completo. Las manos, brazos, cabeza, torso y piernas tienen animaciones SVG/CSS para saludo, reposo, escucha y habla; se respeta movimiento reducido. No hay audio automático.
@@ -66,14 +88,14 @@ El exportador solo lee siete rutas fijas; no se ejecuta al atender consultas. El
 - 500 caracteres por pregunta, tres intercambios, 14 KB de solicitud HTTP, tres fragmentos de hasta 1.400 caracteres, 1.400 tokens máximos de salida y 2.400 caracteres visibles. Respuestas truncadas, erróneas, enlaces generados o llamadas a herramientas provocan fallback.
 - Una consulta simultánea, dos por minuto y 25 por 24 horas por proceso; sin reintentos. Los contadores se reinician al reiniciar el servidor y no son un límite de facturación. Las cuotas del proveedor también aplican; 429 activa una pausa local de un minuto.
 - Timeout del proveedor de 15 segundos; la interfaz permite detener. Cerrar/minimizar/ocultar la pestaña cancela la petición y descarta respuestas tardías. Una consulta ya enviada puede haber consumido cuota aunque se cancele.
-- HTTP exige Host loopback, Origin exacto, JSON y cabecera propia; no hay CORS. Solo se sirven seis archivos públicos y dos endpoints. Bloqueados corpus, módulos del servidor, `.env`, Git y APIs de BioSIG.
+- HTTP exige Host loopback, Origin exacto, JSON y cabecera propia; no hay CORS. Solo se sirven seis archivos públicos y cuatro endpoints acotados. Bloqueados corpus, módulos del servidor, `.env`, Git y APIs de BioSIG.
 - CSP solo permite conexiones al mismo origen. Renderizado con textContent, sin HTML del modelo. No eval, comandos, navegación autónoma ni herramientas del modelo.
-- Se conserva la voz del navegador con selector y estilos Alegre/Suave/Natural; solo voces locales españolas y permiso explícito. No se añade una API de voz ni micrófono.
+- Se conserva la voz del navegador con selector y estilos Alegre/Suave/Natural; solo voces locales españolas y permiso explícito. ElevenLabs es una opción separada con consentimiento; no hay micrófono.
 
 ## Pruebas
 
 ```sh
-node --test tests/sacha.test.mjs tests/sacha-chat.test.mjs
+node --test tests/sacha*.test.mjs
 pnpm run check
 pnpm run build
 ```
@@ -88,10 +110,11 @@ Acepta `SACHA_PLAYWRIGHT_MODULE` como ruta de módulo y `SACHA_BROWSER_EXECUTABL
 
 ## Reversión
 
+- Desactivar solo ElevenLabs: `SACHA_ELEVEN_ENABLED=0` y reiniciar; se conserva texto y voz local. Para eliminar su configuración, borrar `.env.eleven.local`, revocar la clave en ElevenLabs y retirar `.voice-usage.json` / `.voice-usage.tmp` una vez desactivado.
 - Desactivar solo la IA: `SACHA_AI_ENABLED=0` y reiniciar; permanecen los temas locales. También puede borrarse la clave de `.env.local` y revocarla en Groq.
 - Desactivar en el navegador: botón Desactivar Sacha; su preferencia local se puede revertir con Volver a activar.
 - Detener el preview: Ctrl+C.
 - Descartar todo: cerrar el PR sin fusionar y borrar la rama experimental.
-- Eliminar de una copia: retirar `sacha/`, `tests/sacha.test.mjs`, `tests/sacha-chat.test.mjs` y `tests/sacha-browser.mjs`. No hay migraciones ni archivos existentes de BioSIG que revertir.
+- Eliminar de una copia: retirar `sacha/`, `tests/sacha.test.mjs`, `tests/sacha-chat.test.mjs`, `tests/sacha-voice.test.mjs` y `tests/sacha-browser.mjs`. No hay migraciones ni archivos existentes de BioSIG que revertir.
 
 No se ha creado un hosting público de conversación. No reutilizar credenciales ni configuración de Vercel de producción. El preview automático del repositorio no incorpora Sacha.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; media-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Sacha · Tutor experimental de BioSIG</title>
 <link rel="stylesheet" href="styles.css">
@@ -14,7 +14,7 @@
 <details id="settings" class="settings"><summary>Ajustes <span aria-hidden="true">☷</span></summary><div class="settings-panel">
 <h2>Tu experiencia con Sacha</h2>
 <label class="consent"><input type="checkbox" id="chat-consent" disabled> Conversación en línea</label><p class="small">Tus preguntas y los últimos intercambios se envían a Groq con fragmentos educativos de BioSIG. Evita datos personales. Puedes desactivar esta opción para usar solo los temas locales.</p>
-<div id="voice-controls" hidden><label class="consent"><input type="checkbox" id="voice"> Escuchar a Sacha</label><div class="voice-options"><label for="voice-choice">Voz</label><select id="voice-choice" disabled></select><label for="voice-style">Forma de hablar</label><select id="voice-style"><option value="alegre" selected>Alegre</option><option value="suave">Suave</option><option value="natural">Natural</option></select></div><div class="button-row"><button id="try-voice" disabled>Probar voz</button><button id="read" disabled>Leer respuesta</button><button id="stop">Detener voz</button></div><p id="voice-status" class="small" role="status"></p><p class="small">Solo voces locales. No usamos micrófono.</p></div>
+<div id="voice-controls" hidden><label class="consent"><input type="checkbox" id="voice"> Escuchar a Sacha</label><p class="small">Al activar la voz de ElevenLabs, se envía el texto de las respuestas a ese servicio.</p><div class="voice-options"><label for="voice-provider">Servicio de voz</label><select id="voice-provider"><option value="local">Voz local</option><option value="eleven">ElevenLabs · voz expresiva</option></select><label for="voice-choice">Voz</label><select id="voice-choice" disabled></select><label for="voice-style">Forma de hablar</label><select id="voice-style"><option value="alegre" selected>Alegre</option><option value="suave">Suave</option><option value="natural">Natural</option></select></div><div class="button-row"><button id="try-voice" disabled>Probar voz</button><button id="read" disabled>Leer respuesta</button><button id="stop">Detener voz</button></div><p id="voice-status" class="small" role="status"></p><p class="small">Sin micrófono. Voz en línea: <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer">ElevenLabs</a> · uso no comercial con atribución.</p></div>
 <details class="history-details"><summary>Ver conversación</summary><div id="chat-history"></div></details><div class="button-row"><button id="clear-chat">Borrar conversación</button><button id="minimize" aria-expanded="true" aria-controls="panel" hidden>Minimizar</button><button id="disable" hidden>Desactivar Sacha</button></div>
 </div></details><button id="close" class="icon-button" aria-label="Cerrar Sacha" hidden>×</button></div></header>
 <main><h1 class="sr-only">Conversa con Sacha</h1><section class="tutor" aria-label="Tutor Sacha"><div id="panel">
