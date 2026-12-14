@@ -189,7 +189,7 @@ body>header .brand small{display:none}
 .thesis-cover>figure,.home-research>figure{position:absolute;inset:0;margin:0;z-index:-1;overflow:hidden;border:0;border-radius:0;background:var(--paper);pointer-events:none}
 .thesis-cover>figure img,.home-research>figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .thesis-cover>figure img{object-position:62% center;opacity:calc(.48 * var(--photo-opacity,1))}
-.home-research>figure img{object-position:33% center;opacity:.39}
+.home-research>figure img{object-position:center;opacity:.25;filter:saturate(.45)}
 .thesis-cover>figure::after,.home-research>figure::after{content:"";position:absolute;inset:0}
 .thesis-cover>figure::after{background:linear-gradient(90deg,#f4eddf80,transparent 82%),linear-gradient(0deg,var(--paper),transparent 15%)}
 .home-research>figure::after{background:linear-gradient(180deg,var(--paper),transparent 10%),linear-gradient(90deg,transparent,#f4eddf55 68%)}
