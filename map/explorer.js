@@ -463,8 +463,8 @@ const atlasHotspotsByArea = {
 function atlasHotspotMarkup(id){
  const names=atlasHotspotsByArea[id];
  if(!names)return '';
- const result=names.length?'El polígono del área se superpone con '+names.join(' y ')+'.':'El polígono del área queda fuera de los hotspots terrestres de esta cartografía. Puede albergar una gran diversidad local.';
- return '<details class="atlas-hotspot"><summary>Hotspots de biodiversidad</summary><p>'+result+'</p><p>Un hotspot es una región con al menos 1.500 especies de plantas vasculares exclusivas y que ha perdido al menos el 70 % de su vegetación natural original. Estos criterios se evalúan en toda la región.</p><p>Se comparó el límite del área en BioSIG con los polígonos regionales y se registró cada coincidencia con superficie compartida. Este cruce orienta la lectura a escala regional. Para evaluar la conservación dentro del área se necesitan observaciones locales.</p><p>Fuente del cruce: <a href="https://www.arcgis.com/home/item.html?id=a94f8dc0cf574b8dae2df04276e1f196">CEPF y Conservation International, versión 2016.1</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></details>';
+ const result=names.length?'Coincide con '+names.map(esc).join(' y ')+'.':'Esta área no coincide con ningún hotspot terrestre de la cartografía consultada.';
+ return '<section class="atlas-data-section atlas-hotspot"><h4>Hotspots de biodiversidad</h4><p>'+result+'</p><details><summary>Fuente del cruce</summary><p><a href="https://www.arcgis.com/home/item.html?id=a94f8dc0cf574b8dae2df04276e1f196">CEPF y Conservation International, versión 2016.1</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></details></section>';
 }
 
 function atlasMetricMarkup(title,rows,kind){
