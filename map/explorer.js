@@ -460,11 +460,17 @@ const atlasHotspotsByArea = {
  "HB01009": []
 };
 
+const atlasHotspotDefinitions={
+ 'Andes Tropicales':'En Ecuador, esta región de montaña reúne bosques nublados y páramos. Al subir por sus laderas cambian la temperatura, la vegetación y las especies que viven allí.',
+ 'Tumbes-Chocó-Magdalena':'En el occidente del Ecuador, esta región abarca desde los bosques húmedos del Chocó hasta los bosques secos del suroeste. Muchas de sus especies viven únicamente en esta región.'
+};
 function atlasHotspotMarkup(id){
  const names=atlasHotspotsByArea[id];
  if(!names)return '';
- const result=names.length?'Coincide con '+names.map(esc).join(' y ')+'.':'Esta área no coincide con ningún hotspot terrestre de la cartografía consultada.';
- return '<section class="atlas-data-section atlas-hotspot"><h4>Hotspots de biodiversidad</h4><p>'+result+'</p><details><summary>Fuente del cruce</summary><p><a href="https://www.arcgis.com/home/item.html?id=a94f8dc0cf574b8dae2df04276e1f196">CEPF y Conservation International, versión 2016.1</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></details></section>';
+ const result=names.length?'<p>Esta área coincide con:</p>'+names.map(name=>
+  '<details><summary style="cursor:pointer">'+esc(name)+'</summary><p>'+esc(atlasHotspotDefinitions[name])+'</p></details>'
+ ).join(''):'<p>Esta área no coincide con ningún hotspot terrestre de la cartografía consultada.</p>';
+ return '<section class="atlas-data-section atlas-hotspot"><h4>Hotspots de biodiversidad</h4>'+result+'<details><summary>Fuente del cruce</summary><p><a href="https://www.arcgis.com/home/item.html?id=a94f8dc0cf574b8dae2df04276e1f196">CEPF y Conservation International, versión 2016.1</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></details></section>';
 }
 
 function atlasMetricMarkup(title,rows,kind){
@@ -477,7 +483,7 @@ function atlasMetricMarkup(title,rows,kind){
   const definition=kind==='coverage'?atlasCoverDefinitions[r.label]:kind==='ecosystems'?atlasEcosystemExplanation(r):'';
   const term=definition?'<details><summary style="cursor:pointer">'+label+'</summary><p style="text-transform:none;font-weight:normal;letter-spacing:normal">'+esc(definition)+'</p></details>':label;
   return '<div><dt>'+atlasMetricIcon(atlasMetricIconType(r.label,kind))+term+'</dt><dd>'+esc(r.ha)+' <span>ha</span></dd><span class="atlas-metric-track" aria-hidden="true"><span style="width:'+width.toFixed(2)+'%"></span></span></div>';
- }).join('')+'</dl></section>';
+ }).join('')+'</dl>'+(kind==='ecosystems'?'<details><summary style="cursor:pointer">¿Qué es una zona de transición entre ecosistemas?</summary><p>Un ecotono es la franja donde se encuentran dos ecosistemas. Por ejemplo, al subir del bosque andino al páramo pueden mezclarse árboles bajos, arbustos y pajonales. Para ubicar esa transición en el área se necesita observar la vegetación a escala local.</p></details>':'')+'</section>';
 }
 function atlasTerritoryMarkup(m,id){
  if(!m)return atlasHotspotMarkup(id);
