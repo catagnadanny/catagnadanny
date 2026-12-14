@@ -179,19 +179,310 @@ function atlasMetricIcon(type){
  return '<span class="atlas-metric-icon atlas-icon-'+type+'" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+(shapes[type]||shapes.land)+'</svg></span>';
 }
 
+const atlasCoverDefinitions = {
+ 'Bosque nativo':'Terreno con árboles de especies propias de la zona que forman un bosque natural.',
+ 'Cuerpo de agua natural':'Superficie ocupada por agua en ríos, lagos o lagunas de origen natural.',
+ 'Glaciar':'Masa de hielo acumulado que persiste en la alta montaña.',
+ 'Infraestructura':'Suelo ocupado por obras como vías, instalaciones o construcciones.',
+ 'Mosaico agropecuario':'Terreno donde se entremezclan cultivos, pastos y otros usos agrícolas o ganaderos.',
+ 'Otras coberturas':'La ficha agrupa aquí superficies sin detallar cada cobertura.',
+ 'Pastizal':'Superficie dominada por pastos, habitualmente destinados al ganado.',
+ 'Plantación forestal':'Terreno con árboles plantados y manejados como cultivo forestal.',
+ 'Páramo':'Cobertura de alta montaña con vegetación adaptada al frío, como pajonales y arbustos.',
+ 'Sin información':'La ficha carece de información para identificar esta cobertura.',
+ 'Vegetación arbustiva y herbácea':'Terreno donde predominan arbustos o plantas de tallo blando.',
+ 'Área poblada':'Terreno ocupado por asentamientos humanos.',
+ 'Área sin cobertura vegetal':'Superficie con suelo, roca o arena expuestos.'
+};
+const atlasOtherEcosystems = {
+ 'Agua':'Superficie de agua registrada por el Atlas.',
+ 'Intervención':'Superficie que el Atlas identifica como transformada por actividades humanas.',
+ 'Otras áreas':'Superficies agrupadas bajo una categoría general.',
+ 'Otros ecosistemas':'La ficha reúne aquí ecosistemas sin identificarlos por separado.',
+ 'Sin información':'La ficha carece de información para asignar un tipo.'
+};
+function atlasEcosystemExplanation(row){
+ const general=atlasOtherEcosystems[row.label];
+ if(general)return general+' Esta fila no identifica un tipo concreto de la clasificación nacional.';
+ const name=row.label.toLowerCase();
+ let type='herbácea';
+ let description='Predominan hierbas y otras plantas de tallo blando.';
+ if(name.startsWith('bosque')||name.startsWith('manglar')){
+  type='boscosa';
+  description=name.startsWith('manglar')?'Bosque costero adaptado al agua salobre y a las mareas.':'La vegetación forma un bosque.';
+ }else if(name.startsWith('arbustal')){
+  type='arbustiva';
+  description='Predominan arbustos bajos o medianos.';
+ }
+ if(name.includes('siempreverde'))description+=' La vegetación conserva follaje durante todo el año.';
+ if(name.includes('semideciduo'))description+=' Parte de los árboles pierde las hojas durante la estación seca.';
+ else if(name.includes('deciduo'))description+=' Muchos árboles pierden las hojas durante la estación seca.';
+ if(name.includes('inundable'))description+=' El terreno puede cubrirse de agua durante las crecidas.';
+ if(name.includes('inundado'))description+=' El agua cubre el suelo durante períodos prolongados.';
+ if(name.includes('palmas'))description+=' Las palmas destacan entre los árboles.';
+ if(name.includes('llanura aluvial'))description+=' Crece en terrenos llanos formados por sedimentos de los ríos.';
+ if(name.includes('piemontano'))description+=' Se encuentra al pie de las montañas.';
+ if(name.includes('montano')&&!name.includes('piemontano'))description+=' Se desarrolla en las laderas de montaña.';
+ if(name.includes('tierras bajas'))description+=' Se desarrolla a baja altitud.';
+ if(name.includes('subnival'))description+=' Crece a gran altitud, cerca del límite de las nieves.';
+ if(name.includes('frailejones'))description+=' Los frailejones forman rosetas de hojas en la parte alta del tallo.';
+ return 'Formación '+type+'. '+description;
+}
+
+const atlasHotspotsByArea = {
+ "HB01012": [
+  "Andes Tropicales"
+ ],
+ "HB01075": [
+  "Andes Tropicales"
+ ],
+ "HB01013": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01052": [],
+ "HB01059": [
+  "Andes Tropicales"
+ ],
+ "HB01001": [
+  "Andes Tropicales"
+ ],
+ "HB01078": [
+  "Andes Tropicales",
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01069": [
+  "Andes Tropicales"
+ ],
+ "HB01050": [],
+ "HB01015": [
+  "Andes Tropicales"
+ ],
+ "HB01073": [
+  "Andes Tropicales",
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01045": [
+  "Andes Tropicales"
+ ],
+ "HB01023": [
+  "Andes Tropicales"
+ ],
+ "HB01017": [
+  "Andes Tropicales"
+ ],
+ "HB01049": [
+  "Andes Tropicales"
+ ],
+ "HB01058": [
+  "Andes Tropicales"
+ ],
+ "HB01018": [
+  "Andes Tropicales",
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01002": [
+  "Andes Tropicales"
+ ],
+ "HB01067": [
+  "Andes Tropicales"
+ ],
+ "HB01024": [],
+ "HB01014": [
+  "Andes Tropicales"
+ ],
+ "HB01031": [
+  "Andes Tropicales"
+ ],
+ "HB01033": [
+  "Andes Tropicales"
+ ],
+ "HB01043": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01048": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01035": [
+  "Andes Tropicales"
+ ],
+ "HB01034": [
+  "Andes Tropicales"
+ ],
+ "HB01040": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01060": [
+  "Andes Tropicales"
+ ],
+ "HB01029": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01042": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01028": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01054": [
+  "Andes Tropicales"
+ ],
+ "HB01030": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01010": [],
+ "HB01004": [
+  "Andes Tropicales"
+ ],
+ "HB01019": [
+  "Andes Tropicales"
+ ],
+ "HB01044": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01005": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01077": [
+  "Andes Tropicales"
+ ],
+ "HB01079": [
+  "Andes Tropicales"
+ ],
+ "HB01020": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01016": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01021": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01036": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01027": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01037": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01025": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01057": [
+  "Andes Tropicales"
+ ],
+ "HB01074": [
+  "Andes Tropicales"
+ ],
+ "HB01062": [
+  "Andes Tropicales"
+ ],
+ "HB01072": [
+  "Andes Tropicales"
+ ],
+ "HB01064": [
+  "Andes Tropicales"
+ ],
+ "HB01065": [
+  "Andes Tropicales"
+ ],
+ "HB01038": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01032": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01026": [
+  "Andes Tropicales"
+ ],
+ "HB01076": [
+  "Andes Tropicales"
+ ],
+ "HB01046": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01006": [
+  "Andes Tropicales"
+ ],
+ "HB01066": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01022": [
+  "Andes Tropicales"
+ ],
+ "HB01039": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01047": [
+  "Andes Tropicales"
+ ],
+ "HB01080": [
+  "Andes Tropicales"
+ ],
+ "HB01055": [
+  "Andes Tropicales"
+ ],
+ "HB01070": [
+  "Andes Tropicales"
+ ],
+ "HB01053": [
+  "Andes Tropicales",
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01007": [
+  "Andes Tropicales"
+ ],
+ "HB01051": [
+  "Andes Tropicales"
+ ],
+ "HB01008": [
+  "Andes Tropicales"
+ ],
+ "HB01063": [
+  "Andes Tropicales"
+ ],
+ "HB01056": [
+  "Andes Tropicales"
+ ],
+ "HB01071": [
+  "Andes Tropicales"
+ ],
+ "HB01810": [
+  "Andes Tropicales"
+ ],
+ "HB01061": [
+  "Andes Tropicales"
+ ],
+ "HB01041": [
+  "Andes Tropicales"
+ ],
+ "HB01009": []
+};
+
+function atlasHotspotMarkup(id){
+ const names=atlasHotspotsByArea[id];
+ if(!names)return '';
+ const result=names.length?'El polígono del área se superpone con '+names.join(' y ')+'.':'El polígono del área queda fuera de los hotspots terrestres de esta cartografía. Puede albergar una gran diversidad local.';
+ return '<details class="atlas-hotspot"><summary>Hotspots de biodiversidad</summary><p>'+result+'</p><p>Un hotspot es una región con al menos 1.500 especies de plantas vasculares exclusivas y que ha perdido al menos el 70 % de su vegetación natural original. Estos criterios se evalúan en toda la región.</p><p>Se comparó el límite del área en BioSIG con los polígonos regionales y se registró cada coincidencia con superficie compartida. Este cruce orienta la lectura a escala regional. Para evaluar la conservación dentro del área se necesitan observaciones locales.</p><p>Fuente del cruce: <a href="https://www.arcgis.com/home/item.html?id=a94f8dc0cf574b8dae2df04276e1f196">CEPF y Conservation International, versión 2016.1</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></details>';
+}
+
 function atlasMetricMarkup(title,rows,kind){
  if(!rows||!rows.length)return '';
  const maximum=Math.max(...rows.map(r=>atlasMetricNumber(r.ha)),0);
  const explanation=kind==='water'?'<p class="atlas-water-explainer">Superficie clasificada por su importancia para los recursos hídricos, según el Atlas. Las hectáreas expresan extensión de territorio, no cantidad de agua.</p>':'';
- return '<section class="atlas-data-section atlas-metric atlas-metric-'+kind+'"><h4>'+atlasMetricIcon(({coverage:'forest',water:'drop',ecosystems:'land',marine:'waves'})[kind]||'land')+'<span>'+title+'</span></h4>'+explanation+'<dl class="atlas-metric-list">'+rows.map(r=>{
+ return '<section class="atlas-data-section atlas-metric atlas-metric-'+kind+'"><h4>'+atlasMetricIcon(({coverage:'forest',water:'drop',ecosystems:'land',marine:'waves'})[kind]||'land')+'<span>'+title+'</span></h4>'+explanation+(kind==='ecosystems'?'<p>El Ecuador continental reconoce 91 tipos de ecosistemas terrestres. El mapa nacional representa 87. Abre un nombre para conocer su formación. El código que lo acompaña es el identificador publicado en la ficha del Atlas. <a href="https://snmb.ambiente.gob.ec/snmb/?page_id=721">Mapa de ecosistemas del Ecuador continental</a>.</p>':'')+'<dl class="atlas-metric-list">'+rows.map(r=>{
   const width=maximum?Math.max(0,Math.min(100,atlasMetricNumber(r.ha)/maximum*100)):0;
-  return '<div><dt>'+atlasMetricIcon(atlasMetricIconType(r.label,kind))+'<span class="atlas-metric-label">'+esc(r.label)+(r.code?'<small>'+esc(r.code)+'</small>':'')+'</span></dt><dd>'+esc(r.ha)+' <span>ha</span></dd><span class="atlas-metric-track" aria-hidden="true"><span style="width:'+width.toFixed(2)+'%"></span></span></div>';
+  const label='<span class="atlas-metric-label">'+esc(r.label)+(r.code?'<small>'+esc(r.code)+'</small>':'')+'</span>';
+  const definition=kind==='coverage'?atlasCoverDefinitions[r.label]:kind==='ecosystems'?atlasEcosystemExplanation(r):'';
+  const term=definition?'<details><summary style="cursor:pointer">'+label+'</summary><p style="text-transform:none;font-weight:normal;letter-spacing:normal">'+esc(definition)+'</p></details>':label;
+  return '<div><dt>'+atlasMetricIcon(atlasMetricIconType(r.label,kind))+term+'</dt><dd>'+esc(r.ha)+' <span>ha</span></dd><span class="atlas-metric-track" aria-hidden="true"><span style="width:'+width.toFixed(2)+'%"></span></span></div>';
  }).join('')+'</dl></section>';
 }
-function atlasTerritoryMarkup(m){
- if(!m)return '';
+function atlasTerritoryMarkup(m,id){
+ if(!m)return atlasHotspotMarkup(id);
  return '<section class="atlas-territory-section"><div class="atlas-section-heading"><span class="atlas-section-mark" aria-hidden="true">02</span><div><h4>El territorio en cifras</h4><p>Ambientes, coberturas y agua</p></div></div><div class="atlas-territory">'+atlasMetricMarkup('Cobertura de la tierra',m.coverage,'coverage')+atlasMetricMarkup('Zonas de importancia hídrica',m.water,'water')+atlasMetricMarkup('Ecosistemas',m.ecosystems,'ecosystems')+atlasMetricMarkup('Sistemas submareales',m.marine,'marine')
- +'</div><p class="atlas-scope atlas-bar-legend">Las barras comparan las categorías mostradas con la mayor de cada apartado; no expresan porcentajes del área total.</p><p class="atlas-scope">Selección de categorías y superficies publicadas en las tablas del Atlas. No es una medición nueva ni un desglose exhaustivo; pueden existir otras categorías y diferencias de escala o superficie.</p></section>';
+ +'</div><p class="atlas-scope atlas-bar-legend">Las barras comparan las categorías mostradas con la mayor de cada apartado; no expresan porcentajes del área total.</p><p class="atlas-scope">Selección de categorías y superficies publicadas en las tablas del Atlas. No es una medición nueva ni un desglose exhaustivo; pueden existir otras categorías y diferencias de escala o superficie.</p>'+atlasHotspotMarkup(id)+'</section>';
 }
 function atlasNotesMarkup(record){
  const {p,g,c,m}=record;
@@ -200,14 +491,14 @@ function atlasNotesMarkup(record){
 }
 function atlasProfileMarkup(a,options={}){
  const r=atlasRecord(a);
- if(!r)return '<section class="atlas-card" aria-label="Información del Atlas"><h4>Información del Atlas SNAP</h4><p>Ficha pendiente de vincular a su página de origen.</p></section>';
+ if(!r)return '<section class="atlas-card" aria-label="Información del Atlas"><h4>Información del Atlas SNAP</h4><p>Ficha pendiente de vincular a su página de origen.</p>'+atlasHotspotMarkup(a.id)+'</section>';
  if(options.expanded)return atlasDossierMarkup(a,r);
  return '<section class="atlas-card atlas-rich-profile atlas-compact-profile'+(!window.AREA_PHOTOS?.[a.id]?' atlas-original-layout':'')+'" aria-label="Descripción de '+esc(a.name)+' según el Atlas">'
  +atlasHeroMarkup(a,r)+atlasHeadingMarkup(a,r)
  +'<div class="atlas-profile-actions"><a class="atlas-expand-button" id="open-area-profile" href="index.html?area='+esc(a.id)+'&amp;view=ficha'+(typeof compareIds!=='undefined'&&compareIds.length?'&amp;compare='+encodeURIComponent(compareIds.join(',')):'')+'" target="_top">Ampliar ficha <span aria-hidden="true">↗</span></a><button type="button" class="atlas-compare-button" data-compare="'+esc(a.id)+'">+ Comparar</button></div>'
  +'<div class="atlas-profile-body">'+atlasGeneralMarkup(r.g)
  +'<section class="atlas-introduction"><h4>¿Qué protege esta área?</h4><p class="atlas-description">'+esc(r.p.description)+'</p></section>'
- +'<div class="atlas-full-details">'+atlasBiologyMarkup(r.c,r.images)+atlasTerritoryMarkup(r.m)+'</div>'
+ +'<div class="atlas-full-details">'+atlasBiologyMarkup(r.c,r.images)+atlasTerritoryMarkup(r.m,a.id)+'</div>'
  +atlasNotesMarkup(r)+atlasLegalMarkup(a)+atlasSourceMarkup(r.p)
  +'<p class="atlas-scope">La ficha del Atlas y la capa IDE Ambiente pueden usar delimitaciones o fechas distintas.</p></div></section>';
 }
@@ -235,7 +526,7 @@ function atlasDossierMarkup(a,r){
  return '<section class="atlas-card atlas-rich-profile atlas-expanded-profile atlas-dossier" aria-label="Ficha territorial de '+esc(atlasDisplayName(a))+'">'
  +'<header class="atlas-dossier-heading"><div class="atlas-dossier-brand"><strong>BioSIG</strong><span>Fichas del territorio</span></div><div class="atlas-heading"><span class="atlas-eyebrow">'+esc(r.g?.category||a.category)+'</span><h3>'+esc(atlasDisplayName(a))+'</h3><p class="atlas-environment">'+esc(a.environment)+'</p></div><p class="atlas-dossier-lead">Conoce el territorio, la vida y el agua que protege.</p></header>'
  +'<div class="atlas-dossier-top"><div class="atlas-dossier-summary">'+atlasHeroMarkup(a,r)+atlasGeneralMarkup(r.g)+'<section class="atlas-introduction"><h4>¿Qué protege esta área?</h4><p class="atlas-description">'+esc(r.p.description)+'</p></section></div>'+cartography+'</div>'
- +'<div class="atlas-dossier-body">'+atlasBiologyMarkup(r.c,r.images)+atlasTerritoryMarkup(r.m)+atlasAlbumMarkup(a,r)+(typeof atlasVisitMarkup==='function'?atlasVisitMarkup(a,r.p.page,{attractionPhotos:false}):'')+'</div>'
+ +'<div class="atlas-dossier-body">'+atlasBiologyMarkup(r.c,r.images)+atlasTerritoryMarkup(r.m,a.id)+atlasAlbumMarkup(a,r)+(typeof atlasVisitMarkup==='function'?atlasVisitMarkup(a,r.p.page,{attractionPhotos:false}):'')+'</div>'
  +'<footer class="atlas-dossier-footer">'+atlasNotesMarkup(r)+atlasLegalMarkup(a)+atlasSourceMarkup(r.p)+'<p class="atlas-scope">Diseño y organización didáctica: BioSIG. Los datos y fotografías conservan sus fuentes. La ficha del Atlas y la capa IDE Ambiente pueden usar delimitaciones o fechas distintas.</p></footer></section>';
 }
 function atlasLegalMarkup(a){
@@ -248,7 +539,7 @@ function atlasCompareCard(a){
  if(!r)return '<article class="atlas-comparison-card"><h3>'+esc(a.name)+'</h3><p>Ficha del Atlas pendiente de vincular.</p></article>';
  return '<article class="atlas-comparison-card"><button type="button" class="btn secondary small compare-remove" data-remove-compare="'+esc(a.id)+'">Quitar '+esc(atlasDisplayName(a))+' de la comparación</button>'+atlasHeroMarkup(a,r,true)+atlasHeadingMarkup(a,r)+'<div class="atlas-compare-body">'
  +atlasGeneralMarkup(r.g)+'<section class="atlas-introduction"><h4>¿Qué protege esta área?</h4><p class="atlas-description">'+esc(r.p.description)+'</p></section>'
- +atlasBiologyMarkup(r.c,r.images)+atlasTerritoryMarkup(r.m)+atlasNotesMarkup(r)+atlasLegalMarkup(a)+atlasSourceMarkup(r.p)+'</div></article>';
+ +atlasBiologyMarkup(r.c,r.images)+atlasTerritoryMarkup(r.m,a.id)+atlasNotesMarkup(r)+atlasLegalMarkup(a)+atlasSourceMarkup(r.p)+'</div></article>';
 }
 function wireAtlasImages(root){
  root.querySelectorAll('.atlas-hero-image,.atlas-species-image,.atlas-album-image,.atlas-visit-image').forEach(img=>{
