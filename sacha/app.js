@@ -1,9 +1,10 @@
 import {answer, topics, safeDestination} from './content.js';
+import {mountConversation} from './conversation.js';
 const $ = id => document.getElementById(id);
 const key = 'biosig.sacha.disabled.v1';
 const synth = window.speechSynthesis;
 let timer, speechToken = 0;
-const labels = {idle:'En reposo', greeting:'¡Hola!', speaking:'Hablando', listening:'Te leo · sin micrófono'};
+const labels = {idle:'En reposo', greeting:'¡Hola!', speaking:'Hablando', listening:'Te leo · sin micrófono', thinking:'Consultando materiales'};
 function state(name){ $('character').dataset.state=name; $('state').textContent=labels[name]; }
 function storedDisabled(){try{return localStorage.getItem(key)==='1';}catch{return false;}}
 function remember(disabled){try{if(disabled)localStorage.setItem(key,'1');else localStorage.removeItem(key);return true;}catch{return false;}}
@@ -54,7 +55,7 @@ function respond(result){
   $('question').value='';speak();
 }
 function close(disabled=false){
-  stop();$('voice').checked=false;voiceAvailability();$('question').value='';
+  conversation.reset();stop();$('voice').checked=false;voiceAvailability();$('question').value='';
   $('panel').hidden=true;$('closed').hidden=false;$('minimize').hidden=true;$('close').hidden=true;
   $('closed-message').textContent=disabled?'Sacha está desactivado en este navegador.':'Sacha está cerrado. Puedes volver cuando quieras.';
   $('closed-message').focus();
@@ -64,8 +65,8 @@ function open(){
   $('minimize').textContent='Minimizar';$('minimize').setAttribute('aria-expanded','true');
   stop();state('greeting');timer=setTimeout(()=>state('idle'),2300);$('question').focus();
 }
-for(const topic of topics){const button=document.createElement('button');button.type='button';button.textContent=topic.label;button.addEventListener('click',()=>respond(topic));$('topics').append(button);}
-$('question-form').addEventListener('submit',event=>{event.preventDefault();respond(answer($('question').value));});
+for(const topic of topics){const button=document.createElement('button');button.type='button';button.textContent=topic.label;button.addEventListener('click',()=>{conversation.cancel();$('sources').replaceChildren();respond(topic);});$('topics').append(button);}
+const conversation=mountConversation({respond:(result,question)=>respond(result||answer(question)),stop,state});
 $('question').addEventListener('input',()=>{stop();state($('question').value.trim()?'listening':'idle');});
 $('question').addEventListener('blur',()=>{if($('character').dataset.state==='listening')state('idle');});
 $('voice').addEventListener('change',()=>{stop();voiceAvailability();});
@@ -76,10 +77,10 @@ $('voice-style').addEventListener('change',stop);$('stop').addEventListener('cli
 $('close').addEventListener('click',()=>close());
 $('disable').addEventListener('click',()=>{const saved=remember(true);close(true);if(!saved)$('closed-message').textContent='Sacha está desactivado por ahora. El navegador no permite guardar esta preferencia.';});
 $('reopen').addEventListener('click',open);
-$('minimize').addEventListener('click',()=>{stop();const hidden=!$('panel').hidden;$('panel').hidden=hidden;$('minimize').textContent=hidden?'Expandir':'Minimizar';$('minimize').setAttribute('aria-expanded',String(!hidden));});
+$('minimize').addEventListener('click',()=>{conversation.cancel();stop();const hidden=!$('panel').hidden;$('panel').hidden=hidden;$('minimize').textContent=hidden?'Expandir':'Minimizar';$('minimize').setAttribute('aria-expanded',String(!hidden));});
 document.addEventListener('keydown',event=>{if(event.key==='Escape' && $('closed').hidden)close();});
-window.addEventListener('pagehide',stop);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+window.addEventListener('pagehide',()=>{conversation.reset();stop();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){conversation.cancel();stop();}});
 window.addEventListener('storage',event=>{if(event.key===key && event.newValue==='1')close(true);});
 synth?.addEventListener?.('voiceschanged',()=>{stop();refreshVoices();});
 for(const id of ['question-form','voice-controls','disable'])$(id).hidden=false;

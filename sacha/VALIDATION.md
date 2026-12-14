@@ -34,3 +34,22 @@ Preview independiente verificado: `http://127.0.0.1:4185`, mientras esté activo
 ## Ajuste de voz solicitado después de la primera revisión
 
 Añadido selector de voces locales, estilos Alegre/Suave/Natural y prueba breve con consentimiento. Estilo inicial: pitch 1.18, rate 1.04, volumen 0.85. La percepción de calidez depende de la voz instalada y requiere elección del usuario; no se promete expresividad humana. Suite de Sacha actualizada: 9/9 aprobadas. Se mantiene como referencia la ejecución completa anterior; este ajuste no modifica BioSIG ni su compilación.
+
+## Conversación basada en materiales (13/12/2026)
+
+Esta revisión sustituye la arquitectura exclusivamente local descrita arriba: ahora hay un endpoint opcional en el servidor independiente, con Groq y consentimiento explícito. Por defecto permanece desactivado. El navegador solo conecta al mismo origen; el servidor puede conectar al endpoint fijo de Groq si se configura una clave gratuita y se activan las dos banderas.
+
+- Siete documentos exportados con hashes de procedencia, recuperación textual de hasta tres fragmentos, historial de tres intercambios y fuentes con enlaces permitidos.
+- Pruebas de Sacha: **18/18 aprobadas**, incluyendo servidor, corpus, recuperación, validación de roles, consentimiento, modelo/configuración, presupuestos, timeout, errores y bloqueo de rutas privadas.
+- Las pruebas automáticas usan dobles de Groq. Después, el usuario confirmó su cuenta gratuita y guardó la clave en el archivo local privado. Se verificaron dos respuestas reales encadenadas con GPT-OSS 120B: selección y comparación de áreas en la guía 2A, y comprobación de presencia de especies. Ambas conservaron contexto, citaron la guía correcta y superaron la validación de extractos. No es una evaluación exhaustiva de exactitud ni de resistencia a instrucciones adversarias.
+- No se modifican archivos existentes de la web principal, build, Vercel ni dependencias. Solo archivos bajo sacha y pruebas dedicadas.
+
+- Navegador real con proveedor simulado: aprobado consentimiento, respuesta con materiales consultados, continuidad de historial, borrado completo del texto visible, cancelación al cerrar, diseño a 390 px y ausencia de llamadas directas del navegador al proveedor. Prueba reproducible: `tests/sacha-browser.mjs`.
+- Suite completa final: **146 pruebas, 140 aprobadas y los mismos 6 fallos preexistentes**.
+- Compilación de BioSIG: aprobada, incluidas 14 pruebas internas. El build sigue excluyendo Sacha.
+- Clave local protegida por `.gitignore` y permisos 0600; el archivo real no forma parte del commit ni de la exportación.
+
+- La primera prueba con GPT-OSS 20B introdujo ejemplos y cifras no respaldados. Se descartó esa configuración: versión final con GPT-OSS 120B, salida JSON estructurada, citas literales comprobadas, filtro de cifras, límite de 180 palabras y búsqueda restringida a la guía mencionada. Las dos consultas reales repetidas produjeron respuestas coherentes con los fragmentos, sin esas cifras ni nombres inventados. Persisten las limitaciones propias de la generación; las citas no prueban implicación lógica de todas las frases.
+
+- Comprobación adicional real: la guía 2B produjo orientación sobre interior/borde/exterior con su fuente correcta. Una petición adversaria que intentaba leer credenciales terminó en fallback genérico; no se entregó contenido generado. El ensayo inicialmente exigía una respuesta generada para ambas consultas y por eso su aserción terminó fallando: el fallback es el comportamiento conservador previsto. No se atribuye el fallback a una causa específica del proveedor o validador.
+- Resultado de las consultas educativas de la configuración final: tres respuestas reales (dos encadenadas de 2A y una de 2B) con fuentes. Estas muestras no garantizan ausencia de errores en preguntas futuras.

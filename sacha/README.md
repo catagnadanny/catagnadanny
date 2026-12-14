@@ -1,53 +1,91 @@
-# Sacha · experimento independiente de BioSIG
+# Sacha · conversación experimental e independiente de BioSIG
 
-Rama: `experiment/sacha-tutor`. Base revisada: `4af988450b58ac9e1aa685f028e28c98058eb877`.
+Todo vive en `experiment/sacha-tutor` (PR borrador #1). No se modifica la web principal, su build, configuración de Vercel o producción. El build normal **no publica Sacha**.
 
-Sacha es un oso de anteojos original dibujado en SVG, con reposo, saludo, habla y escucha por escritura. Tiene respuestas educativas locales sobre biodiversidad, conservación, mapa, MapBiomas y guías 2A/2B. No es un modelo de IA y no evalúa trabajos.
+## Probar
 
-## Probar sin tocar BioSIG
-
-Desde la raíz del repositorio, con Node 22 o superior:
+Node 22 o superior, desde la raíz del repositorio:
 
 ```sh
 node sacha/serve.mjs
 ```
 
-Abre `http://127.0.0.1:4185`. El servidor escucha exclusivamente en loopback y permite solo `index.html`, `app.js`, `content.js` y `styles.css`. No sirve el repositorio, `.env`, APIs ni archivos administrativos. Detener: Ctrl+C.
+Abre `http://127.0.0.1:4185`. Sin configuración, funcionan los temas educativos y la voz opcional; no se hacen llamadas a Groq. Detener: Ctrl+C. El servidor solo escucha en loopback; no está preparado para exposición pública ni múltiples procesos.
 
-La página principal, build.mjs y vercel.json no se modifican. El build normal NO copia Sacha a dist. No hay integración, inyección, iframe, service worker ni activación automática en BioSIG. La entrada es la URL independiente. Los enlaces educativos abren las secciones públicas existentes en otra pestaña con noopener/noreferrer; no controlan la aplicación principal.
+## Activar conversación con una cuenta gratuita de Groq
 
-## Voz, privacidad y límites
+1. Crear una cuenta **Free**, sin habilitar un plan de pago, en https://console.groq.com. Crear una clave en https://console.groq.com/keys y comprobar los límites de la cuenta. No pegar la clave en chats, navegador, archivos públicos ni GitHub.
+2. Copiar `sacha/.env.example` a `sacha/.env.local` y editarlo localmente. Este archivo está excluido de Git y el servidor nunca lo sirve. Establecer `SACHA_GROQ_API_KEY` a la clave, `SACHA_AI_ENABLED=1` y, únicamente tras comprobar que la cuenta usa Free, `SACHA_FREE_PLAN_CONFIRMED=1`.
+3. Detener el servidor anterior y arrancar:
 
-- Texto funcional por defecto; enlaces y explicación básica disponibles sin JavaScript.
-- Selector de voces locales en español y estilos Alegre (predeterminado), Suave y Natural. Botón Probar voz con saludo breve, siempre sujeto al consentimiento. Cambiar voz o estilo detiene el audio; la selección no se guarda.
-- Voz opcional con permiso explícito mediante casilla, no persistente. Solo voces de síntesis que el navegador identifica con `localService=true` y lengua española. Si no están disponibles, se mantiene el texto.
-- La síntesis pertenece al navegador/sistema; no se incluye servicio externo de voz ni API de pago. La disponibilidad y calidad dependen del equipo.
-- No hay reconocimiento de voz ni permiso de micrófono. «Te leo» es el estado de escritura, no captura de audio.
-- Cerrar/desactivar revoca el consentimiento y detiene audio; minimizar, ocultar pestaña o salir detienen audio. Escape cierra.
-- Solo se guarda la preferencia `biosig.sacha.disabled.v1` en localStorage, en el origen independiente. No se guardan preguntas, respuestas, identidad ni grabaciones. Si el almacenamiento falla, se informa que la desactivación no persistirá.
-- No hay acceso programado al código principal, credenciales, cookies, backend, herramientas o ejecución arbitraria. El JavaScript público del propio tutor es visible como en cualquier página web.
-- CSP sin conexiones de red, objetos ni formularios externos; servidor con permisos de cámara/micrófono/geolocalización desactivados y sin embebido. Entradas se comparan con vocabulario fijo, salida con textContent y destinos cerrados en lista permitida.
-- Mantener un origen separado si se aloja posteriormente. No importar scripts de BioSIG ni compartir credenciales. No servir la raíz del repositorio como preview.
+```sh
+node --env-file=sacha/.env.local sacha/serve.mjs
+```
+
+4. Recargar el preview. Marcar «Activar conversación en línea» y preguntar, por ejemplo: «¿Cómo elijo dos áreas para la guía 2A?»; después «¿Qué evidencia debería comparar?».
+
+La bandera de confirmación es una declaración del administrador, **no una comprobación automática de facturación**. No se crean cuentas, se compran créditos ni se habilita pago. Groq documenta un nivel gratuito; sus modelos, cuotas y condiciones pueden cambiar. Si se usa una clave de un plan de pago, el código no puede garantizar coste cero. No configurar esa clave.
+
+Proveedor fijo: `https://api.groq.com/openai/v1/chat/completions`. Modelo: `openai/gpt-oss-120b`. Se comprobó la documentación el 13/12/2026:
+
+- [Cuotas Free](https://console.groq.com/docs/rate-limits).
+- [API](https://console.groq.com/docs/api-reference).
+- [Modelos](https://console.groq.com/docs/models).
+- [Control de razonamiento](https://console.groq.com/docs/reasoning): `include_reasoning:false`; solo se entrega el texto final.
+- [Tratamiento de datos](https://console.groq.com/docs/your-data).
+
+## Qué puede consultar
+
+`materials/corpus.json` contiene una copia de **siete documentos públicos**: guías 2A, 2B, 3A, 3B, fichas de trabajo de Ecuador megadiverso y conservación, y notas de MapBiomas. Cada documento conserva su ruta, enlace público y hash SHA-256. No incluye trabajos de estudiantes, secretos ni código ejecutable.
+
+La recuperación local elige hasta tres fragmentos por coincidencia de palabras con la pregunta y los últimos turnos. Si se nombra una guía concreta, limita la búsqueda a esa guía; una nueva guía explícita cambia el ámbito. Es búsqueda textual, no embeddings. Se envían esos fragmentos y hasta tres intercambios anteriores al modelo. Los enlaces de «Materiales consultados» proceden de la lista de documentos, no de URLs generadas por la IA; indican contexto utilizado, no una garantía de que cada afirmación esté respaldada.
+
+El modelo recibe indicaciones para orientar, formular preguntas, distinguir evidencia/hipótesis y no inventar datos. No ve el mapa del alumno ni toda la biblioteca de BioSIG. No hay navegación, herramientas, ejecución de código ni acceso del modelo a archivos o credenciales. Las respuestas incluyen de una a tres citas internas que deben coincidir literalmente con los fragmentos. Se rechazan citas inexistentes, cifras de dos o más dígitos ausentes del contexto/pregunta y respuestas de más de 180 palabras. Esto verifica procedencia parcial, no toda la inferencia: una cita correcta no garantiza que cada afirmación se derive de ella. La revisión con el modelo real se documenta en VALIDATION.md.
+
+Actualizar manualmente la copia, tras revisar cambios en los materiales:
+
+```sh
+python3 sacha/materials/export.py
+node --test tests/sacha-chat.test.mjs
+```
+
+El exportador solo lee siete rutas fijas; no se ejecuta al atender consultas. El servidor lee exclusivamente el corpus ya exportado y sus propios archivos. Para aislar físicamente el runtime, puede copiarse solo `sacha/` a un directorio independiente (sin el exportador ni `.env.local` si no se desea); `node serve.mjs` funciona allí. No hace falta copiar BioSIG.
+
+## Privacidad, límites y controles
+
+- Consentimiento separado para conversación y voz. Sin consentimiento no se envía la pregunta a la API. El estado de disponibilidad se consulta al servidor local.
+- Historial solo en memoria del navegador, máximo tres intercambios enviados y cuatro visibles. Borrar, retirar consentimiento, cerrar/desactivar Sacha o salir de la página elimina ese historial. Borrar localmente no elimina datos ya tratados por el proveedor.
+- Groq procesa las preguntas y los fragmentos educativos. Su política contempla excepciones de retención por fiabilidad/abuso y un ajuste Zero Data Retention. Revisar esos controles en la cuenta; no afirmar que un proveedor externo nunca almacena datos.
+- No hay logs de preguntas, respuestas o claves en el servidor. La clave se usa solo en la cabecera de autorización del servidor, nunca en el prompt ni en el cliente.
+- 500 caracteres por pregunta, tres intercambios, 14 KB de solicitud HTTP, tres fragmentos de hasta 1.400 caracteres, 1.400 tokens máximos de salida y 2.400 caracteres visibles. Respuestas truncadas, erróneas, enlaces generados o llamadas a herramientas provocan fallback.
+- Una consulta simultánea, dos por minuto y 25 por 24 horas por proceso; sin reintentos. Los contadores se reinician al reiniciar el servidor y no son un límite de facturación. Las cuotas del proveedor también aplican; 429 activa una pausa local de un minuto.
+- Timeout del proveedor de 15 segundos; la interfaz permite detener. Cerrar/minimizar/ocultar la pestaña cancela la petición y descarta respuestas tardías. Una consulta ya enviada puede haber consumido cuota aunque se cancele.
+- HTTP exige Host loopback, Origin exacto, JSON y cabecera propia; no hay CORS. Solo se sirven seis archivos públicos y dos endpoints. Bloqueados corpus, módulos del servidor, `.env`, Git y APIs de BioSIG.
+- CSP solo permite conexiones al mismo origen. Renderizado con textContent, sin HTML del modelo. No eval, comandos, navegación autónoma ni herramientas del modelo.
+- Se conserva la voz del navegador con selector y estilos Alegre/Suave/Natural; solo voces locales españolas y permiso explícito. No se añade una API de voz ni micrófono.
 
 ## Pruebas
 
 ```sh
-node --test tests/sacha.test.mjs
-pnpm install --frozen-lockfile
+node --test tests/sacha.test.mjs tests/sacha-chat.test.mjs
 pnpm run check
 pnpm run build
 ```
 
-La suite de Sacha cubre respuestas/fallback, enlaces reales, consentimiento, voces locales y ausencia de voz, eventos tardíos tras cierre, persistencia/bloqueo de almacenamiento, minimizar/Escape, entrada como texto, CSP y aislamiento HTTP. La prueba HTTP necesita permiso para abrir un puerto loopback.
+Prueba opcional de navegador (Playwright instalado por el entorno de pruebas):
 
-La CI existente descubre `tests/sacha.test.mjs`. No se añaden dependencias ni se modifica el lockfile. Consulta VALIDATION.md para los resultados del experimento y las limitaciones conocidas de la suite original.
+```sh
+node tests/sacha-browser.mjs
+```
 
-## Reversión y eliminación
+Acepta `SACHA_PLAYWRIGHT_MODULE` como ruta de módulo y `SACHA_BROWSER_EXECUTABLE` para un navegador ya instalado. Arranca su propio servidor con proveedor simulado, sin clave real y sin tráfico a Groq. La CI existente descubre automáticamente los archivos `.test.mjs`. Consultar `VALIDATION.md` para resultados y límites.
 
-1. Para dejar de usarlo: pulsa Cerrar. Para recordar la decisión: Desactivar Sacha en este navegador. El botón Volver a activar revierte esa preferencia.
-2. Para detener el preview local: Ctrl+C en su servidor. No afecta BioSIG.
-3. Para descartar el experimento: cierra el PR sin fusionarlo y elimina la rama experimental. Main y producción nunca incorporaron estos archivos.
-4. Para retirar el módulo de una copia de la rama: elimina `sacha/` y `tests/sacha.test.mjs`. Son las únicas adiciones. No hay cambios que revertir en la aplicación principal ni migraciones de datos.
-5. Si alguien lo aloja después por separado, elimina solo ese proyecto de preview, nunca el proyecto de producción BioSIG. En el navegador puedes borrar los datos del origen del preview para eliminar su única preferencia local.
+## Reversión
 
-No fusionar ni desplegar en producción sin autorización posterior. No se ha configurado un proyecto Vercel independiente; el preview comprobado es local.
+- Desactivar solo la IA: `SACHA_AI_ENABLED=0` y reiniciar; permanecen los temas locales. También puede borrarse la clave de `.env.local` y revocarla en Groq.
+- Desactivar en el navegador: botón Desactivar Sacha; su preferencia local se puede revertir con Volver a activar.
+- Detener el preview: Ctrl+C.
+- Descartar todo: cerrar el PR sin fusionar y borrar la rama experimental.
+- Eliminar de una copia: retirar `sacha/`, `tests/sacha.test.mjs`, `tests/sacha-chat.test.mjs` y `tests/sacha-browser.mjs`. No hay migraciones ni archivos existentes de BioSIG que revertir.
+
+No se ha creado un hosting público de conversación. No reutilizar credenciales ni configuración de Vercel de producción. El preview automático del repositorio no incorpora Sacha.

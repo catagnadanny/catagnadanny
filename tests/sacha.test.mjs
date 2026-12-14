@@ -23,8 +23,9 @@ function harness({storageBlocked=false,disabled=false,voices=[],speechAvailable=
   let cancelled=0;
   const synth={getVoices:()=>voices,cancel(){cancelled++;},speak(u){utterances.push(u);},addEventListener(){}};
   const window={addEventListener:(name,fn)=>windowEvents[name]=fn,...(speechAvailable?{speechSynthesis:synth,SpeechSynthesisUtterance:class{constructor(text){this.text=text;}}}:{})};
-  const context=vm.createContext({answer,topics,safeDestination,window,document:{getElementById:element,createElement:()=>({type:'',textContent:'',addEventListener(name,fn){this[name]=fn;}}),addEventListener:(name,fn)=>events[name]=fn},localStorage:{getItem:key=>{if(storageBlocked)throw Error();return storage.get(key);},setItem:(key,value)=>{if(storageBlocked)throw Error();storage.set(key,value);},removeItem:key=>{if(storageBlocked)throw Error();storage.delete(key);}},setTimeout:()=>1,clearTimeout(){}});
-  vm.runInContext(readFileSync(new URL('../sacha/app.js',import.meta.url),'utf8').replace(/^import .*\n/,''),context);
+  const mountConversation=({respond})=>{element('question-form').addEventListener('submit',event=>{event.preventDefault();respond(null,element('question').value);});return {reset(){},cancel(){}};};
+  const context=vm.createContext({answer,topics,safeDestination,mountConversation,window,document:{getElementById:element,createElement:()=>({type:'',textContent:'',addEventListener(name,fn){this[name]=fn;}}),addEventListener:(name,fn)=>events[name]=fn},localStorage:{getItem:key=>{if(storageBlocked)throw Error();return storage.get(key);},setItem:(key,value)=>{if(storageBlocked)throw Error();storage.set(key,value);},removeItem:key=>{if(storageBlocked)throw Error();storage.delete(key);}},setTimeout:()=>1,clearTimeout(){}});
+  vm.runInContext(readFileSync(new URL('../sacha/app.js',import.meta.url),'utf8').replace(/^import .*\n/gm,''),context);
   return {el:element,storage,events,windowEvents,utterances,get cancelled(){return cancelled;},click:id=>element(id).listeners.click(),change:id=>element(id).listeners.change(),submit:input=>{element('question').value=input;element('question-form').listeners.submit({preventDefault(){}});}};
 }
 test('Sin permiso no habla; voz local, cancelación y eventos tardíos seguros',()=>{
@@ -50,15 +51,15 @@ test('Minimizar, Escape, escucha por texto, links y fallback funcionan',()=>{
   h.click('minimize');assert.equal(h.el('panel').hidden,true);assert.equal(h.el('minimize')['aria-expanded'],'false');h.click('minimize');assert.equal(h.el('panel').hidden,false);
   h.events.keydown({key:'Escape'});assert.equal(h.el('closed').hidden,false);
 });
-test('Módulo sin APIs de red, ejecución dinámica, micrófono ni HTML inyectado',()=>{
+test('Interfaz sin ejecución dinámica, micrófono ni HTML inyectado',()=>{
   for(const name of ['app.js','content.js']){const code=readFileSync(new URL('../sacha/'+name,import.meta.url),'utf8');assert.doesNotMatch(code,/\bfetch\s*\(|XMLHttpRequest|WebSocket|\beval\s*\(|new Function|innerHTML|outerHTML|getUserMedia|SpeechRecognition|document\.cookie/);}
-  const html=readFileSync(new URL('../sacha/index.html',import.meta.url),'utf8');assert.match(html,/connect-src 'none'/);assert.match(html,/<noscript>/);assert.match(html,/aria-live="polite"/);
+  const html=readFileSync(new URL('../sacha/index.html',import.meta.url),'utf8');assert.match(html,/connect-src 'self'/);assert.match(html,/<noscript>/);assert.match(html,/aria-live="polite"/);
   assert.match(readFileSync(new URL('../sacha/styles.css',import.meta.url),'utf8'),/prefers-reduced-motion:reduce/);
 });
 test('Preview aislado entrega solo assets permitidos y bloquea código principal/credenciales',async()=>{
   const server=createPreviewServer();server.listen(0,'127.0.0.1');await once(server,'listening');
   try{const origin='http://127.0.0.1:'+server.address().port;
-    for(const path of ['/','/app.js','/content.js','/styles.css']){const response=await fetch(origin+path);assert.equal(response.status,200);assert.match(response.headers.get('content-security-policy'),/connect-src 'none'/);assert.match(response.headers.get('permissions-policy'),/microphone=\(\)/);}
+    for(const path of ['/','/app.js','/content.js','/styles.css']){const response=await fetch(origin+path);assert.equal(response.status,200);assert.match(response.headers.get('content-security-policy'),/connect-src 'self'/);assert.match(response.headers.get('permissions-policy'),/microphone=\(\)/);}
     for(const path of ['/api/config','/.env','/.git/config','/serve.mjs','/README.md','/../data.js','/%2e%2e%2fapp.js'])assert.equal((await fetch(origin+path)).status,404,path);
     assert.equal((await fetch(origin+'/',{method:'POST'})).status,404);
   }finally{await new Promise(resolve=>server.close(resolve));}

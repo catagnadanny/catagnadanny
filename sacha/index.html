@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Sacha · Tutor experimental de BioSIG</title>
 <link rel="stylesheet" href="styles.css">
@@ -32,7 +32,9 @@
 </g></svg><span id="state" class="state">En reposo</span></div>
 <div class="conversation"><p class="eyebrow">SACHA TE ACOMPAÑA</p><p id="reply" role="status" aria-live="polite" aria-atomic="true">¡Hola! Soy Sacha. Elige un tema o escribe tu pregunta para explorar BioSIG.</p><a id="destination" hidden target="_blank" rel="noopener noreferrer">Abrir sección de BioSIG ↗</a>
 <div id="topics" class="topics" aria-label="Temas disponibles"></div>
-<form id="question-form" hidden><label for="question">¿Qué quieres explorar?</label><div class="input-row"><input id="question" maxlength="500" autocomplete="off" placeholder="Por ejemplo: ¿cómo empiezo la guía 2A?"><button type="submit">Preguntar</button></div></form>
+<div class="chat-controls"><label class="consent"><input type="checkbox" id="chat-consent" disabled> Activar conversación en línea</label><p class="small">Al activarla, tus preguntas y los últimos intercambios se envían a Groq junto con fragmentos de BioSIG. Evita incluir datos personales. Puedes desactivarla y borrar la conversación cuando quieras.</p><p id="chat-setup" class="small" hidden>La conexión está pendiente de configuración. Puedes seguir explorando los temas de BioSIG.</p><details><summary>Ver conversación</summary><div id="chat-history"></div></details><button id="clear-chat" type="button">Borrar conversación</button></div>
+<p id="chat-status" class="small" role="status"></p><nav id="sources" aria-label="Materiales consultados"></nav>
+<form id="question-form" hidden><label for="question">¿Qué quieres explorar?</label><div class="input-row"><input id="question" maxlength="500" autocomplete="off" placeholder="Por ejemplo: ¿cómo empiezo la guía 2A?"><button id="send-question" type="submit">Preguntar</button><button id="cancel-chat" type="button" hidden>Detener consulta</button></div></form>
 <div id="voice-controls" hidden><label class="consent"><input type="checkbox" id="voice"> Permito leer las respuestas con una voz local del navegador.</label><p class="small">Opcional, solo durante esta sesión. No usamos micrófono. El estado «escucha» indica que estás escribiendo.</p><div class="voice-options"><label for="voice-choice">Voz en español</label><select id="voice-choice" disabled></select><label for="voice-style">Forma de hablar</label><select id="voice-style"><option value="alegre" selected>Alegre · tono más ligero</option><option value="suave">Suave · ritmo tranquilo</option><option value="natural">Natural · sin ajuste de tono</option></select></div>
 <p class="small">Prueba las voces de tu equipo y elige la que te resulte más agradable. Si solo aparece una, puedes cambiar su forma de hablar.</p>
 <button id="try-voice" disabled>Probar voz</button> <button id="read" disabled>Leer respuesta</button> <button id="stop">Detener voz</button><p id="voice-status" class="small" role="status"></p></div>
@@ -42,5 +44,5 @@
 <noscript><p class="nojs">Sacha funciona en modo texto: consulta las guías y compara observaciones, fuentes y escalas. Activa JavaScript si quieres usar las respuestas interactivas.</p></noscript>
 </section>
 <nav class="resources" aria-label="Recursos de BioSIG"><span>CONTINÚA EXPLORANDO</span><a href="https://catagnadanny.vercel.app/map/index.html" rel="noopener noreferrer" target="_blank">Mapa SIG ↗</a><a href="https://catagnadanny.vercel.app/map/guias/guia-2A.html" rel="noopener noreferrer" target="_blank">Guía 2A ↗</a><a href="https://catagnadanny.vercel.app/map/guias/guia-2B.html" rel="noopener noreferrer" target="_blank">Guía 2B ↗</a><a href="https://catagnadanny.vercel.app/map/mapbiomas.html" rel="noopener noreferrer" target="_blank">MapBiomas ↗</a></nav>
-</main><footer>Una experiencia experimental de BioSIG · Sin cuentas, sin conversaciones guardadas, sin servicios de IA.</footer>
+</main><footer>Explora BioSIG con Sacha · Conversación opcional · El historial permanece en esta página hasta que lo borres o la cierres.</footer>
 </body></html>
