@@ -471,7 +471,7 @@ function atlasMetricMarkup(title,rows,kind){
  if(!rows||!rows.length)return '';
  const maximum=Math.max(...rows.map(r=>atlasMetricNumber(r.ha)),0);
  const explanation=kind==='water'?'<p class="atlas-water-explainer">Superficie clasificada por su importancia para los recursos hídricos, según el Atlas. Las hectáreas expresan extensión de territorio, no cantidad de agua.</p>':'';
- return '<section class="atlas-data-section atlas-metric atlas-metric-'+kind+'"><h4>'+atlasMetricIcon(({coverage:'forest',water:'drop',ecosystems:'land',marine:'waves'})[kind]||'land')+'<span>'+title+'</span></h4>'+explanation+(kind==='ecosystems'?'<p>El Ecuador continental reconoce 91 tipos de ecosistemas terrestres. El mapa nacional representa 87. Abre un nombre para conocer su formación. El código que lo acompaña es el identificador publicado en la ficha del Atlas. <a href="https://snmb.ambiente.gob.ec/snmb/?page_id=721">Mapa de ecosistemas del Ecuador continental</a>.</p>':'')+'<dl class="atlas-metric-list">'+rows.map(r=>{
+ return '<section class="atlas-data-section atlas-metric atlas-metric-'+kind+'"><h4>'+atlasMetricIcon(({coverage:'forest',water:'drop',ecosystems:'land',marine:'waves'})[kind]||'land')+'<span>'+title+'</span></h4>'+explanation+'<dl class="atlas-metric-list">'+rows.map(r=>{
   const width=maximum?Math.max(0,Math.min(100,atlasMetricNumber(r.ha)/maximum*100)):0;
   const label='<span class="atlas-metric-label">'+esc(r.label)+(r.code?'<small>'+esc(r.code)+'</small>':'')+'</span>';
   const definition=kind==='coverage'?atlasCoverDefinitions[r.label]:kind==='ecosystems'?atlasEcosystemExplanation(r):'';
