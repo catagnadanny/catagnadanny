@@ -18,16 +18,7 @@ function unitCard(u){
  <div class="learning-chapters"><h3>También puedes ir a un contenido</h3><ol>${u.chapters.map(c=>`<li><a href="${esc(u.resource)}#${esc(c.id)}">${esc(c.title)}</a></li>`).join('')}</ol></div>
  <a class="learning-quiz-link" href="${esc(u.resource)}#autoevaluacion">Comprobar lo aprendido</a></div></article>`;
 }
-function home(){return `<section class="thesis-cover wrap">
- <div><h1>Explora las áreas protegidas del Ecuador</h1>
- <p>Consulta el mapa de BioSIG y utiliza las guías para estudiar los ecosistemas, las especies y su conservación.</p>
- <div class="actions"><a class="button" href="#mapa">Explorar el mapa</a><a class="button secondary" href="#guias">Abrir las guías</a></div>
- <div class="home-reading"><a href="#unidades">Estudiar los recursos</a><button type="button" data-scroll="investigacion">Leer la investigación</button></div></div>
- <div class="cover-side">${photo('HB01002','Parque Nacional Cotopaxi')}</div></section>
- <section class="wrap research" aria-labelledby="investigacion"><div class="research-label"><span class="eyebrow">Trabajo de titulación · UNACH</span>
- <h2 id="investigacion" tabindex="-1">Sobre la investigación</h2><p class="author"><span>Autor</span><strong>Danny Israel Catagña Rios</strong></p>
- <p>Universidad Nacional de Chimborazo<br>Facultad de Ciencias de la Educación, Humanas y Tecnologías</p></div>
- <div class="research-body"><h3 class="home-thesis-title">${thesisTitle}</h3>${thesisSections}</div></section>`}
+function home(){return `<section class="thesis-cover wrap"><div><h1>${thesisTitle}</h1><p class="author"><span>Autor</span><strong>Danny Israel Catagña Rios</strong></p><p class="institution">Universidad Nacional de Chimborazo · UNACH<br>Facultad de Ciencias de la Educación, Humanas y Tecnologías<br>Pedagogía de las Ciencias Experimentales Química y Biología</p><div class="actions"><button class="button" data-scroll="investigacion">Leer la investigación</button><a class="button secondary" href="#unidades">Estudiar los recursos</a><a class="button secondary" href="#mapa">Explorar el mapa</a><a class="button secondary" href="#guias">Abrir las guías</a></div></div><div class="cover-side">${photo('HB01002','Parque Nacional Cotopaxi')}<div class="purpose"><span class="eyebrow">La propuesta</span><h2>El territorio como espacio de aprendizaje</h2><p>Recursos interactivos y cartografía para estudiar las áreas protegidas y la conservación de la biodiversidad del Ecuador.</p></div></div></section><section class="wrap research" aria-labelledby="investigacion"><div class="research-label"><h2 id="investigacion" tabindex="-1">Sobre la investigación</h2><p>Quinto semestre · Formación docente</p></div><div class="research-body">${thesisSections}</div></section>`}
 function catalog(){return `<section class="wrap learning-hub" aria-labelledby="learning-hub-title">
  <div class="learning-hub-heading"><span class="eyebrow">Recursos de aprendizaje</span><h1 id="learning-hub-title">Biodiversidad para aprender y enseñar</h1><p>Elige un tema y empieza a estudiar con explicaciones, ejemplos del Ecuador y actividades con retroalimentación.</p><div class="learning-hub-meta"><span>2 temas</span><span>8 bloques de estudio</span><span>A tu ritmo</span></div></div>
  <div class="unit-grid learning-topic-grid">${units.map(unitCard).join('')}</div>
