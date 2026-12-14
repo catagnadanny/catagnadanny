@@ -172,3 +172,11 @@ body>header .brand small{display:none}
  .learning-teaching{padding:21px}
  .learning-teaching .actions{align-items:flex-start;flex-direction:column}
 }
+
+.thesis-cover>div:first-child>p{max-width:52ch}
+.home-reading{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin-top:20px}
+.home-reading a,.home-reading button{color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:.2em}
+.home-reading button{padding:0;border:0;background:transparent;cursor:pointer}
+.home-thesis-title{font-size:clamp(21px,2vw,28px);line-height:1.35;margin-top:0}
+#investigacion{scroll-margin-top:95px}
+@media(max-width:700px){.thesis-cover{padding-top:18px}.thesis-cover h1{margin:8px 0 12px}.thesis-cover .actions{margin-top:16px}.thesis-cover .actions .button{padding-inline:12px}.home-reading{margin-top:14px}body>header .menu-toggle{margin-left:auto}}
