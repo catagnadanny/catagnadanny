@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#143e32"><meta name="description" content="BioSIG: compara la cobertura y uso del suelo de Ecuador entre 2000 y 2025 con MapBiomas.">
 <title>BioSIG · Cobertura del suelo 2000–2025</title>
 <link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="mapbiomas-history.css"><link rel="stylesheet" href="mapbiomas-series.css">
-<script defer src="vendor/leaflet.js"></script><script defer src="assets/geography.js"></script><script defer src="assets/protected-areas.js"></script><script defer src="assets/mapbiomas/series.js"></script><link rel="stylesheet" href="atlas-regulation.css"><script defer src="assets/atlas-regulation.js"></script><script defer src="mapbiomas-page.js?v=regulacion-1"></script>
+<script defer src="vendor/leaflet.js"></script><script defer src="assets/geography.js"></script><script defer src="assets/protected-areas.js"></script><script defer src="assets/mapbiomas/series.js"></script><link rel="stylesheet" href="atlas-regulation.css"><script defer src="assets/atlas-regulation.js"></script><script defer src="mapbiomas-page.js?v=osm-1"></script>
 </head>
 <body class="mb-page">
 <a class="mb-skip" href="#contenido">Saltar al contenido</a>
@@ -20,7 +20,7 @@
 <label for="mb-from">Año inicial / único<select id="mb-from"></select></label>
 <label for="mb-to" id="mb-to-label">Año final<select id="mb-to"></select></label>
 <label for="mb-opacity">Intensidad de las coberturas <output id="mb-opacity-value" for="mb-opacity">80 %</output><input id="mb-opacity" type="range" min="10" max="100" step="5" value="80"></label>
-<label for="mb-basemap">Mapa de fondo<select id="mb-basemap"><option value="local">Cartografía local</option><option value="satellite">Satélite · en línea</option><option value="osm">OpenStreetMap · en línea</option></select></label>
+<label for="mb-basemap">Mapa de fondo<select id="mb-basemap" autocomplete="off"><option value="local">Cartografía local</option><option value="satellite">Satélite · en línea</option><option value="osm" selected>OpenStreetMap · en línea</option></select></label>
 <label class="mb-inline-check"><input id="mb-boundaries" type="checkbox" checked> Mostrar delimitaciones SNAP</label>
 <div class="mb-play-actions"><button class="mb-button mb-button-secondary" id="mb-switch" type="button">Ver solo el año inicial</button><button class="mb-button" id="mb-play" type="button" aria-pressed="false">▶ Reproducir serie</button></div>
 </div>

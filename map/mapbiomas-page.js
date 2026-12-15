@@ -61,9 +61,29 @@ function start(){
  const bounds=S.bounds, attribution='<a href="'+S.source+'" target="_blank" rel="noopener">MapBiomas Ecuador</a> · CC BY 4.0';
  const map=L.map(container,{scrollWheelZoom:false,minZoom:5,maxZoom:15,maxBounds:[[-7,-84],[4,-73]],maxBoundsViscosity:.85}).fitBounds(bounds);
  for(const [name,z] of [['mb-base-land',250],['mb-left-pane',350],['mb-right-pane',351],['mb-snap-borders',450]]){const p=map.createPane(name);p.style.zIndex=String(z);if(name!=='mb-snap-borders')p.style.pointerEvents='none';}
- const local=L.geoJSON(GEOGRAPHY,{pane:'mb-base-land',style:{weight:1,color:'#aec4b0',fillColor:'#e1edda',fillOpacity:1},interactive:false}).addTo(map);
+ const local=L.geoJSON(GEOGRAPHY,{pane:'mb-base-land',style:{weight:1,color:'#aec4b0',fillColor:'#e1edda',fillOpacity:1},interactive:false});
  const bases={local:null,satellite:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri',maxZoom:18}),osm:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19})};
- for(const layer of Object.values(bases)){if(!layer)continue;layer.on('tileerror',()=>{if(!map.hasLayer(layer))return;map.removeLayer(layer);if(!map.hasLayer(local))local.addTo(map);$('mb-basemap').value='local';$('mb-basemap-status').textContent='El fondo externo no está disponible. Se recuperó la cartografía local.';});}
+ const baseSelect=$('mb-basemap');
+ function setBasemap(type){
+  baseSelect.value=type;
+  const next=bases[type]||local;
+  $('mb-basemap-status').textContent='';
+  for(const layer of [local,bases.osm,bases.satellite]){
+   if(layer!==next&&map.hasLayer(layer))map.removeLayer(layer);
+  }
+  if(!map.hasLayer(next))next.addTo(map);
+ }
+ for(const layer of [bases.osm,bases.satellite]){
+  let loaded=false;
+  layer.on('loading',()=>{loaded=false;});
+  layer.on('tileload',()=>{loaded=true;});
+  layer.on('load',()=>{
+   if(loaded||!map.hasLayer(layer))return;
+   setBasemap('local');
+   $('mb-basemap-status').textContent='El fondo en línea no está disponible. Se recuperó la cartografía local.';
+  });
+ }
+ baseSelect.addEventListener('change',()=>setBasemap(baseSelect.value));
  const outlines=L.featureGroup().addTo(map), outlineLayers=new Map(), areaById=new Map(PROTECTED_AREAS.features.map(f=>[f.properties.id,f]));
  const displayName=f=>f.properties.name.replace('Yasuni','Yasuní').replace('Rio ','Río ');
  for(const f of [...areaById.values()].sort((a,b)=>displayName(a).localeCompare(displayName(b),'es'))){
@@ -210,7 +230,7 @@ for(const {groupBox,children} of groupControls){for(const [code,cb] of children)
  function stop(){playing=false;if(timer!==null)clearTimeout(timer);timer=null;play.textContent='▶ Reproducir serie';play.setAttribute('aria-pressed','false');}
  async function next(){if(!playing)return;const i=years.indexOf(from.value);from.value=years[(i+1)%years.length];await render();if(playing)timer=setTimeout(next,1600);}
  play.addEventListener('click',async()=>{if(playing){stop();return;}playing=true;play.textContent='⏸ Pausar';play.setAttribute('aria-pressed','true');mode.value='single';from.value=years[0];await render();if(playing)timer=setTimeout(next,1600);});
- for(const el of [mode,from,to])el.addEventListener('change',()=>{stop();render();});$('mb-switch').addEventListener('click',()=>{stop();mode.value=mode.value==='compare'?'single':'compare';render();});opacity.addEventListener('input',()=>{$('mb-opacity-value').value=opacity.value+' %';for(const i of current)i.layer.setOpacity(Number(opacity.value)/100);});split.addEventListener('input',updateClip);$('mb-area').addEventListener('change',()=>focusArea($('mb-area').value));$('mb-boundaries').addEventListener('change',()=>{$('mb-boundaries').checked?outlines.addTo(map):map.removeLayer(outlines);});$('mb-basemap').addEventListener('change',()=>{for(const b of Object.values(bases))if(b&&map.hasLayer(b))map.removeLayer(b);const b=bases[$('mb-basemap').value];$('mb-basemap-status').textContent='';if(b){if(map.hasLayer(local))map.removeLayer(local);b.addTo(map);}else if(!map.hasLayer(local))local.addTo(map);});map.on('zoomend moveend resize viewreset',updateClip);window.addEventListener('pagehide',()=>{stop();clear();});
+ for(const el of [mode,from,to])el.addEventListener('change',()=>{stop();render();});$('mb-switch').addEventListener('click',()=>{stop();mode.value=mode.value==='compare'?'single':'compare';render();});opacity.addEventListener('input',()=>{$('mb-opacity-value').value=opacity.value+' %';for(const i of current)i.layer.setOpacity(Number(opacity.value)/100);});split.addEventListener('input',updateClip);$('mb-area').addEventListener('change',()=>focusArea($('mb-area').value));$('mb-boundaries').addEventListener('change',()=>{$('mb-boundaries').checked?outlines.addTo(map):map.removeLayer(outlines);});map.on('zoomend moveend resize viewreset',updateClip);window.addEventListener('pagehide',()=>{stop();clear();});
  function coverageFraction(d){const total=d.classifiedHa+d.unclassifiedWithinRasterHa+(d.outsideRasterGeometryHa||0);return total?d.classifiedHa/total:null;}
  function renderTrend(host,data){
   const choices=items.filter(i=>enabled.has(i.code));if(!choices.length)return;
@@ -317,7 +337,12 @@ for(const {groupBox,children} of groupControls){for(const [code,cb] of children)
   renderTrend(host,data);
  }
  fetch('assets/mapbiomas/area-stats.json').then(r=>{if(!r.ok)throw Error('No disponible');return r.json();}).then(d=>{stats=d;}).catch(()=>{}).finally(()=>{statsLoaded=true;renderStats();});
- if(areaById.has(params.get('area')))focusArea(params.get('area'));render();requestAnimationFrame(()=>{map.invalidateSize();updateClip();});
+ if(areaById.has(params.get('area')))focusArea(params.get('area'));
+ setBasemap('osm');
+ window.addEventListener('pageshow',event=>{
+  if(event.persisted){setBasemap('osm');render();}
+ });
+ render();requestAnimationFrame(()=>{map.invalidateSize();updateClip();});
 }
 if(typeof module==='object'&&module.exports)module.exports={mappedChange,colorize,readCoveragePNG,makeFilteredPNG,pngChunk,joinBytes};
 if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();}
