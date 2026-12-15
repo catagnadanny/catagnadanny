@@ -230,249 +230,72 @@ function atlasEcosystemExplanation(row){
 }
 
 const atlasHotspotsByArea = {
- "HB01012": [
-  "Andes Tropicales"
- ],
- "HB01075": [
-  "Andes Tropicales"
- ],
- "HB01013": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01052": [],
- "HB01059": [
-  "Andes Tropicales"
- ],
- "HB01001": [
-  "Andes Tropicales"
- ],
- "HB01078": [
-  "Andes Tropicales",
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01069": [
-  "Andes Tropicales"
- ],
- "HB01050": [],
- "HB01015": [
-  "Andes Tropicales"
- ],
- "HB01073": [
-  "Andes Tropicales",
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01045": [
-  "Andes Tropicales"
- ],
- "HB01023": [
-  "Andes Tropicales"
- ],
- "HB01017": [
-  "Andes Tropicales"
- ],
- "HB01049": [
-  "Andes Tropicales"
- ],
- "HB01058": [
-  "Andes Tropicales"
- ],
- "HB01018": [
-  "Andes Tropicales",
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01002": [
-  "Andes Tropicales"
- ],
- "HB01067": [
-  "Andes Tropicales"
- ],
- "HB01024": [],
- "HB01014": [
-  "Andes Tropicales"
- ],
- "HB01031": [
-  "Andes Tropicales"
- ],
- "HB01033": [
-  "Andes Tropicales"
- ],
- "HB01043": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01048": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01035": [
-  "Andes Tropicales"
- ],
- "HB01034": [
-  "Andes Tropicales"
- ],
- "HB01040": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01060": [
-  "Andes Tropicales"
- ],
- "HB01029": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01042": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01028": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01054": [
-  "Andes Tropicales"
- ],
- "HB01030": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01010": [],
- "HB01004": [
-  "Andes Tropicales"
- ],
- "HB01019": [
-  "Andes Tropicales"
- ],
- "HB01044": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01005": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01077": [
-  "Andes Tropicales"
- ],
- "HB01079": [
-  "Andes Tropicales"
- ],
- "HB01020": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01016": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01021": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01036": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01027": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01037": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01025": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01057": [
-  "Andes Tropicales"
- ],
- "HB01074": [
-  "Andes Tropicales"
- ],
- "HB01062": [
-  "Andes Tropicales"
- ],
- "HB01072": [
-  "Andes Tropicales"
- ],
- "HB01064": [
-  "Andes Tropicales"
- ],
- "HB01065": [
-  "Andes Tropicales"
- ],
- "HB01038": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01032": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01026": [
-  "Andes Tropicales"
- ],
- "HB01076": [
-  "Andes Tropicales"
- ],
- "HB01046": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01006": [
-  "Andes Tropicales"
- ],
- "HB01066": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01022": [
-  "Andes Tropicales"
- ],
- "HB01039": [
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01047": [
-  "Andes Tropicales"
- ],
- "HB01080": [
-  "Andes Tropicales"
- ],
- "HB01055": [
-  "Andes Tropicales"
- ],
- "HB01070": [
-  "Andes Tropicales"
- ],
- "HB01053": [
-  "Andes Tropicales",
-  "Tumbes-Chocó-Magdalena"
- ],
- "HB01007": [
-  "Andes Tropicales"
- ],
- "HB01051": [
-  "Andes Tropicales"
- ],
- "HB01008": [
-  "Andes Tropicales"
- ],
- "HB01063": [
-  "Andes Tropicales"
- ],
- "HB01056": [
-  "Andes Tropicales"
- ],
- "HB01071": [
-  "Andes Tropicales"
- ],
- "HB01810": [
-  "Andes Tropicales"
- ],
- "HB01061": [
-  "Andes Tropicales"
- ],
- "HB01041": [
-  "Andes Tropicales"
- ],
- "HB01009": []
+ "HB01012":["Andes Tropicales"],"HB01075":["Andes Tropicales"],"HB01013":["Tumbes-Chocó-Magdalena"],"HB01052":[],
+ "HB01059":["Andes Tropicales"],"HB01001":["Andes Tropicales"],"HB01078":["Andes Tropicales","Tumbes-Chocó-Magdalena"],"HB01069":["Andes Tropicales"],
+ "HB01050":[],"HB01015":["Andes Tropicales"],"HB01073":["Andes Tropicales","Tumbes-Chocó-Magdalena"],"HB01045":["Andes Tropicales"],
+ "HB01023":["Andes Tropicales"],"HB01017":["Andes Tropicales"],"HB01049":["Andes Tropicales"],"HB01058":["Andes Tropicales"],
+ "HB01018":["Andes Tropicales","Tumbes-Chocó-Magdalena"],"HB01002":["Andes Tropicales"],"HB01067":["Andes Tropicales"],"HB01024":[],
+ "HB01014":["Andes Tropicales"],"HB01031":["Andes Tropicales"],"HB01033":["Andes Tropicales"],"HB01043":["Tumbes-Chocó-Magdalena"],
+ "HB01048":["Andes Tropicales"],"HB01061":["Andes Tropicales"],"HB01041":["Andes Tropicales"],"HB01009":[]
 };
-
 const atlasHotspotDefinitions={
  'Andes Tropicales':'En Ecuador, esta región de montaña reúne bosques nublados y páramos. Al subir por sus laderas cambian la temperatura, la vegetación y las especies que viven allí.',
  'Tumbes-Chocó-Magdalena':'En el occidente del Ecuador, esta región abarca desde los bosques húmedos del Chocó hasta los bosques secos del suroeste. Muchas de sus especies viven únicamente en esta región.'
 };
 function atlasHotspotMarkup(id){
  const names=atlasHotspotsByArea[id];
- if(!names)return '';
- const result=names.length?'<p>Esta área coincide con:</p>'+names.map(name=>
+ if(!names||!names.length)return '';
+ const result='<p>Hotspot presente en la ficha:</p>'+names.map(name=>
   '<details><summary style="cursor:pointer">'+esc(name)+'</summary><p>'+esc(atlasHotspotDefinitions[name])+'</p></details>'
- ).join(''):'<p>Esta área no coincide con ningún hotspot terrestre de la cartografía consultada.</p>';
+ ).join('');
  return '<section class="atlas-data-section atlas-hotspot"><h4>Hotspots de biodiversidad</h4>'+result+'<details><summary>Fuente del cruce</summary><p><a href="https://www.arcgis.com/home/item.html?id=a94f8dc0cf574b8dae2df04276e1f196">CEPF y Conservation International, versión 2016.1</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></details></section>';
 }
-
+const atlasEcotonesByArea={
+ "HB01018":"Transición entre el bosque húmedo tropical del Chocó biogeográfico y los páramos andinos.",
+ "HB01007":"Transición altitudinal desde los Andes volcánicos y nevados hacia bosques montanos y selva amazónica.",
+ "HB01008":"Contacto entre la llanura amazónica, los bosques montanos y las laderas del volcán Sumaco.",
+ "HB01019":"Gradiente de páramos y cumbres volcánicas hacia bosques montanos y nublados.",
+ "HB01049":"Transición entre páramos, bosques de neblina y selvas piemontanas amazónicas.",
+ "HB01061":"Transición ecológica entre páramos, bosques húmedos montanos y ambientes amazónicos.",
+ "HB01051":"Transición entre páramo, bosque nublado y bosque piemontano amazónico.",
+ "HB01028":"Estuario del río Chone: mezcla de agua dulce y marina entre manglares, canales e islas.",
+ "HB01025":"Estuarios de los ríos Muisne, Cojimíes y Bunche, donde manglares se desarrollan junto a las desembocaduras.",
+ "HB01037":"Transición fluvial-marina del río Esmeraldas, descrita en sus canales e islas sedimentarias.",
+ "HB01027":"Estuario del golfo de Guayaquil: encuentro de aguas fluviales y marinas en manglares y planicies lodosas.",
+ "HB01016":"Estuarios y canales de manglar del extremo noroccidental, en la transición entre ríos y litoral.",
+ "HB01021":"Mosaico de canales de marea, manglares, bosque seco y humedales interiores.",
+ "HB01066":"Franja de contacto entre ecosistemas terrestres, costeros y marinos."
+};
+function atlasEcotoneMarkup(id){
+ const detail=atlasEcotonesByArea[id];
+ if(!detail)return '';
+ return '<section class="atlas-data-section atlas-ecotone"><h4>Ecotono descrito en la ficha</h4><p>'+esc(detail)+'</p><p class="atlas-scope">La ficha describe el encuentro de ambientes; no delimita la extensión exacta de la franja.</p></section>';
+}
+function atlasServiceEvidence(sources,pattern){
+ for(const source of sources){
+  const text=Array.isArray(source)?source.join('. '):String(source||'');
+  const sentences=text.split(/(?<=[.!?])\\s+/).map(part=>part.trim()).filter(Boolean);
+  const match=sentences.find(sentence=>pattern.test(sentence));
+  if(match)return match;
+ }
+ return '';
+}
+function atlasEcosystemServicesMarkup(id){
+ const profile=ATLAS_PROFILES[id];
+ if(!profile)return '';
+ const visit=window.ATLAS_VISITS?.[String(profile.page)]||{};
+ const general=[profile.description];
+ const cultural=[profile.description,visit.cultural,visit.education,visit.attractions,visit.activities];
+ const items=[
+  ['De provisión o abastecimiento',atlasServiceEvidence([...general,visit.cultural,visit.education,visit.attractions,visit.activities],/abastec|consum|riego|pesquer|pesca artesanal|recolec|cosech|alimento|agua dulce|recursos h[ií]dricos/i)],
+  ['De regulación',atlasServiceEvidence(general,/regul|retien|almacen.{0,25}carbono|carbono|amortigua|inundac|erosion|sedimento|captan.{0,15}humedad|captura.{0,15}humedad|humedad.{0,15}capt|protecci[oó]n costera|estabiliz/i)],
+  ['Culturales',atlasServiceEvidence(cultural,/cultural|ancestral|tradici|arqueol|hist[oó]ric|patrimonio|recreaci|ecotur|turismo|sender|paisaje|educaci|interpretaci|observaci|mirador|visitantes|identidad|espiritual/i)],
+  ['De soporte o apoyo',atlasServiceEvidence(general,/h[aá]bitat|refugio|especies|endem|diversidad|biodiversidad|crianza|anid|migr|reprodu|corredor|conectividad|flora|fauna|humedal/i)]
+ ].filter(([,evidence])=>evidence);
+ const rows=items.map(([label,evidence])=>'<li><strong>'+label+':</strong> '+esc(evidence)+'</li>').join('');
+ const definitions='<details class="atlas-service-key"><summary>Qué incluye cada tipo</summary><ul><li><strong>Provisión o abastecimiento:</strong> agua, alimentos, fibras, madera, plantas medicinales y otras materias primas.</li><li><strong>Regulación:</strong> clima, captura de carbono, calidad del agua y aire, polinización, control de plagas, inundaciones y erosión.</li><li><strong>Culturales:</strong> recreación, ecoturismo, paisaje, educación, identidad y prácticas espirituales.</li><li><strong>Soporte o apoyo:</strong> formación de suelos, ciclo de nutrientes, producción primaria, hábitats y diversidad genética.</li></ul></details>';
+ return '<section class="atlas-data-section atlas-ecosystem-services"><h4>Servicios ecosistémicos identificados</h4><p class="atlas-scope">Clasificación didáctica a partir de la información de esta ficha; cada punto conserva una evidencia descrita por el Atlas.</p><ul class="atlas-service-list">'+(rows||'<li>La ficha no aporta una evidencia específica para clasificar servicios.</li>')+'</ul>'+definitions+'</section>';
+}
 function atlasMetricMarkup(title,rows,kind){
  if(!rows||!rows.length)return '';
  const maximum=Math.max(...rows.map(r=>atlasMetricNumber(r.ha)),0);
@@ -483,12 +306,12 @@ function atlasMetricMarkup(title,rows,kind){
   const definition=kind==='coverage'?atlasCoverDefinitions[r.label]:kind==='ecosystems'?atlasEcosystemExplanation(r):'';
   const term=definition?'<details><summary style="cursor:pointer">'+label+'</summary><p style="text-transform:none;font-weight:normal;letter-spacing:normal">'+esc(definition)+'</p></details>':label;
   return '<div><dt>'+atlasMetricIcon(atlasMetricIconType(r.label,kind))+term+'</dt><dd>'+esc(r.ha)+' <span>ha</span></dd><span class="atlas-metric-track" aria-hidden="true"><span style="width:'+width.toFixed(2)+'%"></span></span></div>';
- }).join('')+'</dl>'+(kind==='ecosystems'?'<details><summary style="cursor:pointer">¿Qué es una zona de transición entre ecosistemas?</summary><p>Un ecotono es la franja donde se encuentran dos ecosistemas. Por ejemplo, al subir del bosque andino al páramo pueden mezclarse árboles bajos, arbustos y pajonales. Para ubicar esa transición en el área se necesita observar la vegetación a escala local.</p></details>':'')+'</section>';
+ }).join('')+'</dl>'+'</section>';
 }
 function atlasTerritoryMarkup(m,id){
- if(!m)return atlasHotspotMarkup(id);
- return '<section class="atlas-territory-section"><div class="atlas-section-heading"><span class="atlas-section-mark" aria-hidden="true">02</span><div><h4>El territorio en cifras</h4><p>Ambientes, coberturas y agua</p></div></div><div class="atlas-territory">'+atlasMetricMarkup('Cobertura de la tierra',m.coverage,'coverage')+atlasMetricMarkup('Zonas de importancia hídrica',m.water,'water')+atlasMetricMarkup('Ecosistemas',m.ecosystems,'ecosystems')+atlasMetricMarkup('Sistemas submareales',m.marine,'marine')
- +'</div><p class="atlas-scope atlas-bar-legend">Las barras comparan las categorías mostradas con la mayor de cada apartado; no expresan porcentajes del área total.</p><p class="atlas-scope">Selección de categorías y superficies publicadas en las tablas del Atlas. No es una medición nueva ni un desglose exhaustivo; pueden existir otras categorías y diferencias de escala o superficie.</p>'+atlasHotspotMarkup(id)+'</section>';
+ const additions=atlasEcosystemServicesMarkup(id)+atlasEcotoneMarkup(id)+atlasHotspotMarkup(id);
+ if(!m)return additions;
+ return '<section class="atlas-territory-section"><div class="atlas-section-heading"><span class="atlas-section-mark" aria-hidden="true">02</span><div><h4>El territorio en cifras</h4><p>Ambientes, coberturas y agua</p></div></div><div class="atlas-territory">'+atlasMetricMarkup('Cobertura de la tierra',m.coverage,'coverage')+atlasMetricMarkup('Zonas de importancia hídrica',m.water,'water')+atlasMetricMarkup('Ecosistemas',m.ecosystems,'ecosystems')+atlasMetricMarkup('Sistemas submareales',m.marine,'marine')+'</div><p class="atlas-scope atlas-bar-legend">Las barras comparan las categorías mostradas con la mayor de cada apartado; no expresan porcentajes del área total.</p><p class="atlas-scope">Selección de categorías y superficies publicadas en las tablas del Atlas. No es una medición nueva ni un desglose exhaustivo; pueden existir otras categorías y diferencias de escala o superficie.</p>'+additions+'</section>';
 }
 function atlasNotesMarkup(record){
  const {p,g,c,m}=record;
