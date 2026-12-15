@@ -1,0 +1,82 @@
+/* Una sola presentación para la ficha, la comparación de áreas y MapBiomas. */
+.atlas-service-list li.reg-service,
+.mb-regulation {
+  background: #f1f7f3;
+  color: #254c40;
+  border: 1px solid #ccdfd2;
+  border-inline-start: 4px solid #29735a;
+  border-radius: 10px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+.mb-regulation { margin-block: 16px; }
+.reg-body { overflow-wrap: anywhere; font-size: .9rem; line-height: 1.55; }
+.reg-body .reg-heading, .mb-regulation > strong {
+  display: block;
+  font-weight: 750;
+  color: #154937;
+  font-size: .98rem;
+  line-height: 1.35;
+}
+.reg-body .reg-type { display: block; margin-top: 6px; color: #205c48; font-weight: 700; }
+.reg-body .reg-inference {
+  display: block;
+  color: #496657;
+  font-size: .79rem;
+  margin-top: 2px;
+  font-style: italic;
+}
+.reg-body .reg-description, .mb-regulation > p {
+  font-size: .9rem;
+  line-height: 1.6;
+  margin: 7px 0 0;
+  color: #294c40;
+}
+.reg-body .reg-carbon {
+  display: block;
+  font-size: .8rem;
+  margin-top: 9px;
+  color: #345849;
+  font-variant-numeric: tabular-nums;
+}
+.reg-body .reg-detail {
+  border: 0;
+  border-top: 1px solid #cddfd4;
+  background: transparent;
+  padding: 0;
+  margin: 10px 0 0;
+  border-radius: 0;
+  font-size: .82rem;
+}
+.reg-body .reg-detail summary {
+  padding: 9px 0 2px;
+  cursor: pointer;
+  font-size: .84rem;
+  color: #19543f;
+  font-weight: 700;
+}
+.reg-body .reg-detail p, .reg-body .reg-context {
+  margin: 6px 0 2px;
+  font-size: .81rem;
+  line-height: 1.55;
+  color: #405e51;
+}
+.reg-body .reg-link {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  color: #155740;
+  font-size: .82rem;
+  font-weight: 650;
+  padding-block: 5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.reg-body :is(summary, a):focus-visible { outline: 3px solid #ab732a; outline-offset: 2px; }
+@media (max-width: 480px) {
+  .atlas-service-list li.reg-service, .mb-regulation { padding: 12px; }
+}
+@media print {
+  .reg-body .reg-detail { display: none; }
+  .reg-service, .mb-regulation { break-inside: avoid; }
+}

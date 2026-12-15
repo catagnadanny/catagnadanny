@@ -197,7 +197,16 @@ for(const {groupBox,children} of groupControls){for(const [code,cb] of children)
   if(run!==generation){urls.forEach(url=>URL.revokeObjectURL(url));return;}const failure=results.find(r=>r.status==='rejected');if(failure){urls.forEach(url=>URL.revokeObjectURL(url));status.textContent=prefix()+'No se pudo mostrar la cobertura: '+failure.reason.message;return;}
   try{current=urls.map((url,i)=>{const layer=L.imageOverlay(url,bounds,{pane:i?'mb-right-pane':'mb-left-pane',opacity:Number(opacity.value)/100,interactive:false,className:'mb-raster-image',alt:'Cobertura del suelo '+list[i]+' según MapBiomas'});layer.on('load',updateClip);layer.on('error',()=>{if(run===generation)status.textContent='Error al mostrar el mapa de '+list[i];});layer.addTo(map);return{url,layer,side:i?'right':'left'};});status.textContent=prefix()+(list.length===2?'Comparación: '+list[0]+' a la izquierda y '+list[1]+' a la derecha.':'Cobertura del año '+list[0]+'.')+' '+enabled.size+' categorías activas.'+(list.includes('2024')?' El año 2024 procede del piloto anterior.':'');requestAnimationFrame(updateClip);}catch(e){clear();urls.forEach(url=>URL.revokeObjectURL(url));status.textContent='No se pudo dibujar el mapa.';}
  }
- function focusArea(id){focused=areaById.has(id)?id:'';$('mb-area').value=focused;if(focused){map.fitBounds(outlineLayers.get(focused).getBounds(),{padding:[35,35],maxZoom:12});}else map.fitBounds(bounds);for(const [key,layer]of outlineLayers){layer.setStyle({color:key===focused?'#f5bd53':'#f7faf4',weight:key===focused?3.4:1.1,opacity:key===focused?1:.9});if(key===focused)layer.bringToFront();}refreshURL();renderStats();if(!current.length)return;status.textContent=prefix()+(mode.value==='compare'?from.value+' a la izquierda, '+to.value+' a la derecha.':'Cobertura '+from.value+'.')+' '+enabled.size+' categorías activas.';}
+ const regulationHost=$('mb-regulation');
+ const regulationIntro=regulationHost?.cloneNode(true);
+ function showRegulation(id){
+  if(!regulationHost)return;
+  const feature=areaById.get(id);
+  const card=feature&&window.BioSIGRegulation?.card(id,{areaName:displayName(feature)});
+  if(card)regulationHost.replaceChildren(card);
+  else regulationHost.replaceChildren(...regulationIntro.cloneNode(true).childNodes);
+ }
+ function focusArea(id){focused=areaById.has(id)?id:'';$('mb-area').value=focused;showRegulation(focused);if(focused){map.fitBounds(outlineLayers.get(focused).getBounds(),{padding:[35,35],maxZoom:12});}else map.fitBounds(bounds);for(const [key,layer]of outlineLayers){layer.setStyle({color:key===focused?'#f5bd53':'#f7faf4',weight:key===focused?3.4:1.1,opacity:key===focused?1:.9});if(key===focused)layer.bringToFront();}refreshURL();renderStats();if(!current.length)return;status.textContent=prefix()+(mode.value==='compare'?from.value+' a la izquierda, '+to.value+' a la derecha.':'Cobertura '+from.value+'.')+' '+enabled.size+' categorías activas.';}
  function stop(){playing=false;if(timer!==null)clearTimeout(timer);timer=null;play.textContent='▶ Reproducir serie';play.setAttribute('aria-pressed','false');}
  async function next(){if(!playing)return;const i=years.indexOf(from.value);from.value=years[(i+1)%years.length];await render();if(playing)timer=setTimeout(next,1600);}
  play.addEventListener('click',async()=>{if(playing){stop();return;}playing=true;play.textContent='⏸ Pausar';play.setAttribute('aria-pressed','true');mode.value='single';from.value=years[0];await render();if(playing)timer=setTimeout(next,1600);});

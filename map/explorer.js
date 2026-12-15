@@ -514,16 +514,18 @@ function atlasEcosystemServicesMarkup(id){
  const general=[profile.description];
  const cultural=[visit.attractions,visit.activities,visit.cultural,visit.education,profile.description];
  const carbonTotal=(visit.carbon||[]).find(item=>/carbono total/i.test(item.label||''));
- const carbonEvidence=carbonTotal?'Stock total de carbono registrado por el Atlas: '+carbonTotal.value+' '+carbonTotal.unit+' (dato de almacenamiento; no es una tasa de captura).':'';
+ const regulation=window.BioSIGRegulation?.card(id,{carbon:carbonTotal});
  const items=[
   ['De provisión o abastecimiento',atlasServiceEvidence([...general,visit.cultural,visit.education,visit.attractions,visit.activities],/abastec|consum|riego|pesquer|pesca artesanal|recolec|cosech|alimento|agua dulce|recursos h[ií]dricos/i)],
-  ['De regulación',atlasServiceEvidence(general,/regul|retien|almacen.{0,25}carbono|carbono|amortigua|inundac|erosion|sedimento|captan.{0,15}humedad|captura.{0,15}humedad|humedad.{0,15}capt|protecci[oó]n costera|estabiliz/i)||carbonEvidence],
+  ['De regulación',regulation],
   ['Culturales',atlasServiceEvidence(cultural,/cultural|ancestral|tradici|arqueol|hist[oó]ric|patrimonio|recreaci|ecotur|turismo|sender|paisaje|educaci|interpretaci|observaci|mirador|visitantes|identidad|espiritual/i,true)],
   ['De soporte o apoyo',atlasServiceEvidence(general,/h[aá]bitat|refugio|especies|endem|diversidad|biodiversidad|crianza|anid|migr|reprodu|corredor|conectividad|flora|fauna|aves|humedal/i)]
  ].filter(([,evidence])=>evidence);
- const rows=items.map(([label,evidence])=>'<li><strong>'+label+':</strong> '+esc(evidence)+'</li>').join('');
- const definitions='<details class="atlas-service-key"><summary>Qué incluye cada tipo</summary><ul><li><strong>Provisión o abastecimiento:</strong> agua, alimentos, fibras, madera, plantas medicinales y otras materias primas.</li><li><strong>Regulación:</strong> clima, captura de carbono, calidad del agua y aire, polinización, control de plagas, inundaciones y erosión.</li><li><strong>Culturales:</strong> recreación, ecoturismo, paisaje, educación, identidad y prácticas espirituales.</li><li><strong>Soporte o apoyo:</strong> formación de suelos, ciclo de nutrientes, producción primaria, hábitats y diversidad genética.</li></ul></details>';
- return '<section class="atlas-data-section atlas-ecosystem-services"><h4>Servicios ecosistémicos identificados</h4><p class="atlas-scope">Clasificación didáctica a partir de la información de esta ficha; cada punto conserva una evidencia descrita por el Atlas.</p><ul class="atlas-service-list">'+(rows||'<li>La ficha no aporta una evidencia específica para clasificar servicios.</li>')+'</ul>'+definitions+'</section>';
+ const rows=items.map(([label,evidence])=>evidence===regulation
+  ?'<li class="reg-service">'+regulation.outerHTML+'</li>'
+  :'<li><strong>'+label+':</strong> '+esc(evidence)+'</li>').join('');
+ const definitions='<details class="atlas-service-key"><summary>Qué incluye cada tipo</summary><ul><li><strong>Provisión o abastecimiento:</strong> agua, alimentos, fibras, madera, plantas medicinales y otras materias primas.</li><li><strong>Regulación:</strong> procesos naturales que mantienen el equilibrio del entorno y reducen riesgos. Incluyen la regulación del clima y del agua, el almacenamiento de carbono, la purificación del aire y del agua, la polinización y el control de plagas, inundaciones y erosión.</li><li><strong>Culturales:</strong> recreación, ecoturismo, paisaje, educación, identidad y prácticas espirituales.</li><li><strong>Soporte o apoyo:</strong> formación de suelos, ciclo de nutrientes, producción primaria, hábitats y diversidad genética.</li></ul></details>';
+ return '<section class="atlas-data-section atlas-ecosystem-services"><h4>Servicios ecosistémicos identificados</h4><p class="atlas-scope">Los servicios ecosistémicos son beneficios que la naturaleza aporta a las personas. Cada ejemplo se relaciona con los ambientes de esta área.</p><ul class="atlas-service-list">'+(rows||'<li>La ficha no aporta una evidencia específica para clasificar servicios.</li>')+'</ul>'+definitions+'</section>';
 }
 function atlasMetricMarkup(title,rows,kind){
  if(!rows||!rows.length)return '';
