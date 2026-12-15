@@ -208,3 +208,9 @@ body>header .brand small{display:none}
  .home-research>figure img{object-position:center top}
 }
 @media(prefers-reduced-motion:reduce){.thesis-cover>figure img{opacity:.48}}
+
+/* Fondos fotográficos translúcidos en la navegación y las guías. */
+body>header nav#navigation{isolation:isolate;background:rgba(248,251,246,.9)}
+body>header nav#navigation::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(248,251,246,.82),rgba(248,251,246,.82)),url("/assets/photos/HB01009.jpg") center/cover no-repeat;pointer-events:none}
+.guides-page{position:relative;isolation:isolate;width:100%;max-width:none;padding-inline:max(32px,calc((100% - 1240px)/2));background:linear-gradient(rgba(248,251,246,.76),rgba(248,251,246,.76)),url("/assets/photos/HB01009.jpg") center/cover fixed no-repeat}
+@media(max-width:760px){.guides-page{padding-inline:18px;background-attachment:scroll}}
