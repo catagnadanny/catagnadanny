@@ -500,7 +500,7 @@ function atlasServiceEvidence(sources,pattern,positiveOnly=false){
   const sentences=text.split(/(?<=[.!?])\s+/).map(part=>part.trim()).filter(Boolean);
   for(const sentence of sentences){
    if(positiveOnly&&/(presi[oó]n|amenaz|sobrepastoreo|incendio|tala|caza|turismo masivo|zona fr[aá]gil|prohibid)/i.test(sentence))continue;
-   const clauses=sentence.split(/,\\s*mientras que\\s*|;\\s*/i).map(part=>part.trim()).filter(Boolean);
+   const clauses=sentence.split(/,\s*mientras que\s*|;\s*/i).map(part=>part.trim()).filter(Boolean);
    const match=clauses.find(part=>pattern.test(part));
    if(match)return match.charAt(0).toUpperCase()+match.slice(1);
   }
