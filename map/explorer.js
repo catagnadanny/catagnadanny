@@ -230,14 +230,236 @@ function atlasEcosystemExplanation(row){
 }
 
 const atlasHotspotsByArea = {
- "HB01012":["Andes Tropicales"],"HB01075":["Andes Tropicales"],"HB01013":["Tumbes-Chocó-Magdalena"],"HB01052":[],
- "HB01059":["Andes Tropicales"],"HB01001":["Andes Tropicales"],"HB01078":["Andes Tropicales","Tumbes-Chocó-Magdalena"],"HB01069":["Andes Tropicales"],
- "HB01050":[],"HB01015":["Andes Tropicales"],"HB01073":["Andes Tropicales","Tumbes-Chocó-Magdalena"],"HB01045":["Andes Tropicales"],
- "HB01023":["Andes Tropicales"],"HB01017":["Andes Tropicales"],"HB01049":["Andes Tropicales"],"HB01058":["Andes Tropicales"],
- "HB01018":["Andes Tropicales","Tumbes-Chocó-Magdalena"],"HB01002":["Andes Tropicales"],"HB01067":["Andes Tropicales"],"HB01024":[],
- "HB01014":["Andes Tropicales"],"HB01031":["Andes Tropicales"],"HB01033":["Andes Tropicales"],"HB01043":["Tumbes-Chocó-Magdalena"],
- "HB01048":["Andes Tropicales"],"HB01061":["Andes Tropicales"],"HB01041":["Andes Tropicales"],"HB01009":[]
+ "HB01012": [
+  "Andes Tropicales"
+ ],
+ "HB01075": [
+  "Andes Tropicales"
+ ],
+ "HB01013": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01052": [],
+ "HB01059": [
+  "Andes Tropicales"
+ ],
+ "HB01001": [
+  "Andes Tropicales"
+ ],
+ "HB01078": [
+  "Andes Tropicales",
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01069": [
+  "Andes Tropicales"
+ ],
+ "HB01050": [],
+ "HB01015": [
+  "Andes Tropicales"
+ ],
+ "HB01073": [
+  "Andes Tropicales",
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01045": [
+  "Andes Tropicales"
+ ],
+ "HB01023": [
+  "Andes Tropicales"
+ ],
+ "HB01017": [
+  "Andes Tropicales"
+ ],
+ "HB01049": [
+  "Andes Tropicales"
+ ],
+ "HB01058": [
+  "Andes Tropicales"
+ ],
+ "HB01018": [
+  "Andes Tropicales",
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01002": [
+  "Andes Tropicales"
+ ],
+ "HB01067": [
+  "Andes Tropicales"
+ ],
+ "HB01024": [],
+ "HB01014": [
+  "Andes Tropicales"
+ ],
+ "HB01031": [
+  "Andes Tropicales"
+ ],
+ "HB01033": [
+  "Andes Tropicales"
+ ],
+ "HB01043": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01048": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01035": [
+  "Andes Tropicales"
+ ],
+ "HB01034": [
+  "Andes Tropicales"
+ ],
+ "HB01040": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01060": [
+  "Andes Tropicales"
+ ],
+ "HB01029": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01042": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01028": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01054": [
+  "Andes Tropicales"
+ ],
+ "HB01030": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01010": [],
+ "HB01004": [
+  "Andes Tropicales"
+ ],
+ "HB01019": [
+  "Andes Tropicales"
+ ],
+ "HB01044": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01005": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01077": [
+  "Andes Tropicales"
+ ],
+ "HB01079": [
+  "Andes Tropicales"
+ ],
+ "HB01020": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01016": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01021": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01036": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01027": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01037": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01025": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01057": [
+  "Andes Tropicales"
+ ],
+ "HB01074": [
+  "Andes Tropicales"
+ ],
+ "HB01062": [
+  "Andes Tropicales"
+ ],
+ "HB01072": [
+  "Andes Tropicales"
+ ],
+ "HB01064": [
+  "Andes Tropicales"
+ ],
+ "HB01065": [
+  "Andes Tropicales"
+ ],
+ "HB01038": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01032": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01026": [
+  "Andes Tropicales"
+ ],
+ "HB01076": [
+  "Andes Tropicales"
+ ],
+ "HB01046": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01006": [
+  "Andes Tropicales"
+ ],
+ "HB01066": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01022": [
+  "Andes Tropicales"
+ ],
+ "HB01039": [
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01047": [
+  "Andes Tropicales"
+ ],
+ "HB01080": [
+  "Andes Tropicales"
+ ],
+ "HB01055": [
+  "Andes Tropicales"
+ ],
+ "HB01070": [
+  "Andes Tropicales"
+ ],
+ "HB01053": [
+  "Andes Tropicales",
+  "Tumbes-Chocó-Magdalena"
+ ],
+ "HB01007": [
+  "Andes Tropicales"
+ ],
+ "HB01051": [
+  "Andes Tropicales"
+ ],
+ "HB01008": [
+  "Andes Tropicales"
+ ],
+ "HB01063": [
+  "Andes Tropicales"
+ ],
+ "HB01056": [
+  "Andes Tropicales"
+ ],
+ "HB01071": [
+  "Andes Tropicales"
+ ],
+ "HB01810": [
+  "Andes Tropicales"
+ ],
+ "HB01061": [
+  "Andes Tropicales"
+ ],
+ "HB01041": [
+  "Andes Tropicales"
+ ],
+ "HB01009": []
 };
+
 const atlasHotspotDefinitions={
  'Andes Tropicales':'En Ecuador, esta región de montaña reúne bosques nublados y páramos. Al subir por sus laderas cambian la temperatura, la vegetación y las especies que viven allí.',
  'Tumbes-Chocó-Magdalena':'En el occidente del Ecuador, esta región abarca desde los bosques húmedos del Chocó hasta los bosques secos del suroeste. Muchas de sus especies viven únicamente en esta región.'
@@ -274,7 +496,7 @@ function atlasEcotoneMarkup(id){
 function atlasServiceEvidence(sources,pattern){
  for(const source of sources){
   const text=Array.isArray(source)?source.join('. '):String(source||'');
-  const sentences=text.split(/(?<=[.!?])\\s+/).map(part=>part.trim()).filter(Boolean);
+  const sentences=text.split(/(?<=[.!?])\s+/).map(part=>part.trim()).filter(Boolean);
   const match=sentences.find(sentence=>pattern.test(sentence));
   if(match)return match;
  }
