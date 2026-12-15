@@ -473,6 +473,7 @@ function atlasHotspotMarkup(id){
  return '<section class="atlas-data-section atlas-hotspot"><h4>Hotspots de biodiversidad</h4>'+result+'<details><summary>Fuente del cruce</summary><p><a href="https://www.arcgis.com/home/item.html?id=a94f8dc0cf574b8dae2df04276e1f196">CEPF y Conservation International, versión 2016.1</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></details></section>';
 }
 const atlasEcotonesByArea={
+ "HB01002":"Posible ecotono altitudinal entre páramo y ambiente nival/glaciar; la ficha registra ambos, sin precisar el límite.",
  "HB01018":"Transición entre el bosque húmedo tropical del Chocó biogeográfico y los páramos andinos.",
  "HB01007":"Transición altitudinal desde los Andes volcánicos y nevados hacia bosques montanos y selva amazónica.",
  "HB01008":"Contacto entre la llanura amazónica, los bosques montanos y las laderas del volcán Sumaco.",
@@ -493,11 +494,11 @@ function atlasEcotoneMarkup(id){
  if(!detail)return '';
  return '<section class="atlas-data-section atlas-ecotone"><h4>Ecotono descrito en la ficha</h4><p>'+esc(detail)+'</p><p class="atlas-scope">La ficha describe el encuentro de ambientes; no delimita la extensión exacta de la franja.</p></section>';
 }
-function atlasServiceEvidence(sources,pattern){
+function atlasServiceEvidence(sources,pattern,positiveOnly=false){
  for(const source of sources){
   const text=Array.isArray(source)?source.join('. '):String(source||'');
   const sentences=text.split(/(?<=[.!?])\s+/).map(part=>part.trim()).filter(Boolean);
-  const match=sentences.find(sentence=>pattern.test(sentence));
+  const match=sentences.find(sentence=>pattern.test(sentence)&&(!positiveOnly||!/(presi[oó]n|amenaz|sobrepastoreo|incendio|tala|caza|turismo masivo|zona fr[aá]gil|prohibid)/i.test(sentence)));
   if(match)return match;
  }
  return '';
@@ -507,12 +508,12 @@ function atlasEcosystemServicesMarkup(id){
  if(!profile)return '';
  const visit=window.ATLAS_VISITS?.[String(profile.page)]||{};
  const general=[profile.description];
- const cultural=[profile.description,visit.cultural,visit.education,visit.attractions,visit.activities];
+ const cultural=[visit.attractions,visit.activities,visit.cultural,visit.education,profile.description];
  const items=[
   ['De provisión o abastecimiento',atlasServiceEvidence([...general,visit.cultural,visit.education,visit.attractions,visit.activities],/abastec|consum|riego|pesquer|pesca artesanal|recolec|cosech|alimento|agua dulce|recursos h[ií]dricos/i)],
   ['De regulación',atlasServiceEvidence(general,/regul|retien|almacen.{0,25}carbono|carbono|amortigua|inundac|erosion|sedimento|captan.{0,15}humedad|captura.{0,15}humedad|humedad.{0,15}capt|protecci[oó]n costera|estabiliz/i)],
-  ['Culturales',atlasServiceEvidence(cultural,/cultural|ancestral|tradici|arqueol|hist[oó]ric|patrimonio|recreaci|ecotur|turismo|sender|paisaje|educaci|interpretaci|observaci|mirador|visitantes|identidad|espiritual/i)],
-  ['De soporte o apoyo',atlasServiceEvidence(general,/h[aá]bitat|refugio|especies|endem|diversidad|biodiversidad|crianza|anid|migr|reprodu|corredor|conectividad|flora|fauna|humedal/i)]
+  ['Culturales',atlasServiceEvidence(cultural,/cultural|ancestral|tradici|arqueol|hist[oó]ric|patrimonio|recreaci|ecotur|turismo|sender|paisaje|educaci|interpretaci|observaci|mirador|visitantes|identidad|espiritual/i,true)],
+  ['De soporte o apoyo',atlasServiceEvidence(general,/h[aá]bitat|refugio|especies|endem|diversidad|biodiversidad|crianza|anid|migr|reprodu|corredor|conectividad|flora|fauna|aves|humedal/i)]
  ].filter(([,evidence])=>evidence);
  const rows=items.map(([label,evidence])=>'<li><strong>'+label+':</strong> '+esc(evidence)+'</li>').join('');
  const definitions='<details class="atlas-service-key"><summary>Qué incluye cada tipo</summary><ul><li><strong>Provisión o abastecimiento:</strong> agua, alimentos, fibras, madera, plantas medicinales y otras materias primas.</li><li><strong>Regulación:</strong> clima, captura de carbono, calidad del agua y aire, polinización, control de plagas, inundaciones y erosión.</li><li><strong>Culturales:</strong> recreación, ecoturismo, paisaje, educación, identidad y prácticas espirituales.</li><li><strong>Soporte o apoyo:</strong> formación de suelos, ciclo de nutrientes, producción primaria, hábitats y diversidad genética.</li></ul></details>';
