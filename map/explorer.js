@@ -498,8 +498,12 @@ function atlasServiceEvidence(sources,pattern,positiveOnly=false){
  for(const source of sources){
   const text=Array.isArray(source)?source.join('. '):String(source||'');
   const sentences=text.split(/(?<=[.!?])\s+/).map(part=>part.trim()).filter(Boolean);
-  const match=sentences.find(sentence=>pattern.test(sentence)&&(!positiveOnly||!/(presi[oó]n|amenaz|sobrepastoreo|incendio|tala|caza|turismo masivo|zona fr[aá]gil|prohibid)/i.test(sentence)));
-  if(match)return match;
+  for(const sentence of sentences){
+   if(positiveOnly&&/(presi[oó]n|amenaz|sobrepastoreo|incendio|tala|caza|turismo masivo|zona fr[aá]gil|prohibid)/i.test(sentence))continue;
+   const clauses=sentence.split(/,\\s*mientras que\\s*|;\\s*/i).map(part=>part.trim()).filter(Boolean);
+   const match=clauses.find(part=>pattern.test(part));
+   if(match)return match.charAt(0).toUpperCase()+match.slice(1);
+  }
  }
  return '';
 }
