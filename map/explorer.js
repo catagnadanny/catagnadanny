@@ -513,9 +513,11 @@ function atlasEcosystemServicesMarkup(id){
  const visit=window.ATLAS_VISITS?.[String(profile.page)]||{};
  const general=[profile.description];
  const cultural=[visit.attractions,visit.activities,visit.cultural,visit.education,profile.description];
+ const carbonTotal=(visit.carbon||[]).find(item=>/carbono total/i.test(item.label||''));
+ const carbonEvidence=carbonTotal?'Stock total de carbono registrado por el Atlas: '+carbonTotal.value+' '+carbonTotal.unit+' (dato de almacenamiento; no es una tasa de captura).':'';
  const items=[
   ['De provisión o abastecimiento',atlasServiceEvidence([...general,visit.cultural,visit.education,visit.attractions,visit.activities],/abastec|consum|riego|pesquer|pesca artesanal|recolec|cosech|alimento|agua dulce|recursos h[ií]dricos/i)],
-  ['De regulación',atlasServiceEvidence(general,/regul|retien|almacen.{0,25}carbono|carbono|amortigua|inundac|erosion|sedimento|captan.{0,15}humedad|captura.{0,15}humedad|humedad.{0,15}capt|protecci[oó]n costera|estabiliz/i)],
+  ['De regulación',atlasServiceEvidence(general,/regul|retien|almacen.{0,25}carbono|carbono|amortigua|inundac|erosion|sedimento|captan.{0,15}humedad|captura.{0,15}humedad|humedad.{0,15}capt|protecci[oó]n costera|estabiliz/i)||carbonEvidence],
   ['Culturales',atlasServiceEvidence(cultural,/cultural|ancestral|tradici|arqueol|hist[oó]ric|patrimonio|recreaci|ecotur|turismo|sender|paisaje|educaci|interpretaci|observaci|mirador|visitantes|identidad|espiritual/i,true)],
   ['De soporte o apoyo',atlasServiceEvidence(general,/h[aá]bitat|refugio|especies|endem|diversidad|biodiversidad|crianza|anid|migr|reprodu|corredor|conectividad|flora|fauna|aves|humedal/i)]
  ].filter(([,evidence])=>evidence);
