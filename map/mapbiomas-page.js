@@ -62,25 +62,44 @@ function start(){
  const map=L.map(container,{scrollWheelZoom:false,minZoom:5,maxZoom:15,maxBounds:[[-7,-84],[4,-73]],maxBoundsViscosity:.85}).fitBounds(bounds);
  for(const [name,z] of [['mb-base-land',250],['mb-left-pane',350],['mb-right-pane',351],['mb-snap-borders',450]]){const p=map.createPane(name);p.style.zIndex=String(z);if(name!=='mb-snap-borders')p.style.pointerEvents='none';}
  const local=L.geoJSON(GEOGRAPHY,{pane:'mb-base-land',style:{weight:1,color:'#aec4b0',fillColor:'#e1edda',fillOpacity:1},interactive:false});
- const bases={local:null,satellite:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri',maxZoom:18}),osm:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19})};
+ const vectors=BioSIGBasemaps.vectors(map);
+ const bases={local:null,opentopo:BioSIGBasemaps.topographic(),satellite:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri',maxZoom:18}),osm:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19})};
  const baseSelect=$('mb-basemap');
  function setBasemap(type){
+  vectors.clear();
   baseSelect.value=type;
   const next=bases[type]||local;
-  $('mb-basemap-status').textContent='';
-  for(const layer of [local,bases.osm,bases.satellite]){
+  const baseStatus=$('mb-basemap-status');
+  baseStatus.textContent='';
+  for(const layer of [local,bases.osm,bases.satellite,bases.opentopo]){
    if(layer!==next&&map.hasLayer(layer))map.removeLayer(layer);
   }
   if(!map.hasLayer(next))next.addTo(map);
+  if(BioSIGBasemaps.isVector(type)){
+   const name=type==='positron'?'Positron':'Liberty';
+   baseStatus.textContent='Cargando '+name+'…';
+   vectors.show(type,()=>{
+    if(map.hasLayer(local))map.removeLayer(local);
+    baseStatus.textContent='';
+   },()=>{
+    setBasemap('osm');
+    baseStatus.textContent='No se pudo cargar '+name+'. Se muestra OpenStreetMap.';
+   });
+  }
  }
- for(const layer of [bases.osm,bases.satellite]){
+ for(const layer of [bases.osm,bases.satellite,bases.opentopo]){
   let loaded=false;
   layer.on('loading',()=>{loaded=false;});
   layer.on('tileload',()=>{loaded=true;});
   layer.on('load',()=>{
    if(loaded||!map.hasLayer(layer))return;
-   setBasemap('local');
-   $('mb-basemap-status').textContent='El fondo en línea no está disponible. Se recuperó la cartografía local.';
+   if(layer===bases.opentopo){
+    setBasemap('osm');
+    $('mb-basemap-status').textContent='No se pudo cargar OpenTopoMap. Se muestra OpenStreetMap.';
+   }else{
+    setBasemap('local');
+    $('mb-basemap-status').textContent='El fondo en línea no está disponible. Se recuperó la cartografía local.';
+   }
   });
  }
  baseSelect.addEventListener('change',()=>setBasemap(baseSelect.value));
@@ -338,9 +357,9 @@ for(const {groupBox,children} of groupControls){for(const [code,cb] of children)
  }
  fetch('assets/mapbiomas/area-stats.json').then(r=>{if(!r.ok)throw Error('No disponible');return r.json();}).then(d=>{stats=d;}).catch(()=>{}).finally(()=>{statsLoaded=true;renderStats();});
  if(areaById.has(params.get('area')))focusArea(params.get('area'));
- setBasemap('osm');
+ setBasemap('positron');
  window.addEventListener('pageshow',event=>{
-  if(event.persisted){setBasemap('osm');render();}
+  if(event.persisted){setBasemap('positron');render();}
  });
  render();requestAnimationFrame(()=>{map.invalidateSize();updateClip();});
 }
