@@ -614,6 +614,11 @@
 .atlas-dossier .atlas-map-heading .atlas-eyebrow{font-size:12px;letter-spacing:.045em;margin-bottom:5px;color:#7b8b72}
 .atlas-water-explainer{font-size:11px;line-height:1.65;color:#627e74;margin:0 0 12px}
 .atlas-dossier .atlas-water-explainer{font-size:12px;line-height:1.7;color:#5d7a70;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #e0ebe5}
+.atlas-water-explainer summary{cursor:pointer;font-weight:650;color:#316c67}
+.atlas-water-explainer a{color:#226359;text-decoration:underline}
+.atlas-metric-water .atlas-metric-list details{min-width:0;flex:1}
+.atlas-metric-water .atlas-metric-list summary{padding:3px 0}
+.atlas-metric-water details p{margin:6px 0;color:#405f57;line-height:1.6}
 .atlas-species-credit{font-size:10px;line-height:1.5;margin-top:8px;color:#6c7d60;min-width:0;text-align:left}
 .atlas-species-credit>summary{font-size:10px;line-height:1.5;cursor:pointer;color:#6e7f60;overflow-wrap:break-word}
 .atlas-species-credit[open]>summary{margin-bottom:7px}

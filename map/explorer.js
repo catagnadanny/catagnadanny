@@ -194,6 +194,12 @@ const atlasCoverDefinitions = {
  'Área poblada':'Terreno ocupado por asentamientos humanos.',
  'Área sin cobertura vegetal':'Superficie con suelo, roca o arena expuestos.'
 };
+const atlasWaterDefinitions = {
+ 'Muy alta':'Es la máxima prioridad para proteger el agua. Un ejemplo son los páramos donde nacen ríos.',
+ 'Alta':'Es el segundo nivel de prioridad. Incluso una zona pequeña puede ser importante para el abastecimiento de agua.',
+ 'Moderada':'Es el menor de los tres niveles de prioridad. La zona aún puede contribuir a conservar las fuentes de agua.',
+ 'Sin información':'El Atlas no asigna un nivel a esta superficie. La falta de datos no significa que falte agua.'
+};
 const atlasOtherEcosystems = {
  'Agua':'Superficie de agua registrada por el Atlas.',
  'Intervención':'Superficie que el Atlas identifica como transformada por actividades humanas.',
@@ -530,11 +536,14 @@ function atlasEcosystemServicesMarkup(id){
 function atlasMetricMarkup(title,rows,kind){
  if(!rows||!rows.length)return '';
  const maximum=Math.max(...rows.map(r=>atlasMetricNumber(r.ha)),0);
- const explanation=kind==='water'?'<p class="atlas-water-explainer">Superficie clasificada por su importancia para los recursos hídricos, según el Atlas. Las hectáreas expresan extensión de territorio, no cantidad de agua.</p>':'';
+ const explanation=kind==='water'?'<details class="atlas-water-explainer"><summary>¿Cómo se interpretan estos niveles?</summary>'
+  +'<p>La prioridad de proteger el agua en cada zona depende de cuánta hay disponible, cuánta se necesita y qué riesgos afectan a las fuentes.</p>'
+  +'<p>Las hectáreas (ha) indican la superficie de cada zona. Una barra más larga representa una mayor extensión de terreno.</p>'
+  +'<a href="https://www.ambiente.gob.ec/wp-content/uploads/downloads/2021/04/MAAE-ANEXO-1-PRIORIZACION-DE-ZONAS-y-AREAS-DE-IMPORTANCIA-HIDRICA.pdf#page=14" target="_blank" rel="noopener">Metodología de priorización hídrica (PDF)</a></details>':'';
  return '<section class="atlas-data-section atlas-metric atlas-metric-'+kind+'"><h4>'+atlasMetricIcon(({coverage:'forest',water:'drop',ecosystems:'land',marine:'waves'})[kind]||'land')+'<span>'+title+'</span></h4>'+explanation+'<dl class="atlas-metric-list">'+rows.map(r=>{
   const width=maximum?Math.max(0,Math.min(100,atlasMetricNumber(r.ha)/maximum*100)):0;
   const label='<span class="atlas-metric-label">'+esc(r.label)+(r.code?'<small>'+esc(r.code)+'</small>':'')+'</span>';
-  const definition=kind==='coverage'?atlasCoverDefinitions[r.label]:kind==='ecosystems'?atlasEcosystemExplanation(r):'';
+  const definition=kind==='coverage'?atlasCoverDefinitions[r.label]:kind==='water'?atlasWaterDefinitions[r.label]:kind==='ecosystems'?atlasEcosystemExplanation(r):'';
   const term=definition?'<details><summary style="cursor:pointer">'+label+'</summary><p style="text-transform:none;font-weight:normal;letter-spacing:normal">'+esc(definition)+'</p></details>':label;
   return '<div><dt>'+atlasMetricIcon(atlasMetricIconType(r.label,kind))+term+'</dt><dd>'+esc(r.ha)+' <span>ha</span></dd><span class="atlas-metric-track" aria-hidden="true"><span style="width:'+width.toFixed(2)+'%"></span></span></div>';
  }).join('')+'</dl>'+'</section>';
