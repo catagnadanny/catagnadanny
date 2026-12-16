@@ -338,8 +338,8 @@ test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conserva
   assert.ok(expanded.includes('atlas-album-image'),'Fotografías acreditadas: '+id);
   assert.ok(!expanded.includes('Para observar y explicar'),'Recuadro eliminado: '+id);
 
-  assert.ok(profile.includes('atlas-full-details')&&profile.includes(escapeHtml(c.fauna[0]?.common||c.flora[0]?.common)),'Ficha principal: '+id);
-  assert.doesNotMatch(profile,/<details[^>]*class="[^"]*atlas-full-details/,'La biodiversidad debe verse sin abrir un desplegable: '+id);
+  assert.ok(profile.includes('area='+id+'&amp;view=ficha')&&profile.includes('Ampliar ficha'),'Acceso a la ficha ampliada: '+id);
+  assert.doesNotMatch(profile,/atlas-full-details|atlas-biology|atlas-species-card|atlas-territory-section|atlas-metric-list/,'El resumen no muestra las secciones detalladas: '+id);
   const hero=fieldPhotos[id]||images[p.page].hero;
   assert.ok(profile.includes('src="'+escapeHtml(hero.src)+'"'),'Paisaje visible: '+id);
   assert.ok(html.includes('src="'+escapeHtml(hero.src)+'"'),'Paisaje en comparación: '+id);
@@ -347,8 +347,10 @@ test('Las 78 áreas muestran fichas ampliadas del Atlas, con valores de conserva
    assert.ok(markup.includes(escapeHtml(p.description)),'Se conserva la descripción completa en cada vista: '+id);
    assert.ok(markup.includes(escapeHtml(g.areaLabel))&&markup.includes(escapeHtml(g.creation)),'Datos generales en cada vista: '+id);
    assert.ok(markup.includes('src="'+escapeHtml(hero.src)+'"'),'Se conserva la fotografía aprobada en cada vista: '+id);
-   for(const row of rows)assert.ok(markup.includes(escapeHtml(row.label))&&markup.includes(escapeHtml(row.ha)),'Se conserva el dato territorial en cada vista: '+id+' '+row.label);
    assert.ok(markup.includes('Atlas SNAP 2026, página '+p.page),'La procedencia sigue visible en cada vista: '+id);
+  }
+  for(const markup of [expanded,html]){
+   for(const row of rows)assert.ok(markup.includes(escapeHtml(row.label))&&markup.includes(escapeHtml(row.ha)),'Dato territorial en la ficha ampliada y el comparador: '+id+' '+row.label);
    const cards=[...markup.matchAll(/<li\b[^>]*class="[^"]*\batlas-species-card\b[^"]*"[^>]*>([\s\S]*?)<\/li>/g)].map(match=>match[1]);
    assert.equal(cards.length,6,'Se muestran los seis valores de conservación: '+id);
    for(const kind of ['flora','fauna'])for(let i=0;i<c[kind].length;i++){

@@ -52,8 +52,9 @@ function renderViews(page){
  const id=Object.keys(profiles).find(id=>profiles[id].page===page);
  assert.ok(id,'La página revisada pertenece a una ficha publicada: '+page);
  context.area=geo.features.find(feature=>feature.properties.id===id).properties;
+ const compact=vm.runInContext('atlasProfileMarkup(area)',context);
+ assert.doesNotMatch(compact,/atlas-species-image|atlas-species-card/,'Las fotos de especies se reservan para la ficha ampliada y el comparador: '+page);
  return [
-  ['compacta',vm.runInContext('atlasProfileMarkup(area)',context)],
   ['ampliada',vm.runInContext('atlasProfileMarkup(area,{expanded:true})',context)],
   ['comparador',vm.runInContext('atlasCompareCard(area)',context)]
  ];

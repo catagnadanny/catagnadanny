@@ -558,7 +558,6 @@ function atlasProfileMarkup(a,options={}){
  +'<div class="atlas-profile-actions"><a class="atlas-expand-button" id="open-area-profile" href="index.html?area='+esc(a.id)+'&amp;view=ficha'+(typeof compareIds!=='undefined'&&compareIds.length?'&amp;compare='+encodeURIComponent(compareIds.join(',')):'')+'" target="_top">Ampliar ficha <span aria-hidden="true">↗</span></a><button type="button" class="atlas-compare-button" data-compare="'+esc(a.id)+'">+ Comparar</button></div>'
  +'<div class="atlas-profile-body">'+atlasGeneralMarkup(r.g)
  +'<section class="atlas-introduction"><h4>¿Qué protege esta área?</h4><p class="atlas-description">'+esc(r.p.description)+'</p></section>'
- +'<div class="atlas-full-details">'+atlasBiologyMarkup(r.c,r.images)+atlasTerritoryMarkup(r.m,a.id)+'</div>'
  +atlasNotesMarkup(r)+atlasLegalMarkup(a)+atlasSourceMarkup(r.p)
  +'<p class="atlas-scope">La ficha del Atlas y la capa IDE Ambiente pueden usar delimitaciones o fechas distintas.</p></div></section>';
 }
