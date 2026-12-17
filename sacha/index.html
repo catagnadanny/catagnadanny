@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; media-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Sacha · Tutor experimental de BioSIG</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><a class="brand" href="https://catagnadanny.vercel.app/" rel="noopener noreferrer">Bio<strong>SIG</strong> <span aria-hidden="true">↗</span></a><div class="header-controls">
+<details id="settings" class="settings"><summary>Ajustes <span aria-hidden="true">☷</span></summary><div class="settings-panel">
+<h2>Tu experiencia con Sacha</h2>
+<label class="consent"><input type="checkbox" id="chat-consent" disabled> Conversación en línea</label><p class="small">Tus preguntas y los últimos intercambios se envían a Groq con fragmentos educativos de BioSIG. Evita datos personales. Puedes desactivar esta opción para usar solo los temas locales.</p>
+<div id="voice-controls" hidden><label class="consent"><input type="checkbox" id="voice"> Escuchar a Sacha</label><p class="small">Al activar la voz de ElevenLabs, se envía el texto de las respuestas a ese servicio.</p><div class="voice-options"><label for="voice-provider">Servicio de voz</label><select id="voice-provider"><option value="local">Voz local</option><option value="eleven">ElevenLabs · voz expresiva</option></select><label for="voice-choice">Voz</label><select id="voice-choice" disabled></select><label for="voice-style">Forma de hablar</label><select id="voice-style"><option value="alegre" selected>Alegre</option><option value="suave">Suave</option><option value="natural">Natural</option></select></div><div class="button-row"><button id="try-voice" disabled>Probar voz</button><button id="read" disabled>Leer respuesta</button><button id="stop">Detener voz</button></div><p id="voice-status" class="small" role="status"></p><p class="small">Sin micrófono. Voz en línea: <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer">ElevenLabs</a> · uso no comercial con atribución.</p></div>
+<details class="history-details"><summary>Ver conversación</summary><div id="chat-history"></div></details><div class="button-row"><button id="clear-chat">Borrar conversación</button><button id="minimize" aria-expanded="true" aria-controls="panel" hidden>Minimizar</button><button id="disable" hidden>Desactivar Sacha</button></div>
+</div></details><button id="close" class="icon-button" aria-label="Cerrar Sacha" hidden>×</button></div></header>
+<main><h1 class="sr-only">Conversa con Sacha</h1><section class="tutor" aria-label="Tutor Sacha"><div id="panel">
+<div class="stage"><div class="halo" aria-hidden="true"></div><div class="portrait" id="character" data-state="idle"><svg viewBox="0 0 360 440" role="img" aria-labelledby="bear-title"><title id="bear-title">Sacha, oso de anteojos de cuerpo completo, saluda con su mano</title>
+<ellipse class="shadow" cx="180" cy="417" rx="81" ry="12" fill="#bbcdb8" opacity=".55"/>
+<g class="bear">
+<g class="leg leg-left"><path d="M127 332 Q119 369 125 405 Q144 420 165 404 L170 335Z" fill="#303e37"/><ellipse cx="140" cy="404" rx="29" ry="15" fill="#303e37"/><path d="M126 407v-6m10 8v-7m10 8v-7" stroke="#b5a47e" stroke-width="3" stroke-linecap="round"/></g>
+<g class="leg leg-right"><path d="M190 335 L195 404 Q217 420 237 405 Q244 369 233 332Z" fill="#303e37"/><ellipse cx="221" cy="404" rx="29" ry="15" fill="#303e37"/><path d="M209 407v-6m10 8v-7m10 8v-7" stroke="#b5a47e" stroke-width="3" stroke-linecap="round"/></g>
+<g class="torso">
+<path d="M132 201 Q105 222 111 288 L119 343 Q180 377 241 343 L249 288 Q255 222 228 201Z" fill="#303e37"/>
+<path d="M159 231 Q180 248 201 231 L213 283 Q180 314 147 283Z" fill="#e9d5a6"/>
+<path d="M137 320 Q180 343 222 320" fill="none" stroke="#435348" stroke-width="4" stroke-linecap="round"/>
+<g class="arm arm-left"><path d="M123 217 Q103 206 89 232 Q73 262 65 303 Q68 323 88 324 Q106 312 111 280 L138 238Z" fill="#303e37"/><g class="hand hand-left"><ellipse cx="78" cy="306" rx="20" ry="24" fill="#303e37"/><ellipse cx="78" cy="310" rx="10" ry="12" fill="#cbb88b"/></g></g>
+<g class="arm arm-right"><path d="M237 217 Q257 206 271 232 Q287 262 295 303 Q292 323 272 324 Q254 312 249 280 L222 238Z" fill="#303e37"/><g class="hand hand-right"><ellipse cx="282" cy="306" rx="20" ry="24" fill="#303e37"/><ellipse cx="282" cy="310" rx="10" ry="12" fill="#cbb88b"/><circle cx="272" cy="295" r="3" fill="#cbb88b"/><circle cx="281" cy="291" r="3" fill="#cbb88b"/><circle cx="290" cy="295" r="3" fill="#cbb88b"/></g></g>
+<g class="head"><g transform="translate(47 35) scale(.82)"><circle cx="99" cy="74" r="30" fill="#303e37"/><circle cx="225" cy="74" r="30" fill="#303e37"/><circle cx="99" cy="74" r="17" fill="#b5a47e"/><circle cx="225" cy="74" r="17" fill="#b5a47e"/>
+<path d="M80 127 Q79 56 162 55 Q245 56 244 127 L239 166 Q221 204 162 205 Q102 204 85 165Z" fill="#303e37"/>
+<path d="M102 97 Q118 79 140 100 L151 132 L136 150 Q107 150 96 128ZM222 98 Q201 80 182 101 L172 132 L188 151 Q216 148 228 125Z" fill="#f3dfac"/>
+<g class="eyes" fill="#1b2924"><ellipse cx="123" cy="120" rx="8" ry="10"/><ellipse cx="201" cy="120" rx="8" ry="10"/></g><g fill="white"><circle cx="125" cy="117" r="3"/><circle cx="203" cy="117" r="3"/></g>
+<ellipse cx="162" cy="157" rx="32" ry="25" fill="#f3dfac"/><path d="M149 147 Q162 141 175 147 Q174 160 162 161 Q150 159 149 147" fill="#1b2924"/>
+<path d="M150 169 Q162 179 175 168" fill="none" stroke="#1b2924" stroke-width="4" stroke-linecap="round" class="smile"/><ellipse class="mouth" cx="162" cy="173" rx="9" ry="7" fill="#1b2924"/>
+</g></g>
+<path d="M136 193 Q180 212 224 193 L210 224 L187 219 L161 247 L155 221Z" fill="#659076"/><path d="M173 217 L184 226 L195 216" fill="#e9bf70"/>
+</g></g></svg><span id="state" class="sr-only">En reposo</span></div><div id="topics" class="topics" aria-label="Ideas para explorar"></div></div>
+<div class="conversation"><p id="reply" role="status" aria-live="polite" aria-atomic="true">¡Hola! Soy Sacha, tu compañero de exploración. ¿Qué quieres descubrir hoy?</p><a id="destination" hidden target="_blank" rel="noopener noreferrer">Explorar en BioSIG ↗</a><nav id="sources" aria-label="Materiales consultados"></nav>
+<form id="question-form" hidden><label for="question" class="sr-only">Escribe tu pregunta a Sacha</label><div class="input-row"><input id="question" maxlength="500" autocomplete="off" placeholder="Pregúntame lo que quieres explorar…"><button id="send-question" type="submit" aria-label="Enviar pregunta">↑</button><button id="cancel-chat" type="button" hidden aria-label="Detener consulta">■</button></div></form>
+<div class="composer-meta"><span id="connection-label">Conectando…</span><span id="privacy-note">Al enviar, compartes tu pregunta con Groq.</span></div><p id="chat-status" class="small" role="status"></p><p id="chat-setup" class="small" hidden>Por ahora podemos explorar los temas locales.</p>
+</div></div><div id="closed" hidden><p id="closed-message" tabindex="-1">Sacha está cerrado. Puedes volver cuando quieras.</p><button id="reopen">Volver a activar Sacha</button></div>
+<noscript><p class="nojs">Explora los materiales de BioSIG: <a href="https://catagnadanny.vercel.app/map/index.html">Mapa SIG</a>, <a href="https://catagnadanny.vercel.app/map/guias/guia-2A.html">Guía 2A</a> y <a href="https://catagnadanny.vercel.app/map/guias/guia-2B.html">Guía 2B</a>.</p></noscript>
+</section></main></body></html>
